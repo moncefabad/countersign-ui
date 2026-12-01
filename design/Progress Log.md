@@ -81,3 +81,54 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Next**
 - Wait for the direction pick. Then Step 3: components in Figma.
+
+---
+
+## 2026-12-01 · Step 2 decisions and Step 3: components in Figma
+
+**Decisions from Moncef (Step 2 review)**
+- **Direction B (Editorial-led).** B's spacing applies at page level only; every panel, table, timeline and card keeps Compact density.
+- **Lucide accepted under ISC.** Docs say "permissively licensed (Lucide, ISC)". Licence texts are in `THIRD PARTY NOTICES.md` (Lucide ISC, Geist and Geist Mono OFL 1.1).
+- **Live pulse kept as a status indicator,** not a signature motion; the signature set stays at three. Rules and the WCAG 2.2.2 rationale are in `Motion Spec.md`.
+- **Info banners** use an uppercase text label.
+- **Docs URL:** countersign-ui.vercel.app.
+
+**Fixes before Step 3**
+- **Step 2 timelines:** the counter now matches the visible rows ("8 of 500"), the panel hugs its content, and it ends with a "Show 492 more" row. Step 2 PNGs re-exported.
+- **Light accent hover/pressed:** now ion/300 and ion/500, the same as Dark. The lowest on-accent pair went from 4.53 to 6.29:1. `scripts/tokens.py` re-run: 194 pairs, 0 fail.
+- **Compact `density/control-height-md`:** 28 to 32, so primary actions are 32 px tall.
+- **`panel/review`:** 400 to 480.
+
+**Done (Step 3)**
+- **Pages Core, Trust and Component Docs** in the Figma file.
+  - 25 components: 38 component sets or components, 269 variants.
+  - 21 Lucide icon components (unframed only).
+  - 1 composition helper (`Page header`).
+- **Every fill, stroke, padding, gap and radius is bound to a variable.** An audit script found 0 unbound values on Core (163 components) and Trust (107 components), after binding 37 wrap gaps it flagged.
+- **Focus rings** (`Focus/Ring`) appear on every interactive state and are shown in Dark and Light on the doc frames.
+- **Figma gotchas found and fixed:**
+  - shadow spread renders only on frames that clip content and have a fill;
+  - instance paint overrides whose base colour matched the main component were ignored, so the icons rendered black;
+  - `resize()` resets hug sizing.
+- **Component contrast:** a new sibling script, `scripts/component_contrast.py`, checks pairs extracted from all 269 variants (1,284 text and glyph nodes). Result: 200 required checks, 0 fail, 14 exempt (disabled).
+- **390 px:** review panel, explanation card, decision timeline and run status banner, in Dark and Light (Trust page). Components were fixed so text wraps.
+- **Rebuilt specimens** (Direction B, Dark and Light, Specimens page) use component instances only:
+  - 0 raw layers and 0 detached instances;
+  - beyond the instances, only the canvas frame plus 1–3 plain auto-layout containers per specimen.
+- **Docs:** 25 doc frames on Component Docs (anatomy, properties, states in both modes, do/don't, copy, accessibility, tokens). `design/Components.md` is generated from the same spec (`scripts/component_spec.py` → `tokens/component-docs.json`).
+- **PNGs:** 37 in `design/screenshots/components/` (component sheets, 390 px frames, rebuilt specimens).
+
+**Decisions made (proposed)**
+- **Checked controls** (checkbox, switch) are monochrome: ion stays reserved for focus, primary actions and live signals.
+- **Destructive button** uses the fault palette plus a trash icon and a verb. It's the one non-status use of a status role, for irreversible actions only.
+- **Tool-call JSON** is monochrome (no syntax colours), so nothing in code reads as a status.
+- **Diff view** marks changes by symbol and word (~ + − ·), with strikethrough for removed values. No red/green.
+- **Loading rows** are static placeholders: no shimmer.
+
+**Open**
+- Cuts or merges for v0.1 (see checkpoint): merge Streaming progress into Decision timeline; scope Outage state to panel-level.
+- Destructive button colour: confirm the fault palette.
+- PNGs are 1x; re-export at 2x for the case study if wanted.
+
+**Next**
+- Wait for the component review. Then Step 4: demo screens.

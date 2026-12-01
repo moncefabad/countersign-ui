@@ -10,7 +10,7 @@ Moncef chose to rename to **Countersign**. The "Verdict Design System" Storybook
 | Local folder | ~/countersign (renamed from ~/verdict) | Done |
 | GitHub repo | moncefabad/countersign-ui | Free (`gh repo view`: not found) |
 | shadcn registry namespace | @countersign | Not in the shadcn registry directory |
-| Docs URL | **countersign-ui.vercel.app** | Free (`DEPLOYMENT_NOT_FOUND`). countersign.vercel.app is taken (returns 200), so it's the fallback in the brief |
+| Docs URL | **countersign-ui.vercel.app** (confirmed by Moncef, 2026-12-01) | Free (`DEPLOYMENT_NOT_FOUND`). countersign.vercel.app is taken (returns 200) |
 | npm (later) | countersign-ui | Unused (404). Bare `countersign` is taken (a password strength library) |
 
 Re-check every identifier before Step 5. Nothing has been created publicly.

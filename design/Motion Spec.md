@@ -1,6 +1,6 @@
 # Motion Spec
 
-Three signature motions and one ambient loop. Everything else stays still. Storyboards are on the Figma page "Motion", built from the same tokens.
+Three signature motions, plus one status indicator (the live pulse). Everything else stays still. Storyboards are on the Figma page "Motion", built from the same tokens.
 
 ## Tokens
 
@@ -71,9 +71,27 @@ The wash may use the accent because a new arrival is a live signal. The row's st
 
 **Rules:** the list never reflows under the reader. If focus or the pointer is inside the list, new rows queue behind a "{n} new decisions" button.
 
-## Ambient: the live pulse
+## Status indicator: the live pulse (not a signature motion)
 
-The ring inside the Running square scales from 1 to 1.6 and fades from 45% to 0 over 1,600 ms, looping while the run is live. It stops when the run leaves Running. **Reduced motion:** the ring is static at 45%.
+The signature set stays at three: the countersign stroke, the audit line and the streaming row. The live pulse is a **status indicator**: it shows that a run is live right now. It's the ring inside the Running square, and the "Live" dot in the data freshness indicator.
+
+**What it does:** the ring scales from 1 to 1.6 and fades from 45% to 0 over 1,600 ms, on `easing/standard`, then repeats.
+
+**Rules (Moncef, 2026-12-01):**
+1. It loops only while a run is live, and stops the moment the state changes (to Waiting for review, Completed, Cancelled or any fault). It stops on the frame where the ring is static at 45%, so there's no jump.
+2. It's slow and low-contrast: one cycle per 1.6 s (0.625 Hz, far below 3 flashes per second), a 16 px area, and the ring at 45% opacity or less. There's no flashing and no change in the square or the label.
+3. It's static under reduced motion: the ring stays at 45% and doesn't move.
+4. It pauses when the tab is hidden (`document.visibilityState === "hidden"`) and resumes on return.
+5. There's one pulse per run, never one per row. A table of 40 live rows still has one pulse, in the run status banner or the freshness indicator.
+
+**Why it meets WCAG 2.2.2 (Pause, Stop, Hide):**
+- 2.2.2 applies to moving content that starts automatically, lasts more than 5 seconds and sits next to other content, so a long run's pulse is in scope.
+- It's a status indicator: it carries one fact (the run is live), which the "Running" label and the square glyph also carry. Stopping it loses no information.
+- People have a way to stop it:
+  - the operating system's reduce-motion preference;
+  - Countersign's own "Reduce motion" setting, which any product using the system must expose in its settings. The OS preference alone isn't enough, because not every user knows it exists or can change it;
+  - Cancel, which ends the run and the pulse.
+- It also stays clear of 2.3.1 (Three Flashes): 0.625 Hz, low contrast, small area.
 
 ## Everything else
 

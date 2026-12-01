@@ -78,9 +78,10 @@ Lt.update({"text/primary": "gray/975", "text/secondary": "gray/700", "text/terti
 # accent (ion)
 D.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/950",
           "accent/focus-ring": "ion/300", "accent/live": "ion/400", "accent/on-accent": "gray/1000", "accent/text": "ion/300"})
-# Light keeps the vivid ion fill for primary actions, with dark text on it. Focus ring, live
+# Light keeps the vivid ion fill for primary actions, with dark text on it. Hover lightens and
+# pressed darkens, the same steps as Dark, so dark text stays above 6:1 in every state. Focus ring, live
 # signal and accent text use deeper steps so they reach 3:1 / 4.5:1 on light surfaces.
-Lt.update({"accent/default": "ion/400", "accent/hover": "ion/500", "accent/pressed": "ion/600", "accent/subtle": "ion/50",
+Lt.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/50",
            "accent/focus-ring": "ion/600", "accent/live": "ion/600", "accent/on-accent": "gray/1000", "accent/text": "ion/700"})
 # status roles
 for role, hue in STATUS.items():

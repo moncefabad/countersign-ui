@@ -17,7 +17,7 @@ Countersign v0.1 foundations, as built in the Figma file "Countersign" (M&M team
 | Type | Value | 2 | Font families |
 | Motion | Value | 11 | Durations (Figma TIMING) and easing curves (Figma EASING) |
 
-Every variable has explicit scopes and a WEB code syntax: `var(--cs-<name>)` with slashes as hyphens, e.g. `var(--cs-surface-base)`, `var(--cs-status-negative-fg)`.
+Every variable has explicit scopes (text colours also allow strokes and shapes, because icons use them) and a WEB code syntax: `var(--cs-<name>)` with slashes as hyphens, e.g. `var(--cs-surface-base)`, `var(--cs-status-negative-fg)`.
 
 ## Colour
 
@@ -52,15 +52,15 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 | `text/disabled` | `gray/700` #4E5053 | `gray/300` #BBBEC2 | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
 | `text/inverse` | `gray/950` #0F1114 | `gray/25` #F7FAFE | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
 | `accent/default` | `ion/400` #03B4FE | `ion/400` #03B4FE | Primary button fill. Ion blue. |
-| `accent/hover` | `ion/300` #78CCFF | `ion/500` #0A9AD9 | Primary button hover. |
-| `accent/pressed` | `ion/500` #0A9AD9 | `ion/600` #0880B6 | Primary button pressed. |
+| `accent/hover` | `ion/300` #78CCFF | `ion/300` #78CCFF | Primary button hover. |
+| `accent/pressed` | `ion/500` #0A9AD9 | `ion/500` #0A9AD9 | Primary button pressed. |
 | `accent/subtle` | `ion/950` #072739 | `ion/50` #ECF7FE | Selected or focused row wash; streaming row arrival wash. |
 | `accent/focus-ring` | `ion/300` #78CCFF | `ion/600` #0880B6 | Keyboard focus ring (Focus/Ring effect). Must reach 3:1. |
 | `accent/live` | `ion/400` #03B4FE | `ion/600` #0880B6 | The pulse inside the Running square. The only ion-blue mark in any glyph. |
 | `accent/on-accent` | `gray/1000` #08090C | `gray/1000` #08090C | Text on accent/default, hover and pressed. |
 | `accent/text` | `ion/300` #78CCFF | `ion/700` #026895 | Links and text buttons. Never used for a status. |
 
-**Why the light accent keeps the vivid fill:** a primary button is identified by its label, so its fill isn't a required boundary (WCAG 1.4.11). Light mode keeps ion/400 as the fill, with dark text on it (8.50:1), so the primary action looks the same in both themes. Anything that must reach 3:1 against a light surface (focus ring, live pulse) or 4.5:1 (accent text) uses a deeper step.
+**Why the light accent keeps the vivid fill:** a primary button is identified by its label, so its fill isn't a required boundary (WCAG 1.4.11). Light mode keeps ion/400 as the fill, with dark text on it (8.50:1), so the primary action looks the same in both themes. Hover lightens (ion/300) and pressed darkens (ion/500), the same steps as Dark, so dark text stays at 6.29:1 or more in every state (changed in Step 3 from ion/500 and ion/600, which left pressed at 4.53:1). Anything that must reach 3:1 against a light surface (focus ring, live pulse) or 4.5:1 (accent text) uses a deeper step.
 
 ### Semantic: status roles
 
@@ -85,7 +85,7 @@ Hue choices: amber (attention) and vermilion (negative) are 42° apart in OKLCH 
   - `Elevation/Light/Floating`: 0 4 12 8% + 0 1 3 6%, for menus, popovers and tooltips.
   - `Elevation/Light/Overlay`: 0 16 40 14% + 0 2 8 6%, for dialogs and drawers.
 - **Overlays in dark:** `Elevation/Dark/Overlay`, 0 16 48 55% + 0 2 8 40% black.
-- **Focus:** `Focus/Ring` is a 2 px gap in `surface/base` plus a 2 px ring in `accent/focus-ring`. Both colours are bound to variables, so it follows the mode.
+- **Focus:** `Focus/Ring` is a 2 px gap in `surface/base` plus a 2 px ring in `accent/focus-ring`. Both colours are bound to variables, so it follows the mode. In Figma, shadow spread only renders on frames that clip content, and on frames with a fill, so focus variants set `clipsContent` and use their hover fill.
 
 ## Spacing
 
@@ -96,7 +96,7 @@ Hue choices: amber (attention) and vermilion (negative) are 42° apart in OKLCH 
 | Token | Compact (default) | Comfortable | Purpose |
 |---|---|---|---|
 | `density/control-height-sm` | 24 | 28 | Small buttons, tags with actions |
-| `density/control-height-md` | 28 | 36 | Default buttons, inputs, selects |
+| `density/control-height-md` | 32 | 36 | Default buttons, inputs, selects. Raised from 28 in Step 3 so primary actions are 32 px tall in Compact |
 | `density/control-height-lg` | 36 | 40 | Primary action in Direction B, review panel |
 | `density/row-height` | 28 | 40 | Table, timeline and log rows |
 | `density/cell-pad-x` | 8 | 12 | Horizontal cell padding |
@@ -157,7 +157,7 @@ Rules:
 | 1280 | 12 | 32 | 24 | `Grid/1280` |
 | 1440 | 12 | 40 | 24 | `Grid/1440` |
 
-Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/nav` 240, `panel/timeline` 360, `panel/review` 400, `panel/detail` 440, `panel/drawer` 480. Fixed panels keep their width; the chart or table between them takes the rest. At 390 the panels stack and the timeline and detail become tabs.
+Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/nav` 240, `panel/timeline` 360, `panel/review` 480 (raised from 400 in Step 3 to fit the tool-call input), `panel/detail` 440, `panel/drawer` 480. Fixed panels keep their width; the chart or table between them takes the rest. At 390 the panels stack and the timeline and detail become tabs.
 
 ## Glyphs
 
@@ -170,10 +170,10 @@ Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/na
 
 ## Interface icons
 
-- **Library:** Lucide (`lucide-static` 0.460.0, ISC licence), at 16 px with a 1.5 px stroke in `text/secondary`.
+- **Library:** Lucide (`lucide-static` 0.460.0), permissively licensed (ISC), at 16 px with a 1.5 px stroke in `text/secondary`.
 - **Never framed:** an icon is "framed" when an outer circle, square or diamond encloses another mark. Framed icons are banned because they read as state glyphs: `circle-check` looks like Approved, `circle-x` like Rejected, `square-x` like the Stopped run state, and `info` is framed too.
 - **Info banners:** use an Overline label instead of an icon.
-- **Licence:** Lucide is ISC, not MIT. ISC is functionally equivalent and permissive, but the brief asked for MIT, so this is an open question (see `Progress Log.md`).
+- **Licence:** permissively licensed (Lucide, ISC). Accepted by Moncef on 2026-12-01. Licence text in `THIRD PARTY NOTICES.md`.
 
 ## Countersign stroke
 

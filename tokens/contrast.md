@@ -116,8 +116,8 @@
 | Light | text | `text/primary` | `accent/subtle` | #0B0D0F | #ECF7FE | 17.89 | 4.5 | ✓ |
 | Light | text | `text/secondary` | `accent/subtle` | #4E5053 | #ECF7FE | 7.43 | 4.5 | ✓ |
 | Light | text | `accent/on-accent` | `accent/default` | #08090C | #03B4FE | 8.50 | 4.5 | ✓ |
-| Light | text | `accent/on-accent` | `accent/hover` | #08090C | #0A9AD9 | 6.29 | 4.5 | ✓ |
-| Light | text | `accent/on-accent` | `accent/pressed` | #08090C | #0880B6 | 4.53 | 4.5 | ✓ |
+| Light | text | `accent/on-accent` | `accent/hover` | #08090C | #78CCFF | 11.26 | 4.5 | ✓ |
+| Light | text | `accent/on-accent` | `accent/pressed` | #08090C | #0A9AD9 | 6.29 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/base` | #4E5053 | #F7FAFE | 7.73 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/raised` | #4E5053 | #FFFFFF | 8.09 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/overlay` | #4E5053 | #FFFFFF | 8.09 | 4.5 | ✓ |

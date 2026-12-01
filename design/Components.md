@@ -1,0 +1,1066 @@
+# Components
+
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 39 component sets or components, 269 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+
+Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
+
+## Inventory
+
+| # | Component | Page | Figma sets (variants) | Properties |
+|---|---|---|---|---|
+| 1 | Button and icon button | Core | Button (48); Icon button (30) | variant · size · state · label · showIcon · icon · Icon button |
+| 2 | Input | Core | Input (6) | state · label, value, prefix, suffix · showLabel, showHint, showPrefix, showSuffix |
+| 3 | Select | Core | Select (6) | state · label, value |
+| 4 | Checkbox and switch | Core | Checkbox (12); Switch (8) | Checkbox · Switch |
+| 5 | Tabs | Core | Tab (5); Tabs (1) | Tab state · label, count · showCount |
+| 6 | Data table | Core | Table header cell (14); Table cell (5); Table row (6); Data table (1) | Header cell · Cell · Row |
+| 7 | Dialog | Core | Dialog (2) | kind |
+| 8 | Side drawer | Core | Side drawer (1) | title · showFooter |
+| 9 | Tooltip | Core | Tooltip (2) | placement · text |
+| 10 | Toast | Core | Toast (4) | kind |
+| 11 | Badge and qualifier tag | Core | Badge (2); Qualifier tag (6) | Badge size · Qualifier |
+| 12 | Card | Core | Card (3) | surface · title · showTitle |
+| 13 | Decision badge | Trust | Decision badge (20) | state · size · showQualifier · qualifier |
+| 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (3); Decision timeline (1) | Timeline row · Special · Decision timeline |
+| 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (3) | outcome · Rule cell tone · Rule check row result |
+| 16 | Review panel | Trust | Review panel (8) | state · width |
+| 17 | Tool-call card | Trust | Tool-call card (5); Code block (1) | state · Code block |
+| 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
+| 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
+| 20 | Run status banner | Trust | Run status banner (9) | state · showAction |
+| 21 | Outage state | Trust | Outage state (3) | scope |
+| 22 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
+| 23 | Streaming progress | Trust | Streaming progress (3) | state |
+| 24 | Pre-flight check | Trust | Pre-flight check (3); Pre-flight check item (4) | result · Item |
+| 25 | Labelled metric tile | Trust | Metric tile (6) | size · state · label · showQualifier, qualifier swap |
+
+Composition helper (not counted): `Page header` (Core) for page titles in specimens.
+
+Glyphs, the Countersign stroke and the Lucide icon components live on the Glyphs, Motion and Core pages and are used by the components above.
+
+## 1. Button and icon button
+
+Starts an action. Pill shaped. One primary (ion) action per view.
+
+**Anatomy**
+
+- container (pill, height density/control-height-*)
+- icon (optional Lucide instance)
+- spinner (loading only)
+- label (Label/M or Label/S)
+
+**Properties and variants**
+
+- variant: primary | secondary | ghost | destructive
+- size: md (32 compact / 36 comfortable) | sm (24 / 28)
+- state: default | hover | focus | pressed | disabled | loading
+- label: text
+- showIcon: boolean
+- icon: instance swap (Lucide)
+- Icon button: variant primary | secondary | ghost, size, state; icon swap; aria-label required
+
+**States:** default, hover, focus-visible (Focus/Ring), pressed, disabled (exempt), loading (spinner + label, aria-busy)
+
+**Do**
+
+- Use one primary per view; it's the action the screen exists for (Approve, Run).
+- Write the label as the verb plus object when it's ambiguous: "Approve refund", "Retry step 97".
+
+**Don't**
+
+- Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
+- Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
+
+**Copy**
+
+- Verbs, sentence case: Approve, Edit before running, Reject, Run anyway.
+- Never OK, Submit or Continue.
+- Loading label says what's happening: "Approving…".
+
+**Accessibility**
+
+- role: button (native <button>)
+- keyboard: Enter and Space activate; Tab order follows reading order
+- focus: Focus/Ring, 2 px gap + 2 px ring, 3:1 on every surface
+- screen reader: label; icon button needs aria-label; loading sets aria-busy and keeps the label
+
+**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset; status/fault/* (destructive); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; Focus/Ring
+
+## 2. Input
+
+Single-line text or number entry with label, hint, prefix/suffix units and an error message.
+
+**Anatomy**
+
+- label (Label/M)
+- field (radius/sm, surface/inset, border/strong)
+- prefix (Data/M, optional)
+- value (Data/M)
+- suffix (Data/XS, optional)
+- hint or error (Caption)
+
+**Properties and variants**
+
+- state: default | hover | focus | error | disabled | readonly
+- label, value, prefix, suffix: text
+- showLabel, showHint, showPrefix, showSuffix: boolean
+
+**States:** default, hover, focus (Focus/Ring + focus-ring border), error (1.5 px fault border + message), disabled (exempt), readonly
+
+**Do**
+
+- Put the unit in the suffix (USD, ms, %) and keep the value pure numbers in Mono.
+- Write the error as what to enter: "Must be more than $0."
+
+**Don't**
+
+- Don't signal an error with the red border alone; the message is required.
+- Don't use placeholder text as the label.
+
+**Copy**
+
+- Hint: one line, what the field does ("Risk check rejects any single trade worth more than this.").
+- Error: the rule, then the fix. No blame ("Must be between 1 and 500.").
+
+**Accessibility**
+
+- role: textbox (native <input>), labelled by the label
+- keyboard: standard text editing
+- focus: Focus/Ring on the field
+- screen reader: aria-describedby → hint or error; aria-invalid="true" on error; prefix/suffix read as part of the label ("Max trade size, US dollars")
+
+**Tokens:** surface/inset, raised; border/strong, subtle; accent/focus-ring; status/fault/border, fg; text/primary, secondary, tertiary, disabled; density/control-height-md, control-pad-x; radius/sm
+
+## 3. Select
+
+Pick one option from a short list.
+
+**Anatomy**
+
+- label
+- trigger (value + chevrons-up-down icon)
+- listbox (surface/overlay, Floating/Overlay shadow)
+- option (check icon when selected, value, detail in Mono)
+- error message
+
+**Properties and variants**
+
+- state: default | hover | focus | open | error | disabled
+- label, value: text
+
+**States:** default, hover, focus, open (listbox), error, disabled (exempt)
+
+**Do**
+
+- Show the consequential number next to each option ("$10,000 cap").
+- Keep lists under ~10 options; use a combobox with search beyond that.
+
+**Don't**
+
+- Don't mark the selected option with colour only; the check icon is required.
+- Don't open on hover.
+
+**Copy**
+
+- Option: name, then detail ("Default · $10,000 cap").
+- Error: "Choose a policy before running."
+
+**Accessibility**
+
+- role: combobox + listbox / option
+- keyboard: Enter/Space/↓ open; ↑/↓ move; Enter selects; Esc closes and returns focus; type-ahead
+- focus: Focus/Ring on the trigger; active option highlighted with surface/raised
+- screen reader: aria-expanded, aria-activedescendant, aria-selected on the chosen option
+
+**Tokens:** surface/inset, overlay, raised; border/strong, default; accent/focus-ring; text/primary, tertiary; density/control-height-md, row-height; radius/sm, md
+
+## 4. Checkbox and switch
+
+Checkbox: include or exclude an item. Switch: turn a setting on or off immediately.
+
+**Anatomy**
+
+- control (16 × 16 box / 32 × 20 track)
+- mark (Lucide check or minus) / thumb
+- label
+- state text (switch: On / Off in Mono)
+
+**Properties and variants**
+
+- Checkbox: checked false | true | mixed × state default | hover | focus | disabled; label
+- Switch: on false | true × state default | hover | focus | disabled; label
+
+**States:** unchecked, checked, mixed, hover, focus, disabled (exempt); switch off/on with written state
+
+**Do**
+
+- Use a switch for settings that apply immediately ("Auto-approve under $100").
+- Make the whole row (control + label) the 24 px hit target.
+
+**Don't**
+
+- Don't colour checked controls ion: checked is monochrome (ion is reserved).
+- Don't use a switch inside a form that needs a Save; use a checkbox.
+
+**Copy**
+
+- Labels say what happens when on: "Notify the customer".
+- Switch state text: On / Off.
+
+**Accessibility**
+
+- role: checkbox (aria-checked true/false/mixed) / switch (aria-checked)
+- keyboard: Space toggles
+- focus: Focus/Ring on the box or track
+- screen reader: label + state; mixed reads "partially checked"
+
+**Tokens:** text/primary (checked fill), text/inverse (mark); surface/inset, raised; border/strong, subtle; space/2, radius/sm, radius/pill
+
+## 5. Tabs
+
+Switch between views of the same subject (Timeline, Rejected, Problems, Raw messages).
+
+**Anatomy**
+
+- tab list (bottom border/subtle)
+- tab: label + count slot (Data/XS pill)
+- selected underline (2 px text/primary)
+
+**Properties and variants**
+
+- Tab state: default | hover | selected | focus | disabled
+- label, count: text
+- showCount: boolean
+
+**States:** default, hover, selected, focus, disabled (zero count)
+
+**Do**
+
+- Show counts in Mono so people see where the problems are before they click.
+- Keep zero-count tabs visible but disabled ("Problems 0").
+
+**Don't**
+
+- Don't use ion for the selected tab; the underline and label weight carry it.
+- Don't hide a tab when its count is zero.
+
+**Copy**
+
+- One or two words: Timeline, Rejected, Problems, Raw messages.
+
+**Accessibility**
+
+- role: tablist / tab / tabpanel; aria-selected
+- keyboard: ←/→ move between tabs, Home/End jump; Tab enters the panel
+- focus: Focus/Ring on the tab
+- screen reader: "Rejected, 2, tab, 2 of 4"
+
+**Tokens:** text/primary, secondary, disabled; border/subtle, strong; surface/overlay (count); density/control-height-md; space/3, radius/pill
+
+## 6. Data table
+
+Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono.
+
+**Anatomy**
+
+- header cell (label + sort icon)
+- row (cells, bottom border/subtle)
+- cell kinds: text, numeric, mono, decision (glyph + label), muted (Not logged)
+- footer count
+
+**Properties and variants**
+
+- Header cell: align start | end, sort off | none | ascending | descending, state default | focus
+- Cell: kind text | numeric | mono | decision | muted
+- Row: kind data | empty | loading × state default | hover | selected | focus
+
+**States:** row hover, selected (wash + 2 px focus bar), focus; sorted column; empty; loading (static)
+
+**Do**
+
+- Right-align numeric columns and keep signs on changes.
+- Make the footer count match the visible rows ("5 of 12 tool calls").
+
+**Don't**
+
+- Don't show a missing value as 0 or "—"; use the muted Not logged cell.
+- Don't animate loading rows (no shimmer).
+
+**Copy**
+
+- Empty row says what's missing: "No rejected decisions in this run."
+- Loading: "Loading rows…"
+
+**Accessibility**
+
+- role: table (or grid when cells are interactive), columnheader with aria-sort, row with aria-selected
+- keyboard: ↑/↓ move rows, Enter opens detail, header buttons toggle sort
+- focus: Focus/Ring on the row; selection isn't colour-only (bar + aria-selected)
+- screen reader: decision cell reads its label; aria-busy while loading
+
+**Tokens:** surface/raised, overlay, inset; accent/subtle, focus-ring; border/default, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
+
+## 7. Dialog
+
+Interrupts to confirm a consequential action.
+
+**Anatomy**
+
+- overlay surface (radius/md, Elevation overlay)
+- title (Heading/3)
+- close icon button
+- body (consequence)
+- actions (secondary + primary or destructive)
+
+**Properties and variants**
+
+- kind: default | destructive
+
+**States:** default, destructive; focus on the least destructive action when opened
+
+**Do**
+
+- State the consequence in the body: what runs, once, and whether it can be undone.
+- Use the action's name on the confirm button ("Approve refund", "Delete run").
+
+**Don't**
+
+- Don't use a dialog for information that could be inline.
+- Don't stack dialogs.
+
+**Copy**
+
+- Title as a question with the number: "Approve refund of $240.00?"
+- No "Are you sure?"
+
+**Accessibility**
+
+- role: dialog (alertdialog for destructive), aria-modal, aria-labelledby title
+- keyboard: Esc closes; focus trapped; Tab cycles
+- focus order: least destructive action first, then close; focus returns to the trigger
+- screen reader: title then body are announced on open
+
+**Tokens:** surface/overlay; border/default; Elevation/Dark/Overlay, Light/Overlay; space/6, space/4; radius/md
+
+## 8. Side drawer
+
+Shows detail beside the work (an explanation, a tool call, a diff) without leaving the timeline.
+
+**Anatomy**
+
+- panel (width panel/drawer 480, left border)
+- header: title, ID + time in Mono, close
+- body (Compact content)
+- footer actions (optional)
+
+**Properties and variants**
+
+- title: text
+- showFooter: boolean
+
+**States:** open (non-modal by default); modal option traps focus
+
+**Do**
+
+- Name the subject with its ID in Mono ("Step 177 · Rejected", "run_7f2e").
+- Keep the timeline usable while it's open (non-modal).
+
+**Don't**
+
+- Don't put a second drawer inside a drawer.
+- Don't put primary decisions only in the drawer; the Review panel owns them.
+
+**Copy**
+
+- Footer: "Open raw call", "Close".
+
+**Accessibility**
+
+- role: complementary (non-modal) or dialog (modal); labelled by the title
+- keyboard: Esc closes; focus moves to the title on open and back on close
+- focus order: close, body, footer
+- screen reader: title + subtitle announced
+
+**Tokens:** surface/overlay; border/default, subtle; panel/drawer; space/4, space/6
+
+## 9. Tooltip
+
+Short supplementary text on hover or focus.
+
+**Anatomy**
+
+- bubble (surface/overlay, border/default, radius/sm, Floating shadow)
+- text (Body/S, max 260 px)
+
+**Properties and variants**
+
+- placement: top | bottom
+- text: text
+
+**States:** visible on hover (after 500 ms) and on focus
+
+**Do**
+
+- Explain a term or formula ("Value of the trade at execution: quantity × price.").
+- Keep it to one sentence.
+
+**Don't**
+
+- Don't hide essential information or actions in a tooltip.
+- Don't put interactive content inside.
+
+**Copy**
+
+- One sentence, plain, no trailing "click here".
+
+**Accessibility**
+
+- role: tooltip, referenced by aria-describedby
+- keyboard: shows on focus, Esc dismisses
+- focus: stays on the trigger
+- screen reader: read as the description of the trigger
+
+**Tokens:** surface/overlay; border/default; Elevation/Light/Floating; space/2, space/1-5; radius/sm
+
+## 10. Toast
+
+Transient notice after an event, mirrored in the audit trail.
+
+**Anatomy**
+
+- container (surface/overlay, radius/md)
+- glyph (decision-related) or INFO label
+- title (Label/M) + body (Body/S)
+- action (ghost button, optional)
+- close icon button
+
+**Properties and variants**
+
+- kind: info | executed | not-executed | needs-review
+
+**States:** info (auto-dismiss 6 s), executed (6 s), not-executed and needs-review (stay until dismissed)
+
+**Do**
+
+- Use the state label in the title ("Executed · refunds.issue").
+- Offer the next step as the action (Retry, Review).
+
+**Don't**
+
+- Don't make a toast the only record of anything.
+- Don't auto-dismiss faults.
+
+**Copy**
+
+- Title: state + subject. Body: one sentence with the number.
+
+**Accessibility**
+
+- role: status (aria-live polite); fault uses role alert
+- keyboard: reachable via landmark; close is a button; F6 or a shortcut moves to the toast region
+- focus: never stolen on appear
+- screen reader: title + body announced once
+
+**Tokens:** surface/overlay; border/default; status/*/fg (glyph); Elevation/Dark/Overlay; space/3, radius/md
+
+## 11. Badge and qualifier tag
+
+Badge: neutral metadata pill. Qualifier tag: marks evidence as Simulated, Estimated, Stale, Low confidence, Flagged or Not logged.
+
+**Anatomy**
+
+- pill (radius/pill)
+- label (Label/S or Data/2XS) / uppercase Tag text
+
+**Properties and variants**
+
+- Badge size: md | sm
+- Qualifier: simulated | estimated | stale | low-confidence | flagged | not-logged (text includes specifics)
+
+**States:** static
+
+**Do**
+
+- Put the specifics in the qualifier text ("Stale · 14 min", "Confidence 0.58 · low").
+- Show Simulated on every view built on synthetic data.
+
+**Don't**
+
+- Don't use a badge or qualifier to show a decision state; use the Decision badge.
+- Don't colour qualifiers; they have no status role.
+
+**Copy**
+
+- Qualifiers are nouns or adjectives plus the number, uppercase by style.
+
+**Accessibility**
+
+- role: none (text); include in the accessible name of what it qualifies
+- keyboard: not focusable
+- screen reader: "Portfolio, $99,491, simulated"
+
+**Tokens:** surface/overlay; border/default, strong; text/secondary; space/0-5, space/2; radius/pill
+
+## 12. Card
+
+Groups related content on a surface step.
+
+**Anatomy**
+
+- container (radius/md, density/panel-pad)
+- title (optional)
+- content
+
+**Properties and variants**
+
+- surface: base | raised | inset
+- title: text
+- showTitle: boolean
+
+**States:** static
+
+**Do**
+
+- Use raised for panels, inset for code and raw JSON.
+- Keep Compact density inside, whatever the page spacing.
+
+**Don't**
+
+- Don't nest raised inside raised; step to inset.
+- Don't use a card as a button; make the whole thing a link or add an action.
+
+**Copy**
+
+- Title names the content ("Explanation", "Raw response").
+
+**Accessibility**
+
+- role: none, or region with a label when it's a landmark-worthy panel
+- keyboard: not focusable
+- screen reader: title as heading
+
+**Tokens:** surface/base, raised, inset; border/subtle; Elevation/Light/Raised; density/panel-pad, stack-gap; radius/md
+
+## 13. Decision badge
+
+Shows one decision's state with glyph, label and status role.
+
+**Anatomy**
+
+- pill (status bg + border, radius/pill)
+- state glyph (16 or 12 px, from the glyph sets)
+- label (Label/S, status fg)
+- qualifier tag (optional, beside, not inside)
+
+**Properties and variants**
+
+- state: proposed | needs-review | approved | edited | rejected | held | executed | expired | not-executed | unavailable
+- size: md | sm
+- showQualifier: boolean
+- qualifier: instance swap (Qualifier tag)
+
+**States:** ten decision states × two sizes
+
+**Do**
+
+- Use the exact vocabulary labels ("Held · no action", "Unavailable · no decision").
+- For trading, swap the Executed glyph to Bought/Sold and override the label.
+
+**Don't**
+
+- Don't show Proposed as a standalone badge; it appears only in the timeline and tool-call card.
+- Don't use the rejected badge for outages.
+
+**Copy**
+
+- Labels from Decision State Vocabulary.md, verbatim.
+
+**Accessibility**
+
+- role: none (text); accessible name = label
+- keyboard: not focusable
+- screen reader: glyph is aria-hidden; label read; qualifier appended ("Approved, simulated")
+
+**Tokens:** status/{role}/fg, bg, border; space/0-5, space/1-5, space/2; radius/pill
+
+## 14. Decision timeline / audit trail
+
+Every step in order, with its state, actor and time. Nothing happens off the record.
+
+**Anatomy**
+
+- rail (glyph + 1.5 px audit line)
+- label (state fg) + summary + meta (actor · time in Mono)
+- amount (Mono)
+- special rows: countersigned (stroke), override (ghost original + marker + reason + stroke), show more
+- header count
+
+**Properties and variants**
+
+- Timeline row: state (10) × selected false | true; showLine
+- Special: kind countersigned | override | show-more
+- Decision timeline: composed
+
+**States:** all ten states, selected, countersigned, override, show more
+
+**Do**
+
+- End with "Show N more" and keep the header count equal to the visible entries.
+- Keep the original rejection visible on an override.
+
+**Don't**
+
+- Don't leave empty space below the last entry.
+- Don't draw the countersign stroke on an automated approval.
+
+**Copy**
+
+- Summary uses the rule · limit · actual pattern; meta is actor · time.
+
+**Accessibility**
+
+- role: listbox with options (or a list of buttons)
+- keyboard: ↑/↓ move, Enter opens detail, Home/End
+- focus: Focus/Ring; selected adds wash + bar + aria-selected
+- screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
+
+**Tokens:** status/*/fg; border/strong (line); accent/subtle, focus-ring; text/secondary, tertiary; density/panel-pad; space/1 to space/3
+
+## 15. Explanation card
+
+Why a decision came out the way it did: rule, limit, actual, margin; then each rule in order.
+
+**Anatomy**
+
+- header (Decision badge, subject in Mono, time)
+- title
+- cells: Rule · Limit · Actual · Margin (wrap 2 × 2 under 600 px)
+- rule checks: passed / failed / not checked
+- note + actions
+
+**Properties and variants**
+
+- outcome: rejected | approved | unavailable
+- Rule cell tone: neutral | over | under
+- Rule check row result: passed | failed | not-checked
+
+**States:** rejected, approved, unavailable (no rules ran: no cells, no rows)
+
+**Do**
+
+- Always show all four cells for rule decisions.
+- List rules that didn't run as Not checked.
+
+**Don't**
+
+- Don't show rule rows for Unavailable.
+- Don't imply later rules passed when evaluation stopped.
+
+**Copy**
+
+- "Rejected by {actor} · {rule}. {actual} against a {limit} limit, over by {margin}."
+
+**Accessibility**
+
+- role: region labelled by the title
+- keyboard: actions are buttons
+- screen reader: cells read "Limit, $10,000, per trade"; results read as words
+
+**Tokens:** surface/raised, inset; status/negative/fg; text/*; density/panel-pad; radius/md, sm
+
+## 16. Review panel
+
+Where a person approves, edits or rejects before anything runs.
+
+**Anatomy**
+
+- header (badge, actor · time, expiry)
+- title + explanation
+- details (key-values, confidence)
+- tool-call input (Code block)
+- consequence line
+- actions: Approve · Edit before running · Reject
+- countersign (approved)
+- override section (policy on)
+
+**Properties and variants**
+
+- state: needs-review | approving | approved | rejected | expired | override | override-ready | overridden
+- width: panel/review (480)
+
+**States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, override (reason empty → disabled), override-ready, overridden (marker + original + countersign)
+
+**Do**
+
+- Keep the three actions in the same order every time.
+- Show the expiry and the consequence before the buttons.
+
+**Don't**
+
+- Don't allow Override without a written reason.
+- Don't hide the original rejection after an override.
+
+**Copy**
+
+- Consequence: "Approve runs refunds.issue once. A sent refund can't be recalled from here."
+- Override note: saved with your name and the time; the rejection stays visible.
+
+**Accessibility**
+
+- role: region labelled by the title
+- keyboard: Tab order header → details → actions; Esc never approves
+- focus order: Approve, Edit before running, Reject; override reason field before its buttons
+- screen reader: disabled Override announces why ("Write a reason to enable Override"); countersign read as "countersigned by Sam Reyes"
+
+**Tokens:** surface/raised, inset; status/*; accent/default; panel/review; space/5, space/3; Countersign stroke
+
+## 17. Tool-call card
+
+One tool call: input, output, timing, status and the raw JSON.
+
+**Anatomy**
+
+- header (disclosure, tool name in Mono, status glyph + word, timing, copy)
+- input / output Code blocks
+- start/finish timestamps
+- raw tab
+- error explanation + actions
+
+**Properties and variants**
+
+- state: collapsed | expanded | raw | error | running
+- Code block: code text
+
+**States:** collapsed, expanded, raw JSON, error output, running
+
+**Do**
+
+- Show exact timestamps and duration in Mono.
+- Keep the raw JSON one click away.
+
+**Don't**
+
+- Don't syntax-colour JSON; colour is reserved for states.
+- Don't show Executed until the tool returns.
+
+**Copy**
+
+- Error: "Approved, but it didn't run: {reason}. {next step}."
+
+**Accessibility**
+
+- role: group; disclosure button with aria-expanded
+- keyboard: Enter toggles; Copy JSON is a button
+- screen reader: status word read with the tool name; code is selectable text
+
+**Tokens:** surface/raised, inset; border/subtle; status/positive/fg, fault/fg; text/*; radius/md, sm
+
+## 18. Confidence indicator
+
+Model confidence as a number, a 3-step meter and a band word.
+
+**Anatomy**
+
+- label
+- value (Data/S, max 2 decimals)
+- meter (3 segments)
+- band word
+
+**Properties and variants**
+
+- band: high | medium | low (defaults: ≥ 0.80, 0.50–0.79, < 0.50)
+
+**States:** high, medium, low
+
+**Do**
+
+- Round to 2 decimals at most.
+- Add the Low confidence qualifier where the decision is shown.
+
+**Don't**
+
+- Don't show a colour-only bar.
+- Don't show confidence on Unavailable.
+
+**Copy**
+
+- "Confidence 0.82 · High".
+
+**Accessibility**
+
+- role: none (text) or meter with aria-valuenow
+- screen reader: "Confidence 0.82, high"
+
+**Tokens:** text/primary, secondary; border/strong; radius/sm, space/2
+
+## 19. Data freshness indicator
+
+How old the data behind a view is.
+
+**Anatomy**
+
+- live pulse (ion) or qualifier tag
+- label
+- absolute time (Mono) + relative
+
+**Properties and variants**
+
+- status: live | updated | stale | unknown
+
+**States:** live (status indicator rules), updated, stale (after the freshness budget), unknown
+
+**Do**
+
+- Show the absolute time, then the relative age.
+- Use one live indicator per view.
+
+**Don't**
+
+- Don't pulse per row.
+- Don't show unknown freshness as a time.
+
+**Copy**
+
+- "Updated 14:05:12 · 2 min ago", "Stale · 14 min", "Freshness unknown: the source sent no timestamp."
+
+**Accessibility**
+
+- role: status (polite) when it changes
+- screen reader: "Live, last update 14:05:12"; pulse is decorative
+
+**Tokens:** accent/live; text/*; Qualifier tag
+
+## 20. Run status banner
+
+The one place that says what the run is doing.
+
+**Anatomy**
+
+- run glyph (square family; Ready has none)
+- label (state colour) + summary
+- one action
+- progress bar (Running)
+
+**Properties and variants**
+
+- state: ready | checking | running | waiting | cancelled | completed | completed-errors | stopped | couldnt-start
+- showAction: boolean
+
+**States:** all nine run states
+
+**Do**
+
+- Count faults and rejections separately in the summary.
+- Offer exactly one next action.
+
+**Don't**
+
+- Don't show Completed when any step had a fault.
+- Don't colour Completed green.
+
+**Copy**
+
+- From the vocabulary: "Completed with errors · 9 steps had no risk review because Risk check was unavailable."
+
+**Accessibility**
+
+- role: status (aria-live polite); faults use alert once
+- keyboard: action is a button
+- screen reader: label + summary; progress as "step 143 of 500"
+
+**Tokens:** surface/raised; status/attention/fg, fault/fg, fault/border; accent/live (pulse); text/secondary; radius/md, space/3, space/4
+
+## 21. Outage state
+
+The system failed: no decision was made, or an approved action didn't run.
+
+**Anatomy**
+
+- diamond glyph
+- label
+- body ("nothing ran", "This isn't a rejection")
+- actions
+
+**Properties and variants**
+
+- scope: inline | panel | not-executed
+
+**States:** inline, panel, not-executed
+
+**Do**
+
+- Say "no decision" and "nothing ran".
+- Offer Retry and a link to the raw call or service status.
+
+**Don't**
+
+- Don't use the rejection glyph, colour or word.
+- Don't count outages as rejections anywhere.
+
+**Copy**
+
+- "No decision. {system} didn't respond, so nothing ran. This isn't a rejection."
+
+**Accessibility**
+
+- role: status (alert for panel scope)
+- screen reader: label + body
+
+**Tokens:** status/unavailable/*, fault/*; radius/md; space/3 to space/8
+
+## 22. Before/after diff view
+
+What a person changed before approving (Edited before running).
+
+**Anatomy**
+
+- header (Edited badge, who · when, count)
+- column labels
+- rows: symbol, field, before, →, after, change word
+- original-kept note
+
+**Properties and variants**
+
+- Diff row change: changed | added | removed | unchanged
+
+**States:** changed (~), added (+), removed (− struck), unchanged (·)
+
+**Do**
+
+- Show the symbol and the word for every change.
+- Keep the count equal to the rows.
+
+**Don't**
+
+- Don't rely on red/green.
+- Don't drop unchanged fields that matter for context.
+
+**Copy**
+
+- Count: "3 of 4 fields changed"; note: "The original proposal is kept in the audit trail."
+
+**Accessibility**
+
+- role: table
+- screen reader: "amount, changed from 240.00 to 180.00"
+
+**Tokens:** surface/raised, inset; text/*; border/subtle; radius/md, sm
+
+## 23. Streaming progress
+
+A run in progress, with decisions arriving.
+
+**Anatomy**
+
+- header (run glyph, status, action)
+- progress bar
+- rows (newest first; arriving row washed)
+- footer note
+
+**Properties and variants**
+
+- state: streaming | complete | cancelled
+
+**States:** streaming (signature motion 3), complete, cancelled (partial)
+
+**Do**
+
+- Keep the list still under the reader; queue new rows behind a button when focused.
+- Say what didn't run after a cancel.
+
+**Don't**
+
+- Don't animate every row; only the arriving one.
+- Don't count unrun steps as decisions.
+
+**Copy**
+
+- "Cancelled at 143 of 500 · results so far are shown."
+
+**Accessibility**
+
+- role: log (aria-live polite) for rows; progressbar with aria-valuenow
+- keyboard: Cancel is a button
+- screen reader: arrivals announced politely, batched
+
+**Tokens:** surface/raised, inset; accent/subtle (arrival), accent/live; text/secondary
+
+## 24. Pre-flight check
+
+Catches settings that will make a run fail or reject, with one-click fixes.
+
+**Anatomy**
+
+- header (Checking glyph, count)
+- items: severity word, consequence, mechanism with numbers, fixes, maths
+- footer: Run / Run anyway / reason
+
+**Properties and variants**
+
+- result: warnings | blocking | clear
+- Item: severity warning | blocking × state open | fixed
+
+**States:** warnings, blocking (Run disabled with reason), clear; item open / fixed with Undo
+
+**Do**
+
+- Label fixes with their result ("Set quantity to 66").
+- Show the maths under the fixes.
+
+**Don't**
+
+- Don't block on warnings.
+- Don't fix silently; show the new value and Undo.
+
+**Copy**
+
+- "Most BUYs will be rejected. With 100 shares and a $10,000 cap, any BUY above $100.00 is over the cap."
+
+**Accessibility**
+
+- role: list; Run disabled exposes the reason via aria-describedby
+- keyboard: fixes are buttons
+- screen reader: severity word read first
+
+**Tokens:** surface/raised; status/attention/fg, fault/fg; border/subtle; radius/md
+
+## 25. Labelled metric tile
+
+One number with its label, delta and qualifier.
+
+**Anatomy**
+
+- label
+- qualifier tag (optional)
+- value (Metric/L or XL)
+- delta line
+
+**Properties and variants**
+
+- size: md | lg
+- state: default | not-logged | loading
+- label: text
+- showQualifier, qualifier swap
+
+**States:** default, not-logged, loading (static)
+
+**Do**
+
+- Give the delta its reference ("since step 0").
+- Tag simulated or estimated values.
+
+**Don't**
+
+- Don't colour deltas green/red.
+- Don't show 0 for a missing value.
+
+**Copy**
+
+- "−$509 since step 0" with a true minus.
+
+**Accessibility**
+
+- role: group labelled by the label
+- screen reader: "Portfolio, $99,491, simulated, down $509 since step 0"
+
+**Tokens:** surface/raised; text/*; Qualifier tag; density/panel-pad; radius/md
