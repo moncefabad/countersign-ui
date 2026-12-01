@@ -1,6 +1,6 @@
 # Decision State Vocabulary
 
-One set of words, shapes and colour roles for every decision Verdict shows, in any domain. Figma variants, component props, tests, copy and DESIGN.md all use these names. If a screen needs a state that isn't here, we add it here first.
+One set of words, shapes and colour roles for every decision Countersign shows, in any domain. Figma variants, component props, tests, copy and DESIGN.md all use these names. If a screen needs a state that isn't here, we add it here first.
 
 Adapted from the trading console's Decision State Model (10 day states, 8 run states), generalised so the same states work for an AI copilot. The console's rules carry over: every decision ends in exactly one state, an outage is never drawn as a decision, and meaning never relies on colour alone.
 
@@ -18,7 +18,7 @@ Each frame shape means one thing.
 |---|---|---|
 | **Circle** | A decision was made, or is being made | Decision states |
 | **Diamond** | The system failed. No decision, or the decision didn't run | Unavailable, Approved, not executed |
-| **Square** | The run, not a single decision | Run states |
+| **Square** | The run, not a single decision | Run states. Running is a square with the ion-blue live pulse inside, never a bare dot, so it can't be confused with Executed `●` |
 | No frame | Interface chrome | Close ✕, checkbox tick, chevrons, info icon |
 
 Rules:
@@ -108,7 +108,21 @@ Fictional examples throughout. Trading: a simulated strategy agent proposes orde
 
 ### Who acted
 
-Every state after Proposed names its actor: an automated check ("Risk check", "Refund policy"), the agent ("Strategy agent", "Ops copilot"), or a person ("you", "Sam Reyes"). The timeline and screen-reader labels always say who. A person overriding a check is recorded as the person's decision, with the check's original verdict kept beside it.
+Every state after Proposed names its actor: an automated check ("Risk check", "Refund policy"), the agent ("Strategy agent", "Ops copilot"), or a person ("you", "Sam Reyes"). The timeline and screen-reader labels always say who. A person overriding a check is recorded as the person's decision, with the check's original decision kept beside it (see Override marker).
+
+### Override marker
+
+Used when a person overrides an automated rejection. Overrides are a policy option, **off by default**.
+
+- **Requires** a written reason. The Override button stays disabled until the reason field has text.
+- **Recorded** with the actor, time and reason, in the audit trail and in the tool-call card's raw record.
+- **Shown** as its own marker on the decision. The original Rejected glyph stays visible, ghosted (`text.tertiary`, no status colour, 12 px), with an arrow to the new Approved glyph and the tag `Overridden · {person}`. The reason appears in the explanation card under the original rule, limit, actual and margin, which are never removed.
+- Because a person approved it, the countersign stroke draws under it (see `Motion Spec.md`).
+- Screen reader: "Approved by Sam Reyes, overriding Risk check's rejection: max trade size, $10,469 against a $10,000 limit. Reason: hedging an existing short."
+
+### Countersign stroke
+
+A short, signature-like stroke drawn under a decision **only when a person approves it or approves an edit** (Approved by a person, Edited before running, an override). It never appears on an automated approval. The stroke makes principle 4 visible: a second signature on what automation proposed. It's a mark, not a state: it adds no glyph and no colour role, and screen readers hear it as "countersigned by {person}".
 
 ## Qualifiers (not states)
 
@@ -128,8 +142,8 @@ Shown as outline text tags next to the value or decision. They have no framed gl
 | State | UI label | Glyph (reference) | Colour role | When | Can the user act? |
 |---|---|---|---|---|---|
 | Ready | Ready | none | `text.secondary` | Configured, not started | Run |
-| Checking | Checking | Square with dot `⊡` | `status.neutral` | Pre-flight checks running or showing results | Apply fix, Run anyway, Edit settings |
-| Running | Running | Live dot (the only ion-blue mark) + progress bar | `accent.live` (dot only; text stays neutral) | Decisions are arriving | Cancel |
+| Checking | Checking | Square with two short lines, a checklist `▤` | `status.neutral` | Pre-flight checks running or showing results | Apply fix, Run anyway, Edit settings |
+| Running | Running | Square with the ion-blue live pulse inside `⊡` + progress bar. The pulse is the only ion-blue mark in any glyph | Frame `status.neutral`, pulse `accent.live` (text stays neutral) | Decisions are arriving | Cancel |
 | Waiting for review | Waiting for review | Half-filled square `◧` | `status.attention` | The run is paused until a person acts on a Needs review item | Review now |
 | Cancelled | Cancelled | Hollow square `□` | `status.neutral` | A person stopped it | Run again; results so far stay visible |
 | Completed | Completed | Filled square `■` | `status.neutral` (no success green) | Finished; every decision has a state; no faults | Run again, Export |
@@ -197,7 +211,7 @@ stateDiagram-v2
 
 | # | Trust component | States it shows |
 |---|---|---|
-| 1 | Verdict badge | All 10 decision states. Glyph + label, pill shape |
+| 1 | Decision badge | All 10 decision states. Glyph + label, pill shape |
 | 2 | Decision timeline / audit trail | All decision states, each transition with actor and time; qualifiers inline; the run state as its header |
 | 3 | Explanation card | Approved and Rejected (rule · limit · actual · margin), Held (reason), Edited (what changed), Approved, not executed (what failed). On Unavailable it shows what failed and **no rule rows**, so it can't look like a rejection |
 | 4 | Review panel | Needs review (Approve · Edit before running · Reject), Expired (request again), Rejected (override, where allowed) |
@@ -221,11 +235,13 @@ stateDiagram-v2
 | `status.negative` | Rejected | A rule worked. Not the error colour |
 | `status.fault` | Approved, not executed; runs Completed with errors, Stopped, Couldn't start | Something broke |
 | `status.unavailable` | Unavailable | Distinct from neutral and fault; dashed stroke |
-| `accent.live` | The Running dot only | Ion blue. Also used for focus and primary actions, never for a status |
+| `accent.live` | The pulse inside the Running square only | Ion blue. Also used for focus and primary actions, never for a status |
 
 Each role needs 4.5:1 as text and 3:1 as a graphic on every surface, in both themes. We'll measure it in Step 2 with the method we used for the console's contrast check.
 
-## Open questions
+## Decisions
 
-- Should **Proposed** ever be visible on its own, or only as the first line of the audit trail? Proposed: only in the timeline and tool-call card, not as a standalone badge in tables.
-- Should **Override** of an automated rejection exist in v0.1? Proposed: yes, as a policy option that's off by default.
+Resolved 2026-12-01:
+- **Proposed** appears only in the timeline and the tool-call card, never as a standalone badge.
+- **Override** of an automated rejection is in v0.1, as a policy option that's off by default (see Override marker).
+- **Flagged** is a qualifier tag, not a state.

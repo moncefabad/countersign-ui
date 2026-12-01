@@ -1,6 +1,6 @@
 # Voice And Copy
 
-Verdict sounds like a careful colleague reading out the log: plain, specific, calm. It says what happened, why, and what to do next, in that order, and stops.
+Countersign sounds like a careful colleague reading out the log: plain, specific, calm. It says what happened, why, and what to do next, in that order, and stops.
 
 Built on the trading console's Microcopy rules (2026-12-01), extended for copilots.
 
@@ -11,7 +11,7 @@ Built on the trading console's Microcopy rules (2026-12-01), extended for copilo
 
 2. **Numbers over adjectives.** Not "large", "risky" or "slow", but "$12,400", "4.7% over" or "10.2 s". If you can't put a number on it, question whether to say it.
 
-3. **Name the actor.** Every verdict says who decided: "Risk check", "Refund policy", "Ops copilot", "you", "Sam Reyes". Never the passive "was rejected" with no one doing it.
+3. **Name the actor.** Every decision says who decided: "Risk check", "Refund policy", "Ops copilot", "you", "Sam Reyes". Never the passive "was rejected" with no one doing it.
 
 4. **Rule · limit · actual · margin, in that order.** "{actual} against a {limit} limit, over by {margin}." The same pattern everywhere, so people learn to scan it.
 

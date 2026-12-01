@@ -1,0 +1,141 @@
+"""Countersign token generator and WCAG contrast check.
+
+Primitives are defined in OKLCH, converted to sRGB (gamut-clipped by reducing
+chroma), and every semantic pair is measured on the final hex values.
+Usage: python3 scripts/tokens.py   -> writes tokens/tokens.json and tokens/contrast.md
+"""
+import json, math, os, sys
+
+def oklch_to_srgb(L, C, h):
+    a = C * math.cos(math.radians(h)); b = C * math.sin(math.radians(h))
+    l_ = L + 0.3963377774 * a + 0.2158037573 * b
+    m_ = L - 0.1055613458 * a - 0.0638541728 * b
+    s_ = L - 0.0894841775 * a - 1.2914855480 * b
+    l, m, s = l_**3, m_**3, s_**3
+    r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
+    g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
+    bb = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+    def enc(x):
+        return 12.92 * x if x <= 0.0031308 else 1.055 * (x ** (1 / 2.4)) - 0.055
+    return [enc(x) for x in (r, g, bb)]
+
+def in_gamut(rgb): return all(-1e-4 <= c <= 1 + 1e-4 for c in rgb)
+
+def to_hex(L, C, h):
+    c = C
+    while c > 0 and not in_gamut(oklch_to_srgb(L, c, h)):
+        c -= 0.002
+    rgb = [min(1, max(0, x)) for x in oklch_to_srgb(L, max(c, 0), h)]
+    return "#" + "".join(f"{round(x * 255):02X}" for x in rgb)
+
+def lum(hexs):
+    v = [int(hexs[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    v = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+
+def ratio(a, b):
+    la, lb = sorted([lum(a), lum(b)], reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+# ---------- primitives (OKLCH) ----------
+GRAY_H, GRAY_C = 255, 0.006
+gray_L = {0: 1.0, 25: .985, 50: .97, 100: .94, 150: .91, 200: .87, 300: .80, 400: .70, 500: .60,
+          600: .52, 700: .43, 750: .37, 800: .31, 850: .265, 900: .225, 925: .2, 950: .178, 975: .158, 1000: .14}
+ramp_L = {50: .97, 100: .935, 200: .88, 300: .81, 400: .73, 500: .65, 600: .57, 700: .49, 800: .41, 900: .33, 950: .26}
+# chroma envelope: lower at extremes
+def env(L, peak):
+    return peak * max(0.18, 1 - (abs(L - 0.62) / 0.42) ** 2)
+
+HUES = {  # name: (hue, peak chroma)
+    "ion": (237, 0.175),        # vivid cyan-blue: accent only
+    "amber": (80, 0.16),        # status.attention
+    "green": (158, 0.12),       # status.positive (muted)
+    "vermilion": (38, 0.17),    # status.negative (rejected)
+    "magenta": (355, 0.17),     # status.fault
+    "slate": (285, 0.045),      # status.unavailable
+}
+prim = {f"gray/{k}": to_hex(L, GRAY_C if k not in (0,) else 0, GRAY_H) for k, L in gray_L.items()}
+for name, (h, pk) in HUES.items():
+    for k, L in ramp_L.items():
+        C = env(L, pk)
+        if k == 950: C = pk * 0.28
+        prim[f"{name}/{k}"] = to_hex(L, C, h)
+
+# ---------- semantic (alias -> primitive), per mode ----------
+STATUS = {"neutral": "gray", "attention": "amber", "positive": "green",
+          "negative": "vermilion", "fault": "magenta", "unavailable": "slate"}
+sem = {"Dark": {}, "Light": {}}
+D, Lt = sem["Dark"], sem["Light"]
+# surfaces
+D.update({"surface/base": "gray/950", "surface/raised": "gray/900", "surface/overlay": "gray/850", "surface/inset": "gray/1000"})
+Lt.update({"surface/base": "gray/25", "surface/raised": "gray/0", "surface/overlay": "gray/0", "surface/inset": "gray/50"})
+# borders
+D.update({"border/subtle": "gray/800", "border/default": "gray/750", "border/strong": "gray/500"})
+Lt.update({"border/subtle": "gray/100", "border/default": "gray/200", "border/strong": "gray/500"})
+# text
+D.update({"text/primary": "gray/50", "text/secondary": "gray/300", "text/tertiary": "gray/400", "text/disabled": "gray/700", "text/inverse": "gray/950"})
+Lt.update({"text/primary": "gray/975", "text/secondary": "gray/700", "text/tertiary": "gray/600", "text/disabled": "gray/300", "text/inverse": "gray/25"})
+# accent (ion)
+D.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/950",
+          "accent/focus-ring": "ion/300", "accent/live": "ion/400", "accent/on-accent": "gray/1000", "accent/text": "ion/300"})
+# Light keeps the vivid ion fill for primary actions, with dark text on it. Focus ring, live
+# signal and accent text use deeper steps so they reach 3:1 / 4.5:1 on light surfaces.
+Lt.update({"accent/default": "ion/400", "accent/hover": "ion/500", "accent/pressed": "ion/600", "accent/subtle": "ion/50",
+           "accent/focus-ring": "ion/600", "accent/live": "ion/600", "accent/on-accent": "gray/1000", "accent/text": "ion/700"})
+# status roles
+for role, hue in STATUS.items():
+    if role == "neutral":
+        D.update({f"status/{role}/fg": "gray/300", f"status/{role}/bg": "gray/800", f"status/{role}/border": "gray/500"})
+        Lt.update({f"status/{role}/fg": "gray/700", f"status/{role}/bg": "gray/50", f"status/{role}/border": "gray/500"})
+    else:
+        D.update({f"status/{role}/fg": f"{hue}/300", f"status/{role}/bg": f"{hue}/950", f"status/{role}/border": f"{hue}/600"})
+        Lt.update({f"status/{role}/fg": f"{hue}/700", f"status/{role}/bg": f"{hue}/50", f"status/{role}/border": f"{hue}/600"})
+
+def hx(mode, tok): return prim[sem[mode][tok]]
+
+# ---------- pairs ----------
+SURF = ["surface/base", "surface/raised", "surface/overlay", "surface/inset"]
+checks = []  # (mode, kind, fg, bg, min)
+for m in sem:
+    for t in ["text/primary", "text/secondary", "text/tertiary", "accent/text"]:
+        for s in SURF: checks.append((m, "text", t, s, 4.5))
+    for t in ["text/primary", "text/secondary"]:
+        checks.append((m, "text", t, "accent/subtle", 4.5))
+    for a in ["accent/default", "accent/hover", "accent/pressed"]:
+        checks.append((m, "text", "accent/on-accent", a, 4.5))
+    for role in STATUS:
+        for s in SURF: checks.append((m, "text", f"status/{role}/fg", s, 4.5))
+        checks.append((m, "text", f"status/{role}/fg", f"status/{role}/bg", 4.5))
+        checks.append((m, "text", "text/primary", f"status/{role}/bg", 4.5))
+        for s in SURF:
+            checks.append((m, "graphic", f"status/{role}/border", s, 3.0))
+    # accent/default is a filled button identified by its label, so its fill isn't a
+    # required boundary (WCAG 1.4.11). It's reported as decorative below.
+    for g in ["border/strong", "accent/focus-ring", "accent/live"]:
+        for s in SURF: checks.append((m, "graphic", g, s, 3.0))
+    for b in ["border/subtle", "border/default", "accent/default"]:
+        checks.append((m, "decorative", b, "surface/base", 0))
+    checks.append((m, "exempt (disabled)", "text/disabled", "surface/base", 0))
+
+rows, fails = [], []
+for m, kind, f, b, mn in checks:
+    r = ratio(hx(m, f), hx(m, b))
+    ok = r >= mn
+    rows.append((m, kind, f, b, hx(m, f), hx(m, b), r, mn, ok))
+    if not ok: fails.append(rows[-1])
+
+if __name__ == "__main__":
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.makedirs(os.path.join(root, "tokens"), exist_ok=True)
+    json.dump({"primitives": prim, "semantic": sem}, open(os.path.join(root, "tokens", "tokens.json"), "w"), indent=2)
+    with open(os.path.join(root, "tokens", "contrast.md"), "w") as fh:
+        fh.write("| Mode | Kind | Foreground | Background | FG | BG | Ratio | Min | Pass |\n|---|---|---|---|---|---|---|---|---|\n")
+        for m, kind, f, b, fh_, bh, r, mn, ok in rows:
+            fh.write(f"| {m} | {kind} | `{f}` | `{b}` | {fh_} | {bh} | {r:.2f} | {mn if mn else '—'} | {'✓' if ok else '✗'} |\n")
+    print(f"{len(rows)} pairs, {len(fails)} fail")
+    for r in fails: print("FAIL", r[0], r[2], "on", r[3], f"{r[6]:.2f} < {r[7]}")
+    for m in sem:
+        req = [r for r in rows if r[0] == m and r[7] > 0]
+        lo_t = min((r for r in req if r[1] == "text"), key=lambda r: r[6])
+        lo_g = min((r for r in req if r[1] == "graphic"), key=lambda r: r[6])
+        print(f"{m}: lowest text {lo_t[2]} on {lo_t[3]} {lo_t[6]:.2f}; lowest graphic {lo_g[2]} on {lo_g[3]} {lo_g[6]:.2f}")

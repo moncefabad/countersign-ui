@@ -1,6 +1,6 @@
 # Progress Log
 
-Running log for Verdict. Each entry: done, decisions, open items, next.
+Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, decisions, open items, next.
 
 ---
 
@@ -32,3 +32,52 @@ Running log for Verdict. Each entry: done, decisions, open items, next.
 
 **Next**
 - Wait for approval. Then Step 2: foundations in Figma, two directions.
+
+---
+
+## 2026-12-01 · Step 1 decisions and Step 2: foundations in Figma
+
+**Decisions from Moncef (Step 1 review)**
+- Renamed to **Countersign**. Identifiers: repo moncefabad/countersign-ui, registry `@countersign`, docs countersign-ui.vercel.app (countersign.vercel.app is taken), npm countersign-ui later. All re-checked free on 2026-12-01; re-check before Step 5.
+- "Verdict" dropped everywhere: Verdict badge → Decision badge. The signature motion changed to the **countersign stroke**, drawn only for human sign-off.
+- Override of automated rejections: a policy option, off by default; written reason required; recorded with actor, time and reason; its own visible marker, with the original rejection kept visible.
+- Proposed appears only in the timeline and the tool-call card. Flagged is a qualifier.
+- Keep the repo-local noreply git identity.
+- Fix: Running is now a square with the ion live pulse inside. Checking moved to a checklist square `▤`, so the two don't collide.
+- Reference-scan claims need a direct re-read before going public.
+
+**Done**
+- `~/verdict` renamed to `~/countersign`; all docs updated (`Countersign Principles.md`, vocabulary with Override marker and Countersign stroke sections, README, Name And Availability).
+- Figma file **Countersign** in the M&M team: https://www.figma.com/design/MVpDNiTesFds85zGJX91RN. Pages: Cover, Foundations, Glyphs, Motion, Directions, Specimens.
+- **Variables:** 186 in 8 collections.
+  - Primitives (85).
+  - Color, Dark/Light (38).
+  - Space (17).
+  - Density, Compact/Comfortable (11).
+  - Radius (4), Layout (18), Type (2).
+  - Motion (11, as Figma TIMING/EASING).
+  - All scoped, all with `var(--cs-*)` code syntax.
+- **Styles:** 22 text styles (Geist / Geist Mono), 5 effect styles (light elevation ×3, dark overlay, focus ring bound to variables), 4 grid styles (390, 768, 1280, 1440).
+- **Glyphs:** 3 component sets, 60 variants (20 states × 12/16/20 px), colours bound to status variables. SVG sources in `design/glyphs/` from `scripts/glyphs.py`. Shown in colour, dark and light, and in greyscale.
+- **Icons:** Lucide (ISC) chosen, with do/don't examples.
+- **Motion:** tokens, easing curves, and frame-by-frame storyboards for the countersign stroke, audit line and streaming row, each with a reduced-motion version. `Countersign stroke` component.
+- **Directions:** A (Terminal-led) and B (Editorial-led), with a comparison table and excerpts.
+- **Specimens:** 12 frames (trading decision, copilot review with countersign, token sheet × A/B × Dark/Light), all fictional data. PNGs in `design/screenshots/foundations/`.
+- **Contrast:** 194 pairs, 0 fail (`scripts/tokens.py`, `tokens/contrast.md`). Lowest text pairs: Dark 5.78, Light 4.53. Lowest graphic pairs: Dark 3.13, Light 3.62.
+- **Docs:** `Foundations.md`, `Tokens And Contrast.md`, `Motion Spec.md`.
+
+**Decisions made (proposed)**
+- Colour is generated in OKLCH. The light theme keeps the vivid ion/400 fill for primary actions, with dark text on it.
+- Countersign stroke colour is `text/primary` (ink), not the accent.
+- The streaming-row arrival wash uses `accent/subtle`, as a live signal.
+- The live pulse is the one ambient loop; it's static under reduced motion.
+- Info banners use an Overline label, not Lucide's framed `info` icon.
+
+**Open**
+- Pick Direction A or B. Recommendation: B, with A's in-panel density.
+- Lucide is ISC, not MIT. Accept it (shadcn's default set), or switch to an MIT set (Phosphor, Tabler)?
+- The live pulse loop is a fourth motion. Keep it?
+- PNGs are 1x (1440 px wide). Re-export at 2x for the case study if wanted.
+
+**Next**
+- Wait for the direction pick. Then Step 3: components in Figma.

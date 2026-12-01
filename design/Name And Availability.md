@@ -1,5 +1,26 @@
 # Name And Availability
 
+## Decision (2026-12-01): Countersign
+
+Moncef chose to rename to **Countersign**. The "Verdict Design System" Storybook at verdict-ds.vercel.app, with its stamp and risk badge, is too close. A countersign is a second signature that confirms a decision, which matches principle 4.
+
+| What | Identifier | Status, re-checked 2026-12-01 |
+|---|---|---|
+| Product name | Countersign | |
+| Local folder | ~/countersign (renamed from ~/verdict) | Done |
+| GitHub repo | moncefabad/countersign-ui | Free (`gh repo view`: not found) |
+| shadcn registry namespace | @countersign | Not in the shadcn registry directory |
+| Docs URL | **countersign-ui.vercel.app** | Free (`DEPLOYMENT_NOT_FOUND`). countersign.vercel.app is taken (returns 200), so it's the fallback in the brief |
+| npm (later) | countersign-ui | Unused (404). Bare `countersign` is taken (a password strength library) |
+
+Re-check every identifier before Step 5. Nothing has been created publicly.
+
+Naming: "verdict" is dropped everywhere, including in component names ("Verdict badge" → "Decision badge").
+
+---
+
+The original Step 1 check follows, kept for the record.
+
 Checked 2026-12-01. Nothing was created publicly: no repo, no npm account or package, no Vercel project.
 
 ## Recommendation

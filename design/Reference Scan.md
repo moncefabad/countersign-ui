@@ -2,6 +2,8 @@
 
 Eight public products studied for **patterns**, not visuals. Nothing here gets copied: no code, layouts, colours, icons or illustrations. For each: one pattern worth borrowing, one thing to avoid, and why.
 
+> **Internal use only (Moncef, 2026-12-01).** Entries based on search summaries or general knowledge are fine for design work. Before any claim from this file goes into public docs or the case study, re-read the cited source directly and note the date read.
+
 **Method (2026-12-01):** public documentation and articles only, found through web search and listed under each entry. Where I didn't open a page in full, the note relies on the search summary of it plus general familiarity with the product, and says so. No screenshots taken, no logged-in areas, no paid products used. Bloomberg Terminal is studied only through Bloomberg's own public writing, since it's a paid product.
 
 ---
@@ -58,7 +60,7 @@ Eight public products studied for **patterns**, not visuals. Nothing here gets c
 
 - **Borrow: suggestions as applicable diffs, accepted one at a time or batched into one commit.** The reviewer's proposal is a concrete change you can apply, skip or hand to an agent to implement. In VS Code, applying doesn't auto-commit.
 - **Avoid: no automatic re-review after new commits.** Per the docs, pushing changes doesn't trigger a fresh review, so a stale review can sit next to new code with no signal that it's stale.
-- **Why:** this is Edit before running in another context: a diff you can apply, change or reject. The re-review gap is a freshness problem: a verdict about an older input needs our `Stale` qualifier.
+- **Why:** this is Edit before running in another context: a diff you can apply, change or reject. The re-review gap is a freshness problem: a decision about an older input needs our `Stale` qualifier.
 - Sources: [GitHub Docs: Using Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review), [GitHub changelog 2026-05-19: apply Copilot code review feedback with the cloud agent](https://github.blog/changelog/2026-05-19-easily-apply-copilot-code-review-feedback-with-copilot-cloud-agent). Read via search summaries.
 
 ### 8. LangSmith traces
@@ -73,7 +75,7 @@ Eight public products studied for **patterns**, not visuals. Nothing here gets c
 ## Top 3 takeaways
 
 1. **Meaning must survive without colour** (Bloomberg, TradingView, Vercel's dots). This confirms the frame-based glyph system and the six-role status palette.
-2. **A proposal is a diff you can apply, edit or reject, and a verdict about old input is stale** (Copilot code review). This shapes the review panel, the diff view and the Stale qualifier.
+2. **A proposal is a diff you can apply, edit or reject, and a decision about old input is stale** (Copilot code review). This shapes the review panel, the diff view and the Stale qualifier.
 3. **Lead with the decision, keep the trace one click below** (LangSmith, Stripe). The explanation card and tool-call card use two layers: a sentence with numbers first, raw structure underneath.
 
 ## Also seen, deliberately not studied
