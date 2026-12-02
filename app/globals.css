@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../registry/countersign/styles/countersign.css";
+
+@source "../registry";
+@source "../docs";
+
+@layer base {
+  html {
+    background: var(--cs-surface-base);
+  }
+  body {
+    background: var(--cs-surface-base);
+    color: var(--cs-text-primary);
+    font-family: var(--cs-font-sans);
+    font-size: var(--cs-type-body-m-size);
+    line-height: var(--cs-type-body-m-line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--cs-accent-subtle);
+  }
+}
