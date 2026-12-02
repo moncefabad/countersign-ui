@@ -283,7 +283,28 @@ def md():
     L += ["", "Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.", "", "Glyphs, the Countersign stroke and the Lucide icon components live on the Glyphs, Motion and Core pages and are used by the components above.", "", "The Countersign stroke's `progress=0 | 100` variants exist for the Figma prototype only (Smart Animate between them). In code the draw-in is a stroke animation (`stroke-dashoffset` over `duration/countersign` on `easing/pen`), not a prop.", ""]
     for i, c in enumerate(C, 1):
         L += [f"## {i}. {c['n']}", "", c["purpose"], "", "**Anatomy**", ""] + [f"- {a}" for a in c["anatomy"]] + ["", "**Properties and variants**", ""] + [f"- {p}" for p in c["props"]] + ["", f"**States:** {c['states']}", "", "**Do**", ""] + [f"- {d}" for d in c["do"]] + ["", "**Don't**", ""] + [f"- {d}" for d in c["dont"]] + ["", "**Copy**", ""] + [f"- {d}" for d in c["copy"]] + ["", "**Accessibility**", ""] + [f"- {d}" for d in c["a11y"]] + ["", f"**Tokens:** {'; '.join(c['tokens'])}", ""]
+    L += mapping()
     return "\n".join(L)
+
+def mapping():
+    """Figma ↔ code mapping, from content/components.json (the same source as the docs props tables)."""
+    path = os.path.join(ROOT, "content", "components.json")
+    if not os.path.exists(path):
+        return []
+    comps = json.load(open(path))
+    L = ["## Figma ↔ code mapping (core components, Step 5a)", "",
+         "Code props use the Figma property names. Figma `state` variants for hover, focus and pressed are interaction states in code (CSS `:hover`, `:focus-visible`, `:active`); `loading`, `disabled`, `error` and `readOnly` are props. Figma `show*` booleans are implied by passing the content, except where a prop is listed. Code Connect isn't used: it needs a Figma Organization or Enterprise plan (checked 2026-12-02), so this table is the mapping.", "",
+         "| Component | Figma set (node) | Code export(s) | Registry item | Source |", "|---|---|---|---|---|"]
+    for c in comps:
+        sets = "<br>".join(f"{f['set']} ({f['node']}, {f['variants']})" for f in c["figma"])
+        L.append(f"| {c['name']} | {sets} | {', '.join('`'+e+'`' for e in c['exports'])} | `@countersign/{c['slug']}` | `registry/countersign/ui/{c['slug']}.tsx` |")
+    L.append("")
+    for c in comps:
+        L += [f"### {c['name']}", "", "| Code prop | Type | Default | Figma property |", "|---|---|---|---|"]
+        for p in c["props"]:
+            L.append(f"| `{p['name']}` | `{p['type'].replace('|', '&#124;')}` | {p['default']} | {p['figma']} |")
+        L.append("")
+    return L
 
 if __name__ == "__main__":
     open(os.path.join(ROOT, "design", "Components.md"), "w").write(md())

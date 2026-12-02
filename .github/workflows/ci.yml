@@ -1,0 +1,55 @@
+# Countersign CI. Written in Step 5a; the GitHub repository doesn't exist yet.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+
+      - name: Token parity (Figma snapshot -> tokens -> CSS)
+        run: npm run tokens:parity
+      - name: Contrast against the generated CSS
+        run: npm run tokens:contrast
+      - name: Registry is up to date
+        run: |
+          npm run registry:build
+          git diff --exit-code -- public/r
+
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Keyboard and axe tests (both themes)
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

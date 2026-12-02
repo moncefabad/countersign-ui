@@ -219,3 +219,64 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 **Decisions (Moncef)**
 - v0.1 adds Review panel executed and Data table fill.
 - Stacked list, Toast region and Section header move to v0.2 (Section header out of v0.1).
+
+## 2026-12-02 · Step 5a: foundations and core components in code
+
+**Done**
+- **Stack (local only):**
+  - Next.js 16.4 App Router + TypeScript 6.0, Tailwind CSS 4.3, Radix (`radix-ui` 1.8), lucide-react, Geist;
+  - Vitest 5 + Testing Library; Playwright 1.65 + @axe-core/playwright; Lighthouse 13.6;
+  - shadcn CLI 4.23 for the registry.
+  - TypeScript is 6.0.3, not 7.0, because typescript-eslint supports TypeScript below 6.1.
+- **Tokens:**
+  - 186 Figma variables (plus 22 text styles and 5 effect styles) pulled with the MCP into `tokens/figma-variables.snapshot.json`;
+  - `npm run tokens` writes `tokens/countersign.tokens.json` (W3C DTCG 2025.10 format, modes in `$extensions`) and `registry/countersign/styles/countersign.css`:
+    - `--cs-*` properties;
+    - Dark default, Light via `[data-theme=light]` or `prefers-color-scheme`;
+    - Compact default, Comfortable via `[data-density]`;
+    - `reduce-motion` variant for OS or `[data-motion=reduce]`;
+    - the Tailwind v4 `@theme` mapping.
+- **Token parity** (`npm run tokens:parity`):
+  - re-derives the tokens and the CSS, then checks every variable's code syntax and value in every mode;
+  - result: PASS, 235 mode values, 0 drift, and a live re-pull matches the snapshot.
+  - Negative tests confirmed it fails on a changed value or a changed live variable.
+- **Contrast against the generated CSS** (`npm run tokens:contrast`): 194 pairs, 186 required, 0 fail. Lowest pairs:
+  - Dark text 5.78;
+  - Light text 5.04;
+  - lowest graphic: Dark 3.13, Light 3.62.
+- **12 core components**, with props named like the Figma properties:
+  - Button / IconButton, Input, Select, Checkbox / Switch, Tabs, DataTable (hug | fill), Dialog, SideDrawer, Tooltip, Toast, Badge / QualifierTag, Card;
+  - plus a StateGlyph and the glyph data, generated from `tokens/glyphs.json`.
+- **Registry:**
+  - `registry.json` (17 items) built to `public/r/*.json`;
+  - install test in a throwaway Next 16 app with `npx shadcn@latest add @countersign/button @countersign/dialog @countersign/data-table`: imports rewritten to the app's aliases, built and rendered (`screenshots/docs/InstallTestDark.png`, `InstallTestLight.png`).
+- **Docs site:**
+  - home page plus 12 component pages: live variants and states, props with the Figma property, install command, a11y notes, do / don't / copy (from `tokens/component-docs.json`);
+  - theme, density and motion toggles;
+  - run with `npm run docs`.
+- **Tests:** 67 unit, 14 keyboard and 28 axe (13 pages × 2 themes, plus open overlays in each theme), all passing. Stability: 3 extra unit runs and 2 extra e2e runs, all green.
+- **Lighthouse (local):** 100 / 100 / 100 / 100 on home and the Data table page, mobile and desktop.
+- **Parity:** 24 sheets; 9 differences fixed and 11 explained (`design/Code Parity.md`).
+- **Mapping and CI:**
+  - Figma ↔ code mapping table in `Components.md`;
+  - Code Connect needs an Organization or Enterprise plan, so it isn't used;
+  - `.github/workflows/ci.yml` written, but no repo created.
+- `THIRD PARTY NOTICES.md` lists all 27 direct and 714 installed packages, with licences.
+
+**Bugs the tests caught (fixed)**
+- Focus rings never rendered: Tailwind v4 `outline-none` plus `focus-visible:outline-2`.
+- Tab names read "Rejected2", then "Rejected , 2".
+- Select option names left out the visible detail (WCAG 2.5.3).
+- Disabled hint and switch state text failed contrast outside the disabled control.
+- Radix modal overlays left focusable elements under `aria-hidden`; the outside is now inert while one is open.
+
+**Open**
+- See the checkpoint questions:
+  - `@axe-core/playwright` licence (MPL-2.0);
+  - Figma effect styles in Light;
+  - disabled hint colour in Figma;
+  - loading placeholders invisible in Light;
+  - the Figma "Not logged" example.
+
+**Next**
+- Wait for the Step 5a review. Then Step 5b: trust components and the full docs.

@@ -1036,3 +1036,160 @@ One number with its label, delta and qualifier.
 - screen reader: "Portfolio, $99,491, simulated, down $509 since step 0"
 
 **Tokens:** surface/raised; text/*; Qualifier tag; density/panel-pad; radius/md
+
+## Figma ↔ code mapping (core components, Step 5a)
+
+Code props use the Figma property names. Figma `state` variants for hover, focus and pressed are interaction states in code (CSS `:hover`, `:focus-visible`, `:active`); `loading`, `disabled`, `error` and `readOnly` are props. Figma `show*` booleans are implied by passing the content, except where a prop is listed. Code Connect isn't used: it needs a Figma Organization or Enterprise plan (checked 2026-12-02), so this table is the mapping.
+
+| Component | Figma set (node) | Code export(s) | Registry item | Source |
+|---|---|---|---|---|
+| Button and icon button | Button (25:315, 48)<br>Icon button (25:468, 30) | `Button`, `IconButton` | `@countersign/button` | `registry/countersign/ui/button.tsx` |
+| Input | Input (26:163, 6) | `Input` | `@countersign/input` | `registry/countersign/ui/input.tsx` |
+| Select | Select (26:225, 6) | `Select` | `@countersign/select` | `registry/countersign/ui/select.tsx` |
+| Checkbox and switch | Checkbox (26:280, 12)<br>Switch (26:323, 8) | `Checkbox`, `Switch` | `@countersign/checkbox` | `registry/countersign/ui/checkbox.tsx` |
+| Tabs | Tab (27:164, 5)<br>Tabs (27:167, 1) | `Tabs`, `TabsList`, `Tab`, `TabsPanel` | `@countersign/tabs` | `registry/countersign/ui/tabs.tsx` |
+| Data table | Table header cell (29:249, 14)<br>Table cell (29:265, 5)<br>Table row (29:322, 6)<br>Data table (57:395, 2) | `DataTable` | `@countersign/data-table` | `registry/countersign/ui/data-table.tsx` |
+| Dialog | Dialog (29:461, 2) | `Dialog`, `DialogClose`, `DialogCancel`, `DialogAction` | `@countersign/dialog` | `registry/countersign/ui/dialog.tsx` |
+| Side drawer | Side drawer (29:463, 1) | `SideDrawer`, `SideDrawerClose` | `@countersign/side-drawer` | `registry/countersign/ui/side-drawer.tsx` |
+| Tooltip | Tooltip (27:219, 2) | `Tooltip` | `@countersign/tooltip` | `registry/countersign/ui/tooltip.tsx` |
+| Toast | Toast (27:282, 4) | `Toast`, `ToastProvider` | `@countersign/toast` | `registry/countersign/ui/toast.tsx` |
+| Badge and qualifier tag | Badge (27:188, 2)<br>Qualifier tag (27:202, 6) | `Badge`, `QualifierTag` | `@countersign/badge` | `registry/countersign/ui/badge.tsx` |
+| Card | Card (27:213, 3) | `Card` | `@countersign/card` | `registry/countersign/ui/card.tsx` |
+
+### Button and icon button
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `variant` | `"primary" &#124; "secondary" &#124; "ghost" &#124; "destructive"` | "primary" | variant |
+| `size` | `"md" &#124; "sm"` | "md" | size |
+| `label` | `ReactNode` | — | label (text property, every variant) |
+| `showIcon` | `boolean` | true for destructive | showIcon |
+| `icon` | `LucideIcon` | Trash2 for destructive | icon (instance swap) |
+| `loading` | `boolean` | false | state=loading |
+| `disabled` | `boolean` | false | state=disabled |
+| `(interaction)` | `CSS` | — | state=hover | focus | pressed |
+| `IconButton.variant` | `"primary" &#124; "secondary" &#124; "ghost"` | "ghost" | Icon button › variant |
+| `IconButton.icon` | `LucideIcon` | required | Icon button › icon swap |
+| `IconButton.aria-label` | `string` | required | — (code only) |
+
+### Input
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `label` | `string` | required | label |
+| `showLabel` | `boolean` | true | showLabel (false keeps it as the accessible name) |
+| `value / defaultValue` | `string` | — | value |
+| `prefix` | `string` | — | prefix + showPrefix |
+| `suffix` | `string` | — | suffix + showSuffix |
+| `unitLabel` | `string` | — | — (spoken unit, code only) |
+| `hint` | `string` | — | hint text + showHint |
+| `error` | `string` | — | state=error (message replaces the hint) |
+| `disabled` | `boolean` | false | state=disabled |
+| `readOnly` | `boolean` | false | state=readonly |
+| `mono` | `boolean` | true | value style Data/M |
+
+### Select
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `label` | `string` | required | label |
+| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail in Mono) |
+| `value / defaultValue` | `string` | — | value |
+| `onValueChange` | `(value: string) => void` | — | — |
+| `error` | `string` | — | state=error |
+| `disabled` | `boolean` | false | state=disabled |
+| `hint` | `string` | — | — (code only) |
+| `(open)` | `Radix state` | — | state=open |
+
+### Checkbox and switch
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `Checkbox.checked` | `boolean &#124; "mixed"` | false | checked false | true | mixed |
+| `Checkbox.label` | `ReactNode` | required | label |
+| `Checkbox.onCheckedChange` | `(checked) => void` | — | — |
+| `Switch.on` | `boolean` | false | on false | true |
+| `Switch.label` | `ReactNode` | required | label |
+| `Switch.onOnChange` | `(on: boolean) => void` | — | — |
+| `Switch.showStateText` | `boolean` | true | stateText (On / Off) |
+| `disabled` | `boolean` | false | state=disabled |
+
+### Tabs
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `Tab.label` | `string` | required | label |
+| `Tab.count` | `number &#124; string` | — | count |
+| `Tab.showCount` | `boolean` | true when count is set | showCount |
+| `Tab.disabled` | `boolean` | false | state=disabled |
+| `Tabs.value / defaultValue` | `string` | — | state=selected |
+
+### Data table
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `width` | `"hug" &#124; "fill"` | "hug" | Data table › width |
+| `columns[].kind` | `"text" &#124; "numeric" &#124; "mono" &#124; "decision" &#124; "muted"` | "text" | Table cell › kind |
+| `columns[].align` | `"start" &#124; "end"` | end for numeric | Table header cell › align |
+| `columns[].sortable + sort` | `{ key, direction }` | — | Table header cell › sort off | none | ascending | descending |
+| `selectedKey / onSelect` | `string / (key) => void` | — | Table row › state=selected |
+| `loading` | `boolean` | false | Table row › kind=loading |
+| `emptyMessage` | `string` | "No rows." | Table row › kind=empty |
+| `footer` | `ReactNode` | — | footer count |
+| `label` | `string` | required | — (accessible name, code only) |
+
+### Dialog
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `kind` | `"default" &#124; "destructive"` | "default" | kind |
+| `title` | `ReactNode` | required | title |
+| `body` | `ReactNode` | required | body |
+| `actions` | `ReactNode` | required | actions (Button instances) |
+| `open / onOpenChange / trigger` | `—` | — | — |
+
+### Side drawer
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `title` | `ReactNode` | required | title |
+| `subtitle` | `ReactNode` | — | subtitle (ID · time in Mono) |
+| `footer` | `ReactNode` | — | showFooter + footer actions |
+| `modal` | `boolean` | false | — (Figma documents the modal option) |
+| `open / onOpenChange / trigger` | `—` | — | — |
+
+### Tooltip
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `text` | `string` | required | text |
+| `placement` | `"top" &#124; "bottom"` | "top" | placement |
+| `delayDuration` | `number (ms)` | 500 | — (500 ms in the spec) |
+
+### Toast
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `kind` | `"info" &#124; "executed" &#124; "not-executed" &#124; "needs-review"` | "info" | kind |
+| `title` | `string` | required | title |
+| `body` | `string` | — | body |
+| `action` | `{ label, onClick }` | — | action (ghost button) |
+| `duration` | `number (ms)` | 6000 for info/executed, ∞ otherwise | — (spec) |
+
+### Badge and qualifier tag
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `Badge.size` | `"md" &#124; "sm"` | "md" | size |
+| `Badge.label` | `ReactNode` | required | label |
+| `QualifierTag.qualifier` | `"simulated" &#124; "estimated" &#124; "stale" &#124; "low-confidence" &#124; "flagged" &#124; "not-logged"` | required | qualifier |
+| `QualifierTag.text` | `string` | qualifier name | text |
+
+### Card
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `surface` | `"base" &#124; "raised" &#124; "inset"` | "raised" | surface |
+| `title` | `ReactNode` | — | title + showTitle |
+| `titleAs` | `"h2" &#124; "h3" &#124; "h4"` | "h3" | — (heading level, code only) |
+| `region` | `boolean` | false | — (landmark, code only) |
