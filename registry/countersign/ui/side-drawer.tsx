@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { X } from "lucide-react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, useInertOutside } from "@/registry/countersign/lib/utils";
 import { IconButton } from "@/registry/countersign/ui/button";
 
 /*
@@ -27,6 +27,11 @@ export type SideDrawerProps = {
   className?: string;
 };
 
+function InertOutside() {
+  useInertOutside(true);
+  return null;
+}
+
 export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, subtitle, children, footer, modal = false, closeLabel = "Close", className }: SideDrawerProps) {
   const titleRef = React.useRef<HTMLHeadingElement>(null);
   return (
@@ -47,6 +52,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
             className,
           )}
         >
+          {modal ? <InertOutside /> : null}
           <div className="flex items-start gap-cs-3 py-cs-4 pr-cs-4 pl-cs-6 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
             <div className="flex min-w-0 flex-1 flex-col gap-cs-1">
               <DialogPrimitive.Title ref={titleRef} tabIndex={-1} className="text-heading-3 text-text-primary outline-none">

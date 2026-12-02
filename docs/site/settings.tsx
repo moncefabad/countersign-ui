@@ -14,7 +14,7 @@ function Segmented({ legend, name, options, value, onChange }: { legend: string;
           <label
             key={o.value}
             className={cn(
-              "relative flex h-control-height-sm cursor-pointer items-center rounded-pill px-cs-2 text-label-s has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-focus-ring",
+              "relative flex h-control-height-sm cursor-pointer items-center rounded-pill px-cs-2 text-label-s has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-focus-ring",
               value === o.value ? "bg-surface-overlay text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-strong)]" : "text-text-secondary hover:text-text-primary",
             )}
           >

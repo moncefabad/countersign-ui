@@ -2,7 +2,7 @@
 import * as React from "react";
 import { AlertDialog as AlertPrimitive, Dialog as DialogPrimitive } from "radix-ui";
 import { X } from "lucide-react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, useInertOutside } from "@/registry/countersign/lib/utils";
 import { IconButton } from "@/registry/countersign/ui/button";
 
 /*
@@ -41,6 +41,11 @@ const panel = cn(
   "data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)]",
 );
 
+function InertOutside() {
+  useInertOutside(true);
+  return null;
+}
+
 function focusLeastDestructive(e: Event) {
   const el = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[data-autofocus]");
   if (el) { e.preventDefault(); el.focus(); }
@@ -55,6 +60,7 @@ export function Dialog({ kind = "default", open, defaultOpen, onOpenChange, trig
       <P.Portal>
         <P.Overlay className={overlay} />
         <P.Content className={cn(panel, className)} data-kind={kind} onOpenAutoFocus={focusLeastDestructive}>
+          <InertOutside />
           <div className="flex items-start gap-cs-4">
             <P.Title className="min-w-0 flex-1 pt-cs-0-5 text-heading-3 text-text-primary">{title}</P.Title>
             <Close asChild>

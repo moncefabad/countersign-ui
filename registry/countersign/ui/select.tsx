@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { Check, ChevronsUpDown } from "lucide-react";
-import { cn, stateTransition } from "@/registry/countersign/lib/utils";
+import { cn, stateTransition, useInertOutside } from "@/registry/countersign/lib/utils";
 
 /*
  * Select. Figma: Core › Select (26:225). Figma props: state, label, value.
@@ -26,6 +26,11 @@ export type SelectProps = {
   className?: string;
 };
 
+function InertOutside() {
+  useInertOutside(true);
+  return null;
+}
+
 export function Select({ label, showLabel = true, options, value, defaultValue, onValueChange, placeholder = "Choose…", hint, error, disabled, name, id, className }: SelectProps) {
   const autoId = React.useId();
   const triggerId = id ?? `cs-select-${autoId}`;
@@ -38,6 +43,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
       </label>
       <SelectPrimitive.Root value={value} defaultValue={defaultValue} onValueChange={onValueChange} disabled={disabled} name={name}>
         <SelectPrimitive.Trigger
+          data-slot="trigger"
           id={triggerId}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? msgId : undefined}
@@ -49,7 +55,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
               : error
                 ? "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"
                 : "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
-            "focus-visible:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
+            "focus-visible:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
             "data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)]",
           )}
         >
@@ -69,9 +75,11 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
               "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)] reduce-motion:animate-none",
             )}
           >
+            <InertOutside />
             <SelectPrimitive.Viewport>
               {options.map((o) => (
                 <SelectPrimitive.Item
+                  data-slot="option"
                   key={o.value}
                   value={o.value}
                   disabled={o.disabled}
@@ -84,8 +92,20 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                     <Check aria-hidden="true" className="size-4" strokeWidth={1.75} />
                   </SelectPrimitive.ItemIndicator>
                   <span aria-hidden="true" className="size-4 shrink-0 in-data-[state=checked]:hidden" />
-                  <SelectPrimitive.ItemText>{o.label}</SelectPrimitive.ItemText>
-                  {o.detail ? <span className="ml-auto pl-cs-3 text-data-xs font-mono text-text-tertiary">{o.detail}</span> : null}
+                  {/* The detail is part of the option's name (WCAG 2.5.3) and of the value shown in the
+                      trigger ("Default · $10,000 cap"); in the list it sits right-aligned without the dot. */}
+                  <SelectPrimitive.ItemText asChild>
+                    <span className="flex min-w-0 flex-1 items-center gap-cs-1">
+                      {o.label}
+                      {o.detail ? (
+                        <>
+                          {" "}
+                          <span className="in-data-[slot=option]:hidden">·</span>
+                          <span className="font-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-sans in-data-[slot=trigger]:text-text-primary">{o.detail}</span>
+                        </>
+                      ) : null}
+                    </span>
+                  </SelectPrimitive.ItemText>
                 </SelectPrimitive.Item>
               ))}
             </SelectPrimitive.Viewport>
@@ -93,7 +113,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
         </SelectPrimitive.Portal>
       </SelectPrimitive.Root>
       {message ? (
-        <p id={msgId} className={cn("text-caption", disabled ? "text-text-disabled" : error ? "text-status-fault-fg" : "text-text-tertiary")}>
+        <p id={msgId} className={cn("text-caption", error && !disabled ? "text-status-fault-fg" : "text-text-tertiary")}>
           {message}
         </p>
       ) : null}

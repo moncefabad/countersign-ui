@@ -29,7 +29,7 @@ export default function ToastExamples() {
       <Example title="Static preview" description="The four kinds as they render in the region (kept open here)." className="block">
         <ToastPrimitive.Provider label="Toast previews">
           {KINDS.map((k) => <Toast key={k} kind={k} title={SAMPLES[k].title} body={SAMPLES[k].body} action={act(k)} duration={Infinity} />)}
-          <ToastPrimitive.Viewport hotkey={[]} className="m-0 flex list-none flex-col gap-cs-2 p-0 outline-none" />
+          <ToastPrimitive.Viewport hotkey={[]} label="Toast previews" className="m-0 flex list-none flex-col gap-cs-2 p-0 outline-none" />
         </ToastPrimitive.Provider>
       </Example>
     </>

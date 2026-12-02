@@ -28,6 +28,8 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
   return (
     <TabsPrimitive.Trigger
       disabled={disabled}
+      // Read as "Rejected, 2": the count is part of the name, with a pause.
+      aria-label={withCount ? `${label}, ${count}` : undefined}
       className={cn(
         "group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m",
         "text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary",
@@ -40,8 +42,9 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
       {...props}
     >
       {label}
+      {withCount ? " " : null}
       {withCount ? (
-        <span className={cn("rounded-pill px-cs-1-5 text-data-xs font-mono", disabled ? "bg-surface-raised text-text-disabled" : "bg-surface-overlay text-text-secondary")}>
+        <span aria-hidden="true" className={cn("rounded-pill px-cs-1-5 text-data-xs font-mono", disabled ? "bg-surface-raised text-text-disabled" : "bg-surface-overlay text-text-secondary")}>
           {count}
         </span>
       ) : null}

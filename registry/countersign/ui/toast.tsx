@@ -20,6 +20,7 @@ export function ToastProvider({ children, label = "Notifications" }: { children:
       {children}
       <ToastPrimitive.Viewport
         hotkey={["F6"]}
+        label={`${label} (F6)`}
         className="fixed right-0 bottom-0 z-50 m-0 flex w-[412px] max-w-full list-none flex-col-reverse gap-cs-2 p-cs-4 outline-none"
       />
     </ToastPrimitive.Provider>

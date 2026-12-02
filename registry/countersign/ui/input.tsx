@@ -49,7 +49,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
             : error
               ? "bg-surface-inset shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"
               : "bg-surface-inset shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
-          !disabled && "has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
+          !disabled && "has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
         )}
       >
         {prefix ? <span aria-hidden="true" className={cn("text-data-m font-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{prefix}</span> : null}
@@ -70,7 +70,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
         {suffix ? <span aria-hidden="true" className={cn("text-data-xs font-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{suffix}</span> : null}
       </div>
       {message ? (
-        <p id={msgId} className={cn("text-caption", disabled ? "text-text-disabled" : error ? "text-status-fault-fg" : "text-text-tertiary")}>
+        // The hint stays readable when the field is disabled: it explains why (WCAG exempts only the inactive control).
+        <p id={msgId} className={cn("text-caption", error && !disabled ? "text-status-fault-fg" : "text-text-tertiary")}>
           {message}
         </p>
       ) : null}

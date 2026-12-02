@@ -10,7 +10,7 @@ import { cn, stateTransition } from "@/registry/countersign/lib/utils";
  * Checked is monochrome (text/primary fill): ion is reserved for focus, primary actions and live signals.
  * The whole row (control + label) is at least 24 px tall, so it's the hit target.
  */
-const control = "outline-none group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-accent-focus-ring";
+const control = "outline-none group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-solid group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-accent-focus-ring";
 
 export type CheckboxProps = {
   label: React.ReactNode;
@@ -109,14 +109,14 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
           )}
         />
       </SwitchPrimitive.Root>
-      <label htmlFor={switchId} className={cn("text-body-m", disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary")}>
+      <label htmlFor={switchId} className={cn("inline-flex items-center gap-cs-2 text-body-m", disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary")}>
         {label}
+        {showStateText ? (
+          <span aria-hidden="true" className={cn("text-data-xs font-mono", disabled ? "text-text-disabled" : "text-text-secondary")}>
+            {isOn ? "On" : "Off"}
+          </span>
+        ) : null}
       </label>
-      {showStateText ? (
-        <span aria-hidden="true" className={cn("text-data-xs font-mono", disabled ? "text-text-disabled" : "text-text-secondary")}>
-          {isOn ? "On" : "Off"}
-        </span>
-      ) : null}
     </div>
   );
 }
