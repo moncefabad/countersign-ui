@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switch between views of the same subject, with counts in Mono so people see where the problems are.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@countersign/tokens",
+    "@countersign/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/countersign/ui/tabs.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { Tabs as TabsPrimitive } from \"radix-ui\";\nimport { cn, focusRing, stateTransition } from \"@/registry/countersign/lib/utils\";\n\n/*\n * Tabs. Figma: Core › Tab (27:164), Tabs (27:167).\n * Tab props: label, count, showCount; state default | hover | selected | focus | disabled.\n * Radix Tabs: ←/→ move between tabs, Home/End jump, Tab enters the panel.\n * The selected tab is carried by the underline and the label colour, never by ion.\n */\nexport const Tabs = TabsPrimitive.Root;\n\nexport function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {\n  return <TabsPrimitive.List className={cn(\"flex items-end shadow-[inset_0_-1px_0_var(--cs-border-subtle)]\", className)} {...props} />;\n}\n\nexport type TabProps = Omit<React.ComponentProps<typeof TabsPrimitive.Trigger>, \"children\"> & {\n  label: string;\n  /** Count in Mono, e.g. 2 rejected. Keep zero-count tabs visible but disabled. */\n  count?: number | string;\n  /** Defaults to true when a count is given. */\n  showCount?: boolean;\n};\n\nexport function Tab({ label, count, showCount, className, disabled, ...props }: TabProps) {\n  const withCount = (showCount ?? count !== undefined) && count !== undefined;\n  return (\n    <TabsPrimitive.Trigger\n      disabled={disabled}\n      className={cn(\n        \"group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m\",\n        \"text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary\",\n        \"data-[state=active]:text-text-primary data-[state=active]:shadow-[inset_0_-2px_0_var(--cs-text-primary)]\",\n        \"disabled:cursor-not-allowed disabled:text-text-disabled\",\n        focusRing,\n        stateTransition,\n        className,\n      )}\n      {...props}\n    >\n      {label}\n      {withCount ? (\n        <span className={cn(\"rounded-pill px-cs-1-5 text-data-xs font-mono\", disabled ? \"bg-surface-raised text-text-disabled\" : \"bg-surface-overlay text-text-secondary\")}>\n          {count}\n        </span>\n      ) : null}\n    </TabsPrimitive.Trigger>\n  );\n}\n\nexport function TabsPanel({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {\n  return <TabsPrimitive.Content className={cn(\"pt-stack-gap\", focusRing, className)} {...props} />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

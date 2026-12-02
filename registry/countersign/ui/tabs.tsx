@@ -1,0 +1,54 @@
+"use client";
+import * as React from "react";
+import { Tabs as TabsPrimitive } from "radix-ui";
+import { cn, focusRing, stateTransition } from "@/registry/countersign/lib/utils";
+
+/*
+ * Tabs. Figma: Core › Tab (27:164), Tabs (27:167).
+ * Tab props: label, count, showCount; state default | hover | selected | focus | disabled.
+ * Radix Tabs: ←/→ move between tabs, Home/End jump, Tab enters the panel.
+ * The selected tab is carried by the underline and the label colour, never by ion.
+ */
+export const Tabs = TabsPrimitive.Root;
+
+export function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  return <TabsPrimitive.List className={cn("flex items-end shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", className)} {...props} />;
+}
+
+export type TabProps = Omit<React.ComponentProps<typeof TabsPrimitive.Trigger>, "children"> & {
+  label: string;
+  /** Count in Mono, e.g. 2 rejected. Keep zero-count tabs visible but disabled. */
+  count?: number | string;
+  /** Defaults to true when a count is given. */
+  showCount?: boolean;
+};
+
+export function Tab({ label, count, showCount, className, disabled, ...props }: TabProps) {
+  const withCount = (showCount ?? count !== undefined) && count !== undefined;
+  return (
+    <TabsPrimitive.Trigger
+      disabled={disabled}
+      className={cn(
+        "group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m",
+        "text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary",
+        "data-[state=active]:text-text-primary data-[state=active]:shadow-[inset_0_-2px_0_var(--cs-text-primary)]",
+        "disabled:cursor-not-allowed disabled:text-text-disabled",
+        focusRing,
+        stateTransition,
+        className,
+      )}
+      {...props}
+    >
+      {label}
+      {withCount ? (
+        <span className={cn("rounded-pill px-cs-1-5 text-data-xs font-mono", disabled ? "bg-surface-raised text-text-disabled" : "bg-surface-overlay text-text-secondary")}>
+          {count}
+        </span>
+      ) : null}
+    </TabsPrimitive.Trigger>
+  );
+}
+
+export function TabsPanel({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  return <TabsPrimitive.Content className={cn("pt-stack-gap", focusRing, className)} {...props} />;
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "state-glyph",
+  "title": "State glyph",
+  "description": "A decision, fault or run state glyph, drawn in its status colour. Decorative: always pair it with the state word.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@countersign/glyphs",
+    "@countersign/tokens",
+    "@countersign/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/countersign/ui/state-glyph.tsx",
+      "content": "import * as React from \"react\";\nimport { GLYPHS, type GlyphSize, type GlyphState } from \"@/registry/countersign/lib/glyphs\";\nimport { cn } from \"@/registry/countersign/lib/utils\";\n\nconst ROLE_COLOR: Record<string, string> = {\n  neutral: \"text-status-neutral-fg\",\n  attention: \"text-status-attention-fg\",\n  positive: \"text-status-positive-fg\",\n  negative: \"text-status-negative-fg\",\n  fault: \"text-status-fault-fg\",\n  unavailable: \"text-status-unavailable-fg\",\n};\n\nexport type StateGlyphProps = {\n  /** Decision, fault or run state, e.g. \"needs-review\", \"executed\", \"rejected\". */\n  state: GlyphState;\n  size?: GlyphSize;\n  className?: string;\n};\n\n/**\n * A state glyph from the Countersign glyph sets. Decorative: the state is always also\n * written as a word next to it, so the glyph is hidden from assistive technology.\n */\nexport function StateGlyph({ state, size = 16, className }: StateGlyphProps) {\n  const g = GLYPHS[state];\n  return (\n    <svg\n      aria-hidden=\"true\"\n      focusable=\"false\"\n      width={size}\n      height={size}\n      viewBox={`0 0 ${size} ${size}`}\n      data-state-glyph={state}\n      className={cn(\"shrink-0\", ROLE_COLOR[g.role], className)}\n      dangerouslySetInnerHTML={{ __html: g.sizes[size] }}\n    />\n  );\n}\n\nexport function glyphLabel(state: GlyphState) {\n  return GLYPHS[state].label;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

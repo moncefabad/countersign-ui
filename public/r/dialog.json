@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Interrupts to confirm a consequential action. Every irreversible destructive action goes through kind=destructive.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@countersign/button",
+    "@countersign/tokens",
+    "@countersign/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/countersign/ui/dialog.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { AlertDialog as AlertPrimitive, Dialog as DialogPrimitive } from \"radix-ui\";\nimport { X } from \"lucide-react\";\nimport { cn } from \"@/registry/countersign/lib/utils\";\nimport { IconButton } from \"@/registry/countersign/ui/button\";\n\n/*\n * Dialog. Figma: Core › Dialog (29:461). Figma prop: kind default | destructive.\n * kind=destructive renders as role=\"alertdialog\" (Radix AlertDialog). In both kinds, focus starts\n * on the least destructive action (mark it with `data-autofocus`), Esc closes, focus is trapped\n * and returns to the trigger.\n */\nexport type DialogProps = {\n  kind?: \"default\" | \"destructive\";\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** The element that opens the dialog (rendered as the trigger via asChild). */\n  trigger?: React.ReactElement;\n  /** A question with the object and the number: \"Approve refund of $240.00?\" */\n  title: React.ReactNode;\n  /** The consequence, including what's kept. */\n  body: React.ReactNode;\n  /** Buttons, least destructive first in focus order. Wrap each in <DialogClose asChild> to close. */\n  actions: React.ReactNode;\n  closeLabel?: string;\n  className?: string;\n};\n\nconst overlay = cn(\n  \"fixed inset-0 z-50 bg-[color-mix(in_srgb,var(--cs-color-gray-1000)_64%,transparent)]\",\n  \"data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)]\",\n  \"data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)]\",\n);\nconst panel = cn(\n  \"fixed top-1/2 left-1/2 z-50 flex w-[480px] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-cs-4 rounded-md bg-surface-overlay p-cs-6\",\n  \"shadow-[inset_0_0_0_1px_var(--cs-border-default),var(--cs-elevation-overlay)] outline-none\",\n  // Dialogs fade; nothing slides or scales. Reduced motion keeps the fade (Motion Spec).\n  \"data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)]\",\n  \"data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)]\",\n);\n\nfunction focusLeastDestructive(e: Event) {\n  const el = (e.currentTarget as HTMLElement).querySelector<HTMLElement>(\"[data-autofocus]\");\n  if (el) { e.preventDefault(); el.focus(); }\n}\n\nexport function Dialog({ kind = \"default\", open, defaultOpen, onOpenChange, trigger, title, body, actions, closeLabel = \"Close\", className }: DialogProps) {\n  const P = kind === \"destructive\" ? AlertPrimitive : DialogPrimitive;\n  const Close = kind === \"destructive\" ? AlertPrimitive.Cancel : DialogPrimitive.Close;\n  return (\n    <P.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>\n      {trigger ? <P.Trigger asChild>{trigger}</P.Trigger> : null}\n      <P.Portal>\n        <P.Overlay className={overlay} />\n        <P.Content className={cn(panel, className)} data-kind={kind} onOpenAutoFocus={focusLeastDestructive}>\n          <div className=\"flex items-start gap-cs-4\">\n            <P.Title className=\"min-w-0 flex-1 pt-cs-0-5 text-heading-3 text-text-primary\">{title}</P.Title>\n            <Close asChild>\n              <IconButton icon={X} aria-label={closeLabel} variant=\"ghost\" size=\"md\" className=\"-mt-cs-0-5 -mr-cs-2\" />\n            </Close>\n          </div>\n          <P.Description asChild>\n            <div className=\"text-body-m text-text-secondary\">{body}</div>\n          </P.Description>\n          <div className=\"flex flex-wrap items-center justify-end gap-cs-2\">{actions}</div>\n        </P.Content>\n      </P.Portal>\n    </P.Root>\n  );\n}\n\n/** Closes the dialog. In a destructive dialog, use DialogCancel for the safe action. */\nexport const DialogClose = DialogPrimitive.Close;\nexport const DialogCancel = AlertPrimitive.Cancel;\nexport const DialogAction = AlertPrimitive.Action;\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

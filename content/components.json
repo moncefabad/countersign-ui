@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "button", "name": "Button and icon button", "docs": "Button and icon button", "exports": ["Button", "IconButton"],
+    "figma": [{ "set": "Button", "node": "25:315", "variants": 48 }, { "set": "Icon button", "node": "25:468", "variants": 30 }],
+    "summary": "Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.",
+    "props": [
+      { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\"", "default": "\"primary\"", "figma": "variant" },
+      { "name": "size", "type": "\"md\" | \"sm\"", "default": "\"md\"", "figma": "size" },
+      { "name": "label", "type": "ReactNode", "default": "—", "figma": "label (text property, every variant)" },
+      { "name": "showIcon", "type": "boolean", "default": "true for destructive", "figma": "showIcon" },
+      { "name": "icon", "type": "LucideIcon", "default": "Trash2 for destructive", "figma": "icon (instance swap)" },
+      { "name": "loading", "type": "boolean", "default": "false", "figma": "state=loading" },
+      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
+      { "name": "(interaction)", "type": "CSS", "default": "—", "figma": "state=hover | focus | pressed" },
+      { "name": "IconButton.variant", "type": "\"primary\" | \"secondary\" | \"ghost\"", "default": "\"ghost\"", "figma": "Icon button › variant" },
+      { "name": "IconButton.icon", "type": "LucideIcon", "default": "required", "figma": "Icon button › icon swap" },
+      { "name": "IconButton.aria-label", "type": "string", "default": "required", "figma": "— (code only)" }
+    ]
+  },
+  {
+    "slug": "input", "name": "Input", "docs": "Input", "exports": ["Input"],
+    "figma": [{ "set": "Input", "node": "26:163", "variants": 6 }],
+    "summary": "Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message.",
+    "props": [
+      { "name": "label", "type": "string", "default": "required", "figma": "label" },
+      { "name": "showLabel", "type": "boolean", "default": "true", "figma": "showLabel (false keeps it as the accessible name)" },
+      { "name": "value / defaultValue", "type": "string", "default": "—", "figma": "value" },
+      { "name": "prefix", "type": "string", "default": "—", "figma": "prefix + showPrefix" },
+      { "name": "suffix", "type": "string", "default": "—", "figma": "suffix + showSuffix" },
+      { "name": "unitLabel", "type": "string", "default": "—", "figma": "— (spoken unit, code only)" },
+      { "name": "hint", "type": "string", "default": "—", "figma": "hint text + showHint" },
+      { "name": "error", "type": "string", "default": "—", "figma": "state=error (message replaces the hint)" },
+      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
+      { "name": "readOnly", "type": "boolean", "default": "false", "figma": "state=readonly" },
+      { "name": "mono", "type": "boolean", "default": "true", "figma": "value style Data/M" }
+    ]
+  },
+  {
+    "slug": "select", "name": "Select", "docs": "Select", "exports": ["Select"],
+    "figma": [{ "set": "Select", "node": "26:225", "variants": 6 }],
+    "summary": "Pick one option from a short list, with the consequential number next to each option.",
+    "props": [
+      { "name": "label", "type": "string", "default": "required", "figma": "label" },
+      { "name": "options", "type": "{ value, label, detail?, disabled? }[]", "default": "required", "figma": "listbox options (name + detail in Mono)" },
+      { "name": "value / defaultValue", "type": "string", "default": "—", "figma": "value" },
+      { "name": "onValueChange", "type": "(value: string) => void", "default": "—", "figma": "—" },
+      { "name": "error", "type": "string", "default": "—", "figma": "state=error" },
+      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
+      { "name": "hint", "type": "string", "default": "—", "figma": "— (code only)" },
+      { "name": "(open)", "type": "Radix state", "default": "—", "figma": "state=open" }
+    ]
+  },
+  {
+    "slug": "checkbox", "name": "Checkbox and switch", "docs": "Checkbox and switch", "exports": ["Checkbox", "Switch"],
+    "figma": [{ "set": "Checkbox", "node": "26:280", "variants": 12 }, { "set": "Switch", "node": "26:323", "variants": 8 }],
+    "summary": "Checkbox includes or excludes an item. Switch turns a setting on or off immediately, with the state written.",
+    "props": [
+      { "name": "Checkbox.checked", "type": "boolean | \"mixed\"", "default": "false", "figma": "checked false | true | mixed" },
+      { "name": "Checkbox.label", "type": "ReactNode", "default": "required", "figma": "label" },
+      { "name": "Checkbox.onCheckedChange", "type": "(checked) => void", "default": "—", "figma": "—" },
+      { "name": "Switch.on", "type": "boolean", "default": "false", "figma": "on false | true" },
+      { "name": "Switch.label", "type": "ReactNode", "default": "required", "figma": "label" },
+      { "name": "Switch.onOnChange", "type": "(on: boolean) => void", "default": "—", "figma": "—" },
+      { "name": "Switch.showStateText", "type": "boolean", "default": "true", "figma": "stateText (On / Off)" },
+      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" }
+    ]
+  },
+  {
+    "slug": "tabs", "name": "Tabs", "docs": "Tabs", "exports": ["Tabs", "TabsList", "Tab", "TabsPanel"],
+    "figma": [{ "set": "Tab", "node": "27:164", "variants": 5 }, { "set": "Tabs", "node": "27:167", "variants": 1 }],
+    "summary": "Switch between views of the same subject, with counts in Mono so people see where the problems are.",
+    "props": [
+      { "name": "Tab.label", "type": "string", "default": "required", "figma": "label" },
+      { "name": "Tab.count", "type": "number | string", "default": "—", "figma": "count" },
+      { "name": "Tab.showCount", "type": "boolean", "default": "true when count is set", "figma": "showCount" },
+      { "name": "Tab.disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
+      { "name": "Tabs.value / defaultValue", "type": "string", "default": "—", "figma": "state=selected" }
+    ]
+  },
+  {
+    "slug": "data-table", "name": "Data table", "docs": "Data table", "exports": ["DataTable"],
+    "figma": [{ "set": "Table header cell", "node": "29:249", "variants": 14 }, { "set": "Table cell", "node": "29:265", "variants": 5 }, { "set": "Table row", "node": "29:322", "variants": 6 }, { "set": "Data table", "node": "57:395", "variants": 2 }],
+    "summary": "Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono; missing values say Not logged.",
+    "props": [
+      { "name": "width", "type": "\"hug\" | \"fill\"", "default": "\"hug\"", "figma": "Data table › width" },
+      { "name": "columns[].kind", "type": "\"text\" | \"numeric\" | \"mono\" | \"decision\" | \"muted\"", "default": "\"text\"", "figma": "Table cell › kind" },
+      { "name": "columns[].align", "type": "\"start\" | \"end\"", "default": "end for numeric", "figma": "Table header cell › align" },
+      { "name": "columns[].sortable + sort", "type": "{ key, direction }", "default": "—", "figma": "Table header cell › sort off | none | ascending | descending" },
+      { "name": "selectedKey / onSelect", "type": "string / (key) => void", "default": "—", "figma": "Table row › state=selected" },
+      { "name": "loading", "type": "boolean", "default": "false", "figma": "Table row › kind=loading" },
+      { "name": "emptyMessage", "type": "string", "default": "\"No rows.\"", "figma": "Table row › kind=empty" },
+      { "name": "footer", "type": "ReactNode", "default": "—", "figma": "footer count" },
+      { "name": "label", "type": "string", "default": "required", "figma": "— (accessible name, code only)" }
+    ]
+  },
+  {
+    "slug": "dialog", "name": "Dialog", "docs": "Dialog", "exports": ["Dialog", "DialogClose", "DialogCancel", "DialogAction"],
+    "figma": [{ "set": "Dialog", "node": "29:461", "variants": 2 }],
+    "summary": "Interrupts to confirm a consequential action. Every irreversible destructive action goes through kind=destructive.",
+    "props": [
+      { "name": "kind", "type": "\"default\" | \"destructive\"", "default": "\"default\"", "figma": "kind" },
+      { "name": "title", "type": "ReactNode", "default": "required", "figma": "title" },
+      { "name": "body", "type": "ReactNode", "default": "required", "figma": "body" },
+      { "name": "actions", "type": "ReactNode", "default": "required", "figma": "actions (Button instances)" },
+      { "name": "open / onOpenChange / trigger", "type": "—", "default": "—", "figma": "—" }
+    ]
+  },
+  {
+    "slug": "side-drawer", "name": "Side drawer", "docs": "Side drawer", "exports": ["SideDrawer", "SideDrawerClose"],
+    "figma": [{ "set": "Side drawer", "node": "29:463", "variants": 1 }],
+    "summary": "Shows detail beside the work without leaving it. Non-modal by default.",
+    "props": [
+      { "name": "title", "type": "ReactNode", "default": "required", "figma": "title" },
+      { "name": "subtitle", "type": "ReactNode", "default": "—", "figma": "subtitle (ID · time in Mono)" },
+      { "name": "footer", "type": "ReactNode", "default": "—", "figma": "showFooter + footer actions" },
+      { "name": "modal", "type": "boolean", "default": "false", "figma": "— (Figma documents the modal option)" },
+      { "name": "open / onOpenChange / trigger", "type": "—", "default": "—", "figma": "—" }
+    ]
+  },
+  {
+    "slug": "tooltip", "name": "Tooltip", "docs": "Tooltip", "exports": ["Tooltip"],
+    "figma": [{ "set": "Tooltip", "node": "27:219", "variants": 2 }],
+    "summary": "Short supplementary text on hover or focus. Never essential information.",
+    "props": [
+      { "name": "text", "type": "string", "default": "required", "figma": "text" },
+      { "name": "placement", "type": "\"top\" | \"bottom\"", "default": "\"top\"", "figma": "placement" },
+      { "name": "delayDuration", "type": "number (ms)", "default": "500", "figma": "— (500 ms in the spec)" }
+    ]
+  },
+  {
+    "slug": "toast", "name": "Toast", "docs": "Toast", "exports": ["Toast", "ToastProvider"],
+    "figma": [{ "set": "Toast", "node": "27:282", "variants": 4 }],
+    "summary": "A transient notice after an event, mirrored in the audit trail.",
+    "props": [
+      { "name": "kind", "type": "\"info\" | \"executed\" | \"not-executed\" | \"needs-review\"", "default": "\"info\"", "figma": "kind" },
+      { "name": "title", "type": "string", "default": "required", "figma": "title" },
+      { "name": "body", "type": "string", "default": "—", "figma": "body" },
+      { "name": "action", "type": "{ label, onClick }", "default": "—", "figma": "action (ghost button)" },
+      { "name": "duration", "type": "number (ms)", "default": "6000 for info/executed, ∞ otherwise", "figma": "— (spec)" }
+    ]
+  },
+  {
+    "slug": "badge", "name": "Badge and qualifier tag", "docs": "Badge and qualifier tag", "exports": ["Badge", "QualifierTag"],
+    "figma": [{ "set": "Badge", "node": "27:188", "variants": 2 }, { "set": "Qualifier tag", "node": "27:202", "variants": 6 }],
+    "summary": "Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged.",
+    "props": [
+      { "name": "Badge.size", "type": "\"md\" | \"sm\"", "default": "\"md\"", "figma": "size" },
+      { "name": "Badge.label", "type": "ReactNode", "default": "required", "figma": "label" },
+      { "name": "QualifierTag.qualifier", "type": "\"simulated\" | \"estimated\" | \"stale\" | \"low-confidence\" | \"flagged\" | \"not-logged\"", "default": "required", "figma": "qualifier" },
+      { "name": "QualifierTag.text", "type": "string", "default": "qualifier name", "figma": "text" }
+    ]
+  },
+  {
+    "slug": "card", "name": "Card", "docs": "Card", "exports": ["Card"],
+    "figma": [{ "set": "Card", "node": "27:213", "variants": 3 }],
+    "summary": "Groups related content on a surface step.",
+    "props": [
+      { "name": "surface", "type": "\"base\" | \"raised\" | \"inset\"", "default": "\"raised\"", "figma": "surface" },
+      { "name": "title", "type": "ReactNode", "default": "—", "figma": "title + showTitle" },
+      { "name": "titleAs", "type": "\"h2\" | \"h3\" | \"h4\"", "default": "\"h3\"", "figma": "— (heading level, code only)" },
+      { "name": "region", "type": "boolean", "default": "false", "figma": "— (landmark, code only)" }
+    ]
+  }
+]
