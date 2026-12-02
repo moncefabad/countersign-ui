@@ -9,7 +9,7 @@ Countersign v0.1 foundations, as built in the Figma file "Countersign" (M&M team
 | Collection | Modes | Variables | What it holds |
 |---|---|---|---|
 | Primitives | Value | 85 | Colour ramps. Hidden from pickers (no scopes); semantic tokens alias them |
-| Color | **Dark** (default), Light | 38 | Semantic colour: surface, border, text, accent, status |
+| Color | **Dark** (default), Light | 49 | Semantic colour: surface, border, text, accent, status; plus 11 `effect/*` shadow parameters that make the Elevation styles mode-aware |
 | Space | Value | 17 | The 4 px scale |
 | Density | **Compact** (default), Comfortable | 11 | Control heights, row height, paddings and gaps, aliased to Space |
 | Radius | Value | 4 | none, sm, md, pill |
@@ -55,7 +55,7 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 | `accent/hover` | `ion/300` #78CCFF | `ion/300` #78CCFF | Primary button hover. |
 | `accent/pressed` | `ion/500` #0A9AD9 | `ion/500` #0A9AD9 | Primary button pressed. |
 | `accent/subtle` | `ion/950` #072739 | `ion/50` #ECF7FE | Selected or focused row wash; streaming row arrival wash. |
-| `accent/focus-ring` | `ion/300` #78CCFF | `ion/600` #0880B6 | Keyboard focus ring (Focus/Ring effect). Must reach 3:1. |
+| `accent/focus-ring` | `ion/300` #78CCFF | `ion/600` #0880B6 | Keyboard focus ring (2 px outline, see Focus ring). Must reach 3:1. |
 | `accent/live` | `ion/400` #03B4FE | `ion/600` #0880B6 | The pulse inside the Running square. The only ion-blue mark in any glyph. |
 | `accent/on-accent` | `gray/1000` #08090C | `gray/1000` #08090C | Text on accent/default, hover and pressed. |
 | `accent/text` | `ion/300` #78CCFF | `ion/700` #026895 | Links and text buttons. Never used for a status. |
@@ -91,13 +91,23 @@ The rule is absolute: in Countersign, a colour other than the neutral greys mean
 
 ## Elevation
 
-- **Dark:** no shadows except overlays. Depth = surface step (inset 1000 → base 950 → raised 900 → overlay 850) + `border/subtle`.
-- **Light:** three effect styles.
-  - `Elevation/Light/Raised`: 0 1 2 6% + 0 1 1 4%, for cards and panels.
-  - `Elevation/Light/Floating`: 0 4 12 8% + 0 1 3 6%, for menus, popovers and tooltips.
-  - `Elevation/Light/Overlay`: 0 16 40 14% + 0 2 8 6%, for dialogs and drawers.
-- **Overlays in dark:** `Elevation/Dark/Overlay`, 0 16 48 55% + 0 2 8 40% black.
-- **Focus:** `Focus/Ring` is a 2 px gap in `surface/base` plus a 2 px ring in `accent/focus-ring`. Both colours are bound to variables, so it follows the mode. In Figma, shadow spread only renders on frames that clip content, and on frames with a fill, so focus variants set `clipsContent` and use their hover fill.
+Three effect styles, and all three follow the colour mode. Figma effect styles aren't mode-aware on their own, so every value that differs between Dark and Light (shadow colours, and for Floating and Overlay the y offsets and blurs) is bound to an `effect/*` variable in the Color collection. A Dialog in a Light frame gets the Light shadow without an override. (Changed in Step 5b: before, Dialog, Side drawer, Toast and the Select listbox used `Elevation/Dark/Overlay` in both modes, so Light showed a heavy black shadow.)
+
+| Style | Dark | Light | Used by |
+|---|---|---|---|
+| `Elevation/Raised` | none (transparent layers): depth is the surface step (inset 1000 → base 950 → raised 900 → overlay 850) + `border/subtle` | 0 1 2 6% + 0 1 1 4% | Cards and panels |
+| `Elevation/Floating` | 0 16 48 55% + 0 2 8 40% black | 0 4 12 8% + 0 1 3 6% | Select listbox, menus, popovers, tooltips |
+| `Elevation/Overlay` | 0 16 48 55% + 0 2 8 40% black | 0 16 40 14% + 0 2 8 6% | Dialogs, side drawers, toasts |
+
+In code these are `--cs-elevation-raised`, `--cs-elevation-floating` and `--cs-elevation-overlay` (Tailwind `shadow-raised`, `shadow-floating`, `shadow-overlay`), resolved per mode by the token pipeline.
+
+## Focus ring
+
+**A 2 px ring in `accent/focus-ring`, 2 px outside the control, with a transparent gap.** In code it's a CSS `outline` (`outline: 2px solid; outline-offset: 2px`). Table header cells and rows draw it 2 px inside instead (`outline-offset: -2px`), so the table edge never clips it.
+
+**Why an outline and not a shadow:** in Windows high-contrast mode (CSS `forced-colors: active`), browsers remove every `box-shadow` but keep outlines, recolouring them to the system highlight. A box-shadow ring disappears exactly for the people who rely on it most. An outline also draws outside the layout box, so focus never shifts anything.
+
+**In Figma:** focus variants carry a `Focus ring` layer (a rectangle with a 2 px inside stroke bound to `accent/focus-ring`, positioned 4 px outside the control, corner radius = the control's radius + 4, constraints stretch), so the gap shows whatever surface is behind, exactly like the outline. Focus variants keep their resting fill. (Changed in Step 5b: the old `Focus/Ring` effect style drew the gap in `surface/base`, which looked wrong on raised surfaces, and needed `clipsContent` plus a fill to render. It's been removed.)
 
 ## Spacing
 

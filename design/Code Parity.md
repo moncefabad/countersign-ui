@@ -1,11 +1,13 @@
 # Code Parity
 
-Step 5a. Each core component in the browser next to its Figma set, in both themes.
+Each component in the browser next to its Figma set, in both themes. Core components since Step 5a, trust components and demos since Step 5b.
+
+**Rule (Moncef, 2026-12-02):** when Figma and code disagree, whichever matches `Foundations.md` wins and the other gets fixed. Every case is logged in the "Resolved by the rule" table below.
 
 - Sheets: `design/screenshots/parity/<Component>Parity<Dark|Light>.png` (24 sheets for the 12 components; Button includes Icon button, CheckboxSwitch includes both, Tabs includes Tab and Tabs, Badge includes Qualifier tag).
 - **Left:** the Figma component set exported at 1x in that mode (Compact). The crops are in `screenshots/parity/figma/`.
 - **Right:** the registry component rendered by the docs build in Chromium at 1x (Compact), on `/parity/<slug>`, using the Figma copy. Hover, focus-visible and pressed are forced with the Chrome DevTools Protocol (`CSS.forcePseudoState`). Overlays (dialog, drawer, tooltip, the open select) are captured open, and the programmatic focus is dropped so they show their resting state, as in Figma.
-- **Command:** `node scripts/parity.mjs` with the production site on :3100.
+- **Command:** `npm run parity:build && npm start`, then `node scripts/parity.mjs`. The `/parity` route exists only in a `PARITY=1` build; production builds leave it out.
 
 ## Differences fixed in code
 
@@ -21,15 +23,20 @@ Step 5a. Each core component in the browser next to its Figma set, in both theme
 | 8 | Input | Read-only used the inset well; Figma uses `surface/raised` with a `border/subtle` outline | Matches Figma; the focus ring stays, because a read-only field is focusable |
 | 9 | Dialog | With no `data-autofocus` marker, focus went to the close button | Focus starts on the first action (actions are listed least destructive first) |
 
-## Differences kept on purpose
+## Resolved by the rule (Step 5b review, 2026-12-02)
+
+| # | Component | Was | Matches Foundations | Fixed in |
+|---|---|---|---|---|
+| R1 (was A) | All focus states | Figma: `Focus/Ring` effect, gap in `surface/base`. Code: 2 px outline, 2 px offset, transparent gap | Code (outline survives forced-colors mode) | **Figma**: `Focus ring` layer on 30 focus variants; `Focus/Ring` style removed; focus variants keep their resting fill. Foundations.md gained a Focus ring section |
+| R2 (was B) | Dialog, Side drawer, Toast, Select listbox, Tooltip | Figma: `Elevation/Dark/Overlay` in both modes (tooltip: Light/Floating in both) | Code (Light overlays use the Light shadows) | **Figma**: Elevation styles made mode-aware through 11 `effect/*` variables; Select listbox moved to `Elevation/Floating`. Same fix applied to `Elevation/Raised` (transparent in Dark, as Foundations says). Code output unchanged |
+| R3 (was C) | Input (disabled) | Figma hint in `text/disabled` | Code (only the control is exempt from contrast) | **Figma**: disabled hint is `text/tertiary` |
+| R4 (was E) | Data table loading rows | Placeholders `surface/overlay` on `surface/raised`, invisible in Light (both white) | Neither; Moncef chose `surface/inset` | **Both**: placeholders are `surface/inset` |
+| R5 (was D) | Data table `width=fill` example | "Not logged" in a numeric cell | Code (muted cell for missing values) | **Figma**: the example uses the muted cell, right-aligned in the Amount column |
+
+## Differences kept on purpose (core)
 
 | # | Component | Figma | Code | Why |
 |---|---|---|---|---|
-| A | All | Focus/Ring: 2 px gap in `surface/base` + 2 px ring (two box-shadows) | 2 px outline in `accent/focus-ring`, offset 2 px; the gap shows the surface behind | Outlines survive Windows forced-colours mode; box-shadows are removed. Visible only on raised surfaces, where the gap is `surface/raised` instead of `surface/base` |
-| B | Dialog, Side drawer, Toast, Select listbox | Effect style `Elevation/Dark/Overlay` in both modes, so Light shows a heavy black shadow | Light uses `Elevation/Light/Overlay` (dialog, drawer, toast) and `Elevation/Light/Floating` (listbox, tooltip) | Code follows Foundations. Figma effect styles aren't mode-aware. **Figma fix proposed** (open question 3) |
-| C | Input, Select | Disabled hint in `text/disabled` | Hint stays `text/tertiary` | WCAG exempts only the inactive control; axe flags the hint. **Figma update proposed** |
-| D | Data table | The `width=fill` example shows "Not logged" in a numeric cell (primary Mono) | Missing values use the muted cell ("Not logged", Body/S, tertiary) | Follows the component's own rule. **Figma example fix proposed** |
-| E | Data table | Loading placeholders are `surface/overlay` on `surface/raised`, both white in Light, so they're invisible | Same as Figma | A design decision, so it's raised as open question 4 rather than changed |
 | F | Tooltip | Bubble fixed at 238 px, so line breaks fall differently | `max-width: 260px` (the spec value) | Follows the documented spec |
 | G | Select | Option name comes from the label only | The detail is part of the option's name; visually identical | WCAG 2.5.3 (label in name). axe flagged the mismatch |
 | H | Tab | — | `aria-label` "Rejected, 2" plus a real space before the count pill | Screen readers say "Rejected, 2"; visually identical |

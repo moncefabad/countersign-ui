@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "check": "npm run tokens:parity && npm run tokens:contrast && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e"
+    "check": "npm run tokens:parity && npm run tokens:contrast && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e",
+    "parity:build": "PARITY=1 next build"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

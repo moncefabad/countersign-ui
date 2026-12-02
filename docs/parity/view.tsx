@@ -238,7 +238,7 @@ function render(slug: string, open: string | null) {
           <div className="flex gap-cs-6">
             {(["base", "raised", "inset"] as const).map((s) => (
               <Card key={s} surface={s} title="Explanation" className="w-[320px]">
-                <p className="text-body-s text-text-secondary">Panels and cards sit on raised. Light mode adds Elevation/Light/Raised.</p>
+                <p className="text-body-s text-text-secondary">Panels and cards sit on raised. Light mode adds the Elevation/Raised shadow.</p>
               </Card>
             ))}
           </div>

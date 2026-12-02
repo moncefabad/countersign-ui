@@ -17,18 +17,26 @@ Countersign is MIT-licensed. It uses the third-party software and assets below, 
 
 **Glyphs, tokens and the countersign stroke** are original to Countersign (MIT).
 
-## Licences outside MIT / ISC / Apache-2.0 / OFL
+## Licence rule
 
-These are in the development toolchain only. None of them ships in the registry or in the docs site's client bundle.
+Set by Moncef on 2026-12-02:
 
-| Package | Licence | Pulled in by | Why it's acceptable |
+1. **What ships must be permissive:** MIT, ISC, Apache-2.0, BSD, 0BSD or OFL. "What ships" means the registry items (and the npm dependencies they install) and the docs site's client bundle.
+2. **Dev-only tools may use any OSI-approved licence**, used unmodified. They never ship in a registry item or the client bundle.
+3. **Named exceptions:** `sentry` (FSL, not OSI-approved) is allowed inside Lighthouse only while Lighthouse error reporting stays off; `caniuse-lite` (CC-BY-4.0, a data licence) is allowed with the attribution below.
+
+## Dev-only packages under rule 2 or 3
+
+None of these ships in the registry or in the docs site's client bundle.
+
+| Package | Licence | Pulled in by | Rule |
 |---|---|---|---|
-| `@axe-core/playwright`, `axe-core` | MPL-2.0 | Named in the Step 5a stack for accessibility tests; also `eslint-plugin-jsx-a11y` | Dev-only test tool, used unmodified; MPL obligations apply only to modified MPL files. **Flagged for Moncef: the brief limits the stack to MIT/ISC/Apache-2.0/OFL.** |
-| `lightningcss` | MPL-2.0 | Vite (Vitest) and Tailwind CSS v4 | Build tool, unmodified |
-| `@img/sharp-libvips-*` | LGPL-3.0-or-later | Optional dependency of Next.js (`sharp`, image optimisation) | Not used (the site has no `next/image`); dynamically linked binary, unmodified |
-| `sentry` | FSL-1.1-Apache-2.0 | `@sentry/node`, a dependency of Lighthouse | Lighthouse error reporting is off unless `--enable-error-reporting`; `scripts/lighthouse.mjs` never enables it, so nothing is sent |
-| `caniuse-lite` | CC-BY-4.0 | browserslist (Next.js, shadcn) | Browser-support data; attribution: Can I Use, https://caniuse.com |
-| `type-fest` | MIT OR CC0-1.0 | various | Types only |
+| `@axe-core/playwright`, `axe-core` | MPL-2.0 (OSI) | Accessibility tests (Playwright); also `eslint-plugin-jsx-a11y` | Rule 2: test tool, unmodified |
+| `lightningcss` | MPL-2.0 (OSI) | Vite (Vitest) and Tailwind CSS v4 | Rule 2: build tool, unmodified |
+| `@img/sharp-libvips-*` | LGPL-3.0-or-later (OSI) | Optional dependency of Next.js (`sharp`, image optimisation) | Rule 2: not used (the site has no `next/image`); dynamically linked binary, unmodified |
+| `sentry` | FSL-1.1-Apache-2.0 | `@sentry/node`, a dependency of Lighthouse | Rule 3: Lighthouse sends nothing unless `--enable-error-reporting` is passed; `scripts/lighthouse.mjs` never passes it |
+| `caniuse-lite` | CC-BY-4.0 | browserslist (Next.js, shadcn) | Rule 3: browser-support data. Attribution: Can I Use, https://caniuse.com |
+| `type-fest` | MIT OR CC0-1.0 | various | Rule 1 (MIT option); types only |
 
 <!-- generated:dependencies:start (python3 -I scripts/third_party.py) -->
 ## Direct npm dependencies

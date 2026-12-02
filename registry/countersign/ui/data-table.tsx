@@ -156,7 +156,7 @@ export function DataTable<Row>({
                 <td colSpan={columns.length} className="p-0 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
                   {/* Static placeholders: loading rows never shimmer. */}
                   <div className="flex h-row-height items-center gap-cs-3 px-cell-pad-x">
-                    {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-sm bg-surface-overlay" style={{ width: w }} />)}
+                    {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-sm bg-surface-inset" style={{ width: w }} />)}
                     <span className="text-data-xs font-mono text-text-tertiary">Loading rows…</span>
                   </div>
                 </td>

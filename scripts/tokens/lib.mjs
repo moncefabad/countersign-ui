@@ -104,12 +104,15 @@ export function snapshotToTokens(snap) {
 
   // Shadows from effect styles. Colours bound to variables stay aliases.
   for (const [name, effects] of snap.effects) {
+    // Colours, offsets and blurs bound to variables stay aliases, so the mode-aware
+    // Elevation styles resolve per colour mode (Dark/Light) like any other token.
+    const dim = (bound, v) => (bound ? `{${nameToPath.get(bound)}}` : { value: v, unit: "px" });
     const layers = effects.map((e) => ({
       color: e.bv?.color ? `{${nameToPath.get(e.bv.color)}}` : colorValue(e.c),
-      offsetX: { value: e.x, unit: "px" },
-      offsetY: { value: e.y, unit: "px" },
-      blur: { value: e.r, unit: "px" },
-      spread: { value: e.s, unit: "px" },
+      offsetX: dim(e.bv?.offsetX, e.x),
+      offsetY: dim(e.bv?.offsetY, e.y),
+      blur: dim(e.bv?.radius, e.r),
+      spread: dim(e.bv?.spread, e.s),
     }));
     setDeep(out, `shadow.${slug(name)}`, { $type: "shadow", $value: layers, $extensions: { "com.countersign": { figma: name } } });
   }
@@ -144,20 +147,30 @@ const FONT_STACK = {
   "font.mono": `var(--font-geist-mono, "Geist Mono"), ui-monospace, "SFMono-Regular", Menlo, monospace`,
 };
 
-function shadowCss(layers) {
+// A shadow resolved for one colour mode: aliases are followed to literal values, so each
+// mode block in the CSS gets plain numbers and colours (the same output as the Figma style).
+function shadowCss(layers, resolve) {
   return layers.map((l) => {
-    const c = typeof l.color === "string" ? `var(${cssVar(l.color.slice(1, -1))})` : cssValue("color", l.color);
-    return `${l.offsetX.value}px ${l.offsetY.value}px ${l.blur.value}px ${l.spread.value}px ${c}`;
+    const d = (x) => `${resolve(x, "dimension").value}px`;
+    const c = cssValue("color", resolve(l.color, "color"));
+    return `${d(l.offsetX)} ${d(l.offsetY)} ${d(l.blur)} ${d(l.spread)} ${c}`;
   });
 }
 
 export function tokensToCss(tokens) {
   const all = walk(tokens);
+  const byPath = new Map(all);
+  const resolver = (mode) => function resolve(v) {
+    if (typeof v !== "string" || !v.startsWith("{")) return v;
+    const t = byPath.get(v.slice(1, -1));
+    const modes = t.$extensions?.["com.countersign"]?.modes;
+    return resolve(modes ? modes[mode] : t.$value);
+  };
   const single = [], color = { Dark: [], Light: [] }, density = { Compact: [], Comfortable: [] }, typo = [], shadows = {};
   for (const [p, t] of all) {
     const ext = t.$extensions?.["com.countersign"] ?? {};
     if (t.$type === "typography") { typo.push([p, t]); continue; }
-    if (t.$type === "shadow") { shadows[p] = shadowCss(t.$value); continue; }
+    if (t.$type === "shadow") { shadows[p] = { Dark: shadowCss(t.$value, resolver("Dark")), Light: shadowCss(t.$value, resolver("Light")) }; continue; }
     if (ext.modes) {
       const bucket = ext.collection === "Color" ? color : density;
       for (const [m, v] of Object.entries(ext.modes)) bucket[m].push(`  ${cssVar(p)}: ${cssValue(t.$type, v)};`);
@@ -177,17 +190,10 @@ export function tokensToCss(tokens) {
       `  --cs-type-${n}-weight: ${v.fontWeight};`,
     ];
   });
-  // Semantic shadows: Light uses its three elevations; Dark has depth by surface step,
-  // so only overlays (and floating menus/tooltips) cast a shadow.
-  const j = (k) => shadows[k].join(", ");
-  const elev = {
-    Dark: [`  --cs-elevation-raised: 0 0 0 0 transparent;`, `  --cs-elevation-floating: ${j("shadow.elevation-dark-overlay")};`, `  --cs-elevation-overlay: ${j("shadow.elevation-dark-overlay")};`],
-    Light: [`  --cs-elevation-raised: ${j("shadow.elevation-light-raised")};`, `  --cs-elevation-floating: ${j("shadow.elevation-light-floating")};`, `  --cs-elevation-overlay: ${j("shadow.elevation-light-overlay")};`],
-  };
-  // Figma draws the ring layer first and the gap second; CSS paints the first shadow on top,
-  // so the gap comes first here.
-  const ring = shadows["shadow.focus-ring"];
-  const focus = `  --cs-focus-ring: ${[...ring].reverse().join(", ")};`;
+  // Semantic shadows from the mode-aware Elevation styles, resolved per colour mode.
+  // Dark: depth comes from the surface step, so Raised resolves to transparent layers;
+  // Floating (menus, tooltips) and Overlay (dialogs, drawers, toasts) cast a shadow in both modes.
+  const elev = Object.fromEntries(["Dark", "Light"].map((m) => [m, ["raised", "floating", "overlay"].map((k) => `  --cs-elevation-${k}: ${shadows[`shadow.elevation-${k}`][m].join(", ")};`)]));
 
   const block = (sel, lines) => `${sel} {\n${lines.join("\n")}\n}`;
   const darkLines = [`  color-scheme: dark;`, ...color.Dark, ...elev.Dark];
@@ -203,7 +209,7 @@ export function tokensToCss(tokens) {
  * Motion: prefers-reduced-motion or [data-motion="reduce"] (the product's own setting).
  */
 
-${block(":root", [...single, ...typeVars, focus, ...darkLines, ...density.Compact])}
+${block(":root", [...single, ...typeVars, ...darkLines, ...density.Compact])}
 
 @media (prefers-color-scheme: light) {
 ${block(":root:not([data-theme])", lightLines).replace(/^/gm, "  ")}
@@ -237,7 +243,7 @@ ${["sm", "md", "lg", "xl"].map((b) => `  --breakpoint-${b}: ${tokens.breakpoint[
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-${all.filter(([, t]) => t.$extensions?.["com.countersign"]?.collection === "Color").map(([p]) => `  --color-${p.replaceAll(".", "-")}: var(${cssVar(p)});`).join("\n")}
+${all.filter(([p, t]) => t.$type === "color" && t.$extensions?.["com.countersign"]?.collection === "Color" && !p.startsWith("effect.")).map(([p]) => `  --color-${p.replaceAll(".", "-")}: var(${cssVar(p)});`).join("\n")}
 
   --spacing: var(--cs-space-1);
 ${all.filter(([p]) => p.startsWith("space.")).map(([p]) => `  --spacing-cs-${p.slice(6)}: var(${cssVar(p)});`).join("\n")}
@@ -262,7 +268,6 @@ ${typo.flatMap(([p]) => {
   --shadow-raised: var(--cs-elevation-raised);
   --shadow-floating: var(--cs-elevation-floating);
   --shadow-overlay: var(--cs-elevation-overlay);
-  --shadow-focus: var(--cs-focus-ring);
 
   --ease-standard: var(--cs-motion-easing-standard);
   --ease-enter: var(--cs-motion-easing-enter);

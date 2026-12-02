@@ -5,7 +5,7 @@
       "source": {
         "file": "MVpDNiTesFds85zGJX91RN",
         "name": "Countersign",
-        "pulled": "2026-12-02",
+        "pulled": "2026-12-02 (Step 5b: mode-aware elevation, Focus/Ring removed)",
         "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
       },
       "modes": {
@@ -2247,6 +2247,380 @@
       }
     }
   },
+  "effect": {
+    "raised-key-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.0588
+            }
+          },
+          "figma": "effect/raised-key-color",
+          "codeSyntax": "var(--cs-effect-raised-key-color)"
+        }
+      }
+    },
+    "raised-ambient-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.0392
+            }
+          },
+          "figma": "effect/raised-ambient-color",
+          "codeSyntax": "var(--cs-effect-raised-ambient-color)"
+        }
+      }
+    },
+    "floating-key-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.549
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0.549
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.0784
+            }
+          },
+          "figma": "effect/floating-key-color",
+          "codeSyntax": "var(--cs-effect-floating-key-color)"
+        }
+      }
+    },
+    "floating-key-y": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "value": 16,
+              "unit": "px"
+            },
+            "Light": {
+              "value": 4,
+              "unit": "px"
+            }
+          },
+          "figma": "effect/floating-key-y",
+          "codeSyntax": "var(--cs-effect-floating-key-y)"
+        }
+      }
+    },
+    "floating-key-blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "value": 48,
+              "unit": "px"
+            },
+            "Light": {
+              "value": 12,
+              "unit": "px"
+            }
+          },
+          "figma": "effect/floating-key-blur",
+          "codeSyntax": "var(--cs-effect-floating-key-blur)"
+        }
+      }
+    },
+    "floating-ambient-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0.4
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.0588
+            }
+          },
+          "figma": "effect/floating-ambient-color",
+          "codeSyntax": "var(--cs-effect-floating-ambient-color)"
+        }
+      }
+    },
+    "floating-ambient-y": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "value": 2,
+              "unit": "px"
+            },
+            "Light": {
+              "value": 1,
+              "unit": "px"
+            }
+          },
+          "figma": "effect/floating-ambient-y",
+          "codeSyntax": "var(--cs-effect-floating-ambient-y)"
+        }
+      }
+    },
+    "floating-ambient-blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "value": 8,
+              "unit": "px"
+            },
+            "Light": {
+              "value": 3,
+              "unit": "px"
+            }
+          },
+          "figma": "effect/floating-ambient-blur",
+          "codeSyntax": "var(--cs-effect-floating-ambient-blur)"
+        }
+      }
+    },
+    "overlay-key-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.549
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0.549
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.1412
+            }
+          },
+          "figma": "effect/overlay-key-color",
+          "codeSyntax": "var(--cs-effect-overlay-key-color)"
+        }
+      }
+    },
+    "overlay-key-blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "value": 48,
+              "unit": "px"
+            },
+            "Light": {
+              "value": 40,
+              "unit": "px"
+            }
+          },
+          "figma": "effect/overlay-key-blur",
+          "codeSyntax": "var(--cs-effect-overlay-key-blur)"
+        }
+      }
+    },
+    "overlay-ambient-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000",
+              "alpha": 0.4
+            },
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0314,
+                0.0353,
+                0.0471
+              ],
+              "hex": "#08090c",
+              "alpha": 0.0588
+            }
+          },
+          "figma": "effect/overlay-ambient-color",
+          "codeSyntax": "var(--cs-effect-overlay-ambient-color)"
+        }
+      }
+    }
+  },
   "space": {
     "0": {
       "$type": "dimension",
@@ -3673,20 +4047,11 @@
     }
   },
   "shadow": {
-    "elevation-light-raised": {
+    "elevation-raised": {
       "$type": "shadow",
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.0588
-          },
+          "color": "{effect.raised-key-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -3705,16 +4070,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.0392
-          },
+          "color": "{effect.raised-ambient-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -3735,64 +4091,34 @@
       ],
       "$extensions": {
         "com.countersign": {
-          "figma": "Elevation/Light/Raised"
+          "figma": "Elevation/Raised"
         }
       }
     },
-    "elevation-light-floating": {
+    "elevation-floating": {
       "$type": "shadow",
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.0784
-          },
+          "color": "{effect.floating-key-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
           },
-          "offsetY": {
-            "value": 4,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 12,
-            "unit": "px"
-          },
+          "offsetY": "{effect.floating-key-y}",
+          "blur": "{effect.floating-key-blur}",
           "spread": {
             "value": 0,
             "unit": "px"
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.0588
-          },
+          "color": "{effect.floating-ambient-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
           },
-          "offsetY": {
-            "value": 1,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 3,
-            "unit": "px"
-          },
+          "offsetY": "{effect.floating-ambient-y}",
+          "blur": "{effect.floating-ambient-blur}",
           "spread": {
             "value": 0,
             "unit": "px"
@@ -3801,24 +4127,15 @@
       ],
       "$extensions": {
         "com.countersign": {
-          "figma": "Elevation/Light/Floating"
+          "figma": "Elevation/Floating"
         }
       }
     },
-    "elevation-light-overlay": {
+    "elevation-overlay": {
       "$type": "shadow",
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.1412
-          },
+          "color": "{effect.overlay-key-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -3827,26 +4144,14 @@
             "value": 16,
             "unit": "px"
           },
-          "blur": {
-            "value": 40,
-            "unit": "px"
-          },
+          "blur": "{effect.overlay-key-blur}",
           "spread": {
             "value": 0,
             "unit": "px"
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0314,
-              0.0353,
-              0.0471
-            ],
-            "hex": "#08090c",
-            "alpha": 0.0588
-          },
+          "color": "{effect.overlay-ambient-color}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -3867,121 +4172,7 @@
       ],
       "$extensions": {
         "com.countersign": {
-          "figma": "Elevation/Light/Overlay"
-        }
-      }
-    },
-    "elevation-dark-overlay": {
-      "$type": "shadow",
-      "$value": [
-        {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "hex": "#000000",
-            "alpha": 0.549
-          },
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 16,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 48,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 0,
-            "unit": "px"
-          }
-        },
-        {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "hex": "#000000",
-            "alpha": 0.4
-          },
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 2,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 8,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 0,
-            "unit": "px"
-          }
-        }
-      ],
-      "$extensions": {
-        "com.countersign": {
-          "figma": "Elevation/Dark/Overlay"
-        }
-      }
-    },
-    "focus-ring": {
-      "$type": "shadow",
-      "$value": [
-        {
-          "color": "{accent.focus-ring}",
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 0,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 0,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 4,
-            "unit": "px"
-          }
-        },
-        {
-          "color": "{surface.base}",
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 0,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 0,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 2,
-            "unit": "px"
-          }
-        }
-      ],
-      "$extensions": {
-        "com.countersign": {
-          "figma": "Focus/Ring"
+          "figma": "Elevation/Overlay"
         }
       }
     }

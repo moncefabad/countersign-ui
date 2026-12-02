@@ -60,7 +60,7 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 - icon: instance swap (Lucide)
 - Icon button: variant primary | secondary | ghost, size, state; icon swap; aria-label required
 
-**States:** default, hover, focus-visible (Focus/Ring), pressed, disabled (exempt), loading (spinner + label, aria-busy)
+**States:** default, hover, focus-visible (focus ring), pressed, disabled (exempt), loading (spinner + label, aria-busy)
 
 **Do**
 
@@ -86,10 +86,10 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 
 - role: button (native <button>)
 - keyboard: Enter and Space activate; Tab order follows reading order
-- focus: Focus/Ring, 2 px gap + 2 px ring, 3:1 on every surface
+- focus: focus ring, 2 px outline, 2 px offset, transparent gap, 3:1 on every surface
 - screen reader: label; icon button needs aria-label; loading sets aria-busy and keeps the label
 
-**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset (secondary, ghost and destructive hover/pressed); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; Focus/Ring
+**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset (secondary, ghost and destructive hover/pressed); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; focus ring
 
 ## 2. Input
 
@@ -110,7 +110,7 @@ Single-line text or number entry with label, hint, prefix/suffix units and an er
 - label, value, prefix, suffix: text
 - showLabel, showHint, showPrefix, showSuffix: boolean
 
-**States:** default, hover, focus (Focus/Ring + focus-ring border), error (1.5 px fault border + message), disabled (exempt), readonly
+**States:** default, hover, focus (focus ring + focus-ring border), error (1.5 px fault border + message), disabled (exempt), readonly
 
 **Do**
 
@@ -131,7 +131,7 @@ Single-line text or number entry with label, hint, prefix/suffix units and an er
 
 - role: textbox (native <input>), labelled by the label
 - keyboard: standard text editing
-- focus: Focus/Ring on the field
+- focus: focus ring on the field
 - screen reader: aria-describedby → hint or error; aria-invalid="true" on error; prefix/suffix read as part of the label ("Max trade size, US dollars")
 
 **Tokens:** surface/inset, raised; border/strong, subtle; accent/focus-ring; status/fault/border, fg; text/primary, secondary, tertiary, disabled; density/control-height-md, control-pad-x; radius/sm
@@ -174,7 +174,7 @@ Pick one option from a short list.
 
 - role: combobox + listbox / option
 - keyboard: Enter/Space/↓ open; ↑/↓ move; Enter selects; Esc closes and returns focus; type-ahead
-- focus: Focus/Ring on the trigger; active option highlighted with surface/raised
+- focus: focus ring on the trigger; active option highlighted with surface/raised
 - screen reader: aria-expanded, aria-activedescendant, aria-selected on the chosen option
 
 **Tokens:** surface/inset, overlay, raised; border/strong, default; accent/focus-ring; text/primary, tertiary; density/control-height-md, row-height; radius/sm, md
@@ -216,7 +216,7 @@ Checkbox: include or exclude an item. Switch: turn a setting on or off immediate
 
 - role: checkbox (aria-checked true/false/mixed) / switch (aria-checked)
 - keyboard: Space toggles
-- focus: Focus/Ring on the box or track
+- focus: focus ring on the box or track
 - screen reader: label + state; mixed reads "partially checked"
 
 **Tokens:** text/primary (checked fill), text/inverse (mark); surface/inset, raised; border/strong, subtle; space/2, radius/sm, radius/pill
@@ -257,7 +257,7 @@ Switch between views of the same subject (Timeline, Rejected, Problems, Raw mess
 
 - role: tablist / tab / tabpanel; aria-selected
 - keyboard: ←/→ move between tabs, Home/End jump; Tab enters the panel
-- focus: Focus/Ring on the tab
+- focus: focus ring on the tab
 - screen reader: "Rejected, 2, tab, 2 of 4"
 
 **Tokens:** text/primary, secondary, disabled; border/subtle, strong; surface/overlay (count); density/control-height-md; space/3, radius/pill
@@ -301,7 +301,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono. 
 
 - role: table (or grid when cells are interactive), columnheader with aria-sort, row with aria-selected
 - keyboard: ↑/↓ move rows, Enter opens detail, header buttons toggle sort
-- focus: Focus/Ring on the row; selection isn't colour-only (bar + aria-selected)
+- focus: focus ring on the row; selection isn't colour-only (bar + aria-selected)
 - screen reader: decision cell reads its label; aria-busy while loading
 
 **Tokens:** surface/raised, overlay, inset; accent/subtle, focus-ring; border/default, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
@@ -346,7 +346,7 @@ Interrupts to confirm a consequential action. Every irreversible destructive act
 - focus order: least destructive action first, then close; focus returns to the trigger
 - screen reader: title then body are announced on open
 
-**Tokens:** surface/overlay; border/default; Elevation/Dark/Overlay, Light/Overlay; space/6, space/4; radius/md
+**Tokens:** surface/overlay; border/default; Elevation/Overlay; space/6, space/4; radius/md
 
 ## 8. Side drawer
 
@@ -426,7 +426,7 @@ Short supplementary text on hover or focus.
 - focus: stays on the trigger
 - screen reader: read as the description of the trigger
 
-**Tokens:** surface/overlay; border/default; Elevation/Light/Floating; space/2, space/1-5; radius/sm
+**Tokens:** surface/overlay; border/default; Elevation/Floating; space/2, space/1-5; radius/sm
 
 ## 10. Toast
 
@@ -467,7 +467,7 @@ Transient notice after an event, mirrored in the audit trail.
 - focus: never stolen on appear
 - screen reader: title + body announced once
 
-**Tokens:** surface/overlay; border/default; status/*/fg (glyph); Elevation/Dark/Overlay; space/3, radius/md
+**Tokens:** surface/overlay; border/default; status/*/fg (glyph); Elevation/Overlay; space/3, radius/md
 
 ## 11. Badge and qualifier tag
 
@@ -545,7 +545,7 @@ Groups related content on a surface step.
 - keyboard: not focusable
 - screen reader: title as heading
 
-**Tokens:** surface/base, raised, inset; border/subtle; Elevation/Light/Raised; density/panel-pad, stack-gap; radius/md
+**Tokens:** surface/base, raised, inset; border/subtle; Elevation/Raised; density/panel-pad, stack-gap; radius/md
 
 ## 13. Decision badge
 
@@ -629,7 +629,7 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 - role: listbox with options (or a list of buttons)
 - keyboard: ↑/↓ move, Enter opens detail, Home/End
-- focus: Focus/Ring; selected adds wash + bar + aria-selected
+- focus: focus ring; selected adds wash + bar + aria-selected
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
 **Tokens:** status/*/fg; border/strong (line); accent/subtle, focus-ring; text/secondary, tertiary; density/panel-pad; space/1 to space/3

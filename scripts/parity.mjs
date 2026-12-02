@@ -1,5 +1,5 @@
 // node scripts/parity.mjs: Figma ↔ code parity sheets.
-// Needs the production docs site on :3100 and the Figma exports in design/screenshots/parity/figma/
+// Needs a parity build on :3100 (`npm run parity:build && npm start`; production builds leave /parity out) and the Figma exports in design/screenshots/parity/figma/
 // (cropped from a Figma export of every Core set in Dark and Light mode). For each component and theme it
 // screenshots the code specimens on /parity/<slug>, forcing hover / focus-visible / active through the
 // Chrome DevTools Protocol, then lays the Figma PNG and the browser screenshot side by side.

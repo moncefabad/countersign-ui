@@ -2,7 +2,7 @@
  "source": {
   "file": "MVpDNiTesFds85zGJX91RN",
   "name": "Countersign",
-  "pulled": "2026-12-02",
+  "pulled": "2026-12-02 (Step 5b: mode-aware elevation, Focus/Ring removed)",
   "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
  },
  "collections": [
@@ -1042,6 +1042,105 @@
       "{slate/600}"
      ],
      "var(--cs-status-unavailable-border)"
+    ],
+    [
+     "effect/raised-key-color",
+     "C",
+     [
+      "#00000000",
+      "#08090c0f"
+     ],
+     "var(--cs-effect-raised-key-color)"
+    ],
+    [
+     "effect/raised-ambient-color",
+     "C",
+     [
+      "#00000000",
+      "#08090c0a"
+     ],
+     "var(--cs-effect-raised-ambient-color)"
+    ],
+    [
+     "effect/floating-key-color",
+     "C",
+     [
+      "#0000008c",
+      "#08090c14"
+     ],
+     "var(--cs-effect-floating-key-color)"
+    ],
+    [
+     "effect/floating-key-y",
+     "F",
+     [
+      16,
+      4
+     ],
+     "var(--cs-effect-floating-key-y)"
+    ],
+    [
+     "effect/floating-key-blur",
+     "F",
+     [
+      48,
+      12
+     ],
+     "var(--cs-effect-floating-key-blur)"
+    ],
+    [
+     "effect/floating-ambient-color",
+     "C",
+     [
+      "#00000066",
+      "#08090c0f"
+     ],
+     "var(--cs-effect-floating-ambient-color)"
+    ],
+    [
+     "effect/floating-ambient-y",
+     "F",
+     [
+      2,
+      1
+     ],
+     "var(--cs-effect-floating-ambient-y)"
+    ],
+    [
+     "effect/floating-ambient-blur",
+     "F",
+     [
+      8,
+      3
+     ],
+     "var(--cs-effect-floating-ambient-blur)"
+    ],
+    [
+     "effect/overlay-key-color",
+     "C",
+     [
+      "#0000008c",
+      "#08090c24"
+     ],
+     "var(--cs-effect-overlay-key-color)"
+    ],
+    [
+     "effect/overlay-key-blur",
+     "F",
+     [
+      48,
+      40
+     ],
+     "var(--cs-effect-overlay-key-blur)"
+    ],
+    [
+     "effect/overlay-ambient-color",
+     "C",
+     [
+      "#00000066",
+      "#08090c0f"
+     ],
+     "var(--cs-effect-overlay-ambient-color)"
     ]
    ]
   },
@@ -1822,76 +1921,34 @@
  ],
  "effects": [
   [
-   "Elevation/Light/Raised",
+   "Elevation/Raised",
    [
     {
      "t": "DROP_SHADOW",
-     "c": "#08090c0f",
+     "c": "#00000000",
      "x": 0,
      "y": 1,
      "r": 2,
      "s": 0,
-     "bv": {}
+     "bv": {
+      "color": "effect/raised-key-color"
+     }
     },
     {
      "t": "DROP_SHADOW",
-     "c": "#08090c0a",
+     "c": "#00000000",
      "x": 0,
      "y": 1,
      "r": 1,
      "s": 0,
-     "bv": {}
+     "bv": {
+      "color": "effect/raised-ambient-color"
+     }
     }
    ]
   ],
   [
-   "Elevation/Light/Floating",
-   [
-    {
-     "t": "DROP_SHADOW",
-     "c": "#08090c14",
-     "x": 0,
-     "y": 4,
-     "r": 12,
-     "s": 0,
-     "bv": {}
-    },
-    {
-     "t": "DROP_SHADOW",
-     "c": "#08090c0f",
-     "x": 0,
-     "y": 1,
-     "r": 3,
-     "s": 0,
-     "bv": {}
-    }
-   ]
-  ],
-  [
-   "Elevation/Light/Overlay",
-   [
-    {
-     "t": "DROP_SHADOW",
-     "c": "#08090c24",
-     "x": 0,
-     "y": 16,
-     "r": 40,
-     "s": 0,
-     "bv": {}
-    },
-    {
-     "t": "DROP_SHADOW",
-     "c": "#08090c0f",
-     "x": 0,
-     "y": 2,
-     "r": 8,
-     "s": 0,
-     "bv": {}
-    }
-   ]
-  ],
-  [
-   "Elevation/Dark/Overlay",
+   "Elevation/Floating",
    [
     {
      "t": "DROP_SHADOW",
@@ -1900,7 +1957,11 @@
      "y": 16,
      "r": 48,
      "s": 0,
-     "bv": {}
+     "bv": {
+      "color": "effect/floating-key-color",
+      "offsetY": "effect/floating-key-y",
+      "radius": "effect/floating-key-blur"
+     }
     },
     {
      "t": "DROP_SHADOW",
@@ -1909,33 +1970,38 @@
      "y": 2,
      "r": 8,
      "s": 0,
-     "bv": {}
+     "bv": {
+      "color": "effect/floating-ambient-color",
+      "offsetY": "effect/floating-ambient-y",
+      "radius": "effect/floating-ambient-blur"
+     }
     }
    ]
   ],
   [
-   "Focus/Ring",
+   "Elevation/Overlay",
    [
     {
      "t": "DROP_SHADOW",
-     "c": "#78ccff",
+     "c": "#0000008c",
      "x": 0,
-     "y": 0,
-     "r": 0,
-     "s": 4,
+     "y": 16,
+     "r": 48,
+     "s": 0,
      "bv": {
-      "color": "accent/focus-ring"
+      "color": "effect/overlay-key-color",
+      "radius": "effect/overlay-key-blur"
      }
     },
     {
      "t": "DROP_SHADOW",
-     "c": "#0f1114",
+     "c": "#00000066",
      "x": 0,
-     "y": 0,
-     "r": 0,
-     "s": 2,
+     "y": 2,
+     "r": 8,
+     "s": 0,
      "bv": {
-      "color": "surface/base"
+      "color": "effect/overlay-ambient-color"
      }
     }
    ]
