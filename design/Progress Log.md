@@ -132,3 +132,56 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Next**
 - Wait for the component review. Then Step 4: demo screens.
+
+---
+
+## 2026-12-02 · Step 3 review fixes and Step 4: demo screens and prototype
+
+**Decisions from Moncef (Step 3 review)**
+- **v0.1 = 24 components:** Streaming progress became `streaming` on Decision timeline; Outage state is the full-panel case only.
+- **Destructive button vetoed in fault colours.** It's now a neutral secondary with a Lucide trash icon and an explicit verb, and irreversible actions always confirm in a Dialog that names the object and the consequence. The rule "colour only ever means a state" is in Foundations.md and the Button doc.
+- **PNG resolution:** review sheets stay 1x; demo screens are exported at 2x.
+
+**Step 3 fixes (done)**
+- **Override confirm:** "Override and approve" is a secondary button with equal weight to "Keep rejected"; "Write a reason to enable Override and approve." is wired as its aria-describedby (documented). Before/after: `screenshots/fixes/OverrideConfirmBefore.png`, `OverrideConfirmAfter.png`.
+- **Ghost hover, pressed and focus** use surface/overlay and surface/inset (no ion tint), on Button and Icon button.
+- **Rule check row** has `layout=inline | stacked`; below 480 px the name and status sit on one line and the detail goes below. Before/after: `RuleCheckRows390Before.png`, `RuleCheckRows390After.png`.
+- **Expired glyph at 12 px** was a tall, narrow bowtie that could read as a circled "i". It's redrawn as a solid, flat-capped hourglass (Figma and `scripts/glyphs.py`); 16 and 20 px are unchanged.
+- **Re-run checks:**
+  - variable audit: 0 unbound colour, spacing or radius (Core 164 and Trust 107 component masters);
+  - component contrast: 104 pairs, 192 required checks, 0 fail, 16 exempt;
+  - layer counts: rebuilt specimens 0 raw, 0 detached.
+
+**Done (Step 4)**
+- **Demo Screens page:**
+  - Trading run review (1440 Dark/Light);
+  - Trading live run (1440 Dark/Light);
+  - Trading 390 Dark;
+  - Copilot review queue (1440 Dark/Light);
+  - Copilot 390 Dark.
+  - Instances plus plain layout frames only: 0 raw, 0 detached.
+- **Prototype page:** 20 frames, 0 raw, 0 detached, in 4 named flows:
+  - Copilot approve and countersign (stroke draws in 640 ms on easing/pen);
+  - Copilot approve (reduced motion);
+  - Override (countersigned override);
+  - Trading (banner → outage → rejected step).
+- **Gaps closed in the library while building:**
+  - Page header `size=sm`;
+  - Review panel `state=rejected-check`;
+  - Decision timeline `showRunControls`;
+  - Pre-flight footer wraps;
+  - Countersign stroke `progress=0 | 100`;
+  - Explanation card default link copy ("Show all rejected steps").
+- **Docs:** `Demo Screens.md`; Component Docs page regenerated (24 doc frames); `Components.md` regenerated; Foundations and contrast docs updated.
+- **PNGs:** 8 at 2x in `screenshots/demos/`; changed component sheets re-exported at 1x; StreamingProgressStates.png removed.
+
+**Open**
+- **Gaps still open:**
+  - Review panel `state=executed`;
+  - Data table `width=fill`;
+  - Toast region (v0.2);
+  - Section header (v0.2).
+- **Approval needed** for the new variants and properties added in Step 4.
+
+**Next**
+- Wait for the demo review. Then Step 5: build.

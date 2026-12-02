@@ -1,8 +1,8 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 39 component sets or components, 269 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 269 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
-Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
+v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
 
 ## Inventory
 
@@ -21,26 +21,25 @@ Build rules applied: every fill, stroke, padding, gap and radius is bound to a v
 | 11 | Badge and qualifier tag | Core | Badge (2); Qualifier tag (6) | Badge size · Qualifier |
 | 12 | Card | Core | Card (3) | surface · title · showTitle |
 | 13 | Decision badge | Trust | Decision badge (20) | state · size · showQualifier · qualifier |
-| 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (3); Decision timeline (1) | Timeline row · Special · Decision timeline |
-| 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (3) | outcome · Rule cell tone · Rule check row result |
-| 16 | Review panel | Trust | Review panel (8) | state · width |
+| 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (3); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
+| 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
+| 16 | Review panel | Trust | Review panel (9) | state · width |
 | 17 | Tool-call card | Trust | Tool-call card (5); Code block (1) | state · Code block |
 | 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
 | 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
 | 20 | Run status banner | Trust | Run status banner (9) | state · showAction |
-| 21 | Outage state | Trust | Outage state (3) | scope |
+| 21 | Outage state | Trust | Outage state (1) | scope |
 | 22 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
-| 23 | Streaming progress | Trust | Streaming progress (3) | state |
-| 24 | Pre-flight check | Trust | Pre-flight check (3); Pre-flight check item (4) | result · Item |
-| 25 | Labelled metric tile | Trust | Metric tile (6) | size · state · label · showQualifier, qualifier swap |
+| 23 | Pre-flight check | Trust | Pre-flight check (3); Pre-flight check item (4) | result · Item |
+| 24 | Labelled metric tile | Trust | Metric tile (6) | size · state · label · showQualifier, qualifier swap |
 
-Composition helper (not counted): `Page header` (Core) for page titles in specimens.
+Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
 Glyphs, the Countersign stroke and the Lucide icon components live on the Glyphs, Motion and Core pages and are used by the components above.
 
 ## 1. Button and icon button
 
-Starts an action. Pill shaped. One primary (ion) action per view.
+Starts an action. Pill shaped. One primary (ion) action per view. Destructive actions are neutral: colour only ever means a state.
 
 **Anatomy**
 
@@ -51,7 +50,7 @@ Starts an action. Pill shaped. One primary (ion) action per view.
 
 **Properties and variants**
 
-- variant: primary | secondary | ghost | destructive
+- variant: primary | secondary | ghost | destructive (neutral outline + Lucide trash + explicit verb)
 - size: md (32 compact / 36 comfortable) | sm (24 / 28)
 - state: default | hover | focus | pressed | disabled | loading
 - label: text
@@ -64,18 +63,22 @@ Starts an action. Pill shaped. One primary (ion) action per view.
 **Do**
 
 - Use one primary per view; it's the action the screen exists for (Approve, Run).
+- Send every irreversible destructive action through a destructive Dialog that names the object and the consequence ("Delete strategy “Crossover 5/30”?").
 - Write the label as the verb plus object when it's ambiguous: "Approve refund", "Retry step 97".
 
 **Don't**
 
 - Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
 - Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
+- Don't colour destructive buttons: fault (pink) means the system broke, and no status colour is ever borrowed for an action.
+- Don't tint ghost hover/pressed with ion; they use surface/overlay and surface/inset.
 
 **Copy**
 
 - Verbs, sentence case: Approve, Edit before running, Reject, Run anyway.
 - Never OK, Submit or Continue.
 - Loading label says what's happening: "Approving…".
+- Destructive labels name the verb and the object: "Delete strategy", never "OK" or "Delete" alone.
 
 **Accessibility**
 
@@ -84,7 +87,7 @@ Starts an action. Pill shaped. One primary (ion) action per view.
 - focus: Focus/Ring, 2 px gap + 2 px ring, 3:1 on every surface
 - screen reader: label; icon button needs aria-label; loading sets aria-busy and keeps the label
 
-**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset; status/fault/* (destructive); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; Focus/Ring
+**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset (secondary, ghost and destructive hover/pressed); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; Focus/Ring
 
 ## 2. Input
 
@@ -302,7 +305,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono.
 
 ## 7. Dialog
 
-Interrupts to confirm a consequential action.
+Interrupts to confirm a consequential action. Every irreversible destructive action goes through kind=destructive.
 
 **Anatomy**
 
@@ -320,8 +323,8 @@ Interrupts to confirm a consequential action.
 
 **Do**
 
-- State the consequence in the body: what runs, once, and whether it can be undone.
-- Use the action's name on the confirm button ("Approve refund", "Delete run").
+- Name the object in the title and the consequence in the body, including what is kept ("Delete strategy “Crossover 5/30”?" · "The audit records of past decisions are kept.").
+- Repeat the verb + object on the confirm button ("Approve refund", "Delete strategy"); destructive confirm is the neutral destructive button, never a status colour.
 
 **Don't**
 
@@ -585,7 +588,7 @@ Shows one decision's state with glyph, label and status role.
 
 ## 14. Decision timeline / audit trail
 
-Every step in order, with its state, actor and time. Nothing happens off the record.
+Every step in order, with its state, actor and time. Nothing happens off the record. Also carries a live run (streaming=true), replacing the former Streaming progress component.
 
 **Anatomy**
 
@@ -599,9 +602,10 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 - Timeline row: state (10) × selected false | true; showLine
 - Special: kind countersigned | override | show-more
-- Decision timeline: composed
+- Decision timeline: streaming false | true
+- showRunControls: boolean (streaming only; hide pulse, Cancel and progress when a Run status banner is on screen)
 
-**States:** all ten states, selected, countersigned, override, show more
+**States:** all ten states, selected, countersigned, override, show more; streaming (Running square, progress, Cancel, arriving row with signature motion 3, "N new decisions" queue)
 
 **Do**
 
@@ -642,7 +646,7 @@ Why a decision came out the way it did: rule, limit, actual, margin; then each r
 
 - outcome: rejected | approved | unavailable
 - Rule cell tone: neutral | over | under
-- Rule check row result: passed | failed | not-checked
+- Rule check row result: passed | failed | not-checked × layout inline | stacked (below 480 px: name and result on one line, detail below)
 
 **States:** rejected, approved, unavailable (no rules ran: no cells, no rows)
 
@@ -685,10 +689,10 @@ Where a person approves, edits or rejects before anything runs.
 
 **Properties and variants**
 
-- state: needs-review | approving | approved | rejected | expired | override | override-ready | overridden
+- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden
 - width: panel/review (480)
 
-**States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, override (reason empty → disabled), override-ready, overridden (marker + original + countersign)
+**States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, rejected-check (policy allows an override: Override… entry), override (reason empty → disabled), override-ready, overridden (marker + original + countersign)
 
 **Do**
 
@@ -698,6 +702,7 @@ Where a person approves, edits or rejects before anything runs.
 **Don't**
 
 - Don't allow Override without a written reason.
+- Don't make "Override and approve" the ion primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
 - Don't hide the original rejection after an override.
 
 **Copy**
@@ -710,7 +715,7 @@ Where a person approves, edits or rejects before anything runs.
 - role: region labelled by the title
 - keyboard: Tab order header → details → actions; Esc never approves
 - focus order: Approve, Edit before running, Reject; override reason field before its buttons
-- screen reader: disabled Override announces why ("Write a reason to enable Override"); countersign read as "countersigned by Sam Reyes"
+- screen reader: "Override and approve" has aria-describedby pointing at "Write a reason to enable Override and approve." (and aria-disabled while empty); countersign read as "countersigned by Sam Reyes"
 
 **Tokens:** surface/raised, inset; status/*; accent/default; panel/review; space/5, space/3; Countersign stroke
 
@@ -872,7 +877,7 @@ The one place that says what the run is doing.
 
 ## 21. Outage state
 
-The system failed: no decision was made, or an approved action didn't run.
+A whole view has no decisions because a system failed. Full-panel case only: one decision's outage uses Explanation card (unavailable); an approved action that failed uses Tool-call card (error).
 
 **Anatomy**
 
@@ -883,9 +888,9 @@ The system failed: no decision was made, or an approved action didn't run.
 
 **Properties and variants**
 
-- scope: inline | panel | not-executed
+- scope: panel (single variant)
 
-**States:** inline, panel, not-executed
+**States:** panel
 
 **Do**
 
@@ -946,46 +951,7 @@ What a person changed before approving (Edited before running).
 
 **Tokens:** surface/raised, inset; text/*; border/subtle; radius/md, sm
 
-## 23. Streaming progress
-
-A run in progress, with decisions arriving.
-
-**Anatomy**
-
-- header (run glyph, status, action)
-- progress bar
-- rows (newest first; arriving row washed)
-- footer note
-
-**Properties and variants**
-
-- state: streaming | complete | cancelled
-
-**States:** streaming (signature motion 3), complete, cancelled (partial)
-
-**Do**
-
-- Keep the list still under the reader; queue new rows behind a button when focused.
-- Say what didn't run after a cancel.
-
-**Don't**
-
-- Don't animate every row; only the arriving one.
-- Don't count unrun steps as decisions.
-
-**Copy**
-
-- "Cancelled at 143 of 500 · results so far are shown."
-
-**Accessibility**
-
-- role: log (aria-live polite) for rows; progressbar with aria-valuenow
-- keyboard: Cancel is a button
-- screen reader: arrivals announced politely, batched
-
-**Tokens:** surface/raised, inset; accent/subtle (arrival), accent/live; text/secondary
-
-## 24. Pre-flight check
+## 23. Pre-flight check
 
 Catches settings that will make a run fail or reject, with one-click fixes.
 
@@ -1024,7 +990,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/subtle; radius/md
 
-## 25. Labelled metric tile
+## 24. Labelled metric tile
 
 One number with its label, delta and qualifier.
 

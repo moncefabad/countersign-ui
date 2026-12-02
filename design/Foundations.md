@@ -77,6 +77,18 @@ Each role has fg (glyph and label text), bg (badge fill, used in Direction B) an
 
 Hue choices: amber (attention) and vermilion (negative) are 42° apart in OKLCH hue, and magenta (fault) sits far from both. Colour is still never the only carrier: frame, inner mark and label differ for every state.
 
+## Colour means state, and only state
+
+The rule is absolute: in Countersign, a colour other than the neutral greys means a state, and nothing else.
+
+- **Ion** means focus, the primary action or a live signal.
+- **Status colours** mean the six roles in the vocabulary.
+- **No action ever borrows a status colour.**
+  - **Destructive buttons are neutral:** an outlined secondary button with a Lucide trash icon and an explicit verb ("Delete strategy", never "OK" or "Delete" alone). Fault (pink) means the system broke; a delete button must not look like a fault.
+  - **Irreversible destructive actions always confirm** in a Dialog (`kind=destructive`). The title names the object, the body states the consequence and what is kept, and the confirm button repeats the verb and object.
+  - **Ghost buttons** use neutral hover/pressed backgrounds (`surface/overlay`, `surface/inset`), not an ion tint.
+  - **Overriding a risk rule is never nudged:** "Override and approve" is a secondary button with the same weight as "Keep rejected".
+
 ## Elevation
 
 - **Dark:** no shadows except overlays. Depth = surface step (inset 1000 → base 950 → raised 900 → overlay 850) + `border/subtle`.
@@ -178,3 +190,5 @@ Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/na
 ## Countersign stroke
 
 The `Countersign stroke` component (Motion page): a 120 × 16 single-stroke flourish, 1.5 px, round caps, colour `text/primary` ("ink"). It's drawn only under a decision a person approved, edited and approved, or overrode. See `Motion Spec.md`.
+
+Since Step 4 the stroke is a component set with `progress=0 | 100`, so prototypes can draw it with Smart Animate (640 ms, easing/pen). In code it's a stroke-dashoffset animation.

@@ -1,8 +1,8 @@
 """Countersign state glyphs as SVG at 12, 16 and 20 px.
 
 Frames: circle = decision, diamond = fault, square = run.
-Optical adjustments: stroke weight per size (1.25 / 1.5 / 1.75), at 12 px the delta and
-hourglass become solid and the dotted ring uses fewer, longer dots; inner marks scale at
+Optical adjustments: stroke weight per size (1.25 / 1.5 / 1.75), at 12 px the delta becomes
+solid and the hourglass becomes a solid, flat-capped silhouette (so it can't read as a circled 'i') and the dotted ring uses fewer, longer dots; inner marks scale at
 ~0.6 of the frame so they stay legible.
 Colours are placeholders: #000 = the state's status colour, #03B4FE = accent.live.
 Usage: python3 scripts/glyphs.py -> design/glyphs/*.svg and tokens/glyphs.json
@@ -36,7 +36,7 @@ def glyph(name, s, w):
         "executed": solid(disc),
         "executed-buy": solid(disc + f" M{P(8, 4.9)} L{P(11.1, 10.2)} L{P(4.9, 10.2)} Z"),
         "executed-sell": solid(disc + f" M{P(8, 11.1)} L{P(4.9, 5.8)} L{P(11.1, 5.8)} Z"),
-        "expired": ring + (solid(f"M{P(5.4, 4.9)} H{f(10.6 * k)} L{P(5.4, 11.1)} H{f(10.6 * k)} Z") if s == 12 else line(f"M{P(5.6, 5.2)} H{f(10.4 * k)} L{P(5.6, 10.8)} H{f(10.4 * k)} Z")),
+        "expired": ring + (solid("M3.5 3.1 H8.5 V4.1 L6.7 6 L8.5 7.9 V8.9 H3.5 V7.9 L5.3 6 L3.5 4.1 Z") if s == 12 else line(f"M{P(5.6, 5.2)} H{f(10.4 * k)} L{P(5.6, 10.8)} H{f(10.4 * k)} Z")),
         # faults (diamond)
         "unavailable": f'<path d="{dia()}" fill="none" stroke="#000" stroke-width="{f(w)}" stroke-linejoin="round" stroke-dasharray="{f(2.2 * k)} {f(1.6 * k)}"/>',
         "not-executed": solid(dia(-w / 2) + f" M{P(7.2, 4.4)} H{f(8.8 * k)} V{f(9.2 * k)} H{f(7.2 * k)} Z M{P(7.2, 10.4)} H{f(8.8 * k)} V{f(12 * k)} H{f(7.2 * k)} Z"),
