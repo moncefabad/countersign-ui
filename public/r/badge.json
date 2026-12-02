@@ -3,7 +3,6 @@
   "name": "badge",
   "title": "Badge and qualifier tag",
   "description": "Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged.",
-  "dependencies": [],
   "registryDependencies": [
     "@countersign/tokens",
     "@countersign/utils"

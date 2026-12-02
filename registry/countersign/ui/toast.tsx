@@ -4,7 +4,7 @@ import { Toast as ToastPrimitive } from "radix-ui";
 import { X } from "lucide-react";
 import { cn } from "@/registry/countersign/lib/utils";
 import { Button, IconButton } from "@/registry/countersign/ui/button";
-import { StateGlyph } from "@/registry/countersign/ui/state-glyph";
+import { Glyph } from "@/registry/countersign/ui/glyph";
 
 /*
  * Toast. Figma: Core › Toast (27:282). Figma prop: kind info | executed | not-executed | needs-review.
@@ -65,7 +65,7 @@ export function Toast({ kind = "info", title, body, action, open, defaultOpen = 
       {kind === "info" ? (
         <span className="pt-cs-0-5 text-overline text-text-tertiary uppercase">Info</span>
       ) : (
-        <StateGlyph state={kind} size={16} className="mt-px" />
+        <Glyph state={kind} size={16} className="mt-px" />
       )}
       <div className="flex min-w-0 flex-1 flex-col items-start gap-cs-0-5">
         <ToastPrimitive.Title className="text-label-m text-text-primary">{title}</ToastPrimitive.Title>

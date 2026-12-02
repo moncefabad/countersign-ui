@@ -33,31 +33,50 @@
       ]
     },
     {
-      "name": "glyphs",
+      "name": "decision",
       "type": "registry:lib",
-      "title": "State glyph data",
-      "description": "Decision, fault and run glyphs (12, 16 and 20 px), generated from the glyph sets.",
+      "title": "Decision model",
+      "description": "Decision and run states with their vocabulary labels and colour roles, the actor types (HumanActor, AgentActor, CheckActor, SystemActor) and number formatting with a true minus.",
       "files": [
         {
-          "path": "registry/countersign/lib/glyphs.ts",
+          "path": "registry/countersign/lib/decision.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "state-glyph",
+      "name": "glyph",
       "type": "registry:ui",
-      "title": "State glyph",
-      "description": "A decision, fault or run state glyph, drawn in its status colour. Decorative: always pair it with the state word.",
-      "dependencies": [],
+      "title": "Glyph",
+      "description": "Decision (circle), fault (diamond) and run (square) state glyphs at 12, 16 and 20 px with their optical drawings, plus the live pulse for Running. Decorative: always pair a glyph with the state word.",
       "registryDependencies": [
-        "@countersign/glyphs",
         "@countersign/tokens",
         "@countersign/utils"
       ],
       "files": [
         {
-          "path": "registry/countersign/ui/state-glyph.tsx",
+          "path": "registry/countersign/lib/glyphs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/countersign/ui/glyph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countersign-stroke",
+      "type": "registry:ui",
+      "title": "Countersign stroke",
+      "description": "The mark of a person's sign-off, drawn in 640 ms on the pen easing. signedBy accepts only a HumanActor.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/countersign-stroke.tsx",
           "type": "registry:ui"
         }
       ]
@@ -87,7 +106,6 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message.",
-      "dependencies": [],
       "registryDependencies": [
         "@countersign/tokens",
         "@countersign/utils"
@@ -167,8 +185,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@countersign/glyphs",
-        "@countersign/state-glyph",
+        "@countersign/glyph",
         "@countersign/tokens",
         "@countersign/utils"
       ],
@@ -251,7 +268,7 @@
       ],
       "registryDependencies": [
         "@countersign/button",
-        "@countersign/state-glyph",
+        "@countersign/glyph",
         "@countersign/tokens",
         "@countersign/utils"
       ],
@@ -267,7 +284,6 @@
       "type": "registry:ui",
       "title": "Badge and qualifier tag",
       "description": "Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged.",
-      "dependencies": [],
       "registryDependencies": [
         "@countersign/tokens",
         "@countersign/utils"
@@ -284,7 +300,6 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Groups related content on a surface step.",
-      "dependencies": [],
       "registryDependencies": [
         "@countersign/tokens",
         "@countersign/utils"
@@ -292,6 +307,238 @@
       "files": [
         {
           "path": "registry/countersign/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decision-badge",
+      "type": "registry:ui",
+      "title": "Decision badge",
+      "description": "One decision's state: glyph, vocabulary label and status role in a pill, with an optional qualifier beside it.",
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/decision",
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/decision-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decision-timeline",
+      "type": "registry:ui",
+      "title": "Decision timeline",
+      "description": "Every step in order with its state, actor and time: countersigned, override and grouped rows, keyboard navigation, the audit-line and streaming motions, and throttled live announcements.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/button",
+        "@countersign/countersign-stroke",
+        "@countersign/decision",
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/decision-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "explanation-card",
+      "type": "registry:ui",
+      "title": "Explanation card",
+      "description": "Why a decision came out the way it did: rule, limit, actual and margin, then every rule in order. Unavailable has no rule rows.",
+      "registryDependencies": [
+        "@countersign/decision-badge",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/explanation-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "review-panel",
+      "type": "registry:ui",
+      "title": "Review panel",
+      "description": "Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow (reason required).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/button",
+        "@countersign/countersign-stroke",
+        "@countersign/decision",
+        "@countersign/decision-badge",
+        "@countersign/glyph",
+        "@countersign/input",
+        "@countersign/tokens",
+        "@countersign/tool-call-card",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/review-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool-call card",
+      "description": "One tool call: input, output, timing, status and the raw JSON one click away.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/decision",
+        "@countersign/glyph",
+        "@countersign/tabs",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/tool-call-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confidence-indicator",
+      "type": "registry:ui",
+      "title": "Confidence indicator",
+      "description": "Model confidence as a number, a 3-step meter and a band word. Never a colour-only bar.",
+      "registryDependencies": [
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/confidence-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-freshness",
+      "type": "registry:ui",
+      "title": "Data freshness indicator",
+      "description": "How old the data behind a view is: live, updated, stale or unknown. One live pulse per view.",
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/data-freshness.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "run-status-banner",
+      "type": "registry:ui",
+      "title": "Run status banner",
+      "description": "The one place that says what the run is doing, in the nine run states, with one action and a polite live region.",
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/decision",
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/run-status-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "outage-state",
+      "type": "registry:ui",
+      "title": "Outage state",
+      "description": "A whole view has no decisions because a system failed: the Unavailable diamond, never the rejection.",
+      "registryDependencies": [
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/outage-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Before/after diff view",
+      "description": "What a person changed before approving: symbol and word for every change, never red and green alone.",
+      "registryDependencies": [
+        "@countersign/decision-badge",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/diff-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preflight-check",
+      "type": "registry:ui",
+      "title": "Pre-flight check",
+      "description": "Catches settings that will make a run fail or reject, with one-click fixes, Undo, and a primary that names the chosen fix.",
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/glyph",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/preflight-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-tile",
+      "type": "registry:ui",
+      "title": "Labelled metric tile",
+      "description": "One number with its label, delta and qualifier. Missing values read Not logged, never 0.",
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/metric-tile.tsx",
           "type": "registry:ui"
         }
       ]

@@ -2,7 +2,7 @@
 import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { cn, focusRing, stateTransition } from "@/registry/countersign/lib/utils";
-import { StateGlyph } from "@/registry/countersign/ui/state-glyph";
+import { Glyph } from "@/registry/countersign/ui/glyph";
 import type { GlyphState } from "@/registry/countersign/lib/glyphs";
 
 /*
@@ -60,7 +60,7 @@ function Cell({ kind, value, align }: { kind: CellKind; value: ReturnType<Column
     <div className={cn("flex h-row-height items-center gap-inline-gap px-cell-pad-x", align === "end" && "justify-end")}>
       {k === "decision" && isDecision(value) ? (
         <>
-          <StateGlyph state={value.state} size={12} />
+          <Glyph state={value.state} size={12} />
           <span className="text-label-s text-text-primary">{value.label}</span>
         </>
       ) : k === "muted" ? (

@@ -3,7 +3,6 @@
   "name": "input",
   "title": "Input",
   "description": "Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message.",
-  "dependencies": [],
   "registryDependencies": [
     "@countersign/tokens",
     "@countersign/utils"

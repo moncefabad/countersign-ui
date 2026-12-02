@@ -136,9 +136,9 @@ export const GLYPHS = {
     "label": "Running",
     "role": "neutral",
     "sizes": {
-      "12": "<rect x=\"0.88\" y=\"0.88\" width=\"10.25\" height=\"10.25\" rx=\"1.12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"/><circle cx=\"6\" cy=\"6\" r=\"2.55\" fill=\"none\" stroke=\"#03B4FE\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><circle cx=\"6\" cy=\"6\" r=\"1.27\" fill=\"#03B4FE\"/>",
-      "16": "<rect x=\"1.25\" y=\"1.25\" width=\"13.5\" height=\"13.5\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"8\" cy=\"8\" r=\"3.4\" fill=\"none\" stroke=\"#03B4FE\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><circle cx=\"8\" cy=\"8\" r=\"1.7\" fill=\"#03B4FE\"/>",
-      "20": "<rect x=\"1.38\" y=\"1.38\" width=\"17.25\" height=\"17.25\" rx=\"1.88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><circle cx=\"10\" cy=\"10\" r=\"4.25\" fill=\"none\" stroke=\"#03B4FE\" stroke-opacity=\"0.45\" stroke-width=\"1.25\"/><circle cx=\"10\" cy=\"10\" r=\"2.12\" fill=\"#03B4FE\"/>"
+      "12": "<rect x=\"0.88\" y=\"0.88\" width=\"10.25\" height=\"10.25\" rx=\"1.12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"/><circle class=\"cs-pulse-ring\" cx=\"6\" cy=\"6\" r=\"2.55\" fill=\"none\" stroke-opacity=\"0.45\" stroke-width=\"1\" style=\"stroke:var(--cs-accent-live)\"/><circle cx=\"6\" cy=\"6\" r=\"1.27\" style=\"fill:var(--cs-accent-live)\"/>",
+      "16": "<rect x=\"1.25\" y=\"1.25\" width=\"13.5\" height=\"13.5\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle class=\"cs-pulse-ring\" cx=\"8\" cy=\"8\" r=\"3.4\" fill=\"none\" stroke-opacity=\"0.45\" stroke-width=\"1\" style=\"stroke:var(--cs-accent-live)\"/><circle cx=\"8\" cy=\"8\" r=\"1.7\" style=\"fill:var(--cs-accent-live)\"/>",
+      "20": "<rect x=\"1.38\" y=\"1.38\" width=\"17.25\" height=\"17.25\" rx=\"1.88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><circle class=\"cs-pulse-ring\" cx=\"10\" cy=\"10\" r=\"4.25\" fill=\"none\" stroke-opacity=\"0.45\" stroke-width=\"1.25\" style=\"stroke:var(--cs-accent-live)\"/><circle cx=\"10\" cy=\"10\" r=\"2.12\" style=\"fill:var(--cs-accent-live)\"/>"
     }
   },
   "waiting": {

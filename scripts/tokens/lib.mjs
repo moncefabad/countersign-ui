@@ -279,5 +279,20 @@ ${typo.flatMap(([p]) => {
 @keyframes cs-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cs-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes cs-drawer-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+/* Signature motions (Motion Spec): the countersign stroke, the audit line and the streaming row. */
+@keyframes cs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cs-line-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes cs-row-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cs-wash-out { from { background-color: var(--cs-accent-subtle); } to { background-color: transparent; } }
+
+/* Status indicator: the live pulse. Loops only while [data-pulse="on"], pauses when the tab is hidden
+   ([data-pulse-paused]) and stays static under reduced motion (OS setting or [data-motion="reduce"]). */
+@keyframes cs-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.cs-pulse-ring { transform-box: fill-box; transform-origin: center; }
+[data-pulse="on"] .cs-pulse-ring { animation: cs-pulse 1600ms var(--cs-motion-easing-standard) infinite; }
+[data-pulse="on"][data-pulse-paused] .cs-pulse-ring { animation-play-state: paused; }
+[data-motion="reduce"] [data-pulse] .cs-pulse-ring, [data-motion="reduce"][data-pulse] .cs-pulse-ring { animation: none; }
+@media (prefers-reduced-motion: reduce) { [data-pulse] .cs-pulse-ring { animation: none; } }
 `;
 }

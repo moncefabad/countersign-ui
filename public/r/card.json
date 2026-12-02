@@ -3,7 +3,6 @@
   "name": "card",
   "title": "Card",
   "description": "Groups related content on a surface step.",
-  "dependencies": [],
   "registryDependencies": [
     "@countersign/tokens",
     "@countersign/utils"

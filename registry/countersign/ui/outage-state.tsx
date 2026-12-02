@@ -1,0 +1,39 @@
+import * as React from "react";
+import { cn } from "@/registry/countersign/lib/utils";
+import { Glyph } from "@/registry/countersign/ui/glyph";
+
+/*
+ * Outage state. Figma: Trust › Outage state (35:643). Figma property: scope panel.
+ * A whole view has no decisions because a system failed. It uses the Unavailable diamond, slate colour and
+ * a dashed outline: never the rejection glyph, colour or word, and outages are never counted as rejections.
+ * One decision's outage uses Explanation card (outcome unavailable); an approved action that failed uses
+ * Tool-call card (status not-executed).
+ */
+
+export type OutageStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "title"> & {
+  /** "Risk check hasn't responded since 13:58:40. 9 proposals are waiting for a risk review; none were rejected and nothing ran." */
+  body: React.ReactNode;
+  /** Retry and a link to the raw call or service status. */
+  actions?: React.ReactNode;
+  /** Figma `scope`. v0.1 has the full-panel case only. */
+  scope?: "panel";
+};
+
+export function OutageState({ body, actions, scope = "panel", className, ...props }: OutageStateProps) {
+  return (
+    <div
+      role="alert"
+      data-scope={scope}
+      data-state="unavailable"
+      className={cn("flex flex-col items-start gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
+      {...props}
+    >
+      <div className="flex items-center gap-cs-2">
+        <Glyph state="unavailable" size={20} />
+        <h3 className="text-heading-3 text-status-unavailable-fg">Unavailable · no decision</h3>
+      </div>
+      <p className="max-w-[680px] text-body-m text-text-primary">{body}</p>
+      {actions ? <div className="flex flex-wrap gap-cs-2 pt-cs-1">{actions}</div> : null}
+    </div>
+  );
+}
