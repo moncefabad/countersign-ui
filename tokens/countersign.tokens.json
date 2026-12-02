@@ -1,0 +1,3989 @@
+{
+  "$description": "Countersign design tokens, generated from the Figma variables (file Countersign). Do not edit by hand: run `npm run tokens`.",
+  "$extensions": {
+    "com.countersign": {
+      "source": {
+        "file": "MVpDNiTesFds85zGJX91RN",
+        "name": "Countersign",
+        "pulled": "2026-12-02",
+        "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
+      },
+      "modes": {
+        "color": [
+          "Dark",
+          "Light"
+        ],
+        "density": [
+          "Compact",
+          "Comfortable"
+        ]
+      },
+      "defaults": {
+        "color": "Dark",
+        "density": "Compact"
+      }
+    }
+  },
+  "color": {
+    "gray": {
+      "0": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/0",
+            "codeSyntax": "var(--cs-color-gray-0)"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.9804,
+            0.9961
+          ],
+          "hex": "#f7fafe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/25",
+            "codeSyntax": "var(--cs-color-gray-25)"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.9608,
+            0.9765
+          ],
+          "hex": "#f2f5f9"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/50",
+            "codeSyntax": "var(--cs-color-gray-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.9216,
+            0.9373
+          ],
+          "hex": "#e8ebef"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/100",
+            "codeSyntax": "var(--cs-color-gray-100)"
+          }
+        }
+      },
+      "150": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8745,
+            0.8824,
+            0.898
+          ],
+          "hex": "#dfe1e5"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/150",
+            "codeSyntax": "var(--cs-color-gray-150)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235,
+            0.8314,
+            0.8471
+          ],
+          "hex": "#d2d4d8"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/200",
+            "codeSyntax": "var(--cs-color-gray-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7333,
+            0.7451,
+            0.7608
+          ],
+          "hex": "#bbbec2"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/300",
+            "codeSyntax": "var(--cs-color-gray-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6118,
+            0.6235,
+            0.6353
+          ],
+          "hex": "#9c9fa2"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/400",
+            "codeSyntax": "var(--cs-color-gray-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.502,
+            0.5176
+          ],
+          "hex": "#7e8084"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/500",
+            "codeSyntax": "var(--cs-color-gray-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4039,
+            0.4118,
+            0.4235
+          ],
+          "hex": "#67696c"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/600",
+            "codeSyntax": "var(--cs-color-gray-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3059,
+            0.3137,
+            0.3255
+          ],
+          "hex": "#4e5053"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/700",
+            "codeSyntax": "var(--cs-color-gray-700)"
+          }
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2431,
+            0.251,
+            0.2627
+          ],
+          "hex": "#3e4043"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/750",
+            "codeSyntax": "var(--cs-color-gray-750)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1804,
+            0.1882,
+            0.2
+          ],
+          "hex": "#2e3033"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/800",
+            "codeSyntax": "var(--cs-color-gray-800)"
+          }
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1373,
+            0.1451,
+            0.1569
+          ],
+          "hex": "#232528"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/850",
+            "codeSyntax": "var(--cs-color-gray-850)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.1098,
+            0.1216
+          ],
+          "hex": "#1a1c1f"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/900",
+            "codeSyntax": "var(--cs-color-gray-900)"
+          }
+        }
+      },
+      "925": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.0863,
+            0.098
+          ],
+          "hex": "#141619"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/925",
+            "codeSyntax": "var(--cs-color-gray-925)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0667,
+            0.0784
+          ],
+          "hex": "#0f1114"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/950",
+            "codeSyntax": "var(--cs-color-gray-950)"
+          }
+        }
+      },
+      "975": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.051,
+            0.0588
+          ],
+          "hex": "#0b0d0f"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/975",
+            "codeSyntax": "var(--cs-color-gray-975)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0314,
+            0.0353,
+            0.0471
+          ],
+          "hex": "#08090c"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/1000",
+            "codeSyntax": "var(--cs-color-gray-1000)"
+          }
+        }
+      }
+    },
+    "ion": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9686,
+            0.9961
+          ],
+          "hex": "#ecf7fe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/50",
+            "codeSyntax": "var(--cs-color-ion-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8353,
+            0.9333,
+            0.9961
+          ],
+          "hex": "#d5eefe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/100",
+            "codeSyntax": "var(--cs-color-ion-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6863,
+            0.8745,
+            0.9961
+          ],
+          "hex": "#afdffe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/200",
+            "codeSyntax": "var(--cs-color-ion-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4706,
+            0.8,
+            1
+          ],
+          "hex": "#78ccff"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/300",
+            "codeSyntax": "var(--cs-color-ion-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.7059,
+            0.9961
+          ],
+          "hex": "#03b4fe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/400",
+            "codeSyntax": "var(--cs-color-ion-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.6039,
+            0.851
+          ],
+          "hex": "#0a9ad9"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/500",
+            "codeSyntax": "var(--cs-color-ion-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0314,
+            0.502,
+            0.7137
+          ],
+          "hex": "#0880b6"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/600",
+            "codeSyntax": "var(--cs-color-ion-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0078,
+            0.4078,
+            0.5843
+          ],
+          "hex": "#026895"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/700",
+            "codeSyntax": "var(--cs-color-ion-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0039,
+            0.3137,
+            0.4549
+          ],
+          "hex": "#015074"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/800",
+            "codeSyntax": "var(--cs-color-ion-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0039,
+            0.2275,
+            0.3333
+          ],
+          "hex": "#013a55"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/900",
+            "codeSyntax": "var(--cs-color-ion-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0275,
+            0.1529,
+            0.2235
+          ],
+          "hex": "#072739"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "ion/950",
+            "codeSyntax": "var(--cs-color-ion-950)"
+          }
+        }
+      }
+    },
+    "amber": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9569,
+            0.8824
+          ],
+          "hex": "#fff4e1"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/50",
+            "codeSyntax": "var(--cs-color-amber-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.902,
+            0.7412
+          ],
+          "hex": "#ffe6bd"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/100",
+            "codeSyntax": "var(--cs-color-amber-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.8196,
+            0.5451
+          ],
+          "hex": "#fad18b"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/200",
+            "codeSyntax": "var(--cs-color-amber-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.7176,
+            0.3451
+          ],
+          "hex": "#ecb758"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/300",
+            "codeSyntax": "var(--cs-color-amber-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8471,
+            0.6078,
+            0.051
+          ],
+          "hex": "#d89b0d"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/400",
+            "codeSyntax": "var(--cs-color-amber-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.5176,
+            0.0275
+          ],
+          "hex": "#b98407"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/500",
+            "codeSyntax": "var(--cs-color-amber-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6078,
+            0.4314,
+            0.0039
+          ],
+          "hex": "#9b6e01"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/600",
+            "codeSyntax": "var(--cs-color-amber-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.349,
+            0.0078
+          ],
+          "hex": "#7e5902"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/700",
+            "codeSyntax": "var(--cs-color-amber-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3843,
+            0.2667,
+            0.0078
+          ],
+          "hex": "#624402"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/800",
+            "codeSyntax": "var(--cs-color-amber-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2784,
+            0.1922,
+            0.0039
+          ],
+          "hex": "#473101"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/900",
+            "codeSyntax": "var(--cs-color-amber-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.1294,
+            0.0275
+          ],
+          "hex": "#2f2107"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "amber/950",
+            "codeSyntax": "var(--cs-color-amber-950)"
+          }
+        }
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8863,
+            0.9922,
+            0.9255
+          ],
+          "hex": "#e2fdec"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/50",
+            "codeSyntax": "var(--cs-color-green-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8039,
+            0.9608,
+            0.8627
+          ],
+          "hex": "#cdf5dc"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/100",
+            "codeSyntax": "var(--cs-color-green-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6863,
+            0.9059,
+            0.7725
+          ],
+          "hex": "#afe7c5"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/200",
+            "codeSyntax": "var(--cs-color-green-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5451,
+            0.8314,
+            0.6627
+          ],
+          "hex": "#8bd4a9"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/300",
+            "codeSyntax": "var(--cs-color-green-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3961,
+            0.7412,
+            0.5529
+          ],
+          "hex": "#65bd8d"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/400",
+            "codeSyntax": "var(--cs-color-green-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2627,
+            0.6471,
+            0.451
+          ],
+          "hex": "#43a573"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/500",
+            "codeSyntax": "var(--cs-color-green-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1529,
+            0.549,
+            0.3608
+          ],
+          "hex": "#278c5c"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/600",
+            "codeSyntax": "var(--cs-color-green-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.4471,
+            0.2824
+          ],
+          "hex": "#127248"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/700",
+            "codeSyntax": "var(--cs-color-green-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.349,
+            0.2157
+          ],
+          "hex": "#0d5937"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/800",
+            "codeSyntax": "var(--cs-color-green-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0745,
+            0.2471,
+            0.1608
+          ],
+          "hex": "#133f29"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/900",
+            "codeSyntax": "var(--cs-color-green-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.1608,
+            0.1176
+          ],
+          "hex": "#15291e"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "green/950",
+            "codeSyntax": "var(--cs-color-green-950)"
+          }
+        }
+      }
+    },
+    "vermilion": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.949,
+            0.9333
+          ],
+          "hex": "#fef2ee"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/50",
+            "codeSyntax": "var(--cs-color-vermilion-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.8902,
+            0.8549
+          ],
+          "hex": "#fee3da"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/100",
+            "codeSyntax": "var(--cs-color-vermilion-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7922,
+            0.7255
+          ],
+          "hex": "#ffcab9"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/200",
+            "codeSyntax": "var(--cs-color-vermilion-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.6588,
+            0.5529
+          ],
+          "hex": "#fea88d"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/300",
+            "codeSyntax": "var(--cs-color-vermilion-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.502,
+            0.3529
+          ],
+          "hex": "#fa805a"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/400",
+            "codeSyntax": "var(--cs-color-vermilion-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8863,
+            0.3843,
+            0.2235
+          ],
+          "hex": "#e26239"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/500",
+            "codeSyntax": "var(--cs-color-vermilion-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725,
+            0.2863,
+            0.1176
+          ],
+          "hex": "#c5491e"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/600",
+            "codeSyntax": "var(--cs-color-vermilion-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6471,
+            0.2118,
+            0.0431
+          ],
+          "hex": "#a5360b"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/700",
+            "codeSyntax": "var(--cs-color-vermilion-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5059,
+            0.1608,
+            0.0314
+          ],
+          "hex": "#812908"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/800",
+            "codeSyntax": "var(--cs-color-vermilion-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3529,
+            0.1294,
+            0.0588
+          ],
+          "hex": "#5a210f"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/900",
+            "codeSyntax": "var(--cs-color-vermilion-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2157,
+            0.1059,
+            0.0706
+          ],
+          "hex": "#371b12"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "vermilion/950",
+            "codeSyntax": "var(--cs-color-vermilion-950)"
+          }
+        }
+      }
+    },
+    "magenta": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9451,
+            0.9647
+          ],
+          "hex": "#fff1f6"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/50",
+            "codeSyntax": "var(--cs-color-magenta-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8784,
+            0.9216
+          ],
+          "hex": "#ffe0eb"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/100",
+            "codeSyntax": "var(--cs-color-magenta-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7725,
+            0.8549
+          ],
+          "hex": "#ffc5da"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/200",
+            "codeSyntax": "var(--cs-color-magenta-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.6235,
+            0.7725
+          ],
+          "hex": "#ff9fc5"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/300",
+            "codeSyntax": "var(--cs-color-magenta-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529,
+            0.4745,
+            0.6784
+          ],
+          "hex": "#f379ad"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/400",
+            "codeSyntax": "var(--cs-color-magenta-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0.3608,
+            0.5804
+          ],
+          "hex": "#db5c94"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/500",
+            "codeSyntax": "var(--cs-color-magenta-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7451,
+            0.2627,
+            0.4863
+          ],
+          "hex": "#be437c"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/600",
+            "codeSyntax": "var(--cs-color-magenta-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6196,
+            0.1882,
+            0.3961
+          ],
+          "hex": "#9e3065"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/700",
+            "codeSyntax": "var(--cs-color-magenta-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.1412,
+            0.3059
+          ],
+          "hex": "#7c244e"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/800",
+            "codeSyntax": "var(--cs-color-magenta-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3412,
+            0.1176,
+            0.2196
+          ],
+          "hex": "#571e38"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/900",
+            "codeSyntax": "var(--cs-color-magenta-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2118,
+            0.102,
+            0.1451
+          ],
+          "hex": "#361a25"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "magenta/950",
+            "codeSyntax": "var(--cs-color-magenta-950)"
+          }
+        }
+      }
+    },
+    "slate": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9569,
+            0.9961
+          ],
+          "hex": "#f4f4fe"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/50",
+            "codeSyntax": "var(--cs-color-slate-50)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.9098,
+            0.9686
+          ],
+          "hex": "#e8e8f7"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/100",
+            "codeSyntax": "var(--cs-color-slate-100)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8353,
+            0.8353,
+            0.9176
+          ],
+          "hex": "#d5d5ea"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/200",
+            "codeSyntax": "var(--cs-color-slate-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7451,
+            0.7451,
+            0.8471
+          ],
+          "hex": "#bebed8"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/300",
+            "codeSyntax": "var(--cs-color-slate-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431,
+            0.6471,
+            0.7608
+          ],
+          "hex": "#a4a5c2"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/400",
+            "codeSyntax": "var(--cs-color-slate-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.549,
+            0.549,
+            0.6667
+          ],
+          "hex": "#8c8caa"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/500",
+            "codeSyntax": "var(--cs-color-slate-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4549,
+            0.4549,
+            0.5686
+          ],
+          "hex": "#747491"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/600",
+            "codeSyntax": "var(--cs-color-slate-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.3647,
+            0.4667
+          ],
+          "hex": "#5e5d77"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/700",
+            "codeSyntax": "var(--cs-color-slate-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2824,
+            0.2824,
+            0.3608
+          ],
+          "hex": "#48485c"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/800",
+            "codeSyntax": "var(--cs-color-slate-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2039,
+            0.2039,
+            0.2549
+          ],
+          "hex": "#343441"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/900",
+            "codeSyntax": "var(--cs-color-slate-900)"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1373,
+            0.1373,
+            0.1647
+          ],
+          "hex": "#23232a"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "slate/950",
+            "codeSyntax": "var(--cs-color-slate-950)"
+          }
+        }
+      }
+    }
+  },
+  "surface": {
+    "base": {
+      "$type": "color",
+      "$value": "{color.gray.950}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.950}",
+            "Light": "{color.gray.25}"
+          },
+          "figma": "surface/base",
+          "codeSyntax": "var(--cs-surface-base)"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.gray.900}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.900}",
+            "Light": "{color.gray.0}"
+          },
+          "figma": "surface/raised",
+          "codeSyntax": "var(--cs-surface-raised)"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.gray.850}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.850}",
+            "Light": "{color.gray.0}"
+          },
+          "figma": "surface/overlay",
+          "codeSyntax": "var(--cs-surface-overlay)"
+        }
+      }
+    },
+    "inset": {
+      "$type": "color",
+      "$value": "{color.gray.1000}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.1000}",
+            "Light": "{color.gray.50}"
+          },
+          "figma": "surface/inset",
+          "codeSyntax": "var(--cs-surface-inset)"
+        }
+      }
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.gray.800}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.800}",
+            "Light": "{color.gray.100}"
+          },
+          "figma": "border/subtle",
+          "codeSyntax": "var(--cs-border-subtle)"
+        }
+      }
+    },
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.750}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.750}",
+            "Light": "{color.gray.200}"
+          },
+          "figma": "border/default",
+          "codeSyntax": "var(--cs-border-default)"
+        }
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.500}",
+            "Light": "{color.gray.500}"
+          },
+          "figma": "border/strong",
+          "codeSyntax": "var(--cs-border-strong)"
+        }
+      }
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.50}",
+            "Light": "{color.gray.975}"
+          },
+          "figma": "text/primary",
+          "codeSyntax": "var(--cs-text-primary)"
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.gray.300}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.300}",
+            "Light": "{color.gray.700}"
+          },
+          "figma": "text/secondary",
+          "codeSyntax": "var(--cs-text-secondary)"
+        }
+      }
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{color.gray.400}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.400}",
+            "Light": "{color.gray.600}"
+          },
+          "figma": "text/tertiary",
+          "codeSyntax": "var(--cs-text-tertiary)"
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.gray.700}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.700}",
+            "Light": "{color.gray.300}"
+          },
+          "figma": "text/disabled",
+          "codeSyntax": "var(--cs-text-disabled)"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.gray.950}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.950}",
+            "Light": "{color.gray.25}"
+          },
+          "figma": "text/inverse",
+          "codeSyntax": "var(--cs-text-inverse)"
+        }
+      }
+    }
+  },
+  "accent": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.ion.400}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.400}",
+            "Light": "{color.ion.400}"
+          },
+          "figma": "accent/default",
+          "codeSyntax": "var(--cs-accent-default)"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.ion.300}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.300}",
+            "Light": "{color.ion.300}"
+          },
+          "figma": "accent/hover",
+          "codeSyntax": "var(--cs-accent-hover)"
+        }
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{color.ion.500}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.500}",
+            "Light": "{color.ion.500}"
+          },
+          "figma": "accent/pressed",
+          "codeSyntax": "var(--cs-accent-pressed)"
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.ion.950}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.950}",
+            "Light": "{color.ion.50}"
+          },
+          "figma": "accent/subtle",
+          "codeSyntax": "var(--cs-accent-subtle)"
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.ion.300}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.300}",
+            "Light": "{color.ion.600}"
+          },
+          "figma": "accent/focus-ring",
+          "codeSyntax": "var(--cs-accent-focus-ring)"
+        }
+      }
+    },
+    "live": {
+      "$type": "color",
+      "$value": "{color.ion.400}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.400}",
+            "Light": "{color.ion.600}"
+          },
+          "figma": "accent/live",
+          "codeSyntax": "var(--cs-accent-live)"
+        }
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{color.gray.1000}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.1000}",
+            "Light": "{color.gray.1000}"
+          },
+          "figma": "accent/on-accent",
+          "codeSyntax": "var(--cs-accent-on-accent)"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.ion.300}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.ion.300}",
+            "Light": "{color.ion.700}"
+          },
+          "figma": "accent/text",
+          "codeSyntax": "var(--cs-accent-text)"
+        }
+      }
+    }
+  },
+  "status": {
+    "neutral": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.gray.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.gray.300}",
+              "Light": "{color.gray.700}"
+            },
+            "figma": "status/neutral/fg",
+            "codeSyntax": "var(--cs-status-neutral-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.gray.800}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.gray.800}",
+              "Light": "{color.gray.50}"
+            },
+            "figma": "status/neutral/bg",
+            "codeSyntax": "var(--cs-status-neutral-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.gray.500}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.gray.500}",
+              "Light": "{color.gray.500}"
+            },
+            "figma": "status/neutral/border",
+            "codeSyntax": "var(--cs-status-neutral-border)"
+          }
+        }
+      }
+    },
+    "attention": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.amber.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.amber.300}",
+              "Light": "{color.amber.700}"
+            },
+            "figma": "status/attention/fg",
+            "codeSyntax": "var(--cs-status-attention-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.amber.950}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.amber.950}",
+              "Light": "{color.amber.50}"
+            },
+            "figma": "status/attention/bg",
+            "codeSyntax": "var(--cs-status-attention-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.amber.600}",
+              "Light": "{color.amber.600}"
+            },
+            "figma": "status/attention/border",
+            "codeSyntax": "var(--cs-status-attention-border)"
+          }
+        }
+      }
+    },
+    "positive": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.green.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.green.300}",
+              "Light": "{color.green.700}"
+            },
+            "figma": "status/positive/fg",
+            "codeSyntax": "var(--cs-status-positive-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.green.950}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.green.950}",
+              "Light": "{color.green.50}"
+            },
+            "figma": "status/positive/bg",
+            "codeSyntax": "var(--cs-status-positive-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.green.600}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.green.600}",
+              "Light": "{color.green.600}"
+            },
+            "figma": "status/positive/border",
+            "codeSyntax": "var(--cs-status-positive-border)"
+          }
+        }
+      }
+    },
+    "negative": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.vermilion.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.vermilion.300}",
+              "Light": "{color.vermilion.700}"
+            },
+            "figma": "status/negative/fg",
+            "codeSyntax": "var(--cs-status-negative-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.vermilion.950}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.vermilion.950}",
+              "Light": "{color.vermilion.50}"
+            },
+            "figma": "status/negative/bg",
+            "codeSyntax": "var(--cs-status-negative-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.vermilion.600}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.vermilion.600}",
+              "Light": "{color.vermilion.600}"
+            },
+            "figma": "status/negative/border",
+            "codeSyntax": "var(--cs-status-negative-border)"
+          }
+        }
+      }
+    },
+    "fault": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.magenta.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.magenta.300}",
+              "Light": "{color.magenta.700}"
+            },
+            "figma": "status/fault/fg",
+            "codeSyntax": "var(--cs-status-fault-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.magenta.950}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.magenta.950}",
+              "Light": "{color.magenta.50}"
+            },
+            "figma": "status/fault/bg",
+            "codeSyntax": "var(--cs-status-fault-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.magenta.600}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.magenta.600}",
+              "Light": "{color.magenta.600}"
+            },
+            "figma": "status/fault/border",
+            "codeSyntax": "var(--cs-status-fault-border)"
+          }
+        }
+      }
+    },
+    "unavailable": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.slate.300}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.slate.300}",
+              "Light": "{color.slate.700}"
+            },
+            "figma": "status/unavailable/fg",
+            "codeSyntax": "var(--cs-status-unavailable-fg)"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.slate.950}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.slate.950}",
+              "Light": "{color.slate.50}"
+            },
+            "figma": "status/unavailable/bg",
+            "codeSyntax": "var(--cs-status-unavailable-bg)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.slate.600}",
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Color",
+            "modes": {
+              "Dark": "{color.slate.600}",
+              "Light": "{color.slate.600}"
+            },
+            "figma": "status/unavailable/border",
+            "codeSyntax": "var(--cs-status-unavailable-border)"
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/0",
+          "codeSyntax": "var(--cs-space-0)"
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/1",
+          "codeSyntax": "var(--cs-space-1)"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/2",
+          "codeSyntax": "var(--cs-space-2)"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/3",
+          "codeSyntax": "var(--cs-space-3)"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/4",
+          "codeSyntax": "var(--cs-space-4)"
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/5",
+          "codeSyntax": "var(--cs-space-5)"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/6",
+          "codeSyntax": "var(--cs-space-6)"
+        }
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/7",
+          "codeSyntax": "var(--cs-space-7)"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/8",
+          "codeSyntax": "var(--cs-space-8)"
+        }
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/9",
+          "codeSyntax": "var(--cs-space-9)"
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/10",
+          "codeSyntax": "var(--cs-space-10)"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/12",
+          "codeSyntax": "var(--cs-space-12)"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/16",
+          "codeSyntax": "var(--cs-space-16)"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/20",
+          "codeSyntax": "var(--cs-space-20)"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/24",
+          "codeSyntax": "var(--cs-space-24)"
+        }
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/0-5",
+          "codeSyntax": "var(--cs-space-0-5)"
+        }
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/1-5",
+          "codeSyntax": "var(--cs-space-1-5)"
+        }
+      }
+    }
+  },
+  "density": {
+    "control-height-sm": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.6}",
+            "Comfortable": "{space.7}"
+          },
+          "figma": "density/control-height-sm",
+          "codeSyntax": "var(--cs-density-control-height-sm)"
+        }
+      }
+    },
+    "control-height-md": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.8}",
+            "Comfortable": "{space.9}"
+          },
+          "figma": "density/control-height-md",
+          "codeSyntax": "var(--cs-density-control-height-md)"
+        }
+      }
+    },
+    "control-height-lg": {
+      "$type": "dimension",
+      "$value": "{space.9}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.9}",
+            "Comfortable": "{space.10}"
+          },
+          "figma": "density/control-height-lg",
+          "codeSyntax": "var(--cs-density-control-height-lg)"
+        }
+      }
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "{space.7}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.7}",
+            "Comfortable": "{space.10}"
+          },
+          "figma": "density/row-height",
+          "codeSyntax": "var(--cs-density-row-height)"
+        }
+      }
+    },
+    "cell-pad-x": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.2}",
+            "Comfortable": "{space.3}"
+          },
+          "figma": "density/cell-pad-x",
+          "codeSyntax": "var(--cs-density-cell-pad-x)"
+        }
+      }
+    },
+    "cell-pad-y": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.1}",
+            "Comfortable": "{space.2}"
+          },
+          "figma": "density/cell-pad-y",
+          "codeSyntax": "var(--cs-density-cell-pad-y)"
+        }
+      }
+    },
+    "control-pad-x": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.3}",
+            "Comfortable": "{space.4}"
+          },
+          "figma": "density/control-pad-x",
+          "codeSyntax": "var(--cs-density-control-pad-x)"
+        }
+      }
+    },
+    "panel-pad": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.3}",
+            "Comfortable": "{space.5}"
+          },
+          "figma": "density/panel-pad",
+          "codeSyntax": "var(--cs-density-panel-pad)"
+        }
+      }
+    },
+    "stack-gap": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.2}",
+            "Comfortable": "{space.3}"
+          },
+          "figma": "density/stack-gap",
+          "codeSyntax": "var(--cs-density-stack-gap)"
+        }
+      }
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.6}",
+            "Comfortable": "{space.10}"
+          },
+          "figma": "density/section-gap",
+          "codeSyntax": "var(--cs-density-section-gap)"
+        }
+      }
+    },
+    "inline-gap": {
+      "$type": "dimension",
+      "$value": "{space.1-5}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Density",
+          "modes": {
+            "Compact": "{space.1-5}",
+            "Comfortable": "{space.2}"
+          },
+          "figma": "density/inline-gap",
+          "codeSyntax": "var(--cs-density-inline-gap)"
+        }
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/none",
+          "codeSyntax": "var(--cs-radius-none)"
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/sm",
+          "codeSyntax": "var(--cs-radius-sm)"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/md",
+          "codeSyntax": "var(--cs-radius-md)"
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/pill",
+          "codeSyntax": "var(--cs-radius-pill)"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 390,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "breakpoint/sm",
+          "codeSyntax": "var(--cs-breakpoint-sm)"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "breakpoint/md",
+          "codeSyntax": "var(--cs-breakpoint-md)"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "breakpoint/lg",
+          "codeSyntax": "var(--cs-breakpoint-lg)"
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "breakpoint/xl",
+          "codeSyntax": "var(--cs-breakpoint-xl)"
+        }
+      }
+    }
+  },
+  "content": {
+    "prose": {
+      "$type": "dimension",
+      "$value": {
+        "value": 680,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "content/prose",
+          "codeSyntax": "var(--cs-content-prose)"
+        }
+      }
+    },
+    "max": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "content/max",
+          "codeSyntax": "var(--cs-content-max)"
+        }
+      }
+    }
+  },
+  "panel": {
+    "nav": {
+      "$type": "dimension",
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "panel/nav",
+          "codeSyntax": "var(--cs-panel-nav)"
+        }
+      }
+    },
+    "timeline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "panel/timeline",
+          "codeSyntax": "var(--cs-panel-timeline)"
+        }
+      }
+    },
+    "detail": {
+      "$type": "dimension",
+      "$value": {
+        "value": 440,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "panel/detail",
+          "codeSyntax": "var(--cs-panel-detail)"
+        }
+      }
+    },
+    "drawer": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "panel/drawer",
+          "codeSyntax": "var(--cs-panel-drawer)"
+        }
+      }
+    },
+    "review": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "panel/review",
+          "codeSyntax": "var(--cs-panel-review)"
+        }
+      }
+    }
+  },
+  "grid": {
+    "margin-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/margin-sm",
+          "codeSyntax": "var(--cs-grid-margin-sm)"
+        }
+      }
+    },
+    "margin-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/margin-md",
+          "codeSyntax": "var(--cs-grid-margin-md)"
+        }
+      }
+    },
+    "margin-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/margin-lg",
+          "codeSyntax": "var(--cs-grid-margin-lg)"
+        }
+      }
+    },
+    "margin-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/margin-xl",
+          "codeSyntax": "var(--cs-grid-margin-xl)"
+        }
+      }
+    },
+    "gutter-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/gutter-sm",
+          "codeSyntax": "var(--cs-grid-gutter-sm)"
+        }
+      }
+    },
+    "gutter-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/gutter-md",
+          "codeSyntax": "var(--cs-grid-gutter-md)"
+        }
+      }
+    },
+    "gutter-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Layout",
+          "figma": "grid/gutter-lg",
+          "codeSyntax": "var(--cs-grid-gutter-lg)"
+        }
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "Geist",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Type",
+          "figma": "font/sans",
+          "codeSyntax": "var(--cs-font-sans)"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "Geist Mono",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Type",
+          "figma": "font/mono",
+          "codeSyntax": "var(--cs-font-mono)"
+        }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/instant",
+            "codeSyntax": "var(--cs-motion-duration-instant)"
+          }
+        }
+      },
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/fast",
+            "codeSyntax": "var(--cs-motion-duration-fast)"
+          }
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/base",
+            "codeSyntax": "var(--cs-motion-duration-base)"
+          }
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/slow",
+            "codeSyntax": "var(--cs-motion-duration-slow)"
+          }
+        }
+      },
+      "stream": {
+        "$type": "duration",
+        "$value": {
+          "value": 240,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/stream",
+            "codeSyntax": "var(--cs-motion-duration-stream)"
+          }
+        }
+      },
+      "audit-line": {
+        "$type": "duration",
+        "$value": {
+          "value": 420,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/audit-line",
+            "codeSyntax": "var(--cs-motion-duration-audit-line)"
+          }
+        }
+      },
+      "countersign": {
+        "$type": "duration",
+        "$value": {
+          "value": 640,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "duration/countersign",
+            "codeSyntax": "var(--cs-motion-duration-countersign)"
+          }
+        }
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "easing/standard",
+            "codeSyntax": "var(--cs-motion-easing-standard)"
+          }
+        }
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "easing/enter",
+            "codeSyntax": "var(--cs-motion-easing-enter)"
+          }
+        }
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0,
+          1,
+          1
+        ],
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "easing/exit",
+            "codeSyntax": "var(--cs-motion-easing-exit)"
+          }
+        }
+      },
+      "pen": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Motion",
+            "figma": "easing/pen",
+            "codeSyntax": "var(--cs-motion-easing-pen)"
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 72,
+          "unit": "px"
+        },
+        "lineHeight": 1.0556,
+        "letterSpacing": {
+          "value": -2.52,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Display/XL",
+          "lineHeightPx": 76,
+          "letterSpacingEm": -0.035
+        }
+      }
+    },
+    "display-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 56,
+          "unit": "px"
+        },
+        "lineHeight": 1.0714,
+        "letterSpacing": {
+          "value": -1.68,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Display/L",
+          "lineHeightPx": 60,
+          "letterSpacingEm": -0.03
+        }
+      }
+    },
+    "heading-1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 40,
+          "unit": "px"
+        },
+        "lineHeight": 1.1,
+        "letterSpacing": {
+          "value": -1,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Heading/1",
+          "lineHeightPx": 44,
+          "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "heading-2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "lineHeight": 1.2143,
+        "letterSpacing": {
+          "value": -0.42,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Heading/2",
+          "lineHeightPx": 34,
+          "letterSpacingEm": -0.015
+        }
+      }
+    },
+    "heading-3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "lineHeight": 1.3,
+        "letterSpacing": {
+          "value": -0.2,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Heading/3",
+          "lineHeightPx": 26,
+          "letterSpacingEm": -0.01
+        }
+      }
+    },
+    "heading-4": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 600,
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "lineHeight": 1.375,
+        "letterSpacing": {
+          "value": -0.08,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Heading/4",
+          "lineHeightPx": 22,
+          "letterSpacingEm": -0.005
+        }
+      }
+    },
+    "body-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Body/L",
+          "lineHeightPx": 24,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Body/M",
+          "lineHeightPx": 20,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "lineHeight": 1.3846,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Body/S",
+          "lineHeightPx": 18,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "label-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "lineHeight": 1.2308,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Label/M",
+          "lineHeightPx": 16,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "label-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Label/S",
+          "lineHeightPx": 16,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Caption",
+          "lineHeightPx": 16,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "overline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.0909,
+        "letterSpacing": {
+          "value": 0.66,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Overline",
+          "lineHeightPx": 12,
+          "letterSpacingEm": 0.06
+        }
+      }
+    },
+    "metric-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 40,
+          "unit": "px"
+        },
+        "lineHeight": 1.1,
+        "letterSpacing": {
+          "value": -1.2,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Metric/XL",
+          "lineHeightPx": 44,
+          "letterSpacingEm": -0.03
+        }
+      }
+    },
+    "metric-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "lineHeight": 1.1429,
+        "letterSpacing": {
+          "value": -0.56,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Metric/L",
+          "lineHeightPx": 32,
+          "letterSpacingEm": -0.02
+        }
+      }
+    },
+    "data-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Data/L",
+          "lineHeightPx": 24,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "data-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Data/M",
+          "lineHeightPx": 20,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "data-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "lineHeight": 1.3846,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Data/S",
+          "lineHeightPx": 18,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "data-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Data/XS",
+          "lineHeightPx": 16,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "data-2xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.2727,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Data/2XS",
+          "lineHeightPx": 14,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "code-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "lineHeight": 1.5385,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Code/M",
+          "lineHeightPx": 20,
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "tag": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.2727,
+        "letterSpacing": {
+          "value": 0.44,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Tag",
+          "lineHeightPx": 14,
+          "letterSpacingEm": 0.04
+        }
+      }
+    }
+  },
+  "shadow": {
+    "elevation-light-raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.0588
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.0392
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 1,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Elevation/Light/Raised"
+        }
+      }
+    },
+    "elevation-light-floating": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.0784
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.0588
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Elevation/Light/Floating"
+        }
+      }
+    },
+    "elevation-light-overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.1412
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 40,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0353,
+              0.0471
+            ],
+            "hex": "#08090c",
+            "alpha": 0.0588
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Elevation/Light/Overlay"
+        }
+      }
+    },
+    "elevation-dark-overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000",
+            "alpha": 0.549
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 48,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000",
+            "alpha": 0.4
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Elevation/Dark/Overlay"
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{accent.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{surface.base}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          }
+        }
+      ],
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Focus/Ring"
+        }
+      }
+    }
+  }
+}

@@ -125,6 +125,40 @@ for m, kind, f, b, mn in checks:
     rows.append((m, kind, f, b, hx(m, f), hx(m, b), r, mn, ok))
     if not ok: fails.append(rows[-1])
 
+def check_css(path):
+    """Re-run every pair above against the values in the generated CSS (npm run tokens:contrast)."""
+    import re
+    css = open(path).read()
+    blocks = {}
+    for m in re.finditer(r'(?:^|\n)\s*([^{}\n@][^{}\n]*)\{([^{}]*)\}', css):
+        d = blocks.setdefault(m.group(1).strip(), {})
+        for k, v in re.findall(r'(--cs-[\w-]+):\s*([^;]+);', m.group(2)): d[k] = v.strip()
+    def scope(mode):
+        v = dict(blocks[":root"])
+        if mode == "Light": v.update(blocks['[data-theme="light"]'])
+        return v
+    def res(vars_, v, n=0):
+        m = re.fullmatch(r'var\((--cs-[\w-]+)\)', v)
+        return res(vars_, vars_[m.group(1)], n + 1) if m and n < 10 else v
+    css_hex = lambda mode, tok: res(scope(mode), scope(mode)["--cs-" + tok.replace("/", "-")]).upper()
+    out, bad, drift = [], [], []
+    for m, kind, f, b, mn in checks:
+        fh_, bh = css_hex(m, f), css_hex(m, b)
+        if fh_ != hx(m, f).upper() or bh != hx(m, b).upper(): drift.append((m, f, b, fh_, bh))
+        r = ratio(fh_, bh); out.append((m, kind, f, b, r, mn))
+        if r < mn: bad.append(out[-1])
+    print(f"Contrast against generated CSS ({os.path.basename(path)}): {len(out)} pairs, {sum(1 for o in out if o[5] > 0)} required, {len(bad)} fail; {len(drift)} values differ from scripts/tokens.py")
+    for o in bad: print("FAIL", o[0], o[2], "on", o[3], f"{o[4]:.2f} < {o[5]}")
+    for d in drift: print("DRIFT", d)
+    for mode in ("Dark", "Light"):
+        req = [o for o in out if o[0] == mode and o[5] > 0]
+        lt = min((o for o in req if o[1] == "text"), key=lambda o: o[4]); lg = min((o for o in req if o[1] == "graphic"), key=lambda o: o[4])
+        print(f"  {mode}: lowest text {lt[2]} on {lt[3]} {lt[4]:.2f}; lowest graphic {lg[2]} on {lg[3]} {lg[4]:.2f}")
+    sys.exit(1 if bad or drift else 0)
+
+if __name__ == "__main__" and "--check-css" in sys.argv:
+    check_css(sys.argv[sys.argv.index("--check-css") + 1])
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.makedirs(os.path.join(root, "tokens"), exist_ok=True)
