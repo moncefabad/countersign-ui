@@ -185,3 +185,37 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Next**
 - Wait for the demo review. Then Step 5: build.
+
+## 2026-12-02 · Step 4 review fixes
+
+**Done**
+- **Library (Figma):**
+  - Button destructive label is bound to the `label` text property (12 variants), so Figma properties map 1:1 to code props;
+  - ghost label is `text/primary` in every state;
+  - Dialog destructive sets its labels through the property;
+  - Data table is now a set `width=hug | fill` (57:395);
+  - Review panel `state=executed` (58:1075);
+  - Timeline row · special `kind=grouped` (58:1144, with the "Show the 9 steps" disclosure);
+  - Pre-flight `result=fix-chosen` (58:1161); warnings show only a ghost "Run anyway", blocking shows no run button, and the maths is in plain words with Mono numbers;
+  - Tool-call card header spacer removed (5 variants).
+- **Copilot demo:**
+  - single selection (4821 in both table and timeline);
+  - banner "Review now" is secondary;
+  - times and amounts made consistent;
+  - the table fills its column.
+- **Trading demo:**
+  - "Simulated" only at page level and on Portfolio;
+  - one-line headline;
+  - grouped outage row;
+  - Pre-flight fixes.
+- **Prototype:** C1–C7, R1–R5 and T1–T3 rebuilt from the fixed demos. C6/C7 end on the executed panel. 14 interactions and 4 flow starting points re-wired.
+- **Audits re-run:**
+  - variable audit: 0 unbound (Core 165, Trust 110 masters);
+  - component contrast: 100 unique pairs, 184 required checks, 0 fail, 16 exempt;
+  - raw/detached: 0/0 for 8 demo frames and 20 prototype frames.
+- **PNGs:** 8 demo PNGs re-exported at 2x; before/after pairs in `screenshots/fixes/`.
+- **Docs:** `Components.md` (now 273 variants, plus the stroke progress Figma-only note) and `Demo Screens.md` updated.
+
+**Decisions (Moncef)**
+- v0.1 adds Review panel executed and Data table fill.
+- Stacked list, Toast region and Section header move to v0.2 (Section header out of v0.1).

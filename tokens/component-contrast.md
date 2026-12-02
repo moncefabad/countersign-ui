@@ -39,8 +39,8 @@
 | Dark | text | `status/attention/fg` | `* (worst: surface/overlay)` | 8.40 | 4.5 | Pre-flight check item,Timeline row |
 | Dark | graphic | `status/negative/fg` | `status/negative/bg` | 8.43 | 3.0 | Decision badge,Explanation card,Review panel |
 | Dark | text | `status/negative/fg` | `status/negative/bg` | 8.43 | 4.5 | Decision badge,Explanation card,Review panel |
-| Dark | graphic | `status/unavailable/fg` | `* (worst: surface/overlay)` | 8.45 | 3.0 | Timeline row |
-| Dark | text | `status/unavailable/fg` | `* (worst: surface/overlay)` | 8.45 | 4.5 | Timeline row |
+| Dark | graphic | `status/unavailable/fg` | `* (worst: surface/overlay)` | 8.45 | 3.0 | Timeline row,Timeline row · special |
+| Dark | text | `status/unavailable/fg` | `* (worst: surface/overlay)` | 8.45 | 4.5 | Timeline row,Timeline row · special |
 | Dark | graphic | `status/attention/fg` | `accent/subtle` | 8.45 | 3.0 | Decision timeline,Timeline row |
 | Dark | text | `status/attention/fg` | `accent/subtle` | 8.45 | 4.5 | Decision timeline,Timeline row |
 | Dark | text | `accent/on-accent` | `accent/default` | 8.50 | 4.5 | Button,Dialog,Pre-flight check,Review panel,Run status banner |
@@ -51,10 +51,7 @@
 | Dark | text | `status/attention/fg` | `status/attention/bg` | 8.56 | 4.5 | Decision badge,Review panel |
 | Dark | graphic | `status/unavailable/fg` | `status/unavailable/bg` | 8.58 | 3.0 | Decision badge,Explanation card,Outage state |
 | Dark | text | `status/unavailable/fg` | `status/unavailable/bg` | 8.58 | 4.5 | Decision badge,Explanation card,Outage state |
-| Dark | text | `accent/text` | `* (worst: surface/overlay)` | 8.69 | 4.5 | Button,Pre-flight check item,Timeline row · special |
-| Dark | text | `accent/text` | `surface/overlay` | 8.69 | 4.5 | Button,Side drawer,Toast |
-| Dark | graphic | `accent/text` | `* (worst: surface/overlay)` | 8.69 | 3.0 | Button |
-| Dark | text | `accent/text` | `status/unavailable/bg` | 8.83 | 4.5 | Outage state |
+| Dark | text | `accent/text` | `* (worst: surface/overlay)` | 8.69 | 4.5 | Timeline row · special |
 | Dark | graphic | `status/positive/fg` | `status/positive/bg` | 8.84 | 3.0 | Decision badge,Diff view,Explanation card,Review panel |
 | Dark | text | `status/positive/fg` | `status/positive/bg` | 8.84 | 4.5 | Decision badge,Diff view,Explanation card,Review panel |
 | Dark | graphic | `status/positive/fg` | `surface/overlay` | 8.84 | 3.0 | Toast |
@@ -74,7 +71,7 @@
 | Dark | text | `status/attention/fg` | `surface/raised` | 9.34 | 4.5 | Decision timeline,Pre-flight check,Review panel,Run status banner |
 | Dark | graphic | `status/unavailable/fg` | `surface/raised` | 9.39 | 3.0 | Decision timeline |
 | Dark | text | `status/unavailable/fg` | `surface/raised` | 9.39 | 4.5 | Decision timeline |
-| Dark | text | `accent/text` | `surface/raised` | 9.66 | 4.5 | Decision timeline,Explanation card,Pre-flight check,Tool-call card |
+| Dark | text | `accent/text` | `surface/raised` | 9.66 | 4.5 | Decision timeline |
 | Dark | graphic | `status/positive/fg` | `surface/raised` | 9.83 | 3.0 | Data table,Decision timeline,Review panel,Tool-call card |
 | Dark | text | `status/positive/fg` | `surface/raised` | 9.83 | 4.5 | Decision timeline,Tool-call card |
 | Dark | text | `text/secondary` | `surface/base` | 10.14 | 4.5 | Card,Tab |
@@ -82,9 +79,8 @@
 | Dark | graphic | `text/secondary` | `surface/inset` | 10.67 | 3.0 | Icon button,Select,Switch |
 | Dark | text | `text/secondary` | `surface/inset` | 10.67 | 4.5 | Card,Diff row,Diff view,Review panel |
 | Dark | text | `accent/on-accent` | `accent/hover` | 11.26 | 4.5 | Button |
-| Dark | text | `accent/text` | `surface/inset` | 11.26 | 4.5 | Button |
 | Dark | graphic | `accent/on-accent` | `accent/hover` | 11.26 | 3.0 | Icon button |
-| Dark | text | `text/primary` | `* (worst: surface/overlay)` | 14.05 | 4.5 | Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs |
+| Dark | text | `text/primary` | `* (worst: surface/overlay)` | 14.05 | 4.5 | Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs,Timeline row · special |
 | Dark | text | `text/primary` | `surface/overlay` | 14.05 | 4.5 | Button,Dialog,Select,Side drawer,Table row,Toast,Tooltip |
 | Dark | graphic | `text/primary` | `* (worst: surface/overlay)` | 14.05 | 3.0 | Button,Icon button,Timeline row · special |
 | Dark | graphic | `text/primary` | `surface/overlay` | 14.05 | 3.0 | Button,Dialog,Icon button,Select |
@@ -111,14 +107,11 @@
 | Light | graphic | `text/tertiary` | `surface/raised` | 5.51 | 3.0 | Data table,Decision timeline,Review panel,Table header cell |
 | Light | graphic | `status/positive/fg` | `status/positive/bg` | 5.53 | 3.0 | Decision badge,Diff view,Explanation card,Review panel |
 | Light | text | `status/positive/fg` | `status/positive/bg` | 5.53 | 4.5 | Decision badge,Diff view,Explanation card,Review panel |
-| Light | text | `accent/text` | `* (worst: surface/inset)` | 5.62 | 4.5 | Button,Pre-flight check item,Timeline row · special |
-| Light | text | `accent/text` | `surface/inset` | 5.62 | 4.5 | Button |
-| Light | graphic | `accent/text` | `* (worst: surface/inset)` | 5.62 | 3.0 | Button |
-| Light | text | `accent/text` | `status/unavailable/bg` | 5.62 | 4.5 | Outage state |
+| Light | text | `accent/text` | `* (worst: surface/inset)` | 5.62 | 4.5 | Timeline row · special |
 | Light | graphic | `status/attention/fg` | `* (worst: surface/inset)` | 5.79 | 3.0 | Timeline row |
 | Light | text | `status/attention/fg` | `* (worst: surface/inset)` | 5.79 | 4.5 | Pre-flight check item,Timeline row |
-| Light | graphic | `status/unavailable/fg` | `* (worst: surface/inset)` | 5.81 | 3.0 | Timeline row |
-| Light | text | `status/unavailable/fg` | `* (worst: surface/inset)` | 5.81 | 4.5 | Timeline row |
+| Light | graphic | `status/unavailable/fg` | `* (worst: surface/inset)` | 5.81 | 3.0 | Timeline row,Timeline row · special |
+| Light | text | `status/unavailable/fg` | `* (worst: surface/inset)` | 5.81 | 4.5 | Timeline row,Timeline row · special |
 | Light | graphic | `status/unavailable/fg` | `status/unavailable/bg` | 5.81 | 3.0 | Decision badge,Explanation card,Outage state |
 | Light | text | `status/unavailable/fg` | `status/unavailable/bg` | 5.81 | 4.5 | Decision badge,Explanation card,Outage state |
 | Light | graphic | `status/attention/fg` | `status/attention/bg` | 5.81 | 3.0 | Decision badge,Review panel |
@@ -135,8 +128,7 @@
 | Light | graphic | `status/negative/fg` | `* (worst: surface/inset)` | 6.13 | 3.0 | Table cell,Table row,Timeline row |
 | Light | text | `status/negative/fg` | `* (worst: surface/inset)` | 6.13 | 4.5 | Rule cell,Rule check row,Timeline row |
 | Light | text | `status/negative/fg` | `surface/inset` | 6.13 | 4.5 | Explanation card |
-| Light | text | `accent/text` | `surface/overlay` | 6.15 | 4.5 | Button,Side drawer,Toast |
-| Light | text | `accent/text` | `surface/raised` | 6.15 | 4.5 | Decision timeline,Explanation card,Pre-flight check,Tool-call card |
+| Light | text | `accent/text` | `surface/raised` | 6.15 | 4.5 | Decision timeline |
 | Light | graphic | `status/negative/fg` | `accent/subtle` | 6.16 | 3.0 | Data table,Decision timeline,Table row,Timeline row |
 | Light | text | `status/negative/fg` | `accent/subtle` | 6.16 | 4.5 | Decision timeline,Timeline row |
 | Light | graphic | `status/fault/fg` | `status/fault/bg` | 6.25 | 3.0 | Decision badge |
@@ -180,7 +172,7 @@
 | Light | graphic | `accent/on-accent` | `accent/default` | 8.50 | 3.0 | Button,Icon button,Review panel |
 | Light | text | `accent/on-accent` | `accent/hover` | 11.26 | 4.5 | Button |
 | Light | graphic | `accent/on-accent` | `accent/hover` | 11.26 | 3.0 | Icon button |
-| Light | text | `text/primary` | `* (worst: surface/inset)` | 17.80 | 4.5 | Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs |
+| Light | text | `text/primary` | `* (worst: surface/inset)` | 17.80 | 4.5 | Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs,Timeline row · special |
 | Light | text | `text/primary` | `surface/inset` | 17.80 | 4.5 | Button,Card,Code block,Diff row,Diff view,Explanation card,Input,Review panel,Select,Tool-call card |
 | Light | graphic | `text/primary` | `* (worst: surface/inset)` | 17.80 | 3.0 | Button,Icon button,Timeline row · special |
 | Light | graphic | `text/primary` | `surface/inset` | 17.80 | 3.0 | Button,Icon button |
@@ -198,7 +190,7 @@
 | Mode | Kind | Foreground | Background | Ratio | Used in |
 |---|---|---|---|---|---|
 | Dark | graphic | `text/disabled` | `border/subtle` | 1.64 | Checkbox,Switch |
-| Dark | text | `text/disabled` | `surface/overlay` | 1.90 | Button,Pre-flight check |
+| Dark | text | `text/disabled` | `surface/overlay` | 1.90 | Button |
 | Dark | text | `text/disabled` | `* (worst: surface/overlay)` | 1.90 | Button,Checkbox,Input,Select,Switch,Tab |
 | Dark | graphic | `text/disabled` | `* (worst: surface/overlay)` | 1.90 | Button,Icon button |
 | Dark | graphic | `text/disabled` | `surface/overlay` | 1.90 | Icon button |
@@ -209,7 +201,7 @@
 | Light | text | `text/disabled` | `* (worst: surface/inset)` | 1.71 | Button,Checkbox,Input,Select,Switch,Tab |
 | Light | graphic | `text/disabled` | `* (worst: surface/inset)` | 1.71 | Button,Icon button |
 | Light | text | `text/disabled` | `surface/inset` | 1.71 | Review panel |
-| Light | text | `text/disabled` | `surface/overlay` | 1.87 | Button,Pre-flight check |
+| Light | text | `text/disabled` | `surface/overlay` | 1.87 | Button |
 | Light | graphic | `text/disabled` | `surface/overlay` | 1.87 | Icon button |
 | Light | text | `text/disabled` | `surface/raised` | 1.87 | Input,Review panel,Select,Tab |
 | Light | graphic | `text/disabled` | `surface/raised` | 1.87 | Select,Switch |

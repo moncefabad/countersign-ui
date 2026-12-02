@@ -1,30 +1,26 @@
 {
-"source": "Figma file MVpDNiTesFds85zGJX91RN, pages Core and Trust, re-extracted 2026-12-02 after the Step 3 review fixes by walking every component variant: each visible TEXT / VECTOR / ELLIPSE with a bound colour, against the nearest ancestor with a bound fill ('*' = no bound fill inside the component, so it is checked against all four surfaces). Variants named state=disabled, nested disabled instances and text/disabled are exempt.",
+"source": "Figma file MVpDNiTesFds85zGJX91RN, pages Core and Trust, re-extracted 2026-12-02 after the Step 4 review fixes (neutral ghost, executed panel, grouped row, pre-flight).",
 "stats": {
 "core": {
-"variants": 164,
-"nodes": 516
+"variants": 165,
+"nodes": 560
 },
 "trust": {
-"variants": 107,
-"nodes": 811
+"variants": 110,
+"nodes": 850
 }
 },
 "pairs": {
 "text|accent/on-accent|accent/default|req": "Button,Dialog,Pre-flight check,Review panel,Run status banner",
 "text|accent/on-accent|accent/hover|req": "Button",
 "text|accent/on-accent|accent/pressed|req": "Button",
-"text|text/disabled|surface/overlay|exempt": "Button,Pre-flight check",
+"text|text/disabled|surface/overlay|exempt": "Button",
 "graphic|accent/on-accent|accent/default|req": "Button,Icon button,Review panel",
-"text|text/primary|*|req": "Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs",
+"text|text/primary|*|req": "Button,Checkbox,Confidence indicator,Data freshness indicator,Diff row,Input,Page header,Pre-flight check item,Rule cell,Rule check row,Select,Switch,Tab,Table cell,Table row,Tabs,Timeline row · special",
 "text|text/primary|surface/overlay|req": "Button,Dialog,Select,Side drawer,Table row,Toast,Tooltip",
 "text|text/primary|surface/inset|req": "Button,Card,Code block,Diff row,Diff view,Explanation card,Input,Review panel,Select,Tool-call card",
 "text|text/disabled|*|exempt": "Button,Checkbox,Input,Select,Switch,Tab",
 "graphic|text/primary|*|req": "Button,Icon button,Timeline row · special",
-"text|accent/text|*|req": "Button,Pre-flight check item,Timeline row · special",
-"text|accent/text|surface/overlay|req": "Button,Side drawer,Toast",
-"text|accent/text|surface/inset|req": "Button",
-"graphic|accent/text|*|req": "Button",
 "graphic|text/primary|surface/overlay|req": "Button,Dialog,Icon button,Select",
 "graphic|text/primary|surface/inset|req": "Button,Icon button",
 "graphic|text/disabled|*|exempt": "Button,Icon button",
@@ -84,8 +80,8 @@
 "text|status/positive/fg|*|req": "Timeline row,Timeline row · special",
 "text|status/negative/fg|*|req": "Rule cell,Rule check row,Timeline row",
 "graphic|status/fault/fg|*|req": "Timeline row",
-"graphic|status/unavailable/fg|*|req": "Timeline row",
-"text|status/unavailable/fg|*|req": "Timeline row",
+"graphic|status/unavailable/fg|*|req": "Timeline row,Timeline row · special",
+"text|status/unavailable/fg|*|req": "Timeline row,Timeline row · special",
 "graphic|status/neutral/fg|accent/subtle|req": "Timeline row",
 "text|status/neutral/fg|accent/subtle|req": "Timeline row",
 "text|text/secondary|accent/subtle|req": "Decision timeline,Timeline row",
@@ -100,9 +96,9 @@
 "graphic|status/unavailable/fg|accent/subtle|req": "Timeline row",
 "text|status/unavailable/fg|accent/subtle|req": "Timeline row",
 "graphic|text/tertiary|*|req": "Timeline row · special",
+"text|accent/text|*|req": "Timeline row · special",
 "text|status/negative/fg|surface/inset|req": "Explanation card",
 "text|status/negative/fg|surface/raised|req": "Explanation card",
-"text|accent/text|surface/raised|req": "Decision timeline,Explanation card,Pre-flight check,Tool-call card",
 "graphic|text/secondary|surface/raised|req": "Decision timeline,Review panel,Tool-call card",
 "text|status/positive/fg|surface/raised|req": "Decision timeline,Tool-call card",
 "graphic|status/fault/fg|surface/raised|req": "Run status banner,Tool-call card",
@@ -111,9 +107,9 @@
 "text|text/disabled|surface/inset|exempt": "Review panel",
 "graphic|accent/live|surface/raised|req": "Decision timeline,Run status banner",
 "text|text/primary|status/unavailable/bg|req": "Outage state",
-"text|accent/text|status/unavailable/bg|req": "Outage state",
 "text|status/neutral/fg|surface/raised|req": "Decision timeline",
 "graphic|status/unavailable/fg|surface/raised|req": "Decision timeline",
-"text|status/unavailable/fg|surface/raised|req": "Decision timeline"
+"text|status/unavailable/fg|surface/raised|req": "Decision timeline",
+"text|accent/text|surface/raised|req": "Decision timeline"
 }
 }

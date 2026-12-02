@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 269 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 273 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
 v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
 
@@ -13,7 +13,7 @@ v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision tim
 | 3 | Select | Core | Select (6) | state · label, value |
 | 4 | Checkbox and switch | Core | Checkbox (12); Switch (8) | Checkbox · Switch |
 | 5 | Tabs | Core | Tab (5); Tabs (1) | Tab state · label, count · showCount |
-| 6 | Data table | Core | Table header cell (14); Table cell (5); Table row (6); Data table (1) | Header cell · Cell · Row |
+| 6 | Data table | Core | Table header cell (14); Table cell (5); Table row (6); Data table (2) | Header cell · Cell · Row · Data table |
 | 7 | Dialog | Core | Dialog (2) | kind |
 | 8 | Side drawer | Core | Side drawer (1) | title · showFooter |
 | 9 | Tooltip | Core | Tooltip (2) | placement · text |
@@ -21,21 +21,23 @@ v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision tim
 | 11 | Badge and qualifier tag | Core | Badge (2); Qualifier tag (6) | Badge size · Qualifier |
 | 12 | Card | Core | Card (3) | surface · title · showTitle |
 | 13 | Decision badge | Trust | Decision badge (20) | state · size · showQualifier · qualifier |
-| 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (3); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
+| 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
-| 16 | Review panel | Trust | Review panel (9) | state · width |
+| 16 | Review panel | Trust | Review panel (10) | state · width |
 | 17 | Tool-call card | Trust | Tool-call card (5); Code block (1) | state · Code block |
 | 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
 | 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
 | 20 | Run status banner | Trust | Run status banner (9) | state · showAction |
 | 21 | Outage state | Trust | Outage state (1) | scope |
 | 22 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
-| 23 | Pre-flight check | Trust | Pre-flight check (3); Pre-flight check item (4) | result · Item |
+| 23 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
 | 24 | Labelled metric tile | Trust | Metric tile (6) | size · state · label · showQualifier, qualifier swap |
 
 Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
 Glyphs, the Countersign stroke and the Lucide icon components live on the Glyphs, Motion and Core pages and are used by the components above.
+
+The Countersign stroke's `progress=0 | 100` variants exist for the Figma prototype only (Smart Animate between them). In code the draw-in is a stroke animation (`stroke-dashoffset` over `duration/countersign` on `easing/pen`), not a prop.
 
 ## 1. Button and icon button
 
@@ -53,7 +55,7 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 - variant: primary | secondary | ghost | destructive (neutral outline + Lucide trash + explicit verb)
 - size: md (32 compact / 36 comfortable) | sm (24 / 28)
 - state: default | hover | focus | pressed | disabled | loading
-- label: text
+- label: text (every variant, destructive included; 1:1 with the code prop, no per-instance text edits)
 - showIcon: boolean
 - icon: instance swap (Lucide)
 - Icon button: variant primary | secondary | ghost, size, state; icon swap; aria-label required
@@ -71,7 +73,7 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 - Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
 - Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
 - Don't colour destructive buttons: fault (pink) means the system broke, and no status colour is ever borrowed for an action.
-- Don't tint ghost hover/pressed with ion; they use surface/overlay and surface/inset.
+- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/overlay, pressed is surface/inset.
 
 **Copy**
 
@@ -262,7 +264,7 @@ Switch between views of the same subject (Timeline, Rejected, Problems, Raw mess
 
 ## 6. Data table
 
-Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono.
+Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono. A stacked list for narrow screens is v0.2.
 
 **Anatomy**
 
@@ -276,6 +278,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono.
 - Header cell: align start | end, sort off | none | ascending | descending, state default | focus
 - Cell: kind text | numeric | mono | decision | muted
 - Row: kind data | empty | loading × state default | hover | selected | focus
+- Data table: width hug (fixed 720 px columns) | fill (fills its container; Time, Decision and Amount keep their widths, Action takes the rest)
 
 **States:** row hover, selected (wash + 2 px focus bar), focus; sorted column; empty; loading (static)
 
@@ -595,22 +598,23 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 - rail (glyph + 1.5 px audit line)
 - label (state fg) + summary + meta (actor · time in Mono)
 - amount (Mono)
-- special rows: countersigned (stroke), override (ghost original + marker + reason + stroke), show more
+- special rows: countersigned (stroke), override (ghost original + marker + reason + stroke), grouped (consecutive same-state entries in one row with a disclosure), show more
 - header count
 
 **Properties and variants**
 
 - Timeline row: state (10) × selected false | true; showLine
-- Special: kind countersigned | override | show-more
+- Special: kind countersigned | override | grouped | show-more
 - Decision timeline: streaming false | true
 - showRunControls: boolean (streaming only; hide pulse, Cancel and progress when a Run status banner is on screen)
 
-**States:** all ten states, selected, countersigned, override, show more; streaming (Running square, progress, Cancel, arriving row with signature motion 3, "N new decisions" queue)
+**States:** all ten states, selected, countersigned, override, grouped ("Unavailable · no decision · steps 88–96 (9)", "Show the 9 steps" expands the rows below, indented), show more; streaming (Running square, progress, Cancel, arriving row with signature motion 3, "N new decisions" queue)
 
 **Do**
 
 - End with "Show N more" and keep the header count equal to the visible entries.
 - Keep the original rejection visible on an override.
+- Collapse consecutive entries in the same state into one grouped row, with the step range and count.
 
 **Don't**
 
@@ -689,10 +693,10 @@ Where a person approves, edits or rejects before anything runs.
 
 **Properties and variants**
 
-- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden
+- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden | executed
 - width: panel/review (480)
 
-**States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, rejected-check (policy allows an override: Override… entry), override (reason empty → disabled), override-ready, overridden (marker + original + countersign)
+**States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, rejected-check (policy allows an override: Override… entry), override (reason empty → disabled), override-ready, overridden (marker + original + countersign), executed (result, countersign, links to the timeline entry and the raw call; the panel stays where the person acted and never just disappears)
 
 **Do**
 
@@ -959,23 +963,25 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 
 - header (Checking glyph, count)
 - items: severity word, consequence, mechanism with numbers, fixes, maths
-- footer: Run / Run anyway / reason
+- footer (wraps): primary naming the fix · ghost Run anyway · reason
 
 **Properties and variants**
 
-- result: warnings | blocking | clear
+- result: warnings | fix-chosen | blocking | clear
 - Item: severity warning | blocking × state open | fixed
 
-**States:** warnings, blocking (Run disabled with reason), clear; item open / fixed with Undo
+**States:** warnings (no fix chosen: only a neutral ghost Run anyway), fix-chosen (primary names the fix: "Run with quantity 66"), blocking (no run button; the reason says to choose a fix), clear (primary Run); item open / fixed with Undo
 
 **Do**
 
 - Label fixes with their result ("Set quantity to 66").
-- Show the maths under the fixes.
+- Show the primary only once a fix is chosen, and name the fix it applies.
+- Write the maths in plain words with the numbers in Mono.
 
 **Don't**
 
 - Don't block on warnings.
+- Don't make Run anyway an ion button: it's a neutral ghost.
 - Don't fix silently; show the new value and Undo.
 
 **Copy**
