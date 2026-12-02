@@ -8,7 +8,7 @@ import { IconButton } from "@/registry/countersign/ui/button";
 /*
  * Dialog. Figma: Core › Dialog (29:461). Figma prop: kind default | destructive.
  * kind=destructive renders as role="alertdialog" (Radix AlertDialog). In both kinds, focus starts
- * on the least destructive action (mark it with `data-autofocus`), Esc closes, focus is trapped
+ * on the least destructive action (the first action, or the one marked `data-autofocus`), Esc closes, focus is trapped
  * and returns to the trigger.
  */
 export type DialogProps = {
@@ -46,8 +46,11 @@ function InertOutside() {
   return null;
 }
 
+// Focus starts on the least destructive action: the one marked data-autofocus, or else the first action
+// (actions are listed least destructive first), never the close button.
 function focusLeastDestructive(e: Event) {
-  const el = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[data-autofocus]");
+  const root = e.currentTarget as HTMLElement;
+  const el = root.querySelector<HTMLElement>("[data-autofocus]") ?? root.querySelector<HTMLElement>("[data-dialog-actions] button:not([disabled])");
   if (el) { e.preventDefault(); el.focus(); }
 }
 
@@ -70,7 +73,7 @@ export function Dialog({ kind = "default", open, defaultOpen, onOpenChange, trig
           <P.Description asChild>
             <div className="text-body-m text-text-secondary">{body}</div>
           </P.Description>
-          <div className="flex flex-wrap items-center justify-end gap-cs-2">{actions}</div>
+          <div data-dialog-actions="" className="flex flex-wrap items-center justify-end gap-cs-2">{actions}</div>
         </P.Content>
       </P.Portal>
     </P.Root>

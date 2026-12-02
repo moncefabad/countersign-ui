@@ -32,7 +32,7 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
       aria-label={withCount ? `${label}, ${count}` : undefined}
       className={cn(
         "group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m",
-        "text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary",
+        "text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary enabled:hover:shadow-[inset_0_-2px_0_var(--cs-border-strong)]",
         "data-[state=active]:text-text-primary data-[state=active]:shadow-[inset_0_-2px_0_var(--cs-text-primary)]",
         "disabled:cursor-not-allowed disabled:text-text-disabled",
         focusRing,

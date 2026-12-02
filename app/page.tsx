@@ -62,7 +62,7 @@ export default function Home() {
               >
                 <span className="flex items-center justify-between gap-cs-2 text-heading-4 text-text-primary">
                   {c.name}
-                  <ArrowRight aria-hidden="true" className="size-4 text-text-tertiary group-hover:text-text-primary" />
+                  <ArrowRight aria-hidden="true" className="size-4 text-text-tertiary group-hover:text-text-primary" strokeWidth={1.5} absoluteStrokeWidth />
                 </span>
                 <span className="text-body-s text-text-secondary">{c.summary}</span>
                 <span className="mt-auto text-data-xs font-mono text-text-tertiary">@countersign/{c.slug}</span>

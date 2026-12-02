@@ -52,6 +52,11 @@ describe("Dialog", () => {
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
   });
 
+  it("without data-autofocus, focus starts on the first action, not the close button", async () => {
+    render(<Dialog defaultOpen title="T" body="B" actions={<><DialogClose asChild><Button variant="secondary" label="Keep" /></DialogClose><DialogClose asChild><Button label="Approve" /></DialogClose></>} />);
+    expect(await screen.findByRole("button", { name: "Keep" })).toHaveFocus();
+  });
+
   it("has a labelled close button", async () => {
     render(<Dialog defaultOpen title="T" body="B" actions={null} closeLabel="Close dialog" />);
     expect(await screen.findByRole("button", { name: "Close dialog" })).toBeInTheDocument();

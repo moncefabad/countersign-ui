@@ -41,10 +41,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
         {unitLabel ? <span className="sr-only">, {unitLabel}</span> : null}
       </label>
       <div
+        data-slot="field"
         className={cn(
           "flex h-control-height-md items-center gap-cs-2 rounded-sm px-control-pad-x",
           stateTransition,
-          disabled
+          disabled || readOnly
             ? "bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]"
             : error
               ? "bg-surface-inset shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"

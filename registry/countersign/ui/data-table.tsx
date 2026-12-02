@@ -140,7 +140,7 @@ export function DataTable<Row>({
                         className={cn("flex h-row-height w-full items-center gap-cs-1 px-cell-pad-x text-label-s", align === "end" && "justify-end", active ? "text-text-primary" : "text-text-secondary hover:text-text-primary", focusRing, "focus-visible:-outline-offset-2", stateTransition)}
                       >
                         {c.header}
-                        <SortIcon aria-hidden="true" className={cn("size-4", active ? "text-text-primary" : "text-text-tertiary")} strokeWidth={1.75} />
+                        <SortIcon aria-hidden="true" className={cn("size-4", active ? "text-text-primary" : "text-text-tertiary")} strokeWidth={1.5} absoluteStrokeWidth />
                       </button>
                     ) : (
                       <div className={cn("flex h-row-height items-center px-cell-pad-x text-label-s text-text-secondary", align === "end" && "justify-end")}>{c.header}</div>

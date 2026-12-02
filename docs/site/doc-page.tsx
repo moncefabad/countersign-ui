@@ -55,7 +55,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
             {entry.figma.map((f) => (
               <a key={f.node} href={figmaUrl(f.node)} className={cn("inline-flex items-center gap-cs-1 rounded-pill px-cs-2 py-cs-0-5 text-label-s text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-border-default)] hover:text-text-primary", focusRing)}>
                 Figma · {f.set} <span className="font-mono text-data-2xs">{f.variants}</span>
-                <ExternalLink aria-hidden="true" className="size-3" />
+                <ExternalLink aria-hidden="true" className="size-3" strokeWidth={1.5} absoluteStrokeWidth />
                 <span className="sr-only">(opens Figma)</span>
               </a>
             ))}

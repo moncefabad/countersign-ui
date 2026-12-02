@@ -36,8 +36,14 @@ const buttonVariants = cva(
   },
 );
 
-const disabledLook = "disabled:bg-surface-overlay disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]";
-const ghostDisabledLook = "disabled:text-text-disabled";
+// Disabled (exempt from contrast): primary keeps a neutral fill; secondary and destructive keep only a
+// subtle outline; ghost is text only. Same as the Figma variants.
+const DISABLED: Record<string, string> = {
+  primary: "disabled:bg-surface-overlay disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+  secondary: "disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+  destructive: "disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+  ghost: "disabled:text-text-disabled",
+};
 
 export type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
 export type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>;
@@ -73,13 +79,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       data-variant={variant}
       data-size={size}
       onClick={loading ? (e) => e.preventDefault() : onClick}
-      className={cn(buttonVariants({ variant, size }), variant === "ghost" ? ghostDisabledLook : disabledLook, className)}
+      className={cn(buttonVariants({ variant, size }), DISABLED[variant], className)}
       {...props}
     >
       {loading ? (
-        <LoaderCircle aria-hidden="true" className="size-4 animate-spin reduce-motion:animate-none" strokeWidth={1.75} />
+        <LoaderCircle aria-hidden="true" className="size-4 animate-spin reduce-motion:animate-none" strokeWidth={1.5} absoluteStrokeWidth />
       ) : withIcon ? (
-        <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
+        <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} absoluteStrokeWidth />
       ) : null}
       {label ?? children}
     </button>
@@ -91,8 +97,8 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed disabled:bg-surface-overlay",
-        secondary: "shadow-[inset_0_0_0_1px_var(--cs-border-strong)] text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed disabled:bg-surface-overlay disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+        secondary: "shadow-[inset_0_0_0_1px_var(--cs-border-strong)] text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
         ghost: "text-text-secondary enabled:hover:bg-surface-overlay enabled:hover:text-text-primary enabled:active:bg-surface-inset",
       },
       size: { md: "size-control-height-md", sm: "size-control-height-sm" },
@@ -115,7 +121,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
 ) {
   return (
     <button ref={ref} type={type} data-variant={variant} data-size={size} className={cn(iconButtonVariants({ variant, size }), className)} {...props}>
-      <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
+      <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} absoluteStrokeWidth />
     </button>
   );
 });

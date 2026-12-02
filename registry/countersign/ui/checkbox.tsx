@@ -49,8 +49,8 @@ export function Checkbox({ label, checked, defaultChecked, onCheckedChange, disa
         {...props}
       >
         <CheckboxPrimitive.Indicator className={cn(disabled ? "text-text-disabled" : "text-text-inverse")}>
-          <Check aria-hidden="true" className="size-3 in-data-[state=indeterminate]:hidden" strokeWidth={2.5} />
-          <Minus aria-hidden="true" className="hidden size-3 in-data-[state=indeterminate]:block" strokeWidth={2.5} />
+          <Check aria-hidden="true" className="size-3 in-data-[state=indeterminate]:hidden" strokeWidth={1.5} absoluteStrokeWidth />
+          <Minus aria-hidden="true" className="hidden size-3 in-data-[state=indeterminate]:block" strokeWidth={1.5} absoluteStrokeWidth />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
       <label htmlFor={boxId} className={cn("text-body-m", disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary")}>

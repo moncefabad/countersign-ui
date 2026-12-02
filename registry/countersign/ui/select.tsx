@@ -17,6 +17,9 @@ export type SelectProps = {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   placeholder?: string;
   hint?: string;
   error?: string;
@@ -31,7 +34,7 @@ function InertOutside() {
   return null;
 }
 
-export function Select({ label, showLabel = true, options, value, defaultValue, onValueChange, placeholder = "Choose…", hint, error, disabled, name, id, className }: SelectProps) {
+export function Select({ label, showLabel = true, options, value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder = "Choose…", hint, error, disabled, name, id, className }: SelectProps) {
   const autoId = React.useId();
   const triggerId = id ?? `cs-select-${autoId}`;
   const msgId = `${triggerId}-msg`;
@@ -41,7 +44,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
       <label htmlFor={triggerId} className={cn("text-label-m", disabled ? "text-text-disabled" : "text-text-primary", !showLabel && "sr-only")}>
         {label}
       </label>
-      <SelectPrimitive.Root value={value} defaultValue={defaultValue} onValueChange={onValueChange} disabled={disabled} name={name}>
+      <SelectPrimitive.Root value={value} defaultValue={defaultValue} onValueChange={onValueChange} open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} disabled={disabled} name={name}>
         <SelectPrimitive.Trigger
           data-slot="trigger"
           id={triggerId}
@@ -56,14 +59,15 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                 ? "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"
                 : "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
             "focus-visible:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
-            "data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)]",
+            // Open keeps the focus treatment on the trigger while focus is in the list (as in Figma state=open).
+            "data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] data-[state=open]:outline-2 data-[state=open]:outline-solid data-[state=open]:outline-offset-2 data-[state=open]:outline-accent-focus-ring",
           )}
         >
           <span className="min-w-0 flex-1 truncate data-placeholder:text-text-tertiary">
             <SelectPrimitive.Value placeholder={placeholder} />
           </span>
           <SelectPrimitive.Icon asChild>
-            <ChevronsUpDown aria-hidden="true" className={cn("size-4", disabled ? "text-text-disabled" : "text-text-secondary")} strokeWidth={1.75} />
+            <ChevronsUpDown aria-hidden="true" className={cn("size-4", disabled ? "text-text-disabled" : "text-text-secondary")} strokeWidth={1.5} absoluteStrokeWidth />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
@@ -89,7 +93,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                   )}
                 >
                   <SelectPrimitive.ItemIndicator className="contents">
-                    <Check aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Check aria-hidden="true" className="size-4" strokeWidth={1.5} absoluteStrokeWidth />
                   </SelectPrimitive.ItemIndicator>
                   <span aria-hidden="true" className="size-4 shrink-0 in-data-[state=checked]:hidden" />
                   {/* The detail is part of the option's name (WCAG 2.5.3) and of the value shown in the
@@ -101,7 +105,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                         <>
                           {" "}
                           <span className="in-data-[slot=option]:hidden">·</span>
-                          <span className="font-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-sans in-data-[slot=trigger]:text-text-primary">{o.detail}</span>
+                          <span className="font-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-sans in-data-[slot=trigger]:text-inherit">{o.detail}</span>
                         </>
                       ) : null}
                     </span>
