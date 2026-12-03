@@ -22,6 +22,23 @@ describe("ReviewPanel", () => {
     expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Approve", "Edit before running", "Reject"]);
     expect(screen.getByRole("region", { name: BASE.title })).toBeInTheDocument();
   });
+  it("approveUnavailable: Approve keeps its place but is unavailable and explained; Edit before running is the primary", async () => {
+    const onApprove = vi.fn(), onEdit = vi.fn();
+    const why = "policy allows production migrations only 22:00–06:00 UTC. Use Edit before running to schedule it.";
+    render(<ReviewPanel {...BASE} state="needs-review" approveUnavailable={why} onApprove={onApprove} onEdit={onEdit} />);
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Approve", "Edit before running", "Reject"]);
+    const approve = screen.getByRole("button", { name: "Approve" });
+    expect(approve).toHaveAttribute("aria-disabled", "true");
+    expect(approve).not.toBeDisabled(); // still focusable, so the reason can be reached
+    expect(approve).toHaveAccessibleDescription(`Approve is unavailable: ${why}`);
+    expect(approve).not.toHaveAttribute("data-variant", "primary");
+    expect(screen.getByRole("button", { name: "Edit before running" })).toHaveAttribute("data-variant", "primary");
+    const user = userEvent.setup();
+    await user.click(approve);
+    expect(onApprove).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Edit before running" }));
+    expect(onEdit).toHaveBeenCalledTimes(1);
+  });
   it("approve: focus moves to Cancel, the countdown is announced, the stroke draws, then it runs", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const onRun = vi.fn();

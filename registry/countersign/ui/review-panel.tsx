@@ -27,6 +27,9 @@ import { CountersignStroke } from "@/registry/countersign/ui/countersign-stroke"
  *   with aria-describedby) until the trimmed reason is non-empty. It's a secondary, with the same weight
  *   as "Keep rejected": overriding a rule is never nudged.
  * - The original rejection always renders after an override.
+ * - Approve runs exactly what's on screen. When that would break a policy or run something unchecked, pass
+ *   `approveUnavailable` (the reason): Approve keeps its place but is unavailable and explained, and Edit before
+ *   running becomes the primary.
  * - Approved shows a countdown ("Runs in 3 s"), announced politely, with Cancel reachable before it runs.
  * - Focus moves sensibly: after Approve to Cancel; after Reject to the decision line; Override… to the
  *   reason field; after an override to the signer line; when it runs, to the result. The panel stays
@@ -53,6 +56,13 @@ export type ReviewPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children
   toolCall?: { name: string; input: unknown };
   /** Before acting: "Approve runs refunds.issue once. A sent refund can't be recalled from here." */
   consequence?: string;
+  /**
+   * Needs review: why approving as proposed isn't allowed ("Policy allows production migrations only 22:00–06:00 UTC.
+   * Use Edit before running to schedule it."). Approve stays in place but unavailable (aria-disabled, focusable,
+   * explained), and Edit before running becomes the primary. Use it when running the proposal as it stands would break
+   * a policy or run something with no check result.
+   */
+  approveUnavailable?: string;
 
   /** The person who approved, edited or overrode. Only a human actor type is accepted. */
   signedBy?: HumanActor;
@@ -102,7 +112,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
   const state = figmaState === "rejecting" ? "needs-review" : figmaState === "approved-edited" ? "approved" : figmaState;
   const edited = editedProp || figmaState === "approved-edited";
   const {
-    actor, time, expiry, expiredAt, title, explanation, details, toolCall, consequence, signedBy, signedAt, diff, countdown, result,
+    actor, time, expiry, expiredAt, title, explanation, details, toolCall, consequence, approveUnavailable, signedBy, signedAt, diff, countdown, result,
     rejectedBy, rejectedAt, rejectReason, allowOverride = false, overrideReason, original,
     onApprove, onEdit, onReject, onCancel, onRun, onRequestReview, onOverride, onKeepRejected, onViewTimeline, onOpenRaw, drawSignature, titleAs: H = "h3", className, ...rest
   } = props;
@@ -121,6 +131,11 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
   // ---- focus management ----
   const hadFocus = React.useRef(false);
   const approveRef = React.useRef<HTMLButtonElement>(null);
+  const editRef = React.useRef<HTMLButtonElement>(null);
+  const unavailableId = React.useId();
+  const approveBlocked = Boolean(approveUnavailable);
+  // The first action that can be taken: Approve, or Edit before running when Approve is unavailable.
+  const firstActionRef = approveBlocked ? editRef : approveRef;
   const cancelRef = React.useRef<HTMLButtonElement>(null);
   const decidedRef = React.useRef<HTMLParagraphElement>(null);
   const requestRef = React.useRef<HTMLButtonElement>(null);
@@ -162,11 +177,11 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
     const lost = document.activeElement === document.body || document.activeElement === null;
     if (!hadFocus.current && !lost) return;
     const target = {
-      "needs-review": approveRef, approving: null, approved: cancelRef, rejected: decidedRef, expired: requestRef,
+      "needs-review": approveBlocked ? editRef : approveRef, approving: null, approved: cancelRef, rejected: decidedRef, expired: requestRef,
       "rejected-check": overrideEntryRef, override: reasonRef, "override-ready": reasonRef, overridden: signerRef, executed: resultRef,
     }[state];
     target?.current?.focus();
-  }, [state]);
+  }, [state, approveBlocked]);
 
   React.useEffect(() => {
     if (state !== "approved" || !countdown) return;
@@ -231,15 +246,29 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
               <Input ref={rejectReasonRef} id={reasonFieldId} label="Reason (optional)" mono={false} hint="Saved in the audit trail and sent back to the copilot." value={rejectText} onChange={(e) => setRejectText(e.target.value)} />
               <div className="flex flex-wrap gap-cs-2">
                 <Button variant="secondary" label="Reject" onClick={act(() => onReject?.(rejectText.trim()))} />
-                <Button variant="ghost" label="Back" onClick={() => { pendingFocus.current = approveRef; setRejecting(false); }} />
+                <Button variant="ghost" label="Back" onClick={() => { pendingFocus.current = firstActionRef; setRejecting(false); }} />
               </div>
             </div>
           ) : null}
           <div className="flex flex-wrap gap-cs-2">
-            <Button ref={approveRef} variant="primary" label={state === "approving" ? "Approving…" : "Approve"} loading={state === "approving"} disabled={rejecting} onClick={act(onApprove)} />
-            <Button variant="secondary" label="Edit before running" disabled={state === "approving" || rejecting} onClick={act(onEdit)} />
+            {approveBlocked ? (
+              <Button
+                ref={approveRef}
+                variant="secondary"
+                label="Approve"
+                aria-disabled
+                aria-describedby={unavailableId}
+                data-unavailable
+                className="cursor-not-allowed text-text-disabled shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] hover:bg-transparent active:bg-transparent"
+                onClick={() => undefined}
+              />
+            ) : (
+              <Button ref={approveRef} variant="primary" label={state === "approving" ? "Approving…" : "Approve"} loading={state === "approving"} disabled={rejecting} onClick={act(onApprove)} />
+            )}
+            <Button ref={editRef} variant={approveBlocked ? "primary" : "secondary"} label="Edit before running" disabled={state === "approving" || rejecting} onClick={act(onEdit)} />
             {!rejecting ? <Button variant="secondary" label="Reject" disabled={state === "approving"} onClick={() => { pendingFocus.current = rejectReasonRef; setRejecting(true); }} /> : null}
           </div>
+          {approveBlocked ? <p id={unavailableId} className="text-caption text-text-secondary">Approve is unavailable: {approveUnavailable}</p> : null}
         </>
       ) : null}
 

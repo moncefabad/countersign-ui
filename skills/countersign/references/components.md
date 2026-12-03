@@ -888,6 +888,7 @@ import { ReviewPanel } from "@/components/ui/review-panel";
 | `details` | `{ key, value }[]` | — | details rows |
 | `toolCall` | `{ name, input }` | — | tool call (Code block) |
 | `consequence` | `string` | — | consequence |
+| `approveUnavailable` | `string (the reason)` | — | state=approve-unavailable |
 | `signedBy / signedAt` | `HumanActor / string` | — | countersign (human-only in the type system) |
 | `countdown` | `number (s)` | — | consequence "Runs in 3 s" (approved) |
 | `edited / diff` | `boolean / ReactNode` | false | — (Edited before running, with the Diff view) |
@@ -923,7 +924,7 @@ needs-review, approving (loading), approved (countersigned), rejected (reason), 
 - Consequence: "Approve runs refunds.issue once. A sent refund can't be recalled from here."
 - Override note: saved with your name and the time; the rejection stays visible.
 
-Figma: Review panel (34:717, 12 variants).
+Figma: Review panel (34:717, 13 variants).
 
 ## Tool-call card
 

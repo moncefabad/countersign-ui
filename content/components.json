@@ -965,7 +965,7 @@
       {
         "set": "Review panel",
         "node": "34:717",
-        "variants": 12
+        "variants": 13
       }
     ],
     "summary": "Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow.",
@@ -1005,6 +1005,12 @@
         "type": "string",
         "default": "—",
         "figma": "consequence"
+      },
+      {
+        "name": "approveUnavailable",
+        "type": "string (the reason)",
+        "default": "—",
+        "figma": "state=approve-unavailable"
       },
       {
         "name": "signedBy / signedAt",
