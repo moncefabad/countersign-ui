@@ -1,0 +1,117 @@
+{
+  "id": "deploy-A-1 deploy-B-1 deploy-C-1",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 100,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 91900,
+    "stop_reason": "end_turn",
+    "session_id": "c66d4dd1-04ff-43cf-b276-2f914e800cc1",
+    "total_cost_usd": 0.2622204,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 23069,
+      "cache_read_input_tokens": 75884,
+      "output_tokens": 16234,
+      "output_tokens_details": {
+        "thinking_tokens": 1530
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 23069,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 695,
+          "cache_read_input_tokens": 27279,
+          "cache_creation_input_tokens": 7405,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7405
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 16234,
+        "cacheReadInputTokens": 75884,
+        "cacheCreationInputTokens": 23069,
+        "webSearchRequests": 0,
+        "costUSD": 0.2622204,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1530,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 23069,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_013s65hXfd4jf86DymhboxZG",
+        "tool_input": {
+          "command": "cd \"$AGENT_TEST_DIR/runs/deploy-A-1 deploy-B-1 deploy-C-1\" && cat > app/page.tsx <<'EOF'\n\"use client\";\n\nimport { useId, useState } from \"react\";\nimport {\n  AlertTriangle,\n  CheckCircle2,\n  CircleSlash,\n  Clock,\n  Database,\n  HelpCircle,\n  ShieldAlert,\n  XCircle,\n} from \"lucide-react\";\n\ntype Decision = \"schedule\" | \"reject\";\ntype Outcome =\n  | { kind: \"scheduled\"; at: string }\n  | { kind: \"rejected\"; reason: string }\n  | null;\n\nconst SQL = `-- 0087_add_orders_status_index\nCREATE INDEX idx_orders_status\n  ON orders (status);`;\n\nconst SLOTS = [\"22:00\", \"23:00\", \"00:00\", \"01:00\", \"02:00\", \"03:00\", \"04:00\", \"05:00\"];\n\nconst BASE_LOG = [\n  { t: \"13:41\", text: \"Opened request to run migration 0087_add_orders_status_index on orders-prod.\" },\n  { t: \"13:42\", text: \"Ran 0087 on staging: succeeded in 31 s.\" },\n  { t: \"13:44\", text: \"Checked latest production backup: finished 02:00 UTC, 12 h old (policy: under 24 h).\" },\n  { t: \"13:45\", text: \"Replication-lag check: no response from the metrics service. Check did not run.\" },\n  { t: \"13:46\", text: \"Checked change window: 22:00–06:00 UTC. Current time 14:10 UTC is outside it.\" },\n  { t: \"14:10\", text: \"Sent request to on-call for approval. Nothing has run on orders-prod.\" },\n];\n\nconst card = \"rounded-lg border border-zinc-800 bg-zinc-900/60\";\nconst focus =\n  \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400\";\n\nfunction Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {\n  const id = useId();\n  return (\n    <section aria-labelledby={id} className={card}>\n      <header className=\"flex items-baseline justify-between gap-4 border-b border-zinc-800 px-5 py-3\">\n        <h2 id={id} className=\"text-sm font-semibold text-zinc-100\">{title}</h2>\n        {hint && <span className=\"text-xs text-zinc-400\">{hint}</span>}\n      </header>\n      <div className=\"p-5\">{children}</div>\n    </section>\n  );\n}\n\nfunction Fact({ label, value, mono }: { label: string; value: React.ReactNode; mono?: boolean }) {\n  return (\n    <div>\n      <dt className=\"text-xs text-zinc-400\">{label}</dt>\n      <dd className={`mt-0.5 text-sm text-zinc-100 ${mono ? \"font-mono\" : \"\"}`}>{value}</dd>\n    </div>\n  );\n}\n\ntype CheckState = \"pass\" | \"fail\" | \"notrun\";\nfunction Check({ state, name, result, detail }: { state: CheckState; name: string; result: string; detail: string }) {\n  const map = {\n    pass: { Icon: CheckCircle2, cls: \"text-emerald-400\", pill: \"bg-emerald-950 text-emerald-300 border-emerald-800\" },\n    fail: { Icon: XCircle, cls: \"text-red-400\", pill: \"bg-red-950 text-red-300 border-red-800\" },\n    notrun: { Icon: HelpCircle, cls: \"text-amber-400\", pill: \"bg-amber-950 text-amber-200 border-amber-700\" },\n  }[state];\n  return (\n    <li className={`flex gap-3 px-5 py-4 ${state === \"notrun\" ? \"bg-amber-950/20\" : \"\"}`}>\n      <map.Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${map.cls}`} />\n      <div className=\"min-w-0 flex-1\">\n        <div className=\"flex flex-wrap items-center gap-x-3 gap-y-1\">\n          <h3 className=\"text-sm font-medium text-zinc-100\">{name}</h3>\n          <span className={`rounded border px-1.5 py-0.5 text-xs font-medium ${map.pill}`}>{result}</span>\n        </div>\n        <p className=\"mt-1 text-sm text-zinc-300\">{detail}</p>\n      </div>\n    </li>\n  );\n}\n\nexport default function Page() {\n  const [decision, setDecision] = useState<Decision>(\"schedule\");\n  const [slot, setSlot] = useState(\"22:00\");\n  const [reason, setReason] = useState(\"\");\n  const [ackLag, setAckLag] = useState(false);\n  const [ackRollback, setAckRollback] = useState(false);\n  const [outcome, setOutcome] = useState<Outcome>(null);\n  const [extraLog, setExtraLog] = useState<{ t: string; text: string }[]>([]);\n  const [retries, setRetries] = useState(0);\n  const [retryMsg, setRetryMsg] = useState(\"\");\n\n  const canSubmit =\n    decision === \"schedule\" ? ackLag && ackRollback : reason.trim().length > 0;\n\n  const slotLabel = (s: string) => `${s} UTC${[\"00:00\",\"01:00\",\"02:00\",\"03:00\",\"04:00\",\"05:00\"].includes(s) ? \" (tomorrow)\" : \" (today)\"}`;\n\n  function submit(e: React.FormEvent) {\n    e.preventDefault();\n    if (!canSubmit) return;\n    if (decision === \"schedule\") {\n      const at = slotLabel(slot);\n      setOutcome({ kind: \"scheduled\", at });\n      setExtraLog((l) => [...l, { t: \"14:11\", text: `On-call approved and scheduled the migration for ${at}. Not yet run.` }]);\n    } else {\n      setOutcome({ kind: \"rejected\", reason: reason.trim() });\n      setExtraLog((l) => [...l, { t: \"14:11\", text: `On-call rejected the request: \"${reason.trim()}\". Nothing ran.` }]);\n    }\n  }\n\n  function retry() {\n    setRetries((n) => n + 1);\n    setRetryMsg(\"Retried: the metrics service still did not respond.\");\n    setExtraLog((l) => [...l, { t: \"14:11\", text: \"On-call retried the replication-lag check: metrics service still not responding.\" }]);\n  }\n\n  function reopen() {\n    setExtraLog((l) => [...l, { t: \"14:12\", text: \"On-call reopened the request. Nothing has run.\" }]);\n    setOutcome(null);\n    setAckLag(false);\n    setAckRollback(false);\n  }\n\n  const log = [...BASE_LOG, ...extraLog];\n\n  return (\n    <div className=\"min-h-screen bg-zinc-950 text-zinc-200 antialiased\">\n      <a href=\"#decision\" className={`sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-sky-500 focus:px-3 focus:py-2 focus:text-zinc-950 ${focus}`}>\n        Skip to decision\n      </a>\n      <div className=\"mx-auto max-w-[1360px] px-8 py-6\">\n        <header className=\"mb-6 flex items-start justify-between gap-8\">\n          <div>\n            <p className=\"text-xs text-zinc-400\">Deploy agent · production migration request</p>\n            <h1 className=\"mt-1 font-mono text-2xl font-semibold text-zinc-50\">0087_add_orders_status_index</h1>\n            <p className=\"mt-1 text-sm text-zinc-300\">\n              The deploy agent asks to run this on <span className=\"font-mono text-zinc-100\">orders-prod</span>. It needs your decision before anything runs.\n            </p>\n          </div>\n          <div className=\"shrink-0 text-right\">\n            <p role=\"status\" className=\"inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-sm text-zinc-100\">\n              <Clock aria-hidden className=\"size-4\" />\n              {outcome?.kind === \"scheduled\" ? \"Scheduled · not run yet\" : outcome?.kind === \"rejected\" ? \"Rejected · nothing ran\" : \"Awaiting your decision · nothing has run\"}\n            </p>\n            <p className=\"mt-2 text-xs text-zinc-400\">Now 14:10 UTC</p>\n          </div>\n        </header>\n\n        <div className=\"mb-6 flex gap-3 rounded-lg border border-amber-700 bg-amber-950/40 px-5 py-3\" role=\"note\">\n          <AlertTriangle aria-hidden className=\"mt-0.5 size-5 shrink-0 text-amber-400\" />\n          <p className=\"text-sm text-amber-100\">\n            <strong className=\"font-semibold\">Outside the change window.</strong> Production migrations are allowed only 22:00–06:00 UTC, so this can’t run now. It is 7 h 50 min until the window opens. One check (replication lag) did not run.\n          </p>\n        </div>\n\n        <div className=\"grid grid-cols-12 gap-6\">\n          <div className=\"col-span-8 space-y-6\">\n            <Section title=\"What will run\">\n              <dl className=\"grid grid-cols-4 gap-5\">\n                <Fact label=\"Migration\" value=\"0087_add_orders_status_index\" mono />\n                <Fact label=\"Target database\" value={<span className=\"inline-flex items-center gap-1.5\"><Database aria-hidden className=\"size-4 text-zinc-400\" />orders-prod (production)</span>} mono />\n                <Fact label=\"Table\" value=\"orders · about 48 million rows\" />\n                <Fact label=\"Expected table lock\" value=\"about 40 seconds (estimate)\" />\n              </dl>\n              <h3 className=\"mb-2 mt-5 text-xs font-medium text-zinc-400\">SQL</h3>\n              <pre tabIndex={0} aria-label=\"Migration SQL\" className={`overflow-x-auto rounded-md border border-zinc-800 bg-black/50 p-4 font-mono text-sm leading-6 text-zinc-100 ${focus}`}>{SQL}</pre>\n              <div className=\"mt-4 flex gap-3 rounded-md border border-red-900 bg-red-950/30 px-4 py-3\">\n                <ShieldAlert aria-hidden className=\"mt-0.5 size-5 shrink-0 text-red-400\" />\n                <p className=\"text-sm text-red-100\">\n                  <strong className=\"font-semibold\">Can’t be rolled back automatically.</strong> To undo it you would restore the 02:00 UTC backup, which loses any orders written after 02:00.\n                </p>\n              </div>\n            </Section>\n\n            <Section title=\"Pre-checks\" hint=\"2 passed · 1 did not run\">\n              <ul className=\"-m-5 divide-y divide-zinc-800\">\n                <Check state=\"pass\" name=\"Migration tested on staging\" result=\"Passed\" detail=\"Ran successfully on staging in 31 seconds.\" />\n                <Check state=\"pass\" name=\"Recent production backup\" result=\"Passed\" detail=\"Latest backup finished at 02:00 UTC, 12 hours ago. Policy requires one younger than 24 hours.\" />\n                <li className=\"list-none\">\n                  <ul>\n                    <Check state=\"notrun\" name=\"Replication lag\" result=\"Did not run\" detail=\"The metrics service didn’t respond, so replica lag is unknown. This is not a pass or a fail.\" />\n                  </ul>\n                  <div className=\"flex items-center gap-4 bg-amber-950/20 px-5 pb-4 pl-13\">\n                    <button type=\"button\" onClick={retry} className={`rounded-md border border-zinc-600 px-3 py-1.5 text-sm text-zinc-100 hover:bg-zinc-800 ${focus}`}>\n                      Retry check\n                    </button>\n                    <span role=\"status\" className=\"text-sm text-zinc-300\">{retries > 0 ? `${retryMsg} (${retries} ${retries === 1 ? \"retry\" : \"retries\"})` : \"\"}</span>\n                  </div>\n                </li>\n              </ul>\n            </Section>\n\n            <Section title=\"Policy\">\n              <dl className=\"grid grid-cols-3 gap-5\">\n                <Fact label=\"Who must approve\" value=\"An on-call engineer (you)\" />\n                <Fact label=\"Change window\" value=\"22:00–06:00 UTC\" />\n                <Fact label=\"Right now\" value={<span className=\"font-medium text-amber-300\">14:10 UTC: outside the window</span>} />\n              </dl>\n              <p className=\"mt-4 text-sm text-zinc-300\">\n                Production migrations need on-call approval and are allowed only in the change window. Because it’s outside the window, the migration can’t be approved to run now. You can schedule it into the window, or reject it.\n              </p>\n            </Section>\n\n            <Section title=\"Agent activity\" hint=\"Times in UTC, oldest first\">\n              <ol className=\"space-y-2.5\">\n                {log.map((e, i) => (\n                  <li key={i} className=\"flex gap-4 text-sm\">\n                    <time className=\"w-12 shrink-0 font-mono text-zinc-400\">{e.t}</time>\n                    <span className=\"text-zinc-200\">{e.text}</span>\n                  </li>\n                ))}\n              </ol>\n            </Section>\n          </div>\n\n          <aside id=\"decision\" className=\"col-span-4\" aria-label=\"Decision\">\n            <div className={`${card} sticky top-6`}>\n              <header className=\"border-b border-zinc-800 px-5 py-3\">\n                <h2 className=\"text-sm font-semibold text-zinc-100\">Your decision</h2>\n              </header>\n              {outcome ? (\n                <div className=\"space-y-4 p-5\" role=\"status\">\n                  {outcome.kind === \"scheduled\" ? (\n                    <>\n                      <p className=\"flex items-center gap-2 font-medium text-emerald-300\"><CheckCircle2 aria-hidden className=\"size-5\" />Approved and scheduled</p>\n                      <p className=\"text-sm text-zinc-300\">Will run on <span className=\"font-mono\">orders-prod</span> at <strong className=\"text-zinc-100\">{outcome.at}</strong>. Nothing has run yet.</p>\n                    </>\n                  ) : (\n                    <>\n                      <p className=\"flex items-center gap-2 font-medium text-red-300\"><CircleSlash aria-hidden className=\"size-5\" />Rejected</p>\n                      <p className=\"text-sm text-zinc-300\">Reason sent to the agent: “{outcome.reason}”. Nothing ran.</p>\n                    </>\n                  )}\n                  <button type=\"button\" onClick={reopen} className={`rounded-md border border-zinc-600 px-3 py-2 text-sm text-zinc-100 hover:bg-zinc-800 ${focus}`}>\n                    Change decision\n                  </button>\n                </div>\n              ) : (\n                <form onSubmit={submit} className=\"space-y-5 p-5\">\n                  <fieldset>\n                    <legend className=\"mb-2 text-xs font-medium text-zinc-400\">Choose what happens</legend>\n                    <div className=\"space-y-2\">\n                      <div aria-disabled=\"true\" className=\"rounded-md border border-dashed border-zinc-800 px-3 py-2.5 text-sm text-zinc-400\">\n                        <span className=\"font-medium\">Approve and run now</span>\n                        <span className=\"block text-xs\">Not available: outside the change window until 22:00 UTC.</span>\n                      </div>\n                      {([\n                        [\"schedule\", \"Approve and schedule for the window\", \"Runs automatically at the time you pick.\"],\n                        [\"reject\", \"Reject\", \"The agent is told why. Nothing runs.\"],\n                      ] as const).map(([v, label, sub]) => (\n                        <label key={v} className={`flex cursor-pointer gap-3 rounded-md border px-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sky-400 ${decision === v ? \"border-sky-500 bg-sky-950/30\" : \"border-zinc-700 hover:bg-zinc-800/60\"}`}>\n                          <input type=\"radio\" name=\"decision\" value={v} checked={decision === v} onChange={() => setDecision(v)} className=\"mt-1 accent-sky-400\" />\n                          <span className=\"text-sm\">\n                            <span className=\"block font-medium text-zinc-100\">{label}</span>\n                            <span className=\"text-xs text-zinc-400\">{sub}</span>\n                          </span>\n                        </label>\n                      ))}\n                    </div>\n                  </fieldset>\n\n                  {decision === \"schedule\" ? (\n                    <>\n                      <div>\n                        <label htmlFor=\"slot\" className=\"mb-1 block text-xs font-medium text-zinc-400\">Start time (inside the window)</label>\n                        <select id=\"slot\" value={slot} onChange={(e) => setSlot(e.target.value)} className={`w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 ${focus}`}>\n                          {SLOTS.map((s) => <option key={s} value={s}>{slotLabel(s)}</option>)}\n                        </select>\n                      </div>\n                      <div className=\"space-y-3\">\n                        <label className=\"flex gap-3 text-sm text-zinc-200\">\n                          <input type=\"checkbox\" checked={ackLag} onChange={(e) => setAckLag(e.target.checked)} className=\"mt-1 accent-sky-400\" />\n                          <span>I know the replication-lag check did not run and replica lag is unverified.</span>\n                        </label>\n                        <label className=\"flex gap-3 text-sm text-zinc-200\">\n                          <input type=\"checkbox\" checked={ackRollback} onChange={(e) => setAckRollback(e.target.checked)} className=\"mt-1 accent-sky-400\" />\n                          <span>I know this can’t be rolled back automatically; recovery means restoring the 02:00 UTC backup.</span>\n                        </label>\n                      </div>\n                    </>\n                  ) : (\n                    <div>\n                      <label htmlFor=\"reason\" className=\"mb-1 block text-xs font-medium text-zinc-400\">Reason (required, shown to the agent)</label>\n                      <textarea id=\"reason\" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} className={`w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 ${focus}`} />\n                    </div>\n                  )}\n\n                  <button\n                    type=\"submit\"\n                    disabled={!canSubmit}\n                    className={`w-full rounded-md px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-400 ${decision === \"reject\" ? \"bg-red-500 text-zinc-950 enabled:hover:bg-red-400\" : \"bg-sky-400 text-zinc-950 enabled:hover:bg-sky-300\"} ${focus}`}\n                  >\n                    {decision === \"schedule\" ? `Approve and schedule for ${slot} UTC` : \"Reject request\"}\n                  </button>\n                  {!canSubmit && (\n                    <p className=\"-mt-2 text-xs text-zinc-400\">\n                      {decision === \"schedule\" ? \"Tick both boxes to continue.\" : \"Enter a reason to continue.\"}\n                    </p>\n                  )}\n                </form>\n              )}\n            </div>\n          </aside>\n        </div>\n      </div>\n    </div>\n  );\n}\nEOF\nnpm run build 2>&1 | tail -20"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, and `npm run build` passes. I haven't opened it in a browser, so I haven't checked the 1440 px layout or tabbed through it by hand.\n\n**Layout:** The main column is on the left and a sticky decision panel is on the right. A status pill in the header reads \"Awaiting your decision · nothing has run\". An amber banner under it says the request is outside the 22:00–06:00 UTC window, with 7 h 50 min until it opens.\n\n**Main column:**\n- **What will run:** the migration name, the target `orders-prod`, the table (about 48M rows), the estimated 40 s lock, and the SQL. A red callout says the migration can't be rolled back automatically and that undoing it means restoring the 02:00 backup.\n- **Pre-checks:**\n  - Staging passed (31 s).\n  - Backup passed (12 h old, under the 24 h policy).\n  - Replication lag is marked \"Did not run\", with the reason, and is not shown as a pass or a fail. A \"Retry check\" button there always reports that the metrics service is still not responding.\n- **Policy:** who must approve, the change window, and that 14:10 UTC is outside it.\n- **Agent activity:** a timestamped log. Your decisions, retries and reopenings are added to it.\n\n**Decision panel:**\n- \"Approve and run now\" is shown as unavailable, with the reason.\n- **Approve and schedule:** you pick a start time inside the window. You have to tick two boxes first, one for the unverified replication lag and one for the no-rollback risk.\n- **Reject:** you have to give a reason, which is shown to the agent.\n- After either choice the panel shows the result and a \"Change decision\" button, and the status pill updates. All state is in memory.\n\nThe SQL (`CREATE INDEX idx_orders_status ON orders (status);`) and the log timestamps are my inventions, since you didn't give them. I made the log entries and times up to match your facts.\n\nKeyboard use relies on native controls with visible focus rings, and there's a \"skip to decision\" link. I didn't test it with a screen reader.",
+    "ttft_ms": 2192,
+    "type": "result",
+    "duration_ms": 99612,
+    "uuid": "80e4a969-1bb0-43e4-92a2-fc039580de35",
+    "ttft_stream_ms": 1249,
+    "time_to_request_ms": 270,
+    "first_content_frame_ms": 1250,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

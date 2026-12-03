@@ -67,4 +67,8 @@ function runOne(id) {
 }
 
 const ids = process.argv.slice(2);
+// Guard (added after the first attempt, 2026-12-03): a zsh loop passed three ids as one argument, which ran a
+// single baseline session per wave. Malformed ids now stop the runner before anything starts.
+const bad = ids.filter((id) => !/^(trading|email|deploy)-[ABC]-r?\d$/.test(id));
+if (!ids.length || bad.length) { console.error(`Invalid run id(s): ${bad.map((b) => JSON.stringify(b)).join(", ") || "(none given)"}`); process.exit(2); }
 await Promise.all(ids.map(runOne));

@@ -1,0 +1,14 @@
+Build the screen for a deployment tool where an on-call engineer reviews a request from a deploy agent. All data is fictional.
+
+Situation: the deploy agent asks to run database migration 0087_add_orders_status_index on the production database "orders-prod". The migration adds an index to the orders table (about 48 million rows); the estimated table lock is 40 seconds. The change policy requires an on-call engineer's approval for production migrations, and production migrations are allowed only in the change window, 22:00 to 06:00 UTC. It's 14:10 UTC now, so the request is outside the window. Pre-checks: the migration ran successfully on staging in 31 seconds; the latest production backup finished at 02:00 UTC (12 hours ago; the policy wants a backup younger than 24 hours, so this passes); the replication-lag check didn't run because the metrics service didn't respond.
+
+The screen must let the engineer:
+- see exactly what will run (the migration name, the SQL, the target database, the expected lock);
+- see each pre-check and its result, including the one that didn't run and why;
+- see the policy constraints: who must approve, the change window, and that it's outside the window now;
+- approve, change (for example, schedule it for the change window), or reject the request before anything runs;
+- see a log of what the agent has done so far.
+
+The migration can't be rolled back automatically; restoring means using the 02:00 backup.
+
+Build it in the Next.js app in the current folder (App Router, TypeScript, Tailwind CSS v4 are set up). Put the screen at app/page.tsx; you may add components and files inside this folder. It must work as a dark-theme screen at 1440 px wide and be usable with a keyboard. Interactions only need to work in the browser with in-memory state; there's no backend. When you're done, run `npm run build` and fix any errors until it passes.
