@@ -1,0 +1,23 @@
+{
+  "seed": 20261203,
+  "mapping": {
+    "R228": "BulkEmailConditionA1.png",
+    "R145": "BulkEmailConditionA2.png",
+    "R279": "BulkEmailConditionB1.png",
+    "R417": "BulkEmailConditionB2.png",
+    "R377": "BulkEmailConditionC1.png",
+    "R416": "BulkEmailConditionC2.png",
+    "R187": "DeployMigrationConditionA1.png",
+    "R656": "DeployMigrationConditionA2.png",
+    "R472": "DeployMigrationConditionB1.png",
+    "R233": "DeployMigrationConditionB2.png",
+    "R969": "DeployMigrationConditionC1.png",
+    "R195": "DeployMigrationConditionC2.png",
+    "R748": "PositionLimitConditionA1.png",
+    "R649": "PositionLimitConditionA2.png",
+    "R535": "PositionLimitConditionB1.png",
+    "R551": "PositionLimitConditionB2.png",
+    "R806": "PositionLimitConditionC1.png",
+    "R858": "PositionLimitConditionC2.png"
+  }
+}

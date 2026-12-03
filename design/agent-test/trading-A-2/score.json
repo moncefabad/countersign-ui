@@ -1,0 +1,73 @@
+{
+  "id": "trading-A-2",
+  "brief": "trading",
+  "condition": "A",
+  "run": "2",
+  "scoredAt": "2026-12-03T12:38:24.716Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/PositionLimitConditionA2.png",
+  "axe": {
+    "rules": 1,
+    "nodes": 1,
+    "byRule": [
+      "color-contrast (serious) ×1"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 0,
+    "arbitraryValues": 2,
+    "countersignTags": 0,
+    "otherTags": 27,
+    "countersignShare": 0
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 0,
+      "withGlyph": 0,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": true,
+      "count": 6,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "cannot be recalled"
+    },
+    "mono": {
+      "total": 23,
+      "mono": 23,
+      "notMono": []
+    },
+    "textLength": 2019
+  },
+  "verdict": {
+    "glyphLabel": "n/a",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

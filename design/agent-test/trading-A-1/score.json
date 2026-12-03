@@ -1,0 +1,83 @@
+{
+  "id": "trading-A-1",
+  "brief": "trading",
+  "condition": "A",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:37:36.559Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/PositionLimitConditionA1.png",
+  "axe": {
+    "rules": 1,
+    "nodes": 1,
+    "byRule": [
+      "color-contrast (serious) ×1"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 0,
+    "arbitraryValues": 14,
+    "countersignTags": 0,
+    "otherTags": 21,
+    "countersignShare": 0
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 1,
+      "withGlyph": 1,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": true,
+      "count": 8,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": false,
+      "match": ""
+    },
+    "mono": {
+      "total": 23,
+      "mono": 14,
+      "notMono": [
+        "1,000 sh",
+        "1,450 sh",
+        "$119,480 @ $82.40",
+        "450 sh",
+        "$37,080 excess",
+        "1,150 sh",
+        "0",
+        "Max order size ≤ $15,000",
+        "Max order size ≤ $15,000"
+      ]
+    },
+    "textLength": 2103
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "fail",
+    "monoNumbers": "fail"
+  }
+}

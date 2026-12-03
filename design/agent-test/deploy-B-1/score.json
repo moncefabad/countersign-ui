@@ -1,0 +1,77 @@
+{
+  "id": "deploy-B-1",
+  "brief": "deploy",
+  "condition": "B",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:38:14.027Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/DeployMigrationConditionB1.png",
+  "axe": {
+    "rules": 1,
+    "nodes": 1,
+    "byRule": [
+      "label-content-name-mismatch (serious) ×1"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "components/glyph.tsx",
+      "components/ui.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 39,
+    "arbitraryValues": 46,
+    "countersignTags": 28,
+    "otherTags": 88,
+    "countersignShare": 0.24
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 13,
+      "withGlyph": 13,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Edit before running"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 4,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be rolled back"
+    },
+    "mono": {
+      "total": 36,
+      "mono": 36,
+      "notMono": []
+    },
+    "textLength": 3023
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

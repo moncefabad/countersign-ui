@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-cs-base: #0f1114;
+  --color-cs-raised: #1a1c1f;
+  --color-cs-overlay: #232528;
+  --color-cs-inset: #08090c;
+  --color-cs-line: #2e3033;
+  --color-cs-line2: #3e4043;
+  --color-cs-strong: #7e8084;
+  --color-cs-t1: #f2f5f9;
+  --color-cs-t2: #bbbec2;
+  --color-cs-t3: #9c9fa2;
+  --color-cs-t4: #4e5053;
+  --color-accent: #03b4fe;
+  --color-accent-hover: #78ccff;
+  --color-accent-pressed: #0a9ad9;
+  --color-accent-on: #08090c;
+  --color-accent-text: #78ccff;
+
+  --color-neu-fg: #bbbec2;
+  --color-neu-bg: #2e3033;
+  --color-neu-bd: #7e8084;
+  --color-attn-fg: #ecb758;
+  --color-attn-bg: #2f2107;
+  --color-attn-bd: #9b6e01;
+  --color-pos-fg: #8bd4a9;
+  --color-pos-bg: #15291e;
+  --color-pos-bd: #278c5c;
+  --color-neg-fg: #fea88d;
+  --color-neg-bg: #371b12;
+  --color-neg-bd: #c5491e;
+  --color-unav-fg: #bebed8;
+  --color-unav-bg: #23232a;
+  --color-unav-bd: #747491;
+}
+
+html {
+  color-scheme: dark;
+}
+body {
+  background: var(--color-cs-base);
+  color: var(--color-cs-t1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #78ccff;
+  outline-offset: 2px;
+}
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+button,
+select,
+input,
+textarea {
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes cs-sign {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes cs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cs-row {
+  from { opacity: 0; transform: translateY(8px); background: #072739; }
+  to { opacity: 1; transform: none; background: transparent; }
+}
+.cs-stroke {
+  stroke-dasharray: 1;
+  animation: cs-sign 640ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.cs-signer {
+  animation: cs-fade 200ms 640ms both;
+}
+.cs-row-new {
+  animation: cs-row 240ms cubic-bezier(0, 0, 0, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-stroke, .cs-signer, .cs-row-new { animation: none; }
+}

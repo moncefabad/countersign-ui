@@ -3,7 +3,7 @@
 // new headless Claude Code session in it (rules in design/Agent Test Plan.md). Runs the given ids in parallel.
 // Writes design/agent-test/<id>/session.json (the CLI's JSON result: final message, turns, duration, cost estimate).
 import { spawn, execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -57,6 +57,8 @@ function runOne(id) {
     p.on("close", (code) => {
       clearTimeout(timer);
       let session;
+      // The scratch folder's absolute path contains the local user name; record it as $AGENT_TEST_DIR.
+      for (const b of [realpathSync(BASE), path.resolve(BASE)]) stdout = stdout.split(b).join("$AGENT_TEST_DIR");
       try { session = JSON.parse(stdout); } catch { session = { parseError: true, stdout: stdout.slice(-2000) }; }
       const record = { id, model: MODEL, exitCode: code, timedOut: Date.now() - t0 >= TIMEOUT_MS, wallSeconds: Math.round((Date.now() - t0) / 1000), stderr: stderr.slice(-1000), session };
       writeFileSync(path.join(out, "session.json"), JSON.stringify(record, null, 2));

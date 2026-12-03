@@ -1,0 +1,78 @@
+{
+  "id": "email-A-2",
+  "brief": "email",
+  "condition": "A",
+  "run": "2",
+  "scoredAt": "2026-12-03T12:38:41.018Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/BulkEmailConditionA2.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 3,
+    "arbitraryValues": 5,
+    "countersignTags": 0,
+    "otherTags": 43,
+    "countersignShare": 0
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 3,
+      "withGlyph": 3,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": false,
+      "count": 0,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 12,
+      "mono": 6,
+      "notMono": [
+        "1,200 contacts",
+        "Today 15:00",
+        "1,200",
+        "limit 500",
+        "1,200",
+        "1,200 selected"
+      ]
+    },
+    "textLength": 2039
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "n/a",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "fail"
+  }
+}

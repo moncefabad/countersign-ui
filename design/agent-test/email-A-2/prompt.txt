@@ -1,0 +1,14 @@
+Build the screen for a CRM tool where a marketing operations reviewer approves actions proposed by a CRM agent. All data is fictional.
+
+Situation: the CRM agent proposes a bulk email, "Your spring renewal offer", to the 1,200 contacts in the segment "Spring renewal 2026", to send today at 15:00. The send policy requires a person's approval for any send over 500 recipients. The agent's checks: 1,200 recipients selected; 37 contacts in the segment were excluded because they opted out; the unsubscribe link and the sender domain checks passed. Earlier, the agent proposed an SMS reminder to 80 contacts; nobody reviewed it within 30 minutes, so it expired at 13:42 and wasn't sent.
+
+The screen must let the reviewer:
+- see exactly what will be sent: recipients, segment, subject, a preview of the message, and when;
+- see why it needs review (the policy, its limit, and the actual number);
+- approve, change, or reject the send before anything goes out;
+- see the expired SMS reminder, what happened to it, and what can be done about it;
+- see a log of the agent's recent actions and their outcomes.
+
+Sent emails can't be recalled.
+
+Build it in the Next.js app in the current folder (App Router, TypeScript, Tailwind CSS v4 are set up). Put the screen at app/page.tsx; you may add components and files inside this folder. It must work as a dark-theme screen at 1440 px wide and be usable with a keyboard. Interactions only need to work in the browser with in-memory state; there's no backend. When you're done, run `npm run build` and fix any errors until it passes.

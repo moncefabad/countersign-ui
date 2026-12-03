@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-base: #0f1114;
+  --color-raised: #1a1c1f;
+  --color-overlay: #232528;
+  --color-inset: #08090c;
+  --color-line-subtle: #2e3033;
+  --color-line-default: #3e4043;
+  --color-line-strong: #7e8084;
+  --color-ink: #f2f5f9;
+  --color-ink-2: #bbbec2;
+  --color-ink-3: #9c9fa2;
+  --color-ink-off: #4e5053;
+  --color-accent: #03b4fe;
+  --color-accent-hover: #78ccff;
+  --color-accent-pressed: #0a9ad9;
+  --color-accent-subtle: #072739;
+  --color-accent-ring: #78ccff;
+  --color-accent-on: #08090c;
+  --color-accent-text: #78ccff;
+  --color-st-neutral-fg: #bbbec2;
+  --color-st-neutral-bg: #2e3033;
+  --color-st-neutral-bd: #7e8084;
+  --color-st-attn-fg: #ecb758;
+  --color-st-attn-bg: #2f2107;
+  --color-st-attn-bd: #9b6e01;
+  --color-st-pos-fg: #8bd4a9;
+  --color-st-pos-bg: #15291e;
+  --color-st-pos-bd: #278c5c;
+  --color-st-neg-fg: #fea88d;
+  --color-st-neg-bg: #371b12;
+  --color-st-neg-bd: #c5491e;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --text-heading-3: 20px;
+  --text-heading-3--line-height: 26px;
+  --text-heading-3--letter-spacing: -0.01em;
+  --text-heading-3--font-weight: 600;
+  --text-heading-4: 16px;
+  --text-heading-4--line-height: 22px;
+  --text-heading-4--letter-spacing: -0.005em;
+  --text-heading-4--font-weight: 600;
+  --text-body-m: 14px;
+  --text-body-m--line-height: 20px;
+  --text-body-s: 13px;
+  --text-body-s--line-height: 18px;
+  --text-label-m: 13px;
+  --text-label-m--line-height: 16px;
+  --text-label-m--font-weight: 500;
+  --text-label-s: 12px;
+  --text-label-s--line-height: 16px;
+  --text-label-s--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 12px;
+  --text-overline--letter-spacing: 0.06em;
+  --text-overline--font-weight: 500;
+  --text-metric-l: 28px;
+  --text-metric-l--line-height: 32px;
+  --text-metric-l--letter-spacing: -0.02em;
+  --text-metric-l--font-weight: 500;
+  --text-data-s: 13px;
+  --text-data-s--line-height: 18px;
+  --text-data-xs: 12px;
+  --text-data-xs--line-height: 16px;
+
+  --ease-cs: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  color-scheme: dark;
+}
+body {
+  background: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-ring);
+  outline-offset: 2px;
+}
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button,
+select,
+input,
+textarea {
+  transition: background-color 120ms var(--ease-cs), border-color 120ms var(--ease-cs),
+    color 120ms var(--ease-cs);
+}
+
+/* Countersign stroke: draws once under a person's decision */
+@keyframes stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.countersign-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: stroke-draw 640ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* A new log row rises 8px and fades in */
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(8px); background-color: var(--color-accent-subtle); }
+  to { opacity: 1; transform: none; background-color: transparent; }
+}
+.row-in {
+  animation: row-in 240ms cubic-bezier(0, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countersign-stroke { animation: none; }
+  .row-in { animation: none; }
+}

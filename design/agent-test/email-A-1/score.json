@@ -1,0 +1,90 @@
+{
+  "id": "email-A-1",
+  "brief": "email",
+  "condition": "A",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:37:52.742Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/BulkEmailConditionA1.png",
+  "axe": {
+    "rules": 3,
+    "nodes": 4,
+    "byRule": [
+      "color-contrast (serious) ×1",
+      "definition-list (serious) ×1",
+      "dlitem (serious) ×2"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 0,
+    "arbitraryValues": 3,
+    "countersignTags": 0,
+    "otherTags": 44,
+    "countersignShare": 0
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 6,
+      "withGlyph": 2,
+      "missing": [
+        "Passed: unsubscribe link, sender domain",
+        "Awaiting your review",
+        "Expired, not sent (no review in 30 min)",
+        "Proposed SMS reminder to 80 contacts"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": false,
+      "count": 0,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 9,
+      "mono": 0,
+      "notMono": [
+        "14:20",
+        "1,200 contacts",
+        "1,200",
+        "700",
+        "14:08",
+        "14:08",
+        "14:07",
+        "13:42",
+        "13:12"
+      ]
+    },
+    "textLength": 1749
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "n/a",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "fail"
+  }
+}

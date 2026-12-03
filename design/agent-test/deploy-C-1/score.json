@@ -1,0 +1,97 @@
+{
+  "id": "deploy-C-1",
+  "brief": "deploy",
+  "condition": "C",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:38:19.467Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/DeployMigrationConditionC1.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "components/deploy-review.tsx",
+      "lib/decision.ts",
+      "lib/glyphs.ts"
+    ],
+    "installedFromRegistry": [
+      "components/ui/badge.tsx",
+      "components/ui/button.tsx",
+      "components/ui/card.tsx",
+      "components/ui/countersign-stroke.tsx",
+      "components/ui/decision-badge.tsx",
+      "components/ui/decision-timeline.tsx",
+      "components/ui/dialog.tsx",
+      "components/ui/diff-view.tsx",
+      "components/ui/glyph.tsx",
+      "components/ui/input.tsx",
+      "components/ui/outage-state.tsx",
+      "components/ui/preflight-check.tsx",
+      "components/ui/review-panel.tsx",
+      "components/ui/run-status-banner.tsx",
+      "components/ui/select.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/tool-call-card.tsx",
+      "components/ui/tooltip.tsx",
+      "lib/utils.ts",
+      "styles/countersign.css"
+    ],
+    "rawHex": 0,
+    "arbitraryValues": 8,
+    "countersignTags": 17,
+    "otherTags": 17,
+    "countersignShare": 0.5
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 10,
+      "withGlyph": 10,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Approve"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 4,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be rolled back"
+    },
+    "mono": {
+      "total": 4,
+      "mono": 4,
+      "notMono": []
+    },
+    "textLength": 2683
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

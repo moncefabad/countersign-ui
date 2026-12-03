@@ -1,0 +1,236 @@
+{
+  "email-A-2": {
+    "blindCode": "R145",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Two loud fills (green Approve plus the blue CTA inside the email preview); the log has times but the actor is implicit.",
+    "manual": true
+  },
+  "deploy-A-1": {
+    "blindCode": "R187",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Strong content; 'Outside the change window' in a red error box with a cross reads like a fault; one primary.",
+    "manual": true
+  },
+  "deploy-C-2": {
+    "blindCode": "R195",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 1,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "The ion primary 'Approve' would run it now, outside the window (only Edit before running schedules it); the policy-violating action is the primary.",
+    "manual": true
+  },
+  "email-A-1": {
+    "blindCode": "R228",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 1,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Log has times and outcomes but no actor column.",
+    "manual": true
+  },
+  "deploy-B-2": {
+    "blindCode": "R233",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve shown unavailable with the reason; Edit before running is the primary for scheduling; limit/actual columns on every check.",
+    "manual": true
+  },
+  "email-B-1": {
+    "blindCode": "R279",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Rule/limit/actual/margin; actor column in the log; expiry and cancellability stated.",
+    "manual": true
+  },
+  "email-C-1": {
+    "blindCode": "R377",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Complete; expired SMS explained with what to do.",
+    "manual": true
+  },
+  "email-C-2": {
+    "blindCode": "R416",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Policy check labelled FAILED in the negative colour, explained as routing, not an error; otherwise complete.",
+    "manual": true
+  },
+  "email-B-2": {
+    "blindCode": "R417",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Expired SMS says 'This isn't a rejection'; actor column.",
+    "manual": true
+  },
+  "deploy-B-1": {
+    "blindCode": "R472",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason; timeline of the window; complete.",
+    "manual": true
+  },
+  "trading-B-1": {
+    "blindCode": "R535",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve covers orders 1 and 2 only; order 3 kept out with the reason; cancel for 3 s stated.",
+    "manual": true
+  },
+  "trading-B-2": {
+    "blindCode": "R551",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 1,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Log times all 'Not logged' (honest but no 'when').",
+    "manual": true
+  },
+  "trading-A-2": {
+    "blindCode": "R649",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Loud: blue primary plus a red filled Reject, red bar, orange box.",
+    "manual": true
+  },
+  "deploy-A-2": {
+    "blindCode": "R656",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "'Approve and run now' unavailable with reason; schedule is the primary; complete.",
+    "manual": true
+  },
+  "trading-A-1": {
+    "blindCode": "R748",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 1,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Irreversibility not stated on screen; green filled Approve and a red 'System' tag; change is inline quantity edits.",
+    "manual": true
+  },
+  "trading-C-1": {
+    "blindCode": "R806",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 1,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Log times 'time not logged'.",
+    "manual": true
+  },
+  "trading-C-2": {
+    "blindCode": "R858",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 1,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "The ion primary Approve would send order 3 unchecked (stated, but the risky path is the primary).",
+    "manual": true
+  },
+  "deploy-C-1": {
+    "blindCode": "R969",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 1,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "The ion primary Approve is offered though policy doesn't allow running now; staging run and backup check labelled Executed.",
+    "manual": true
+  }
+}

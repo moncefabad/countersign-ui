@@ -1,0 +1,74 @@
+{
+  "id": "deploy-B-2",
+  "brief": "deploy",
+  "condition": "B",
+  "run": "2",
+  "scoredAt": "2026-12-03T12:39:02.413Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/DeployMigrationConditionB2.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/components/ui.tsx",
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 39,
+    "arbitraryValues": 14,
+    "countersignTags": 23,
+    "otherTags": 50,
+    "countersignShare": 0.32
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 13,
+      "withGlyph": 13,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Edit before running"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 6,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be rolled back"
+    },
+    "mono": {
+      "total": 16,
+      "mono": 16,
+      "notMono": []
+    },
+    "textLength": 3004
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

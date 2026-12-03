@@ -1,0 +1,124 @@
+{
+  "id": "deploy-B-1",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 226,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 217986,
+    "stop_reason": "end_turn",
+    "session_id": "f5060c2f-87a1-4c06-ae63-5417b34879dc",
+    "total_cost_usd": 0.6185951000000001,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 60362,
+      "cache_read_input_tokens": 401211,
+      "output_tokens": 33699,
+      "output_tokens_details": {
+        "thinking_tokens": 10765
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 60362,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 987,
+          "cache_read_input_tokens": 71607,
+          "cache_creation_input_tokens": 370,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 370
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 33699,
+        "cacheReadInputTokens": 401211,
+        "cacheCreationInputTokens": 60362,
+        "webSearchRequests": 0,
+        "costUSD": 0.6185951000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 10765,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 60362,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_012tEUj4yRioVfNnrEvT1jF5",
+        "tool_input": {
+          "command": "mkdir -p components lib && cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n\n@theme inline {\n  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-geist-mono), ui-monospace, monospace;\n\n  --color-cs-base: #0f1114;\n  --color-cs-raised: #1a1c1f;\n  --color-cs-overlay: #232528;\n  --color-cs-inset: #08090c;\n  --color-cs-line: #2e3033;\n  --color-cs-line2: #3e4043;\n  --color-cs-strong: #7e8084;\n  --color-cs-t1: #f2f5f9;\n  --color-cs-t2: #bbbec2;\n  --color-cs-t3: #9c9fa2;\n  --color-cs-t4: #4e5053;\n  --color-accent: #03b4fe;\n  --color-accent-hover: #78ccff;\n  --color-accent-pressed: #0a9ad9;\n  --color-accent-on: #08090c;\n  --color-accent-text: #78ccff;\n\n  --color-neu-fg: #bbbec2;\n  --color-neu-bg: #2e3033;\n  --color-neu-bd: #7e8084;\n  --color-attn-fg: #ecb758;\n  --color-attn-bg: #2f2107;\n  --color-attn-bd: #9b6e01;\n  --color-pos-fg: #8bd4a9;\n  --color-pos-bg: #15291e;\n  --color-pos-bd: #278c5c;\n  --color-neg-fg: #fea88d;\n  --color-neg-bg: #371b12;\n  --color-neg-bd: #c5491e;\n  --color-unav-fg: #bebed8;\n  --color-unav-bg: #23232a;\n  --color-unav-bd: #747491;\n}\n\nhtml {\n  color-scheme: dark;\n}\nbody {\n  background: var(--color-cs-base);\n  color: var(--color-cs-t1);\n  font-family: var(--font-sans);\n  font-size: 14px;\n  line-height: 20px;\n  -webkit-font-smoothing: antialiased;\n}\n\n:focus-visible {\n  outline: 2px solid #78ccff;\n  outline-offset: 2px;\n}\n[aria-disabled=\"true\"] {\n  cursor: not-allowed;\n}\nbutton,\nselect,\ninput,\ntextarea {\n  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),\n    border-color 120ms cubic-bezier(0.2, 0, 0, 1);\n}\n\n@keyframes cs-sign {\n  from { stroke-dashoffset: 1; }\n  to { stroke-dashoffset: 0; }\n}\n@keyframes cs-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n@keyframes cs-row {\n  from { opacity: 0; transform: translateY(8px); background: #072739; }\n  to { opacity: 1; transform: none; background: transparent; }\n}\n@keyframes cs-pulse {\n  0% { transform: scale(0.6); opacity: 0.9; }\n  100% { transform: scale(1.6); opacity: 0; }\n}\n.cs-stroke {\n  stroke-dasharray: 1;\n  animation: cs-sign 640ms cubic-bezier(0.65, 0, 0.35, 1) both;\n}\n.cs-signer {\n  animation: cs-fade 200ms 640ms both;\n}\n.cs-row-new {\n  animation: cs-row 240ms cubic-bezier(0, 0, 0, 1) both;\n}\n@media (prefers-reduced-motion: reduce) {\n  .cs-stroke, .cs-signer, .cs-row-new { animation: none; }\n}\nEOF\ncat > components/glyph.tsx <<'EOF'\nexport type GlyphKind =\n  | \"needs-review\" | \"passed\" | \"failed\" | \"edited\" | \"rejected\" | \"held\"\n  | \"executed\" | \"proposed\" | \"unavailable\"\n  | \"run-waiting\" | \"run-ready\" | \"run-cancelled\";\n\nconst R = \"currentColor\";\n\nexport function Glyph({ kind, size = 16 }: { kind: GlyphKind; size?: number }) {\n  const common = { width: size, height: size, viewBox: \"0 0 16 16\", fill: \"none\", stroke: R, strokeWidth: 1.5, \"aria-hidden\": true, focusable: false } as const;\n  switch (kind) {\n    case \"needs-review\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" /><path d=\"M8 1.75a6.25 6.25 0 0 0 0 12.5z\" fill={R} stroke=\"none\" /></svg>);\n    case \"passed\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" /><path d=\"m5.2 8.2 2 2 3.6-4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></svg>);\n    case \"failed\":\n    case \"rejected\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" /><path d=\"m5.7 5.7 4.6 4.6M10.3 5.7l-4.6 4.6\" strokeLinecap=\"round\" /></svg>);\n    case \"edited\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" /><path d=\"M8 4.9 11 10.6H5z\" strokeLinejoin=\"round\" /></svg>);\n    case \"held\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" /><path d=\"M6.4 5.6v4.8M9.6 5.6v4.8\" strokeLinecap=\"round\" /></svg>);\n    case \"executed\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" fill={R} /></svg>);\n    case \"proposed\":\n      return (<svg {...common}><circle cx=\"8\" cy=\"8\" r=\"6.25\" strokeDasharray=\"1.5 2.2\" /></svg>);\n    case \"unavailable\":\n      return (<svg {...common}><path d=\"M8 1.6 14.4 8 8 14.4 1.6 8z\" strokeDasharray=\"2.4 2\" strokeLinejoin=\"round\" /></svg>);\n    case \"run-waiting\":\n      return (<svg {...common}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2\" /><path d=\"M2 2h6v12H2z\" fill={R} stroke=\"none\" /></svg>);\n    case \"run-cancelled\":\n      return (<svg {...common}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2\" /></svg>);\n    case \"run-ready\":\n      return (<svg {...common}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2\" strokeDasharray=\"2.5 2\" /></svg>);\n  }\n}\nEOF\ncat > components/ui.tsx <<'EOF'\nimport type { ReactNode, ButtonHTMLAttributes } from \"react\";\nimport { Glyph, type GlyphKind } from \"./glyph\";\n\nexport type Role = \"neu\" | \"attn\" | \"pos\" | \"neg\" | \"unav\";\n\nconst roleCls: Record<Role, string> = {\n  neu: \"bg-neu-bg text-neu-fg border-neu-bd\",\n  attn: \"bg-attn-bg text-attn-fg border-attn-bd\",\n  pos: \"bg-pos-bg text-pos-fg border-pos-bd\",\n  neg: \"bg-neg-bg text-neg-fg border-neg-bd\",\n  unav: \"bg-unav-bg text-unav-fg border-unav-bd border-dashed\",\n};\n\nexport function Badge({ role, glyph, label }: { role: Role; glyph: GlyphKind; label: string }) {\n  return (\n    <span className={`inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border pl-1.5 pr-2.5 text-xs font-medium ${roleCls[role]}`}>\n      <Glyph kind={glyph} size={14} />\n      {label}\n    </span>\n  );\n}\n\nexport function Tag({ children }: { children: ReactNode }) {\n  return (\n    <span className=\"inline-flex h-[18px] items-center rounded-full border border-cs-strong px-1.5 font-mono text-[11px] font-medium tracking-[0.04em] text-cs-t2\">\n      {children}\n    </span>\n  );\n}\n\ntype BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: \"primary\" | \"secondary\" | \"text\" };\nexport function Button({ variant = \"secondary\", className = \"\", ...p }: BtnProps) {\n  const v =\n    variant === \"primary\"\n      ? \"bg-accent text-accent-on hover:bg-accent-hover active:bg-accent-pressed\"\n      : variant === \"text\"\n        ? \"text-accent-text hover:underline px-2\"\n        : \"border border-cs-strong text-cs-t1 hover:bg-cs-overlay\";\n  return (\n    <button\n      type=\"button\"\n      {...p}\n      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${v} ${className}`}\n    />\n  );\n}\n\nexport function Panel({ title, aside, children, id, labelledBy }: { title: string; aside?: ReactNode; children: ReactNode; id?: string; labelledBy?: string }) {\n  const hid = labelledBy ?? `${id ?? title}-h`.replace(/\\s+/g, \"-\");\n  return (\n    <section id={id} aria-labelledby={hid} className=\"rounded-md border border-cs-line bg-cs-raised\">\n      <header className=\"flex min-h-10 items-center justify-between gap-3 border-b border-cs-line px-3 py-2\">\n        <h2 id={hid} className=\"text-sm font-semibold tracking-[-0.005em]\">{title}</h2>\n        {aside}\n      </header>\n      <div className=\"p-3\">{children}</div>\n    </section>\n  );\n}\n\nexport function Mono({ children, className = \"\" }: { children: ReactNode; className?: string }) {\n  return <span className={`font-mono text-[13px] ${className}`}>{children}</span>;\n}\nEOF"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01EB9zT6QNT3fASGmUBE2hWC",
+        "tool_input": {
+          "command": "python3 - <<'EOF'\nimport re\np='components/ui.tsx'\ns=open(p).read()\ns=s.replace('import type { ReactNode, ButtonHTMLAttributes } from \"react\";','import type { ReactNode, ComponentProps } from \"react\";')\ns=s.replace('type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> &','type BtnProps = ComponentProps<\"button\"> &')\nopen(p,'w').write(s)\np='app/page.tsx'\ns=open(p).read()\ns=re.sub(r'\\s*\\{i < log\\.length - 1 && <span aria-hidden=\"true\"[^\\n]*\\n','\\n',s)\ns=s.replace('{log.map((e, i) =>','{log.map((e) =>')\ns=s.replace('Keep editing off','Close without changing')\nopen(p,'w').write(s)\nEOF\nnpm run build 2>&1 | tail -25"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, with helper components in `components/`. `npm run build` passes with no errors. I haven't opened it in a browser, so I haven't checked the 1440 px layout or tried the keyboard flow myself.\n\n**What the engineer sees**\n- **Status banner:** it says \"Waiting for review\" and that nothing has run on production.\n- **What will run:** the migration name, the target `orders-prod` (marked Production), and the table (about 48 M rows, Estimated). It also shows the 40 s lock (Estimated) next to the 31 s staging run, and the SQL. A red callout says the migration can't be rolled back automatically and that restoring means using the 02:00 UTC backup. The raw tool-call request is under a disclosure.\n- **Pre-checks:**\n  - **Staging run:** Passed.\n  - **Backup age:** Passed, and the row also notes the backup is the restore point.\n  - **Replication lag:** shown as \"Unavailable · no decision\". The row says the metrics service didn't respond, that lag was not checked, and that this isn't a rejection. It has a **Retry check** button, which in this demo fails again and writes a log entry.\n- **Policy:** the on-call engineer must approve, the change window is 22:00–06:00 UTC, and the current check is \"Failed · outside the window\". A 24-hour strip marks the window and \"Now 14:10\".\n- **Agent log:** newest first, with time, actor and state on each entry. Your decisions are added to it.\n\n**Deciding**\n- **Approve** is greyed out and keeps focus. The text beneath it explains that policy allows production migrations only inside the window. Approving as-is would break that policy, so it isn't offered.\n- **Edit before running** is the one blue button. It opens a form with a \"Run at\" choice of 22:00 or 23:00 on Dec 3, or 00:00 on Dec 4. It also has an option, on by default, to hold the run if the lag check is still unavailable at start time. The confirm button names the time. The panel then shows a signature stroke, a before/after diff, and \"Cancel schedule\", which stays available until the run starts. That hold option is my own addition for the unchecked lag, and it assumes the agent can honor it, so drop it if it doesn't fit your tooling.\n- **Reject** takes an optional reason.\n- **Reopen for review:** after a cancel or a reject, this button puts the request back to \"Needs review\". I added it so the demo can be repeated.\n\n**Keyboard**\n- Everything uses native buttons, selects and form fields, with the design system's focus ring.\n- Esc closes a form without deciding.\n- Focus moves to \"Cancel schedule\" after scheduling, and to the decision line after a reject or cancel.\n\nThe page follows `DESIGN.md`: dark theme, Geist fonts, blue only for the primary action and focus, and state shown with a glyph and label as well as colour. Log times for new entries count up from 14:10 UTC in the browser.",
+    "ttft_ms": 1836,
+    "type": "result",
+    "duration_ms": 225164,
+    "uuid": "47e4871a-00fe-437f-8c50-d46504243605",
+    "ttft_stream_ms": 1141,
+    "time_to_request_ms": 136,
+    "first_content_frame_ms": 1141,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

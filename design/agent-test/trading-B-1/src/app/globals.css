@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --cs-base: #0f1114;
+  --cs-raised: #1a1c1f;
+  --cs-overlay: #232528;
+  --cs-inset: #08090c;
+  --cs-line-subtle: #2e3033;
+  --cs-line-default: #3e4043;
+  --cs-line-strong: #7e8084;
+  --cs-fg: #f2f5f9;
+  --cs-fg-2: #bbbec2;
+  --cs-fg-3: #9c9fa2;
+  --cs-fg-off: #4e5053;
+  --cs-accent: #03b4fe;
+  --cs-accent-hover: #78ccff;
+  --cs-accent-pressed: #0a9ad9;
+  --cs-accent-subtle: #072739;
+  --cs-ring: #78ccff;
+  --cs-on-accent: #08090c;
+  --cs-n-fg: #bbbec2; --cs-n-bg: #2e3033; --cs-n-bd: #7e8084;
+  --cs-a-fg: #ecb758; --cs-a-bg: #2f2107; --cs-a-bd: #9b6e01;
+  --cs-p-fg: #8bd4a9; --cs-p-bg: #15291e; --cs-p-bd: #278c5c;
+  --cs-x-fg: #fea88d; --cs-x-bg: #371b12; --cs-x-bd: #c5491e;
+  --cs-f-fg: #ff9fc5; --cs-f-bg: #361a25; --cs-f-bd: #be437c;
+  --cs-u-fg: #bebed8; --cs-u-bg: #23232a; --cs-u-bd: #747491;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-base: var(--cs-base);
+  --color-raised: var(--cs-raised);
+  --color-overlay: var(--cs-overlay);
+  --color-inset: var(--cs-inset);
+  --color-line-subtle: var(--cs-line-subtle);
+  --color-line-default: var(--cs-line-default);
+  --color-line-strong: var(--cs-line-strong);
+  --color-fg: var(--cs-fg);
+  --color-fg-2: var(--cs-fg-2);
+  --color-fg-3: var(--cs-fg-3);
+  --color-fg-off: var(--cs-fg-off);
+  --color-accent: var(--cs-accent);
+  --color-accent-hover: var(--cs-accent-hover);
+  --color-accent-pressed: var(--cs-accent-pressed);
+  --color-accent-subtle: var(--cs-accent-subtle);
+  --color-on-accent: var(--cs-on-accent);
+  --color-n-fg: var(--cs-n-fg); --color-n-bg: var(--cs-n-bg); --color-n-bd: var(--cs-n-bd);
+  --color-a-fg: var(--cs-a-fg); --color-a-bg: var(--cs-a-bg); --color-a-bd: var(--cs-a-bd);
+  --color-p-fg: var(--cs-p-fg); --color-p-bg: var(--cs-p-bg); --color-p-bd: var(--cs-p-bd);
+  --color-x-fg: var(--cs-x-fg); --color-x-bg: var(--cs-x-bg); --color-x-bd: var(--cs-x-bd);
+  --color-f-fg: var(--cs-f-fg); --color-f-bg: var(--cs-f-bg); --color-f-bd: var(--cs-f-bd);
+  --color-u-fg: var(--cs-u-fg); --color-u-bg: var(--cs-u-bg); --color-u-bd: var(--cs-u-bd);
+}
+
+body {
+  background: var(--cs-base);
+  color: var(--cs-fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cs-ring);
+  outline-offset: 2px;
+}
+[data-inset-focus]:focus-visible {
+  outline-offset: -2px;
+}
+
+button,
+input,
+textarea {
+  transition:
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes cs-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cs-stroke {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: cs-stroke 640ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes cs-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    background: var(--cs-accent-subtle);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cs-enter {
+  animation: cs-enter 240ms cubic-bezier(0, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .cs-enter {
+    animation: none;
+  }
+}

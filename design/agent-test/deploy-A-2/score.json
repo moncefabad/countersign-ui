@@ -1,0 +1,81 @@
+{
+  "id": "deploy-A-2",
+  "brief": "deploy",
+  "condition": "A",
+  "run": "2",
+  "scoredAt": "2026-12-03T12:38:57.124Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/DeployMigrationConditionA2.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "components/ReviewScreen.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 2,
+    "arbitraryValues": 4,
+    "countersignTags": 0,
+    "otherTags": 34,
+    "countersignShare": 0
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 4,
+      "withGlyph": 0,
+      "missing": [
+        "Awaiting your decision",
+        "Paused. Nothing runs until you decide.",
+        "Passed",
+        "Passed"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": true,
+      "count": 3,
+      "issues": [
+        "worded: \"Unavailable: policy allows production migrations o\" near rejection wording"
+      ]
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "Cannot be rolled back"
+    },
+    "mono": {
+      "total": 8,
+      "mono": 7,
+      "notMono": [
+        "22:00 to 06:00 UTC"
+      ]
+    },
+    "textLength": 2290
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "fail",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "fail"
+  }
+}

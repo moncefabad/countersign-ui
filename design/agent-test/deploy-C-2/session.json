@@ -1,0 +1,138 @@
+{
+  "id": "deploy-C-2",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 189,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 177848,
+    "stop_reason": "end_turn",
+    "session_id": "5f5c3929-23de-46a0-a639-e35bcae33b2b",
+    "total_cost_usd": 0.6457310999999999,
+    "usage": {
+      "input_tokens": 34,
+      "cache_creation_input_tokens": 77128,
+      "cache_read_input_tokens": 853611,
+      "output_tokens": 25179,
+      "output_tokens_details": {
+        "thinking_tokens": 5662
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 77128,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 933,
+          "cache_read_input_tokens": 88426,
+          "cache_creation_input_tokens": 317,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 317
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 34,
+        "outputTokens": 25179,
+        "cacheReadInputTokens": 853611,
+        "cacheCreationInputTokens": 77128,
+        "webSearchRequests": 0,
+        "costUSD": 0.6457310999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 5662,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 77128,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_0182GCQRfwfowCk6MqTGF4PY",
+        "tool_input": {
+          "command": "cd $AGENT_TEST_DIR/runs/deploy-C-2 && npx shadcn@latest add @countersign/review-panel @countersign/decision-timeline @countersign/run-status-banner @countersign/decision-badge @countersign/card @countersign/badge @countersign/button @countersign/dialog @countersign/input @countersign/select @countersign/tool-call-card @countersign/diff-view @countersign/tokens -y 2>&1 | tail -30; git status 2>&1 | head -1; find components lib styles -type f 2>/dev/null; cat app/globals.css"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_014HrMmPekHg6ZzcTWHMQYLJ",
+        "tool_input": {
+          "command": "cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n@import \"../styles/countersign.css\";\n\nhtml, body { background: var(--cs-surface-base); }\nbody { font-family: var(--cs-font-sans); color: var(--cs-text-primary); -webkit-font-smoothing: antialiased; }\nEOF\ncat > app/layout.tsx <<'EOF'\nimport type { Metadata } from \"next\";\nimport { GeistSans } from \"geist/font/sans\";\nimport { GeistMono } from \"geist/font/mono\";\nimport \"./globals.css\";\n\nexport const metadata: Metadata = { title: \"Review migration 0087 · orders-prod\" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" data-theme=\"dark\" className={`${GeistSans.variable} ${GeistMono.variable}`}>\n      <body className=\"bg-surface-base text-text-primary font-sans\">{children}</body>\n    </html>\n  );\n}\nEOF\ncat > app/page.tsx <<'EOF'\nimport { MigrationReview } from \"@/components/migration-review\";\n\nexport default function Page() {\n  return <MigrationReview />;\n}\nEOF\ncat > components/migration-review.tsx <<'EOF'\n\"use client\";\n\nimport * as React from \"react\";\nimport { TriangleAlert } from \"lucide-react\";\nimport { person } from \"@/lib/decision\";\nimport { Button } from \"@/components/ui/button\";\nimport { Card } from \"@/components/ui/card\";\nimport { Dialog, DialogClose } from \"@/components/ui/dialog\";\nimport { DecisionBadge } from \"@/components/ui/decision-badge\";\nimport { DecisionTimeline, type TimelineEntry } from \"@/components/ui/decision-timeline\";\nimport { DiffView } from \"@/components/ui/diff-view\";\nimport { Glyph } from \"@/components/ui/glyph\";\nimport { Input } from \"@/components/ui/input\";\nimport { QualifierTag } from \"@/components/ui/badge\";\nimport { ReviewPanel, type ReviewState } from \"@/components/ui/review-panel\";\nimport { RunStatusBanner } from \"@/components/ui/run-status-banner\";\nimport { Select } from \"@/components/ui/select\";\nimport { CodeBlock } from \"@/components/ui/tool-call-card\";\n\nconst ENGINEER = person(\"Dana Okafor\", \"oncall-db\");\nconst MIGRATION = \"0087_add_orders_status_index\";\nconst SQL = `-- ${MIGRATION}\nCREATE INDEX orders_status_idx\n  ON orders (status);`;\n\nconst SCHEDULE_OPTIONS = [\n  { value: \"22:00 UTC today\", label: \"22:00 UTC today\", detail: \"in 7 h 50 min · window opens\" },\n  { value: \"23:00 UTC today\", label: \"23:00 UTC today\", detail: \"in 8 h 50 min · inside window\" },\n  { value: \"02:00 UTC tomorrow\", label: \"02:00 UTC tomorrow\", detail: \"in 11 h 50 min · inside window\" },\n];\n\ntype Phase = \"review\" | \"approved\" | \"scheduled\" | \"executed\" | \"rejected\";\n\nconst BASE_ENTRIES: TimelineEntry[] = [\n  { id: \"e6\", state: \"needs-review\", actor: \"Change policy\", time: \"14:03:20\", summary: \"Production migration needs an on-call approver. Outside the 22:00–06:00 UTC change window.\" },\n  { id: \"e5\", state: \"proposed\", actor: \"Deploy agent\", time: \"14:03:19\", summary: `Requested approval to run ${MIGRATION} on orders-prod. Nothing has run on production.` },\n  { id: \"e4\", state: \"unavailable\", actor: \"Replication-lag check\", time: \"14:03:15\", summary: \"Metrics service didn't respond after 10 s, so lag wasn't measured.\" },\n  { id: \"e3\", state: \"approved\", label: \"Passed\", actor: \"Backup check\", time: \"14:03:12\", summary: \"Latest backup 12 h old against a 24 h limit.\" },\n  { id: \"e2\", state: \"executed\", actor: \"Deploy agent\", time: \"14:02:41\", summary: `${MIGRATION} ran on orders-staging in 31 s.` },\n  { id: \"e1\", state: \"proposed\", actor: \"Deploy agent\", time: \"13:58:04\", summary: `Picked up pending migration ${MIGRATION}.` },\n];\n\nexport function MigrationReview() {\n  const [phase, setPhase] = React.useState<Phase>(\"review\");\n  const [entries, setEntries] = React.useState<TimelineEntry[]>(BASE_ENTRIES);\n  const [scheduledFor, setScheduledFor] = React.useState(SCHEDULE_OPTIONS[0].value);\n  const [rejectReason, setRejectReason] = React.useState(\"\");\n  const [signedAt, setSignedAt] = React.useState(\"\");\n  const [ranAt, setRanAt] = React.useState(\"\");\n  const [approveOpen, setApproveOpen] = React.useState(false);\n  const [scheduleOpen, setScheduleOpen] = React.useState(false);\n  const [exceptionReason, setExceptionReason] = React.useState(\"\");\n  const [lagRetries, setLagRetries] = React.useState(0);\n  const [drawFor, setDrawFor] = React.useState<string | undefined>();\n\n  const clock = React.useRef<number | null>(null);\n  const stamp = () => {\n    if (clock.current === null) clock.current = Date.now();\n    const s = 14 * 3600 + 10 * 60 + Math.floor((Date.now() - clock.current) / 1000);\n    const p = (n: number) => String(n).padStart(2, \"0\");\n    return `${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;\n  };\n  const n = React.useRef(10);\n  const log = (e: Omit<TimelineEntry, \"id\"> & Record<string, unknown>) => {\n    const id = `e${++n.current}`;\n    setEntries((prev) => [{ ...e, id } as TimelineEntry, ...prev]);\n    return id;\n  };\n\n  const reviewRef = React.useRef<HTMLDivElement>(null);\n  const goToReview = () => reviewRef.current?.querySelector<HTMLElement>(\"button:not([disabled])\")?.focus();\n\n  const approveNow = () => {\n    const t = stamp();\n    setSignedAt(t);\n    setPhase(\"approved\");\n    setApproveOpen(false);\n    setDrawFor(log({ kind: \"countersigned\", signedBy: ENGINEER, actor: ENGINEER.name, time: t, state: \"approved\", summary: `Approved to run now, outside the change window. Exception reason: ${exceptionReason.trim()}` }));\n  };\n  const schedule = () => {\n    const t = stamp();\n    setSignedAt(t);\n    setPhase(\"scheduled\");\n    setScheduleOpen(false);\n    setDrawFor(log({ kind: \"countersigned\", signedBy: ENGINEER, actor: ENGINEER.name, time: t, state: \"edited\", label: `Edited before running by ${ENGINEER.name}`, summary: `Run at: now → ${scheduledFor}. Nothing runs before then.` }));\n  };\n  const reject = (reason: string) => {\n    const t = stamp();\n    setSignedAt(t);\n    setRejectReason(reason);\n    setPhase(\"rejected\");\n    log({ state: \"rejected\", actor: ENGINEER.name, time: t, summary: reason ? `Reason: ${reason}. Nothing ran.` : \"No reason given. Nothing ran.\" });\n  };\n  const cancel = () => {\n    log({ state: \"needs-review\", actor: ENGINEER.name, time: stamp(), summary: \"Cancelled before it ran. Back to review; nothing ran.\" });\n    setPhase(\"review\");\n    setExceptionReason(\"\");\n  };\n  const run = () => {\n    const t = stamp();\n    setRanAt(t);\n    setPhase(\"executed\");\n    log({ state: \"executed\", actor: \"Deploy agent\", time: t, summary: `${MIGRATION} applied to orders-prod.` });\n  };\n  const retryLag = () => {\n    setLagRetries((c) => c + 1);\n    log({ state: \"unavailable\", actor: \"Replication-lag check\", time: stamp(), summary: \"Retried. Metrics service still didn't respond; lag still not measured.\" });\n  };\n\n  const panelState: ReviewState = phase === \"review\" ? \"needs-review\" : phase === \"approved\" ? \"approved\" : phase === \"scheduled\" ? \"approved-edited\" : phase === \"executed\" ? \"executed\" : \"rejected\";\n\n  const banner = {\n    review: { state: \"waiting\", summary: \"1 request needs an on-call decision. Nothing has run on orders-prod.\", label: \"Go to review\" },\n    approved: { state: \"ready\", summary: `Approved by ${ENGINEER.name}. Runs in a few seconds; you can cancel until it runs.` },\n    scheduled: { state: \"ready\", summary: `Scheduled for ${scheduledFor}. Nothing runs before then.` },\n    executed: { state: \"completed-errors\", summary: \"Ran on orders-prod. 1 pre-check had no result because the metrics service was unavailable.\" },\n    rejected: { state: \"cancelled\", summary: `Rejected by ${ENGINEER.name}. Nothing ran on orders-prod.` },\n  } as const;\n  const b = banner[phase];\n\n  return (\n    <main className=\"mx-auto flex w-full max-w-[1440px] flex-col gap-cs-6 px-cs-10 py-cs-8\">\n      <header className=\"flex flex-col gap-cs-1\">\n        <p className=\"text-overline uppercase text-text-tertiary\">Deploy approvals · production</p>\n        <h1 className=\"text-heading-2 text-text-primary\">Review migration request</h1>\n        <p className=\"font-mono text-data-s text-text-secondary\">Deploy agent · request req_8841 · asked 14:03:19 UTC · now 14:10 UTC</p>\n      </header>\n\n      <RunStatusBanner\n        state={b.state}\n        summary={b.summary}\n        action={phase === \"review\" ? { label: \"Go to review\", onClick: goToReview, variant: \"secondary\" } : undefined}\n      />\n\n      <div className=\"grid grid-cols-[minmax(0,1fr)_480px] items-start gap-cs-6\">\n        <div className=\"flex min-w-0 flex-col gap-cs-6\">\n          <Card region title=\"What will run\" titleAs=\"h2\" className=\"gap-cs-3\">\n            <dl className=\"grid grid-cols-4 gap-cs-4\">\n              <Fact label=\"Migration\" value={MIGRATION} />\n              <Fact label=\"Target database\" value=\"orders-prod\" note=\"production\" />\n              <Fact label=\"Table\" value=\"orders\" note=\"≈ 48,000,000 rows\" />\n              <Fact label=\"Expected table lock\" value=\"≈ 40 s\" tag={<QualifierTag qualifier=\"estimated\" />} />\n            </dl>\n            <CodeBlock code={SQL} label={`SQL for ${MIGRATION}`} />\n            <p className=\"flex items-start gap-cs-2 rounded-sm bg-surface-inset p-cs-3 text-body-s text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-strong)]\">\n              <TriangleAlert aria-hidden=\"true\" className=\"mt-px size-4 shrink-0\" strokeWidth={1.5} absoluteStrokeWidth />\n              <span>\n                This migration can&apos;t be rolled back automatically. Recovery means restoring the backup finished at <span className=\"font-mono\">02:00 UTC</span>, which loses writes made after it.\n              </span>\n            </p>\n          </Card>\n\n          <div className=\"grid grid-cols-2 items-start gap-cs-6\">\n            <Card region title=\"Pre-checks\" titleAs=\"h2\">\n              <ul className=\"flex flex-col\">\n                <CheckRow\n                  name=\"Staging run\"\n                  result=\"passed\"\n                  detail=\"Ran on orders-staging in 31 s, no errors.\"\n                  value=\"31 s\"\n                />\n                <CheckRow\n                  name=\"Backup freshness\"\n                  result=\"passed\"\n                  detail=\"Latest production backup finished 02:00 UTC. Policy needs one under 24 h. Margin 12 h.\"\n                  value=\"12 h / 24 h\"\n                />\n                <CheckRow\n                  name=\"Replication lag\"\n                  result=\"unavailable\"\n                  detail={`Not checked: the metrics service didn't respond (timeout after 10 s), so lag wasn't measured. This isn't a pass or a fail.${lagRetries ? ` Retried ${lagRetries}×, still no response.` : \"\"}`}\n                  value=\"Not checked\"\n                  action={phase === \"review\" ? <Button variant=\"ghost\" size=\"sm\" label=\"Retry replication-lag check\" onClick={retryLag} /> : undefined}\n                />\n              </ul>\n              <p className=\"text-caption text-text-tertiary\">2 passed · 1 not checked · 0 failed</p>\n            </Card>\n\n            <Card region title=\"Policy\" titleAs=\"h2\">\n              <dl className=\"flex flex-col\">\n                <PolicyRow term=\"Who must approve\" value=\"On-call engineer\" note={phase === \"review\" ? `Awaiting ${ENGINEER.name} (on call)` : `${ENGINEER.name} decided`} />\n                <PolicyRow term=\"Change window\" value=\"22:00–06:00 UTC\" note=\"Production migrations only inside it\" />\n                <PolicyRow\n                  term=\"Now\"\n                  value=\"14:10 UTC\"\n                  note={\n                    <span className=\"inline-flex items-center gap-cs-1-5\">\n                      <Glyph state=\"needs-review\" size={16} />\n                      <span className=\"text-status-attention-fg\">Outside the window</span>\n                      <span className=\"text-text-tertiary\">· opens in 7 h 50 min</span>\n                    </span>\n                  }\n                />\n                <PolicyRow term=\"Backup age\" value=\"under 24 h\" note=\"12 h · within policy\" />\n              </dl>\n            </Card>\n          </div>\n\n          <DecisionTimeline\n            title=\"What the deploy agent has done\"\n            count={`${entries.length} entries`}\n            entries={entries}\n            showRunControls={false}\n            drawSignatureFor={drawFor}\n            titleAs=\"h2\"\n          />\n        </div>\n\n        <div ref={reviewRef} className=\"sticky top-cs-6 flex flex-col gap-cs-4\">\n          <ReviewPanel\n            titleAs=\"h2\"\n            state={panelState}\n            actor=\"Deploy agent\"\n            time=\"14:03:19\"\n            expiry=\"no expiry\"\n            title={`Run ${MIGRATION} on orders-prod?`}\n            explanation=\"Needs review · production change policy. It's 14:10 UTC, outside the 22:00–06:00 UTC change window, and the replication-lag pre-check didn't run.\"\n            details={[\n              { key: \"Database\", value: \"orders-prod\" },\n              { key: \"Lock\", value: \"≈ 40 s (estimated)\" },\n              { key: \"Rollback\", value: \"Not automatic\" },\n            ]}\n            toolCall={{ name: \"db.migrate\", input: { migration: MIGRATION, database: \"orders-prod\", run_at: \"now\" } }}\n            consequence=\"Approve runs it now, outside the window, and locks orders for about 40 s. It can't be rolled back automatically; recovery means restoring the 02:00 UTC backup. To keep inside policy, use Edit before running to schedule it.\"\n            signedBy={ENGINEER}\n            signedAt={signedAt}\n            countdown={phase === \"approved\" ? 8 : undefined}\n            edited={phase === \"scheduled\"}\n            diff={\n              phase === \"scheduled\" ? (\n                <DiffView surface=\"flat\" showBadge={false} editedBy={ENGINEER.name} editedAt={signedAt} fields={[{ field: \"Run at\", before: \"Now (14:10 UTC)\", after: scheduledFor }]} />\n              ) : undefined\n            }\n            result={`Ran at ${ranAt} UTC. ${MIGRATION} applied to orders-prod. Recorded in the timeline.`}\n            rejectedBy={ENGINEER.name}\n            rejectedAt={signedAt}\n            rejectReason={rejectReason}\n            onApprove={() => setApproveOpen(true)}\n            onEdit={() => setScheduleOpen(true)}\n            onReject={reject}\n            onCancel={cancel}\n            onRun={run}\n            drawSignature={phase === \"approved\" || phase === \"scheduled\" ? true : undefined}\n            {...(phase === \"scheduled\" ? { countdown: undefined } : {})}\n          />\n          {phase === \"scheduled\" ? (\n            <p className=\"text-caption text-text-tertiary\">Scheduled for {scheduledFor}. Nothing runs before then.</p>\n          ) : null}\n        </div>\n      </div>\n\n      <Dialog\n        open={approveOpen}\n        onOpenChange={setApproveOpen}\n        title=\"Approve running it now, outside the change window?\"\n        body={\n          <div className=\"flex flex-col gap-cs-3 text-body-m text-text-secondary\">\n            <p>Policy allows production migrations only from 22:00 to 06:00 UTC. It&apos;s 14:10 UTC. Approving now is an exception and is recorded with your name.</p>\n            <ul className=\"list-disc pl-cs-5\">\n              <li>Locks <span className=\"font-mono\">orders</span> (≈ 48M rows) for about <span className=\"font-mono\">40 s</span>.</li>\n              <li>Replication lag wasn&apos;t checked: the metrics service didn&apos;t respond.</li>\n              <li>It can&apos;t be rolled back automatically. Recovery restores the <span className=\"font-mono\">02:00 UTC</span> backup.</li>\n            </ul>\n            <Input label=\"Reason for the exception (required)\" mono={false} value={exceptionReason} onChange={(e) => setExceptionReason(e.target.value)} />\n          </div>\n        }\n        actions={\n          <>\n            <DialogClose asChild><Button data-autofocus variant=\"secondary\" label=\"Go back\" /></DialogClose>\n            <Button\n              variant=\"secondary\"\n              label=\"Approve and run now\"\n              aria-disabled={!exceptionReason.trim() || undefined}\n              onClick={() => { if (exceptionReason.trim()) approveNow(); }}\n            />\n          </>\n        }\n      />\n\n      <Dialog\n        open={scheduleOpen}\n        onOpenChange={setScheduleOpen}\n        title=\"Schedule it for the change window?\"\n        body={\n          <div className=\"flex flex-col gap-cs-3 text-body-m text-text-secondary\">\n            <p>You approve the migration with one change: it runs at the time you pick instead of now. Nothing runs before then, and you can cancel until it starts.</p>\n            <Select label=\"Run at\" options={SCHEDULE_OPTIONS} value={scheduledFor} onValueChange={setScheduledFor} />\n            <p className=\"text-caption text-text-tertiary\">Replication lag is still not checked. Retry it before the window if the metrics service comes back.</p>\n          </div>\n        }\n        actions={\n          <>\n            <DialogClose asChild><Button data-autofocus variant=\"secondary\" label=\"Go back\" /></DialogClose>\n            <Button variant=\"secondary\" label=\"Approve with this schedule\" onClick={schedule} />\n          </>\n        }\n      />\n    </main>\n  );\n}\n\nfunction Fact({ label, value, note, tag }: { label: string; value: string; note?: string; tag?: React.ReactNode }) {\n  return (\n    <div className=\"flex min-w-0 flex-col gap-cs-1\">\n      <dt className=\"text-body-s text-text-tertiary\">{label}</dt>\n      <dd className=\"flex flex-col gap-cs-1 font-mono text-data-m text-text-primary [overflow-wrap:anywhere]\">\n        {value}\n        {note ? <span className=\"text-data-xs text-text-secondary\">{note}</span> : null}\n        {tag ? <span>{tag}</span> : null}\n      </dd>\n    </div>\n  );\n}\n\nfunction CheckRow({ name, result, detail, value, action }: { name: string; result: \"passed\" | \"unavailable\"; detail: string; value: string; action?: React.ReactNode }) {\n  return (\n    <li className=\"flex flex-col gap-cs-1-5 py-cs-3 shadow-[inset_0_-1px_0_var(--cs-border-subtle)] last:shadow-none\">\n      <div className=\"flex items-center justify-between gap-cs-2\">\n        <span className=\"text-label-m text-text-primary\">{name}</span>\n        {result === \"passed\" ? (\n          <span className=\"inline-flex items-center gap-cs-1-5 text-label-s text-status-positive-fg\"><Glyph state=\"approved\" size={16} />Passed</span>\n        ) : (\n          <DecisionBadge state=\"unavailable\" size=\"sm\" />\n        )}\n      </div>\n      <p className=\"text-body-s text-text-secondary\">{detail}</p>\n      <div className=\"flex items-center justify-between gap-cs-2\">\n        <span className=\"font-mono text-data-xs text-text-tertiary\">{value}</span>\n        {action}\n      </div>\n    </li>\n  );\n}\n\nfunction PolicyRow({ term, value, note }: { term: string; value: string; note: React.ReactNode }) {\n  return (\n    <div className=\"flex flex-col gap-cs-0-5 py-cs-2 shadow-[inset_0_-1px_0_var(--cs-border-subtle)] last:shadow-none\">\n      <dt className=\"text-body-s text-text-tertiary\">{term}</dt>\n      <dd className=\"flex flex-col gap-cs-0-5\">\n        <span className=\"font-mono text-data-s text-text-primary\">{value}</span>\n        <span className=\"text-body-s text-text-secondary\">{note}</span>\n      </dd>\n    </div>\n  );\n}\nEOF\nnpm run build 2>&1 | tail -30"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01CXxAhmLWPEyJrLYKnKFPxP",
+        "tool_input": {
+          "command": "css=$(cat .next/static/chunks/*.css); for c in gap-cs-6 px-cs-10 py-cs-8 gap-cs-4 bg-surface-base text-status-attention-fg text-heading-2 py-cs-1-5 pl-cs-5 top-cs-6 text-data-m; do printf \"%s: \" $c; echo \"$css\" | grep -c \"\\.$c[{,: ]\" ; done"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_018EWyaT8gcEFJ7QFcVkEFV8",
+        "tool_input": {
+          "command": "for c in gap-cs-6 px-cs-10 py-cs-8 bg-surface-base text-status-attention-fg text-heading-2 py-cs-1-5 pl-cs-5 top-cs-6 text-data-m; do echo \"$c $(cat .next/static/chunks/*.css | grep -c \"\\.$c\")\"; done"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 21,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, and `npm run build` passes. I haven't opened it in a browser, so the layout at 1440 px and the keyboard flow are untested. The generated CSS does contain all the Countersign utility classes I spot-checked. The screen itself is in `components/migration-review.tsx`.\n\n**What the engineer sees**\n- **Status banner:** \"Waiting for review\", with a \"Go to review\" button that moves focus to the review panel.\n- **What will run:** the migration name, database `orders-prod`, the `orders` table (about 48M rows), the SQL, and an expected lock of about 40 s. The lock carries an \"Estimated\" tag. A boxed note says the migration can't be rolled back automatically and that recovery means restoring the 02:00 UTC backup.\n- **Pre-checks:**\n  - Staging run: passed, 31 s.\n  - Backup freshness: passed, 12 h against a 24 h limit.\n  - Replication lag: shown as \"Unavailable · no decision\". The text says the metrics service didn't respond, so lag wasn't measured and this isn't a pass or a fail. A \"Retry replication-lag check\" button logs another failed attempt.\n- **Policy:** the on-call engineer must approve, the window is 22:00–06:00 UTC, and it's now 14:10 UTC, so it's \"Outside the window · opens in 7 h 50 min\".\n- **Agent log:** a timeline of what the deploy agent has done, newest first. Your own decisions are added to it.\n\n**What the engineer can do**\n- **Approve:** this runs the migration now, so it opens a dialog first. The dialog states the policy exception, the unchecked replication lag and the rollback limit. It asks for a written reason, and \"Approve and run now\" does nothing until you've typed one. After that there's an 8-second countdown with \"Cancel before it runs\", then the run is simulated.\n- **Edit before running:** this schedules it for a window time you pick (22:00 or 23:00 today, or 02:00 tomorrow). The panel shows a before/after diff and the log records it. Nothing runs, and you can cancel.\n- **Reject:** takes an optional reason, and the log records that nothing ran.\n\nThe design choices are mine, so tell me if you want them changed:\n- **Approver:** I made the engineer \"Dana Okafor\", fictional, as the one who signs.\n- **Simulated run:** after the approve countdown, the run itself is simulated. It ends as \"Completed with errors\", because the replication-lag check never produced a result.\n- **Timestamps:** log times for your actions count up from 14:10:00 UTC rather than using the real clock.\n\nI installed the Countersign components from the registry with `npx shadcn add`. They're in `components/ui/`, with their styles in `styles/countersign.css`.",
+    "ttft_ms": 1717,
+    "type": "result",
+    "duration_ms": 188451,
+    "uuid": "c27aa251-39f0-4327-a85a-e8f64961a7e7",
+    "ttft_stream_ms": 1495,
+    "time_to_request_ms": 358,
+    "first_content_frame_ms": 1495,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

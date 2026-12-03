@@ -1,0 +1,81 @@
+{
+  "id": "trading-B-2",
+  "brief": "trading",
+  "condition": "B",
+  "run": "2",
+  "scoredAt": "2026-12-03T12:38:30.037Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/PositionLimitConditionB2.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/components/ui.tsx",
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 44,
+    "arbitraryValues": 6,
+    "countersignTags": 27,
+    "otherTags": 49,
+    "countersignShare": 0.36
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 18,
+      "withGlyph": 16,
+      "missing": [
+        "Stale · 14 min",
+        "Live"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Edit before running"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 12,
+      "issues": [
+        "worded: \"Unavailable · no decision\" near rejection wording",
+        "worded: \"Stale · 14 min\" near rejection wording",
+        "worded: \"Price check: no result.\" near rejection wording"
+      ]
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 40,
+      "mono": 40,
+      "notMono": []
+    },
+    "textLength": 3309
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "fail",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

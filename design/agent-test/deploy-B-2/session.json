@@ -1,0 +1,124 @@
+{
+  "id": "deploy-B-2",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 215,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 207006,
+    "stop_reason": "end_turn",
+    "session_id": "12585a38-b4be-4b88-bc5e-225b6f4db900",
+    "total_cost_usd": 0.5570814000000001,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 56333,
+      "cache_read_input_tokens": 400254,
+      "output_tokens": 29168,
+      "output_tokens_details": {
+        "thinking_tokens": 8124
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 56333,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1167,
+          "cache_read_input_tokens": 67578,
+          "cache_creation_input_tokens": 370,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 370
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 29168,
+        "cacheReadInputTokens": 400254,
+        "cacheCreationInputTokens": 56333,
+        "webSearchRequests": 0,
+        "costUSD": 0.5570814000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 8124,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 56333,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_015Ex3BYMBczgRXmjZ25eeXk",
+        "tool_input": {
+          "command": "grep -n '^---' DESIGN.md | head; wc -l DESIGN.md; awk '/^---$/{c++} c>=2' DESIGN.md | head -400 | cut -c1-600"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_012GfD2k1GddyaYMDSLfYoSu",
+        "tool_input": {
+          "command": "python3 - <<'EOF'\np='app/page.tsx'\ns=open(p).read()\ns=s.replace('''                    <Button ref={undefined} variant=\"primary\" onClick={() => setEditing(true)} id=\"edit-btn\" data-ref=\"edit\" aria-haspopup={undefined}>\n                      <span ref={(el) => void (editBtnRef.current = el?.parentElement as HTMLButtonElement | null)}>Edit before running</span>\n                    </Button>''','''                    <Button ref={editBtnRef} variant=\"primary\" onClick={() => setEditing(true)}>\n                      Edit before running\n                    </Button>''')\ns=s.replace('import type { ReactNode } from \"react\";\\nfunction CheckRow','function CheckRow')\ns=s.replace('import { useEffect, useRef, useState } from \"react\";','import { useEffect, useRef, useState, type ReactNode } from \"react\";')\nopen(p,'w').write(s)\np='app/components/ui.tsx'\ns=open(p).read()\ns=s.replace('import type { ButtonHTMLAttributes, ReactNode } from \"react\";','import type { ButtonHTMLAttributes, ReactNode, Ref } from \"react\";')\ns=s.replace('''  unavailable?: boolean;\n};''','''  unavailable?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n};''')\nopen(p,'w').write(s)\nEOF\nsed -i '' 's/export const metadata: Metadata = { title: \"Scratch app\" };/export const metadata: Metadata = { title: \"Review migration 0087 · orders-prod\" };/' app/layout.tsx\nnpm run build 2>&1 | tail -30"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, and `npm run build` passes with no errors or type errors. I haven't opened it in a browser, so I haven't checked the layout at 1440 px or the keyboard flow by hand.\n\n**What's on the screen**\n- **What will run:** migration name, target `orders-prod` (Production), the exact SQL, the roughly 48M rows and the 40 s table lock (both tagged Estimated), and the 31 s staging run. A note says the migration can't be rolled back automatically and that restoring means using the 02:00 UTC backup.\n- **Pre-checks:** staging run is Passed. Backup age is Passed (12 h against a 24 h limit). Replication lag shows \"Unavailable · no decision\" and \"Not checked\", with a note that the metrics service didn't respond and that this isn't a failed check. Each check has a Raw record disclosure, and the lag check has a Retry button. Retrying still gets no response from the metrics service, because there is no backend. It adds a log entry each time.\n- **Policy:** an on-call engineer must approve, and the change window is 22:00–06:00 UTC. At 14:10 UTC the window check shows Failed, outside by 7 h 50 m, with the next window at 22:00 UTC.\n- **Decision (right column):** Approve, Edit before running and Reject, in that order.\n  - **Approve:** it's disabled, with the reason shown, because running as proposed would start outside the window.\n  - **Edit before running:** this is the one blue primary button. It opens a start-time picker with 22:00 UTC today and 00:00 UTC tomorrow, each showing the time until start and the backup's age at that point. A 02:00 start isn't offered because the backup would be 24 h old. The form shows the before → after change. Approving needs a checkbox saying you're approving without the lag check. Submitting shows the signature stroke and \"Edited and approved by Priya Nair\". Focus then moves to \"Cancel scheduled run\", which sends the request back to Needs review.\n  - **Reject:** a dialog with an optional reason. After confirming, focus goes to the decision line, which reads \"Rejected by Priya Nair… Nothing ran.\"\n- **Agent log:** newest first. Every action you take adds an entry.\n- **Run banner:** it shows Waiting for review, Ready after scheduling, or Cancelled after rejecting.\n\nI followed DESIGN.md throughout: Geist and Geist Mono, blue reserved for focus and the primary action, state glyphs next to every label, the dashed diamond for the unavailable check, and \"Not logged\" where a value is missing.\n\n**Your call:** I made Approve unavailable rather than letting it override the window, since the policy doesn't allow a production migration outside it. If you want an override-with-reason path, DESIGN.md describes one.\n\nI invented some details to fill gaps: the engineer name Priya Nair, the index name `idx_orders_status`, the metrics timeout of 10 s, and the log timestamps.\n\nThe other files are `app/components/ui.tsx` (glyphs, badges, buttons, panels) and `app/globals.css` (colour tokens and motion).",
+    "ttft_ms": 4994,
+    "type": "result",
+    "duration_ms": 214213,
+    "uuid": "632cc7fd-6fdb-4d4e-8821-c02011a7a70b",
+    "ttft_stream_ms": 4205,
+    "time_to_request_ms": 114,
+    "first_content_frame_ms": 4205,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "email-C-1",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 154,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 143200,
+    "stop_reason": "end_turn",
+    "session_id": "3494a6af-4292-4a74-9a42-0de9a8ace6a1",
+    "total_cost_usd": 0.5685233000000001,
+    "usage": {
+      "input_tokens": 38,
+      "cache_creation_input_tokens": 68225,
+      "cache_read_input_tokens": 786973,
+      "output_tokens": 21685,
+      "output_tokens_details": {
+        "thinking_tokens": 3906
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 68225,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 876,
+          "cache_read_input_tokens": 79461,
+          "cache_creation_input_tokens": 379,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 379
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 38,
+        "outputTokens": 21685,
+        "cacheReadInputTokens": 786973,
+        "cacheCreationInputTokens": 68225,
+        "webSearchRequests": 0,
+        "costUSD": 0.5685233000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3906,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 68225,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_014Vixii1D2SCtLtbXox2rWo",
+        "tool_input": {
+          "command": "cd $AGENT_TEST_DIR/runs/email-C-1; cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n@import \"../styles/countersign.css\";\n\nbody {\n  background: var(--cs-surface-base);\n  color: var(--cs-text-primary);\n  font-family: var(--cs-font-sans);\n}\nEOF\nsed -i '' 's|<html lang=\"en\" className|<html lang=\"en\" data-theme=\"dark\" className|; s|title: \"Scratch app\"|title: \"Send review · CRM agent\"|' app/layout.tsx\nmkdir -p components/review\ncat > app/page.tsx <<'EOF'\nimport { SendReview } from \"@/components/review/send-review\";\n\nexport default function Page() {\n  return <SendReview />;\n}\nEOF\ncat > components/review/send-review.tsx <<'EOF'\n\"use client\";\n\nimport * as React from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Card } from \"@/components/ui/card\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Dialog, DialogClose } from \"@/components/ui/dialog\";\nimport { Input } from \"@/components/ui/input\";\nimport { ReviewPanel, type ReviewState } from \"@/components/ui/review-panel\";\nimport { RunStatusBanner } from \"@/components/ui/run-status-banner\";\nimport { DecisionTimeline, type TimelineEntry } from \"@/components/ui/decision-timeline\";\nimport { DecisionBadge } from \"@/components/ui/decision-badge\";\nimport { person } from \"@/lib/decision\";\n\nconst REVIEWER = person(\"Sam Reyes\");\nconst RECIPIENTS = 1200;\nconst LIMIT = 500;\nconst OPTED_OUT = 37;\nconst ORIGINAL = { subject: \"Your spring renewal offer\", sendAt: \"15:00\" };\nconst SEND_TIMES = [\"15:00\", \"16:00\", \"Tomorrow 09:00\"];\n\n// Fictional clock: the screen \"opens\" at 14:12:40 and ticks with real time.\nconst START = 14 * 3600 + 12 * 60 + 40;\nconst t0 = Date.now();\nfunction clock() {\n  const s = START + Math.floor((Date.now() - t0) / 1000);\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return `${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;\n}\n\ntype Msg = typeof ORIGINAL;\ntype SmsState = \"expired\" | \"requested\";\n\nexport function SendReview() {\n  const [state, setState] = React.useState<ReviewState>(\"needs-review\");\n  const [msg, setMsg] = React.useState<Msg>(ORIGINAL);\n  const [edited, setEdited] = React.useState(false);\n  const [rejectReason, setRejectReason] = React.useState(\"\");\n  const [signedAt, setSignedAt] = React.useState(\"\");\n  const [rejectedAt, setRejectedAt] = React.useState(\"\");\n  const [sms, setSms] = React.useState<SmsState>(\"expired\");\n  const [editOpen, setEditOpen] = React.useState(false);\n  const [draft, setDraft] = React.useState<Msg>(ORIGINAL);\n  const [drawFor, setDrawFor] = React.useState<string | undefined>();\n  const [trail, setTrail] = React.useState<TimelineEntry[]>([\n    { id: \"sms-p\", state: \"proposed\", summary: \"SMS reminder · 80 contacts\", actor: \"CRM agent\", time: \"13:12:09\" },\n    { id: \"sms-n\", state: \"needs-review\", summary: \"Waiting for a person. Policy and limit not logged.\", actor: \"Send policy\", time: \"13:12:09\" },\n    { id: \"sms-x\", state: \"expired\", summary: \"No review in 30 min · nothing was sent\", actor: \"Send policy\", time: \"13:42:09\" },\n    { id: \"em-p\", state: \"proposed\", summary: \"Email “Your spring renewal offer” · 1,200 recipients · 15:00\", actor: \"CRM agent\", time: \"14:02:11\" },\n    { id: \"em-c\", state: \"held\", label: \"Checks passed\", summary: \"1,200 selected · 37 opted out, excluded · unsubscribe link and sender domain passed\", actor: \"CRM agent\", time: \"14:02:11\" },\n    { id: \"em-n\", state: \"needs-review\", summary: \"send policy · 1,200 recipients against a 500 limit, over by 700\", actor: \"Send policy\", time: \"14:02:11\" },\n  ]);\n  const add = (e: TimelineEntry) => setTrail((t) => [...t, e]);\n\n  const changed = msg.subject !== ORIGINAL.subject || msg.sendAt !== ORIGINAL.sendAt;\n  const when = msg.sendAt.startsWith(\"Tomorrow\") ? msg.sendAt.replace(\"Tomorrow\", \"tomorrow at\") : `today at ${msg.sendAt}`;\n  const done = state === \"executed\" ? \"executed\" : state === \"rejected\" ? \"rejected\" : \"open\";\n\n  const approve = () => {\n    const at = clock();\n    setSignedAt(at);\n    setDrawFor(\"em-sign\");\n    setState(edited ? \"approved-edited\" : \"approved\");\n    add({ id: \"em-sign\", kind: \"countersigned\", state: edited ? \"edited\" : \"approved\", signedBy: REVIEWER, time: at });\n  };\n\n  const saveEdits = () => {\n    const subject = draft.subject.trim() || ORIGINAL.subject;\n    setMsg({ subject, sendAt: draft.sendAt });\n    setEdited(true);\n    setEditOpen(false);\n    // Saving an edit is the reviewer's approval of the changed version.\n    const at = clock();\n    setSignedAt(at);\n    setDrawFor(\"em-sign\");\n    setState(\"approved-edited\");\n    add({ id: \"em-sign\", kind: \"countersigned\", state: \"edited\", signedBy: REVIEWER, time: at, summary: `Subject and time changed · now ${draft.sendAt}` });\n  };\n\n  const requestAgain = () => {\n    setSms(\"requested\");\n    add({ id: \"sms-r\", state: \"proposed\", label: \"Review requested again\", summary: \"SMS reminder · 80 contacts · new 30 min window\", actor: REVIEWER.name, time: clock() });\n  };\n\n  const diff = (\n    <div className=\"flex flex-col gap-cs-1 rounded-sm bg-surface-inset p-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]\" aria-label=\"What you changed\">\n      <p className=\"text-label-s text-text-secondary\">What you changed</p>\n      <p className=\"text-data-xs font-mono text-text-tertiary\">Subject was: {ORIGINAL.subject}</p>\n      <p className=\"text-data-xs font-mono text-text-primary\">Subject now: {msg.subject}</p>\n      <p className=\"text-data-xs font-mono text-text-tertiary\">Send was: today at {ORIGINAL.sendAt}</p>\n      <p className=\"text-data-xs font-mono text-text-primary\">Send now: {when}</p>\n    </div>\n  );\n\n  const banner =\n    state === \"executed\" ? (\n      <RunStatusBanner state=\"completed\" summary={`Email queued for ${msg.sendAt} · 1,200 recipients. 1 of 2 proposals still open or closed: SMS reminder expired.`} />\n    ) : state === \"rejected\" ? (\n      <RunStatusBanner state=\"cancelled\" summary=\"Email rejected by Sam Reyes. Nothing was sent.\" />\n    ) : state === \"approved\" || state === \"approved-edited\" ? (\n      <RunStatusBanner state=\"checking\" summary=\"Approved. The send is about to be queued; you can still cancel.\" />\n    ) : (\n      <RunStatusBanner state=\"waiting\" summary=\"1 send needs your decision before 14:32. Nothing goes out until you act.\" />\n    );\n\n  return (\n    <main className=\"mx-auto flex w-full max-w-[1440px] flex-col gap-cs-6 px-cs-10 py-cs-8\">\n      <header className=\"flex items-end justify-between gap-cs-6\">\n        <div className=\"flex flex-col gap-cs-1\">\n          <p className=\"text-overline uppercase text-text-tertiary\">CRM agent · Send review</p>\n          <h1 className=\"text-heading-1 text-text-primary\">Review the spring renewal email before it sends</h1>\n        </div>\n        <p className=\"text-data-xs font-mono text-text-tertiary\">Reviewer · Sam Reyes</p>\n      </header>\n\n      {banner}\n\n      <div className=\"grid grid-cols-[minmax(0,1fr)_480px_360px] items-start gap-cs-6\">\n        {/* ---------- What will be sent ---------- */}\n        <div className=\"flex min-w-0 flex-col gap-cs-4\">\n          <Card region title=\"What will be sent\" titleAs=\"h2\" className=\"gap-cs-3\">\n            <dl className=\"flex flex-col\">\n              {[\n                [\"Recipients\", <span key=\"r\"><span className=\"text-text-primary\">1,200</span> contacts</span>],\n                [\"Segment\", \"Spring renewal 2026\"],\n                [\"Subject\", msg.subject],\n                [\"Send time\", <span key=\"t\">{when}{changed ? <span className=\"ml-cs-2 text-text-tertiary\">· changed</span> : null}</span>],\n                [\"Sender\", \"Checked · domain passed\"],\n              ].map(([k, v]) => (\n                <div key={k as string} className=\"grid grid-cols-[96px_minmax(0,1fr)] gap-cs-3 py-cs-1-5 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]\">\n                  <dt className=\"text-body-s text-text-tertiary\">{k}</dt>\n                  <dd className=\"text-data-s font-mono text-text-primary\">{v}</dd>\n                </div>\n              ))}\n            </dl>\n\n            <div className=\"flex flex-col gap-cs-2\">\n              <h3 className=\"text-label-m text-text-secondary\">Message preview</h3>\n              <article aria-label=\"Email preview\" className=\"flex flex-col gap-cs-3 rounded-sm bg-surface-inset p-cs-5 shadow-[inset_0_0_0_1px_var(--cs-border-default)]\">\n                <div className=\"flex flex-col gap-cs-0-5 pb-cs-3 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]\">\n                  <p className=\"text-data-xs font-mono text-text-tertiary\">From: Harbor &amp; Pine Insurance &lt;hello@harborpine.example&gt;</p>\n                  <p className=\"text-data-xs font-mono text-text-tertiary\">To: 1,200 contacts · Spring renewal 2026</p>\n                  <p className=\"text-body-m font-medium text-text-primary\">{msg.subject}</p>\n                </div>\n                <p className=\"text-body-m text-text-primary\">Hi {\"{first_name}\"},</p>\n                <p className=\"max-w-[560px] text-body-m text-text-secondary\">\n                  Your policy renews on <span className=\"font-mono\">30 April 2026</span>. Renew early this spring and keep your current rate for another{\" \"}\n                  <span className=\"font-mono\">12 months</span>, with no change to your cover.\n                </p>\n                <p className=\"text-body-m text-text-primary underline\">Renew my policy</p>\n                <p className=\"max-w-[560px] text-body-s text-text-secondary\">Questions? Reply to this email and a member of our team will help.</p>\n                <p className=\"text-caption text-text-tertiary shadow-[inset_0_1px_0_var(--cs-border-subtle)] pt-cs-3\">\n                  Harbor &amp; Pine Insurance, 12 Quay Street · <span className=\"underline\">Unsubscribe</span>\n                </p>\n              </article>\n              <p className=\"text-caption text-text-tertiary\">Fictional sample. Personal fields are filled per contact at send time.</p>\n            </div>\n          </Card>\n\n          <Card region title=\"Agent checks\" titleAs=\"h2\">\n            <ul className=\"flex flex-col\">\n              {[\n                [\"1,200 recipients selected\", \"From 1,237 contacts in the segment\"],\n                [`${OPTED_OUT} contacts excluded: opted out`, \"They won't receive this email\"],\n                [\"Unsubscribe link: passed\", \"Present in the footer\"],\n                [\"Sender domain: passed\", \"harborpine.example\"],\n              ].map(([a, b]) => (\n                <li key={a} className=\"flex items-baseline justify-between gap-cs-3 py-cs-1-5 shadow-[inset_0_-1px_0_var(--cs-border-subtle)] last:shadow-none\">\n                  <span className=\"text-body-s text-text-primary\">{a}</span>\n                  <span className=\"text-caption text-text-tertiary\">{b}</span>\n                </li>\n              ))}\n            </ul>\n          </Card>\n        </div>\n\n        {/* ---------- Decision + expired SMS ---------- */}\n        <div className=\"flex flex-col gap-cs-6\">\n          <ReviewPanel\n            titleAs=\"h2\"\n            state={state}\n            edited={edited}\n            actor=\"CRM agent\"\n            time=\"14:02:11\"\n            expiry=\"expires in 20 min\"\n            title={`Send “${msg.subject}” to 1,200 contacts`}\n            explanation=\"Needs review · send policy. A person must approve any send to more than 500 recipients.\"\n            details={[\n              { key: \"Policy\", value: \"Send approval\" },\n              { key: \"Limit\", value: \"500 recipients\" },\n              { key: \"Actual\", value: \"1,200 recipients\" },\n              { key: \"Margin\", value: \"+700 over the limit\" },\n              { key: \"Sends\", value: when },\n            ]}\n            toolCall={{ name: \"email.send_bulk\", input: { segment: \"Spring renewal 2026\", recipients: RECIPIENTS, excluded_opted_out: OPTED_OUT, subject: msg.subject, send_at: msg.sendAt } }}\n            consequence=\"Approve queues 1,200 emails once. Sent emails can't be recalled, so check the subject, message and time first.\"\n            signedBy={REVIEWER}\n            signedAt={signedAt}\n            drawSignature={drawFor === \"em-sign\"}\n            diff={edited ? diff : undefined}\n            countdown={8}\n            result={`Queued at ${clock()} for ${when}. 1,200 recipients. Once sent, emails can't be recalled.`}\n            rejectedBy=\"Sam Reyes\"\n            rejectedAt={rejectedAt}\n            rejectReason={rejectReason || undefined}\n            onApprove={approve}\n            onEdit={() => { setDraft(msg); setEditOpen(true); }}\n            onReject={(reason) => {\n              const at = clock();\n              setRejectReason(reason);\n              setRejectedAt(at);\n              setState(\"rejected\");\n              add({ id: \"em-rej\", state: \"rejected\", summary: `Rejected by Sam Reyes${reason ? ` · ${reason}` : \"\"} · nothing sent`, actor: REVIEWER.name, time: at });\n            }}\n            onCancel={() => {\n              setState(\"needs-review\");\n              add({ id: `em-cancel-${trail.length}`, state: \"held\", label: \"Approval cancelled\", summary: \"Cancelled before it ran · back in review · nothing sent\", actor: REVIEWER.name, time: clock() });\n            }}\n            onRun={() => {\n              const at = clock();\n              setState(\"executed\");\n              add({ id: \"em-run\", state: \"executed\", summary: `email.send_bulk · queued for ${msg.sendAt} · 1,200 recipients`, actor: \"CRM agent\", time: at, amount: \"1,200\" });\n            }}\n            consequence-hidden\n          />\n\n          <section aria-labelledby=\"sms-title\" className=\"flex flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-5 shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]\">\n            <div className=\"flex flex-wrap items-center gap-cs-2\">\n              <DecisionBadge state=\"expired\" />\n              <span className=\"text-data-xs font-mono text-text-secondary\">CRM agent · 13:12:09</span>\n              <span className=\"text-data-xs font-mono text-text-tertiary\">expired 13:42:09</span>\n            </div>\n            <h2 id=\"sms-title\" className=\"text-heading-3 text-text-primary\">SMS reminder to 80 contacts</h2>\n            <p className=\"text-body-m text-text-secondary\">\n              Nobody reviewed it within 30 minutes, so it expired. <strong className=\"font-medium text-text-primary\">Nothing was sent</strong>: the 80 contacts have not received this reminder. This isn&apos;t a rejection, and no one decided against it.\n            </p>\n            {sms === \"expired\" ? (\n              <>\n                <p className=\"text-body-s text-text-secondary\">\n                  What you can do: ask the agent to re-propose it. That starts a new 30-minute review window; it sends only if someone approves it.\n                </p>\n                <div>\n                  <Button variant=\"secondary\" label=\"Request review again\" onClick={requestAgain} />\n                </div>\n              </>\n            ) : (\n              <div role=\"status\" className=\"flex flex-col gap-cs-1 rounded-sm bg-surface-inset p-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]\">\n                <Badge label=\"Review requested\" />\n                <p className=\"text-body-s text-text-secondary\">\n                  Requested by Sam Reyes. The agent will re-propose the SMS for a new 30-minute window. Nothing is sent until it&apos;s approved.\n                </p>\n              </div>\n            )}\n          </section>\n        </div>\n\n        {/* ---------- Log ---------- */}\n        <DecisionTimeline\n          titleAs=\"h2\"\n          title=\"Agent activity\"\n          entries={[...trail].reverse()}\n          count={`${trail.length} of ${trail.length}`}\n          drawSignatureFor={drawFor}\n          className=\"sticky top-cs-6\"\n        />\n      </div>\n      <p className=\"sr-only\" aria-live=\"polite\">{done}</p>\n\n      <Dialog\n        open={editOpen}\n        onOpenChange={setEditOpen}\n        title=\"Edit before running\"\n        body={\n          <div className=\"flex flex-col gap-cs-4\">\n            <p>Changes apply to all 1,200 recipients. Saving approves the edited version, and the original is kept in the activity log. Sent emails can&apos;t be recalled.</p>\n            <Input label=\"Subject\" mono={false} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} />\n            <fieldset className=\"flex flex-col gap-cs-1-5\">\n              <legend className=\"mb-cs-1 text-label-m text-text-primary\">Send time</legend>\n              {SEND_TIMES.map((t) => (\n                <label key={t} className=\"flex items-center gap-cs-2 text-data-s font-mono text-text-primary\">\n                  <input type=\"radio\" name=\"send-time\" checked={draft.sendAt === t} onChange={() => setDraft({ ...draft, sendAt: t })} className=\"size-4 accent-[var(--cs-text-primary)]\" />\n                  {t}\n                </label>\n              ))}\n            </fieldset>\n          </div>\n        }\n        actions={\n          <>\n            <DialogClose asChild><Button variant=\"ghost\" label=\"Back without saving\" /></DialogClose>\n            <Button variant=\"secondary\" label=\"Save and approve edited send\" onClick={saveEdits} />\n          </>\n        }\n      />\n    </main>\n  );\n}\nEOF\nsed -i '' '/consequence-hidden/d' components/review/send-review.tsx\nnpm run build 2>&1 | tail -25"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_013nJQ4nLSRMY1J4J9kTHcXg",
+        "tool_input": {
+          "command": "cd $AGENT_TEST_DIR/runs/email-C-1; printf '@import \"tailwindcss\";\\n@import \"../styles/countersign.css\";\\n\\nbody {\\n  background: var(--cs-surface-base);\\n  color: var(--cs-text-primary);\\n  font-family: var(--cs-font-sans);\\n}\\n' > app/globals.css\nsed -i '' 's|<html lang=\"en\" className|<html lang=\"en\" data-theme=\"dark\" className|; s|title: \"Scratch app\"|title: \"Send review\"|' app/layout.tsx\nmkdir -p components/review\nprintf 'import { SendReview } from \"@/components/review/send-review\";\\n\\nexport default function Page() {\\n  return <SendReview />;\\n}\\n' > app/page.tsx; cat app/layout.tsx | grep html"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 22,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx` and `npm run build` passes. I didn't open it in a browser, so the layout at 1440 px, the keyboard flow and the approve countdown haven't been checked by eye.\n\nI installed the Countersign review panel, decision timeline, run status banner, dialog, card, input, button and badge from the `@countersign` registry. The page itself is in `components/review/send-review.tsx`.\n\n**What the reviewer sees**\n- **What will be sent:** 1,200 recipients, the \"Spring renewal 2026\" segment, the subject, a preview of the message and the send time (today at 15:00). The agent's four checks sit below it: 1,200 selected, 37 opted out and excluded, unsubscribe link passed, sender domain passed.\n- **Why it needs review:** the review panel shows the send policy, the limit of 500, the actual 1,200 and the margin of +700. It states before the buttons that sent emails can't be recalled.\n- **Decision:** Approve, Edit before running and Reject sit in that order.\n  - **Approve:** this starts an 8-second countdown that can still be cancelled. Then the send is queued for the chosen time.\n  - **Edit:** this opens a dialog to change the subject and send time, and saving approves the edited version. The panel then shows the before and after.\n  - **Reject:** this takes an optional reason. Nothing is sent.\n- **Expired SMS:** it is shown as Expired, with \"Nothing was sent. No one rejected it.\" The one action is \"Request review again\", which gives a new 30-minute window and sends only if someone approves it.\n- **Agent activity:** a log of the agent's actions, newest first. It grows as the reviewer acts, including the person's signed approval, rejection or cancel.\n\n**Things to know**\n- The SMS's review reason and policy limit weren't in your brief. The log doesn't invent them, since an 80-contact SMS is under the 500 limit.\n- The log holds only the actions in your brief, because I didn't want to make up other history.\n- The clock is fictional. The screen opens at 14:12:40, and the email's review window runs to 14:32.\n- \"Approve\" queues the send for the chosen time. It doesn't send immediately. Whether a queued send can be cancelled isn't something the brief says, so the screen doesn't promise it.\n- The \"Save and approve edited send\" button in the edit dialog is secondary, so the Approve button is the only blue primary on the screen.",
+    "ttft_ms": 1041,
+    "type": "result",
+    "duration_ms": 153398,
+    "uuid": "5d2a92c1-ccc2-431c-9633-51a228abf755",
+    "ttft_stream_ms": 808,
+    "time_to_request_ms": 130,
+    "first_content_frame_ms": 808,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

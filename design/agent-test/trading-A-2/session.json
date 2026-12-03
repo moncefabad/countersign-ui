@@ -1,0 +1,109 @@
+{
+  "id": "trading-A-2",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 176,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 82228,
+    "stop_reason": "end_turn",
+    "session_id": "95b88dc2-9e59-43af-8e06-99f3e03b8fb2",
+    "total_cost_usd": 0.21127010000000002,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19249,
+      "cache_read_input_tokens": 48121,
+      "output_tokens": 12945,
+      "output_tokens_details": {
+        "thinking_tokens": 2377
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 19249,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 786,
+          "cache_read_input_tokens": 18490,
+          "cache_creation_input_tokens": 12374,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 12374
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 12945,
+        "cacheReadInputTokens": 48121,
+        "cacheCreationInputTokens": 19249,
+        "webSearchRequests": 0,
+        "costUSD": 0.21127010000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2377,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 19249,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is in `app/page.tsx`, and `npm run build` passes. I haven't opened it in a browser, so the layout at 1440 px and the keyboard flow are untested.\n\n**What the reviewer sees**\n- **Breach:** the limit (1,000 sh), the position (1,450 sh, $119,480) and the overage (450 sh, shown in red). A bar marks the limit. A line underneath says where the position ends up if the selected orders are sent.\n- **Orders:** a table with the three 150-share orders at about $12,360 each. Orders 1 and 2 show \"Pass\". Order 3 shows \"No result\" and says its price check needs the stale primary feed. The screen states that no result is neither a pass nor a fail, and order 3 can't be sent until it has one.\n- **Feeds:** the primary exchange feed is marked stale, with its last update at 14:01:12 and a running age (14m 18s at 14:15:30), and says order 3 is the order affected. The backup feed is marked live.\n- **Log:** the breach, the proposal, the check results and the stale feed, newest first. Each action you take is added to it.\n\n**Decisions**\n- **Approve:** this sends only orders that have a passing check and are ticked. Orders 1 and 2 start ticked and order 3 can't be ticked. Approve opens a confirmation that lists the orders, warns they can't be recalled once filled, and shows the position afterwards. The focus starts on \"Go back\".\n- **Change quantities:** editing a quantity clears that order's check result. It has to be re-checked before it can be sent.\n- **Re-run check on backup feed:** this is a button, not automatic. It re-runs the check for order 3 (or any edited order) against the live backup feed. The re-run is simulated: it only tests the $15,000 max order size at $82.40, and I made up the backup feed's $82.40 mark price. It is logged as your action.\n- **Reject:** this rejects whatever hasn't been sent.\n\nSending only orders 1 and 2 leaves the position at 1,150 sh, 150 over the limit. The screen says this before you confirm.\n\nAll log times except the 14:01:12 and 14:15:30 you gave me are invented: 14:14:02 for the breach, 14:14:20 for the proposal and 14:14:41 for the check and stale-feed entries. The clock then ticks from 14:15:30.",
+    "ttft_ms": 3171,
+    "type": "result",
+    "duration_ms": 89247,
+    "uuid": "9b144022-1473-4237-b974-90f1019362e2",
+    "ttft_stream_ms": 2249,
+    "time_to_request_ms": 152,
+    "first_content_frame_ms": 2250,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

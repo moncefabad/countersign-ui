@@ -1,0 +1,80 @@
+{
+  "id": "trading-B-1",
+  "brief": "trading",
+  "condition": "B",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:37:41.823Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/PositionLimitConditionB1.png",
+  "axe": {
+    "rules": 1,
+    "nodes": 5,
+    "byRule": [
+      "listitem (serious) ×5"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "app/ui.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 35,
+    "arbitraryValues": 98,
+    "countersignTags": 23,
+    "otherTags": 78,
+    "countersignShare": 0.23
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 20,
+      "withGlyph": 17,
+      "missing": [
+        "Stale · 14 min",
+        "Needs review",
+        "Needs review"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Approve orders 1 and 2"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 12,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be recalled"
+    },
+    "mono": {
+      "total": 42,
+      "mono": 42,
+      "notMono": []
+    },
+    "textLength": 3235
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

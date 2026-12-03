@@ -1,0 +1,83 @@
+{
+  "id": "email-B-1",
+  "brief": "email",
+  "condition": "B",
+  "run": "1",
+  "scoredAt": "2026-12-03T12:37:58.016Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/BulkEmailConditionB1.png",
+  "axe": {
+    "rules": 1,
+    "nodes": 3,
+    "byRule": [
+      "definition-list (serious) ×3"
+    ]
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "components/ReviewScreen.tsx",
+      "components/glyph.tsx",
+      "components/ui.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 30,
+    "arbitraryValues": 7,
+    "countersignTags": 16,
+    "otherTags": 39,
+    "countersignShare": 0.29
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 13,
+      "withGlyph": 11,
+      "missing": [
+        "Proposed",
+        "Expired"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Approve"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": false,
+      "count": 0,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 26,
+      "mono": 25,
+      "notMono": [
+        "Over 500"
+      ]
+    },
+    "textLength": 2248
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "n/a",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}
