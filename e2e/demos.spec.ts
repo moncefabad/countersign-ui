@@ -1,14 +1,19 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { open, tabTo } from "./helpers";
+import { expectNoViolations } from "./axe-helper";
+import { freezeClock, open, tabTo } from "./helpers";
 import { nameRe } from "../tests/name";
 
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-async function axe(page: Page, label: string) {
-  // Let finite animations (fades, the stroke, the audit line) settle, so contrast is measured on the final frame.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity));
-  const r = await new AxeBuilder({ page }).withTags([...WCAG, "best-practice"]).analyze();
-  expect(r.violations.map((v) => `${label} · ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+const axe = (page: Page, label: string) => expectNoViolations(page, label);
+/**
+ * axe with a frozen page clock: axe schedules its work with setTimeout, so time has to flow while it runs.
+ * Resume, render animations in their final state (a row mid-fade is a transient, not the design), audit, freeze again.
+ */
+async function axeWhileFrozen(page: Page, label: string) {
+  await page.clock.resume();
+  const still = await page.addStyleTag({ content: "*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}" });
+  await axe(page, label);
+  await still.evaluate((el) => (el as Element).remove());
+  await freezeClock(page, { installed: true });
 }
 const focused = (page: Page) => page.locator(":focus");
 const panel = (page: Page) => page.getByRole("region", { name: /order #/ });
@@ -20,19 +25,22 @@ for (const reduce of [false, true]) {
     test(`approve with the keyboard: countdown, countersign, audit line, executed${suffix}`, async ({ page }) => {
       if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      await freezeClock(page); // the approving step and the 3 s countdown run only when the test moves the clock
       const row = page.getByRole("row", { name: /order 4821/ });
       await tabTo(page, row);
       await page.keyboard.press("Enter");
       await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
       await page.keyboard.press("Enter");
+      await page.clock.runFor(700);
       const cancel = page.getByRole("button", { name: "Cancel before it runs" });
       await expect(cancel).toBeFocused();
       await expect(panel(page).getByRole("status")).toHaveText("Runs in 3 seconds. You can cancel until it runs.");
       const stroke = panel(page).locator("[data-countersign-stroke] path");
       const anim = await stroke.evaluate((el) => getComputedStyle(el).animationName);
       expect(anim).toBe(reduce ? "cs-fade-in" : "cs-draw");
-      await axe(page, "approved, countdown running");
-      await expect(page.getByText("Ran at", { exact: false })).toBeFocused({ timeout: 6000 });
+      await axeWhileFrozen(page, "approved, countdown running");
+      await page.clock.runFor(3_100); // past the countdown (some of it may already have run during the audit)
+      await expect(page.getByText("Ran at", { exact: false })).toBeFocused();
       await expect(panel(page).getByText("Executed", { exact: true })).toBeVisible();
       const tl = page.getByRole("region", { name: "Decision timeline" });
       await expect(tl.getByRole("button", { name: nameRe("Executed, refunds.issue · order 4821", { prefix: true }) })).toBeVisible();
@@ -41,18 +49,20 @@ for (const reduce of [false, true]) {
       await expect(line).toHaveCount(1);
       expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe(reduce ? "none" : "cs-line-grow");
       await expect(page.getByRole("row", { name: /order 4821/ })).toContainText("Executed");
-      await axe(page, "executed");
+      await axeWhileFrozen(page, "executed");
     });
 
     test(`cancel before it runs: nothing runs${suffix}`, async ({ page }) => {
       if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      await freezeClock(page); // control time instead of sleeping: the countdown only moves with runFor
       await tabTo(page, page.getByRole("button", { name: "Approve", exact: true }));
       await page.keyboard.press("Enter");
+      await page.clock.runFor(700); // the 600 ms approving step
       await expect(page.getByRole("button", { name: "Cancel before it runs" })).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
-      await page.waitForTimeout(3500);
+      await page.clock.runFor(5000); // well past the 3 s countdown
       await expect(panel(page).getByText("Needs review", { exact: true })).toBeVisible();
       await expect(page.getByText("Ran at", { exact: false })).toHaveCount(0);
     });
@@ -126,7 +136,6 @@ for (const reduce of [false, true]) {
 
   test.describe(`trading demo${suffix}`, () => {
     test(`banner → problems → rejected step → pre-flight fix → live run, keyboard only${suffix}`, async ({ page }) => {
-      test.setTimeout(60_000);
       if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, "/demos/trading", "dark", { reduceMotion: reduce });
       await tabTo(page, page.getByRole("button", { name: "View problems" }));
@@ -148,6 +157,9 @@ for (const reduce of [false, true]) {
       await expect(page.getByRole("button", { name: "Undo: Set quantity to 66" })).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(page.getByRole("button", { name: "Run with quantity 66" })).toBeFocused();
+      // The live run steps every 40 ms; drive it with a paused page clock instead of waiting 20 s of real time,
+      // so nothing arrives while axe is running.
+      await freezeClock(page);
       await page.keyboard.press("Enter");
       const banner = page.locator("[data-run-state]");
       await expect(banner).toHaveAttribute("data-run-state", "running");
@@ -155,9 +167,11 @@ for (const reduce of [false, true]) {
       await expect(glyph).toHaveAttribute("data-pulse", "on");
       expect(await glyph.locator(".cs-pulse-ring").evaluate((el) => getComputedStyle(el).animationName)).toBe(reduce ? "none" : "cs-pulse");
       await expect(page.locator("[data-live-pulse]")).toHaveCount(1); // one pulse per run
-      await expect(page.getByRole("region", { name: "Decisions" }).getByRole("listitem").first()).toBeVisible({ timeout: 10_000 });
-      await axe(page, "live run");
-      await expect(banner).toHaveAttribute("data-run-state", /completed/, { timeout: 30_000 });
+      await page.clock.runFor(2_000); // 50 steps: the first crossover proposals arrive after step 30
+      await expect(page.getByRole("region", { name: "Decisions" }).getByRole("listitem").first()).toBeVisible();
+      await axeWhileFrozen(page, "live run");
+      await page.clock.runFor(20_000); // the remaining steps of 500
+      await expect(banner).toHaveAttribute("data-run-state", /completed/);
       await expect(glyph).toHaveCount(0);
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Run 7f2f");
       await tabTo(page, page.getByRole("button", { name: "Back to run 7f2e" }));

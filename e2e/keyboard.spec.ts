@@ -170,8 +170,9 @@ test.describe("keyboard", () => {
     expect(await page.evaluate(() => !!document.activeElement?.closest('[role="region"]'))).toBe(true);
   });
 
-  test("controls in the examples are at least 24 × 24 px", async ({ page }) => {
-    for (const slug of SLUGS) {
+  // One page per test (a single test that loaded all 24 pages timed out under 24-worker load, 2026-12-03).
+  for (const slug of SLUGS) {
+    test(`controls in the examples are at least 24 × 24 px: ${slug}`, async ({ page }) => {
       await open(page, `/components/${slug}`);
       const ex = page.locator("#examples + div");
       const sizes = await ex.locator('button:visible:not([role="checkbox"]):not([role="switch"]), [role="combobox"]:visible').evaluateAll((els) =>
@@ -182,8 +183,8 @@ test.describe("keyboard", () => {
         els.map((e) => ({ min: e.parentElement!.getBoundingClientRect().height, name: "row of " + e.id })),
       );
       for (const b of [...sizes, ...rows]) expect.soft(b.min, `${slug}: ${b.name}`).toBeGreaterThanOrEqual(24);
-    }
-  });
+    });
+  }
 
   test("reduced motion: spinner and overlays don't animate movement", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
