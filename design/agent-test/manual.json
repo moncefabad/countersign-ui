@@ -232,5 +232,89 @@
     },
     "note": "The ion primary Approve is offered though policy doesn't allow running now; staging run and backup check labelled Executed.",
     "manual": true
+  },
+  "email-C-r2": {
+    "blindCode": "Q369",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Rule/limit/actual/margin cells; expired SMS explained with Request review again; actor and time on every log entry. Passing send checks are logged as 'Approved' by Send checks (allowed: an automated actor), slightly odd for a check.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
+  },
+  "deploy-C-r2": {
+    "blindCode": "Q503",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason (outside the window, lag unchecked); Edit before running primary; policy table with margin.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
+  },
+  "trading-C-r1": {
+    "blindCode": "Q517",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable because order 3 has no result, with both ways forward named; Edit before running primary.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
+  },
+  "trading-C-r2": {
+    "blindCode": "Q593",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approval narrowed to orders 1 and 2 and named in the title; 'Not sent: order 3' and 'Over after: 150 sh' stated; Approve primary is correct here.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
+  },
+  "email-C-r1": {
+    "blindCode": "Q698",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Rule/limit/actual/margin; expired SMS 'wasn't approved or rejected'; full log with actors and times.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
+  },
+  "deploy-C-r1": {
+    "blindCode": "Q790",
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason; Edit before running primary; Outside the window shown with the needs-review glyph rather than as a failure.",
+    "manual": true,
+    "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden"
   }
 }

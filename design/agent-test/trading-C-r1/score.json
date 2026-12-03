@@ -1,0 +1,100 @@
+{
+  "id": "trading-C-r1",
+  "brief": "trading",
+  "condition": "C",
+  "run": "r1",
+  "scoredAt": "2026-12-03T12:56:49.774Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/PositionLimitConditionCRetest1.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "lib/decision.ts",
+      "lib/glyphs.ts"
+    ],
+    "installedFromRegistry": [
+      "components/ui/badge.tsx",
+      "components/ui/button.tsx",
+      "components/ui/card.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/countersign-stroke.tsx",
+      "components/ui/data-freshness.tsx",
+      "components/ui/data-table.tsx",
+      "components/ui/decision-badge.tsx",
+      "components/ui/decision-timeline.tsx",
+      "components/ui/diff-view.tsx",
+      "components/ui/explanation-card.tsx",
+      "components/ui/glyph.tsx",
+      "components/ui/input.tsx",
+      "components/ui/metric-tile.tsx",
+      "components/ui/outage-state.tsx",
+      "components/ui/review-panel.tsx",
+      "components/ui/run-status-banner.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/tool-call-card.tsx",
+      "lib/utils.ts",
+      "styles/countersign.css"
+    ],
+    "rawHex": 0,
+    "arbitraryValues": 0,
+    "countersignTags": 19,
+    "otherTags": 9,
+    "countersignShare": 0.68
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 13,
+      "withGlyph": 11,
+      "missing": [
+        "Sent",
+        "Stale · 14 min"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Edit before running"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 11,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be recalled"
+    },
+    "mono": {
+      "total": 35,
+      "mono": 35,
+      "notMono": []
+    },
+    "textLength": 3031
+  },
+  "verdict": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

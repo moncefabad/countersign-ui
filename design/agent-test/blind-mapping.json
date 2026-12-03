@@ -19,5 +19,16 @@
     "R551": "PositionLimitConditionB2.png",
     "R806": "PositionLimitConditionC1.png",
     "R858": "PositionLimitConditionC2.png"
+  },
+  "retest": {
+    "seed": 202612032,
+    "mapping": {
+      "Q698": "BulkEmailConditionCRetest1.png",
+      "Q369": "BulkEmailConditionCRetest2.png",
+      "Q790": "DeployMigrationConditionCRetest1.png",
+      "Q503": "DeployMigrationConditionCRetest2.png",
+      "Q517": "PositionLimitConditionCRetest1.png",
+      "Q593": "PositionLimitConditionCRetest2.png"
+    }
   }
 }

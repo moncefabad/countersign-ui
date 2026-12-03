@@ -432,3 +432,27 @@ Extracts of those errors are in `design/Load Run Failures.md` (traces and screen
 - Docs: a "For AI agents" page renders DESIGN.md (`marked`, MIT, at build time).
 - Skill: `skills/countersign/SKILL.md` (Agent Skills format: name, description, a 6-step workflow, non-negotiables) with references: `DESIGN.md`, `components.md`, `patterns.md` (7 recipes) and `self-check.md`.
 - Google's DESIGN.md linter (`@google/design.md` on npm) wasn't run: running an unvetted npm package was blocked. Open question.
+
+## 2026-12-03 · Step 6c: agent test (18 runs, then a condition C re-test)
+
+Plan and rubric committed first (be17c33). Full results: `design/Agent Test Results.md`.
+
+**Harness.** A first launch ran 6 baseline-only sessions (a zsh loop passed three ids as one argument). Kept in `design/agent-test/invalid-harness-attempt/`, not scored. Added an id guard (c423b05) and a bash runner before any valid run. The runner now replaces the scratch folder path and the local user name in session records; the invalid attempt was committed before that and is redacted now, but its first commit still has the path in history (added to the history cleanup proposal).
+
+**First run (e6dd873, committed unchanged before any fix).**
+
+| Condition | Builds | axe rules, mean | Raw hex, mean | Arbitrary, mean | Checks passed | Manual /12 |
+|---|---|---|---|---|---|---|
+| A brief only | 6/6 | 0.83 | 0.83 | 5.67 | 73 % | 11.00 |
+| B + DESIGN.md | 6/6 | 0.50 | 36.17 | 40.67 | 85 % | 11.83 |
+| C + skill + registry | 6/6 | 0 | 0 | 8.67 | 88 % | 11.33 |
+
+**Gaps traced to Countersign and fixed:**
+- In 3 of 4 C deploy and trading runs, the Review panel's fixed Approve primary would have run the migration outside the change window, or sent order 3 with no risk check result. B and A got this right in all 4. Fix: `ReviewPanel` `approveUnavailable` (b242828), the Figma variant `state=approve-unavailable`, the rule in DESIGN.md and the skill (9f65ef6).
+- C's arbitrary values were partly taught by the skill's own recipe (`max-w-[1280px]`, a 480 px grid column). The recipe now uses `max-w-content-max` and `w-panel-review`, and DESIGN.md and the self-check name the hairline utility (`inset-ring inset-ring-border-subtle`).
+
+**Re-test, C only (6 runs):** 0 axe violations, 0 raw hex, arbitrary values 1.17 per run (was 8.67), the wrong primary in 0 of 4 (was 3 of 4), manual 12/12 in every run (partly blind).
+
+**Not changed, open:** the 6a check counts Countersign's own glyph-less qualifier tags ("Stale · 14 min") and rule-result words as failures (2/6 C runs pass before and after); "On the record" rewards invented log times over "Not logged" when the brief gives none. Both are rubric issues for a next round. The scoring scripts weren't changed after the first run.
+
+Also: the agent-test source copies are excluded from typecheck and lint (37d6b75).

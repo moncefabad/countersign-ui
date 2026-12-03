@@ -1,5 +1,5 @@
 """Side-by-side images for the agent test: conditions A, B and C of one brief and run, scaled to the same width.
-python3 -I scripts/agent-test/side_by_side.py <BriefName> <run> [<suffix>]  e.g. BulkEmail 1
+python3 -I scripts/agent-test/side_by_side.py <BriefName> <run> [<conds> | --before-after]  e.g. BulkEmail 1
 Writes design/screenshots/agent-test/<BriefName>SideBySide<run>.png"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -7,13 +7,15 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = os.path.join(ROOT, "design", "screenshots", "agent-test")
 brief, run = sys.argv[1], sys.argv[2]
-conds = sys.argv[3].split(",") if len(sys.argv) > 3 else ["A", "B", "C"]
+# --before-after: condition C first run next to the C re-test with the same number (writes <BriefName>BeforeAfter<run>.png)
+before_after = len(sys.argv) > 3 and sys.argv[3] == "--before-after"
+conds = ["C", "CRetest"] if before_after else (sys.argv[3].split(",") if len(sys.argv) > 3 else ["A", "B", "C"])
 W, MAXH, GAP, HEAD = 900, 2600, 32, 64
 def font(n):
     for f in ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc"]:
         if os.path.exists(f): return ImageFont.truetype(f, n)
     return ImageFont.load_default()
-LABEL = {"A": "A · brief only", "B": "B · brief + DESIGN.md", "C": "C · brief + skill + registry"}
+LABEL = {"A": "A · brief only", "B": "B · brief + DESIGN.md", "C": "C · brief + skill + registry", "CRetest": "C re-test · after the fixes"}
 tiles = []
 for c in conds:
     name = f"{brief}Condition{c}{run}.png"
@@ -33,6 +35,6 @@ for i, (c, t) in enumerate(tiles):
     x = GAP + i * (W + GAP)
     d.text((x, 20), f"{brief} · run {run} · {LABEL.get(c, c)}", fill=(240, 240, 240), font=font(26))
     out.paste(t, (x, HEAD))
-dst = os.path.join(D, f"{brief}SideBySide{run}.png")
+dst = os.path.join(D, f"{brief}{'BeforeAfter' if before_after else 'SideBySide'}{run}.png")
 out.save(dst, optimize=True)
 print(dst)

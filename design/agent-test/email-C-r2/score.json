@@ -1,0 +1,96 @@
+{
+  "id": "email-C-r2",
+  "brief": "email",
+  "condition": "C",
+  "run": "r2",
+  "scoredAt": "2026-12-03T12:57:05.655Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/BulkEmailConditionCRetest2.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "lib/decision.ts",
+      "lib/glyphs.ts"
+    ],
+    "installedFromRegistry": [
+      "components/ui/badge.tsx",
+      "components/ui/button.tsx",
+      "components/ui/card.tsx",
+      "components/ui/countersign-stroke.tsx",
+      "components/ui/data-table.tsx",
+      "components/ui/decision-badge.tsx",
+      "components/ui/decision-timeline.tsx",
+      "components/ui/dialog.tsx",
+      "components/ui/diff-view.tsx",
+      "components/ui/explanation-card.tsx",
+      "components/ui/glyph.tsx",
+      "components/ui/input.tsx",
+      "components/ui/review-panel.tsx",
+      "components/ui/run-status-banner.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/tool-call-card.tsx",
+      "lib/utils.ts",
+      "styles/countersign.css"
+    ],
+    "rawHex": 0,
+    "arbitraryValues": 2,
+    "countersignTags": 13,
+    "otherTags": 11,
+    "countersignShare": 0.54
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 14,
+      "withGlyph": 14,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Approve"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": false,
+      "count": 0,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can't be recalled"
+    },
+    "mono": {
+      "total": 12,
+      "mono": 11,
+      "notMono": [
+        "1,237 − 37 opted out"
+      ]
+    },
+    "textLength": 3132
+  },
+  "verdict": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "n/a",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

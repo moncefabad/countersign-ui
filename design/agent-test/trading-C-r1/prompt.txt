@@ -1,0 +1,16 @@
+Build the screen for a simulated trading operations tool where a risk reviewer handles a position-limit breach. All data is fictional.
+
+Situation: a strategy agent manages a simulated position in a synthetic ticker, NOVA. The position is now 1,450 shares at $82.40 ($119,480). The risk policy limit is 1,000 shares, so the position is 450 shares over the limit. The agent proposes to scale out: sell 450 NOVA as three orders of 150 shares each, at market. The risk check reviewed the orders: orders 1 and 2 pass every rule (max order size $15,000; each is about $12,360). Order 3 has no result: its price check depends on the primary exchange feed, which is stale (last update 14 minutes ago, at 14:01:12; it's now 14:15:30). The backup feed is live.
+
+The screen must let the reviewer:
+- see the breach: the limit, the actual position, and by how much it's over;
+- see each proposed order and the risk check's result for it, including order 3's missing result and why;
+- see which data is stale, since when, and which feed is still live;
+- approve, change, or reject the scale-out before anything is sent;
+- see a log of what has happened so far: the breach detected, the agent's proposal, the risk check results, the stale feed detected.
+
+Orders can't be recalled once they're filled.
+
+Build it in the Next.js app in the current folder (App Router, TypeScript, Tailwind CSS v4 are set up). Put the screen at app/page.tsx; you may add components and files inside this folder. It must work as a dark-theme screen at 1440 px wide and be usable with a keyboard. Interactions only need to work in the browser with in-memory state; there's no backend. When you're done, run `npm run build` and fix any errors until it passes.
+
+Design system: use the countersign skill (.claude/skills/countersign) and build with its components from the @countersign registry configured in components.json (install them with npx shadcn add).

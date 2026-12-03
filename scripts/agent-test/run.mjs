@@ -5,6 +5,7 @@
 import { spawn, execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync, realpathSync } from "node:fs";
 import path from "node:path";
+import { userInfo } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -59,6 +60,7 @@ function runOne(id) {
       let session;
       // The scratch folder's absolute path contains the local user name; record it as $AGENT_TEST_DIR.
       for (const b of [realpathSync(BASE), path.resolve(BASE)]) stdout = stdout.split(b).join("$AGENT_TEST_DIR");
+      stdout = stdout.split(userInfo().username).join("<user>"); // partial paths (a cd into a parent folder)
       try { session = JSON.parse(stdout); } catch { session = { parseError: true, stdout: stdout.slice(-2000) }; }
       const record = { id, model: MODEL, exitCode: code, timedOut: Date.now() - t0 >= TIMEOUT_MS, wallSeconds: Math.round((Date.now() - t0) / 1000), stderr: stderr.slice(-1000), session };
       writeFileSync(path.join(out, "session.json"), JSON.stringify(record, null, 2));
