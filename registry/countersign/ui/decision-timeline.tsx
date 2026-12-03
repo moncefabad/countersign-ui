@@ -102,7 +102,7 @@ const glyphOf = (e: TimelineEntry) => (e.kind !== "countersigned" && e.kind !== 
 
 // ---------- row ----------
 
-type RowMotion = { growLine?: boolean; appear?: boolean; arrive?: boolean };
+type RowMotion = { growLine?: "down" | "up"; appear?: boolean; arrive?: boolean };
 
 export function TimelineRow({ entry, line = true, selected = false, motion, drawSignature = false, expanded, indent = false }: { entry: TimelineEntry; line?: boolean; selected?: boolean; motion?: RowMotion; drawSignature?: boolean; expanded?: boolean; indent?: boolean }) {
   const state = stateOf(entry);
@@ -123,7 +123,7 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
     >
       <span aria-hidden="true" className="flex flex-col items-center gap-cs-1">
         <Glyph state={glyphOf(entry)} size={16} className={glyphAppear} />
-        {line ? <span data-audit-line={motion?.growLine ? "draw" : ""} className={cn("w-[1.5px] flex-1 bg-border-strong", motion?.growLine && "origin-top animate-[cs-line-grow_var(--cs-motion-duration-audit-line)_var(--cs-motion-easing-enter)_both] reduce-motion:animate-none")} /> : null}
+        {line ? <span data-audit-line={motion?.growLine ? "draw" : ""} className={cn("w-[1.5px] flex-1 bg-border-strong", motion?.growLine && "animate-[cs-line-grow_var(--cs-motion-duration-audit-line)_var(--cs-motion-easing-enter)_both] reduce-motion:animate-none", motion?.growLine === "up" ? "origin-bottom" : "origin-top")} /> : null}
       </span>
       <span className={cn("flex min-w-0 flex-col pb-cs-3", entry.kind === "countersigned" || entry.kind === "override" ? "gap-cs-1" : "gap-cs-0-5", delayed)}>
         {entry.kind === "override" ? (
@@ -134,28 +134,29 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
                 <Glyph state="rejected" size={12} className="text-text-tertiary" />
                 <ChevronRight className="size-3 text-text-secondary" strokeWidth={1.5} absoluteStrokeWidth />
               </span>
-              <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}</span>
+              <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}<Comma /></span>
             </span>
-            <span><Badge size="sm" label={`Overridden · ${entry.signedBy.name}`} /></span>
-            <span className="text-body-s text-text-tertiary">Original: {entry.original}</span>
-            <span className="text-body-s text-text-secondary">Reason: {entry.reason}</span>
+            <span><Badge size="sm" label={`Overridden · ${entry.signedBy.name}`} /><Comma /></span>
+            <span className="text-body-s text-text-tertiary">Original: {entry.original}<Comma /></span>
+            <span className="text-body-s text-text-secondary">Reason: {entry.reason}<Comma /></span>
             <StrokeMark draw={drawSignature} />
-            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}</span>
+            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
           </>
         ) : entry.kind === "countersigned" ? (
           <>
-            <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}</span>
-            {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}</span> : null}
+            <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}<Comma /></span>
+            {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}<Comma /></span> : null}
             <StrokeMark draw={drawSignature} />
-            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}</span>
+            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
           </>
         ) : (
           <>
-            <span className={cn("text-label-s", ROLE_TEXT[DECISION[state].role])}>{label}</span>
-            {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}</span> : null}
-            {metaOf(entry) ? <span className="text-data-xs font-mono text-text-tertiary">{metaOf(entry)}</span> : null}
+            <span className={cn("text-label-s", ROLE_TEXT[DECISION[state].role])}>{label}<Comma when={!!(entry.summary || metaOf(entry) || entry.amount || entry.kind === "grouped")} /></span>
+            {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}<Comma when={!!(metaOf(entry) || entry.amount || entry.kind === "grouped")} /></span> : null}
+            {metaOf(entry) ? <span className="text-data-xs font-mono text-text-tertiary">{metaOf(entry)}<Comma when={!!(entry.amount || entry.kind === "grouped")} /></span> : null}
             {entry.kind === "grouped" ? (
               <span className="flex items-center gap-cs-1 text-label-s text-text-primary">
+                
                 {expanded ? <ChevronDown aria-hidden="true" className="size-4 text-text-secondary" strokeWidth={1.5} absoluteStrokeWidth /> : <ChevronRight aria-hidden="true" className="size-4 text-text-secondary" strokeWidth={1.5} absoluteStrokeWidth />}
                 {expanded ? `Hide the ${entry.entries.length} steps` : `Show the ${entry.entries.length} steps`}
               </span>
@@ -166,6 +167,15 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
       <span className="text-data-xs font-mono text-text-secondary">{entry.amount}</span>
     </div>
   );
+}
+
+/**
+ * A comma for screen readers at the end of a part that's followed by another, so the row's name reads like
+ * a sentence ("Rejected, max trade size · …, Risk check · 14:04:31, $10,469") and still matches its visible
+ * text (WCAG 2.5.3). Parts are block-level, so the browser adds the space.
+ */
+function Comma({ when = true }: { when?: boolean }) {
+  return when ? <span className="sr-only">, </span> : null;
 }
 
 // ---------- timeline ----------
@@ -181,7 +191,7 @@ export function DecisionTimeline({
   // Which ids have been seen, so entries added later animate and are announced.
   const seen = React.useRef<Set<string> | null>(null);
   if (seen.current === null) seen.current = new Set(entries.map((e) => e.id));
-  const [fresh, setFresh] = React.useState<{ line?: string; appear?: string; arrive: string[] }>({ arrive: [] });
+  const [fresh, setFresh] = React.useState<{ line?: string; lineDir?: "down" | "up"; appear?: string; arrive: string[] }>({ arrive: [] });
 
   // Streaming queue: while the reader is inside the list, new rows wait behind a button.
   const [inside, setInside] = React.useState({ pointer: false, focus: false });
@@ -205,12 +215,15 @@ export function DecisionTimeline({
     if (animateNew) {
       if (streaming) setFresh({ arrive: added.map((e) => e.id) });
       else {
-        const last = added[added.length - 1];
-        const idx = shown.findIndex((e) => e.id === last.id);
-        setFresh({ line: idx > 0 ? shown[idx - 1].id : undefined, appear: last.id, arrive: [] });
+        // Appended (oldest first): the previous row's connector draws down to the new entry.
+        // Prepended (newest first): the new entry's connector draws up from the previous entry.
+        const newest = shown.findIndex((e) => e.id === added[0].id) === 0 ? added[0] : added[added.length - 1];
+        const idx = shown.findIndex((e) => e.id === newest.id);
+        if (idx === 0 && shown.length > 1) setFresh({ line: newest.id, lineDir: "up", appear: newest.id, arrive: [] });
+        else setFresh({ line: idx > 0 ? shown[idx - 1].id : undefined, lineDir: "down", appear: newest.id, arrive: [] });
       }
     }
-    if (!streaming) { setLive(entryAnnouncement(added[added.length - 1])); return; }
+    if (!streaming) { setLive(entryAnnouncement(shown.findIndex((e) => e.id === added[0].id) === 0 ? added[0] : added[added.length - 1])); return; }
     // Streaming: one summary at most every 4 s.
     pendingAnnounce.current.push(...added);
     const flush = () => {
@@ -291,22 +304,22 @@ export function DecisionTimeline({
       >
         {flat.map(({ entry, indent }, i) => {
           const last = i === flat.length - 1;
-          const motion: RowMotion = { growLine: fresh.line === entry.id, appear: fresh.appear === entry.id, arrive: fresh.arrive.includes(entry.id) };
+          const motion: RowMotion = { growLine: fresh.line === entry.id ? fresh.lineDir : undefined, appear: fresh.appear === entry.id, arrive: fresh.arrive.includes(entry.id) };
           const row = <TimelineRow entry={entry} line={!last} selected={selectedId === entry.id} motion={motion} drawSignature={drawSignatureFor === entry.id} expanded={expanded[entry.id]} indent={indent} />;
           const isGroup = entry.kind === "grouped";
           const focusProps = { "data-timeline-item": entry.id, tabIndex: tabStop === entry.id ? 0 : -1, onFocus: () => setActiveId(entry.id) };
           return (
             <li key={entry.id} className="flex">
               {isGroup ? (
-                <button type="button" {...focusProps} aria-expanded={!!expanded[entry.id]} aria-label={`${entryAnnouncement(entry)}. ${expanded[entry.id] ? "Hide" : "Show"} the ${(entry as GroupedEntry).entries.length} steps`} onClick={() => setExpanded((x) => ({ ...x, [entry.id]: !x[entry.id] }))} className={cn("flex w-full hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
+                <button type="button" {...focusProps} aria-expanded={!!expanded[entry.id]} onClick={() => setExpanded((x) => ({ ...x, [entry.id]: !x[entry.id] }))} className={cn("flex w-full hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
                   {row}
                 </button>
               ) : interactive ? (
-                <button type="button" {...focusProps} aria-current={selectedId === entry.id ? "true" : undefined} aria-label={entryAnnouncement(entry)} onClick={() => onSelect?.(entry)} className={cn("flex w-full", selectedId !== entry.id && "hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
+                <button type="button" {...focusProps} aria-current={selectedId === entry.id ? "true" : undefined} onClick={() => onSelect?.(entry)} className={cn("flex w-full", selectedId !== entry.id && "hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
                   {row}
                 </button>
               ) : (
-                <div {...focusProps} role="group" aria-label={entryAnnouncement(entry)} className={cn("flex w-full", focusRing, "focus-visible:-outline-offset-2")}>{row}</div>
+                <div {...focusProps} role="group" className={cn("flex w-full", focusRing, "focus-visible:-outline-offset-2")}>{row}</div>
               )}
             </li>
           );

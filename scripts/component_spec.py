@@ -292,12 +292,13 @@ def mapping():
     if not os.path.exists(path):
         return []
     comps = json.load(open(path))
-    L = ["## Figma ↔ code mapping (core components, Step 5a)", "",
+    L = ["## Figma ↔ code mapping (core and trust components)", "",
          "Code props use the Figma property names. Figma `state` variants for hover, focus and pressed are interaction states in code (CSS `:hover`, `:focus-visible`, `:active`); `loading`, `disabled`, `error` and `readOnly` are props. Figma `show*` booleans are implied by passing the content, except where a prop is listed. Code Connect isn't used: it needs a Figma Organization or Enterprise plan (checked 2026-12-02), so this table is the mapping.", "",
          "| Component | Figma set (node) | Code export(s) | Registry item | Source |", "|---|---|---|---|---|"]
     for c in comps:
         sets = "<br>".join(f"{f['set']} ({f['node']}, {f['variants']})" for f in c["figma"])
-        L.append(f"| {c['name']} | {sets} | {', '.join('`'+e+'`' for e in c['exports'])} | `@countersign/{c['slug']}` | `registry/countersign/ui/{c['slug']}.tsx` |")
+        src = {"data-freshness": "data-freshness"}.get(c["slug"], c["slug"])
+        L.append(f"| {c['name']} | {sets} | {', '.join('`'+e+'`' for e in c['exports'])} | `@countersign/{c['slug']}` | `registry/countersign/ui/{src}.tsx` |")
     L.append("")
     for c in comps:
         L += [f"### {c['name']}", "", "| Code prop | Type | Default | Figma property |", "|---|---|---|---|"]

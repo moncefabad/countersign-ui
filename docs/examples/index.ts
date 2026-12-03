@@ -11,7 +11,22 @@ import tooltip from "./tooltip";
 import toast from "./toast";
 import badge from "./badge";
 import card from "./card";
+import decisionBadge from "./decision-badge";
+import decisionTimeline from "./decision-timeline";
+import explanationCard from "./explanation-card";
+import reviewPanel from "./review-panel";
+import toolCallCard from "./tool-call-card";
+import confidenceIndicator from "./confidence-indicator";
+import dataFreshness from "./data-freshness";
+import runStatusBanner from "./run-status-banner";
+import outageState from "./outage-state";
+import diffView from "./diff-view";
+import preflightCheck from "./preflight-check";
+import metricTile from "./metric-tile";
 
 export const EXAMPLES: Record<string, ComponentType> = {
   button, input, select, checkbox, tabs, "data-table": dataTable, dialog, "side-drawer": sideDrawer, tooltip, toast, badge, card,
+  "decision-badge": decisionBadge, "decision-timeline": decisionTimeline, "explanation-card": explanationCard, "review-panel": reviewPanel,
+  "tool-call-card": toolCallCard, "confidence-indicator": confidenceIndicator, "data-freshness": dataFreshness, "run-status-banner": runStatusBanner,
+  "outage-state": outageState, "diff-view": diffView, "preflight-check": preflightCheck, "metric-tile": metricTile,
 };

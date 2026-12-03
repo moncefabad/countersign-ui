@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { open, SLUGS } from "./helpers";
+import { CONTENT, open, SLUGS } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
-const PAGES = ["/", ...SLUGS.map((s) => `/components/${s}`)];
+const PAGES = ["/", ...CONTENT, ...SLUGS.map((s) => `/components/${s}`), "/demos/copilot", "/demos/trading"];
 
 for (const theme of ["dark", "light"] as const) {
   test.describe(`axe · ${theme}`, () => {

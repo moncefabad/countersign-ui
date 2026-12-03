@@ -30,7 +30,7 @@ describe("PreflightCheck", () => {
     const onRun = vi.fn();
     render(<PreflightCheck items={[WARN]} checkCount={4} onRun={onRun} />);
     await userEvent.click(screen.getByRole("button", { name: "Set quantity to 66" }));
-    expect(screen.getByText("Quantity set to 66.")).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveTextContent("Quantity set to 66.");
     expect(screen.getByRole("button", { name: "Undo: Set quantity to 66" })).toHaveFocus();
     await userEvent.click(screen.getByRole("button", { name: "Run with quantity 66" }));
     expect(onRun).toHaveBeenCalledWith({ cap: "q66" });

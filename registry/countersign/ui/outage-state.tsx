@@ -17,23 +17,25 @@ export type OutageStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "child
   actions?: React.ReactNode;
   /** Figma `scope`. v0.1 has the full-panel case only. */
   scope?: "panel";
+  /** Heading level for the label, to fit the page outline. */
+  titleAs?: "h2" | "h3" | "h4";
 };
 
-export function OutageState({ body, actions, scope = "panel", className, ...props }: OutageStateProps) {
+export function OutageState({ body, actions, scope = "panel", titleAs: H = "h3", className, ...props }: OutageStateProps) {
   return (
     <div
       role="alert"
       data-scope={scope}
       data-state="unavailable"
-      className={cn("flex flex-col items-start gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
+      className={cn("flex flex-col items-center gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
       {...props}
     >
       <div className="flex items-center gap-cs-2">
         <Glyph state="unavailable" size={20} />
-        <h3 className="text-heading-3 text-status-unavailable-fg">Unavailable · no decision</h3>
+        <H className="text-heading-3 text-status-unavailable-fg">Unavailable · no decision</H>
       </div>
-      <p className="max-w-[680px] text-body-m text-text-primary">{body}</p>
-      {actions ? <div className="flex flex-wrap gap-cs-2 pt-cs-1">{actions}</div> : null}
+      <p className="max-w-[560px] text-center text-body-m text-text-primary">{body}</p>
+      {actions ? <div className="flex flex-wrap justify-center gap-cs-2 pt-cs-1">{actions}</div> : null}
     </div>
   );
 }

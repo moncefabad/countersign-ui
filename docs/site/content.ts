@@ -3,7 +3,7 @@ import componentDocs from "@/tokens/component-docs.json";
 
 export type PropRow = { name: string; type: string; default: string; figma: string };
 export type ComponentEntry = {
-  slug: string; name: string; docs: string; exports: string[]; summary: string;
+  slug: string; name: string; docs: string; exports: string[]; summary: string; group: "core" | "trust";
   figma: { set: string; node: string; variants: number }[];
   props: PropRow[];
 };

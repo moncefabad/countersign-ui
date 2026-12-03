@@ -1037,7 +1037,7 @@ One number with its label, delta and qualifier.
 
 **Tokens:** surface/raised; text/*; Qualifier tag; density/panel-pad; radius/md
 
-## Figma ↔ code mapping (core components, Step 5a)
+## Figma ↔ code mapping (core and trust components)
 
 Code props use the Figma property names. Figma `state` variants for hover, focus and pressed are interaction states in code (CSS `:hover`, `:focus-visible`, `:active`); `loading`, `disabled`, `error` and `readOnly` are props. Figma `show*` booleans are implied by passing the content, except where a prop is listed. Code Connect isn't used: it needs a Figma Organization or Enterprise plan (checked 2026-12-02), so this table is the mapping.
 
@@ -1055,6 +1055,18 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Toast | Toast (27:282, 4) | `Toast`, `ToastProvider` | `@countersign/toast` | `registry/countersign/ui/toast.tsx` |
 | Badge and qualifier tag | Badge (27:188, 2)<br>Qualifier tag (27:202, 6) | `Badge`, `QualifierTag` | `@countersign/badge` | `registry/countersign/ui/badge.tsx` |
 | Card | Card (27:213, 3) | `Card` | `@countersign/card` | `registry/countersign/ui/card.tsx` |
+| Decision badge | Decision badge (30:175, 20) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
+| Decision timeline | Decision timeline (46:1182, 2)<br>Timeline row (31:295, 20)<br>Timeline row · special (31:335, 4) | `DecisionTimeline`, `TimelineRow`, `entryAnnouncement` | `@countersign/decision-timeline` | `registry/countersign/ui/decision-timeline.tsx` |
+| Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
+| Review panel | Review panel (34:717, 10) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
+| Tool-call card | Tool-call card (33:390, 5)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
+| Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
+| Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
+| Run status banner | Run status banner (35:587, 9) | `RunStatusBanner` | `@countersign/run-status-banner` | `registry/countersign/ui/run-status-banner.tsx` |
+| Outage state | Outage state (35:643, 1) | `OutageState` | `@countersign/outage-state` | `registry/countersign/ui/outage-state.tsx` |
+| Before/after diff view | Diff view (33:422, 1)<br>Diff row (33:419, 4) | `DiffView`, `diffChange` | `@countersign/diff-view` | `registry/countersign/ui/diff-view.tsx` |
+| Pre-flight check | Pre-flight check (36:855, 4)<br>Pre-flight check item (36:770, 4) | `PreflightCheck`, `preflightResult`, `MonoNumbers` | `@countersign/preflight-check` | `registry/countersign/ui/preflight-check.tsx` |
+| Labelled metric tile | Metric tile (30:267, 6) | `MetricTile` | `@countersign/metric-tile` | `registry/countersign/ui/metric-tile.tsx` |
 
 ### Button and icon button
 
@@ -1193,3 +1205,142 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `title` | `ReactNode` | — | title + showTitle |
 | `titleAs` | `"h2" &#124; "h3" &#124; "h4"` | "h3" | — (heading level, code only) |
 | `region` | `boolean` | false | — (landmark, code only) |
+
+### Decision badge
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `state` | `DecisionState (except "proposed")` | required | state |
+| `size` | `"md" &#124; "sm"` | "md" | size |
+| `trade` | `"buy" &#124; "sell"` | — | — (Executed shows Bought / Sold with its glyph) |
+| `qualifier` | `QualifierTagProps` | — | showQualifier + qualifier (instance swap) |
+
+### Decision timeline
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `entries` | `TimelineEntry[]` | required | Timeline row (state) and Timeline row · special (kind countersigned | override | grouped) |
+| `streaming` | `boolean` | false | streaming |
+| `showRunControls` | `boolean` | true | showRunControls |
+| `run` | `{ current, total, onCancel }` | — | — (header progress and Cancel when streaming) |
+| `selectedId` | `string` | — | Timeline row selected=true |
+| `onSelect` | `(entry) => void` | — | — (rows become buttons) |
+| `showMore` | `{ label, meta, onClick }` | — | Timeline row · special kind=show-more |
+| `count` | `string` | — | header count |
+| `drawSignatureFor` | `string` | — | — (draw the countersign stroke for a signature that just happened) |
+| `(row line)` | `last row has none` | — | showLine |
+| `signedBy (countersigned, override)` | `HumanActor` | required | — (code only: human-only in the type system) |
+
+### Explanation card
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `outcome` | `"rejected" &#124; "approved" &#124; "unavailable"` | required | outcome |
+| `title` | `string` | required (not for unavailable) | title |
+| `cells` | `{ rule, limit, actual, margin }` | required (not for unavailable) | Rule cell × 4; margin.tone = Rule cell tone over | under |
+| `checks` | `RuleCheck[]` | required (not for unavailable) | Rule check row result; layout follows the container width (stacked under 480 px) |
+| `explanation` | `string` | required for unavailable | explanation text |
+| `subject / time` | `string` | required | header |
+| `note / actions` | `ReactNode` | — | note, actions |
+
+### Review panel
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `state` | `ReviewState (10)` | required | state |
+| `actor / time / expiry` | `string` | required / required / — | header |
+| `title / explanation` | `string` | required | title, explanation |
+| `details` | `{ key, value }[]` | — | details rows |
+| `toolCall` | `{ name, input }` | — | tool call (Code block) |
+| `consequence` | `string` | — | consequence |
+| `signedBy / signedAt` | `HumanActor / string` | — | countersign (human-only in the type system) |
+| `countdown` | `number (s)` | — | consequence "Runs in 3 s" (approved) |
+| `edited / diff` | `boolean / ReactNode` | false | — (Edited before running, with the Diff view) |
+| `allowOverride` | `boolean` | false | rejected-check (policy option, off by default) |
+| `overrideReason / original` | `string` | — | overridden |
+| `result` | `string` | — | executed |
+| `onApprove, onEdit, onReject(reason), onCancel, onRun, onOverride(reason), onKeepRejected, onRequestReview, onViewTimeline, onOpenRaw` | `callbacks` | — | — (code only) |
+
+### Tool-call card
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `tool` | `string` | required | tool |
+| `status` | `"proposed" &#124; "running" &#124; "executed" &#124; "not-executed" &#124; "unavailable"` | required | state=running | error; status glyph + word |
+| `expanded / defaultExpanded` | `boolean` | false | state=collapsed | expanded |
+| `(Raw JSON tab)` | `—` | — | state=raw |
+| `input / output / error` | `unknown` | — | Code block code |
+| `timing / meta` | `string` | — | timing, start/finish line |
+| `explanation / actions` | `ReactNode` | — | error explanation + actions |
+
+### Confidence indicator
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `value` | `number (0–1)` | required | value text |
+| `band` | `"high" &#124; "medium" &#124; "low"` | derived | band |
+| `thresholds` | `{ high, medium }` | { 0.8, 0.5 } | — (code only) |
+| `showLabel` | `boolean` | true | label |
+
+### Data freshness indicator
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `status` | `"live" &#124; "updated" &#124; "stale" &#124; "unknown"` | required | status |
+| `time` | `string` | — | absolute time |
+| `age` | `string` | — | relative / stale age |
+| `detail` | `string` | — | detail text |
+| `label` | `string` | "Updated" | label (updated) |
+
+### Run status banner
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `state` | `RunState (9)` | required | state |
+| `summary` | `ReactNode` | required | summary |
+| `action` | `{ label, onClick, variant }` | — | showAction + action |
+| `progress` | `{ current, total }` | — | progress (running) |
+| `live` | `boolean` | true | — (pulse while running) |
+| `announcement` | `string` | summary | — (live region text) |
+
+### Outage state
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `body` | `ReactNode` | required | body |
+| `actions` | `ReactNode` | — | actions |
+| `scope` | `"panel"` | "panel" | scope |
+
+### Before/after diff view
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `fields` | `{ field, before?, after?, change? }[]` | required | Diff row (change derived: changed | added | removed | unchanged) |
+| `editedBy / editedAt` | `string` | required | header meta |
+| `beforeLabel / afterLabel` | `string` | "Proposed" / "Edited" | column labels |
+| `note` | `ReactNode` | original-kept note | note |
+| `showBadge` | `boolean` | true | Edited badge |
+| `surface` | `"raised" &#124; "flat"` | "raised" | — (flat inside another panel) |
+
+### Pre-flight check
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `items` | `PreflightItem[]` | required | Pre-flight check item (severity; state open | fixed from the chosen fix) |
+| `checkCount` | `number` | required | count |
+| `chosen / defaultChosen / onChosenChange` | `Record<itemId, fixId>` | {} | result (derived: warnings | fix-chosen | blocking | clear) |
+| `onRun / onRunAnyway` | `callbacks` | — | footer buttons |
+| `runAnywayNote` | `string` | — | footer reason (fix-chosen) |
+| `clearNote` | `string` | — | clear note |
+
+### Labelled metric tile
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `label` | `string` | required | label |
+| `value` | `string` | — | value |
+| `delta` | `string` | — | delta |
+| `size` | `"md" &#124; "lg"` | "md" | size |
+| `state` | `"default" &#124; "not-logged" &#124; "loading"` | "default" | state |
+| `reason` | `string` | — | not-logged caption |
+| `qualifier` | `QualifierTagProps` | — | showQualifier + qualifier |

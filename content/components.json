@@ -1,164 +1,1490 @@
 [
   {
-    "slug": "button", "name": "Button and icon button", "docs": "Button and icon button", "exports": ["Button", "IconButton"],
-    "figma": [{ "set": "Button", "node": "25:315", "variants": 48 }, { "set": "Icon button", "node": "25:468", "variants": 30 }],
+    "slug": "button",
+    "name": "Button and icon button",
+    "docs": "Button and icon button",
+    "exports": [
+      "Button",
+      "IconButton"
+    ],
+    "figma": [
+      {
+        "set": "Button",
+        "node": "25:315",
+        "variants": 48
+      },
+      {
+        "set": "Icon button",
+        "node": "25:468",
+        "variants": 30
+      }
+    ],
     "summary": "Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.",
     "props": [
-      { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\"", "default": "\"primary\"", "figma": "variant" },
-      { "name": "size", "type": "\"md\" | \"sm\"", "default": "\"md\"", "figma": "size" },
-      { "name": "label", "type": "ReactNode", "default": "—", "figma": "label (text property, every variant)" },
-      { "name": "showIcon", "type": "boolean", "default": "true for destructive", "figma": "showIcon" },
-      { "name": "icon", "type": "LucideIcon", "default": "Trash2 for destructive", "figma": "icon (instance swap)" },
-      { "name": "loading", "type": "boolean", "default": "false", "figma": "state=loading" },
-      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
-      { "name": "(interaction)", "type": "CSS", "default": "—", "figma": "state=hover | focus | pressed" },
-      { "name": "IconButton.variant", "type": "\"primary\" | \"secondary\" | \"ghost\"", "default": "\"ghost\"", "figma": "Icon button › variant" },
-      { "name": "IconButton.icon", "type": "LucideIcon", "default": "required", "figma": "Icon button › icon swap" },
-      { "name": "IconButton.aria-label", "type": "string", "default": "required", "figma": "— (code only)" }
-    ]
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\"",
+        "default": "\"primary\"",
+        "figma": "variant"
+      },
+      {
+        "name": "size",
+        "type": "\"md\" | \"sm\"",
+        "default": "\"md\"",
+        "figma": "size"
+      },
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "label (text property, every variant)"
+      },
+      {
+        "name": "showIcon",
+        "type": "boolean",
+        "default": "true for destructive",
+        "figma": "showIcon"
+      },
+      {
+        "name": "icon",
+        "type": "LucideIcon",
+        "default": "Trash2 for destructive",
+        "figma": "icon (instance swap)"
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=loading"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=disabled"
+      },
+      {
+        "name": "(interaction)",
+        "type": "CSS",
+        "default": "—",
+        "figma": "state=hover | focus | pressed"
+      },
+      {
+        "name": "IconButton.variant",
+        "type": "\"primary\" | \"secondary\" | \"ghost\"",
+        "default": "\"ghost\"",
+        "figma": "Icon button › variant"
+      },
+      {
+        "name": "IconButton.icon",
+        "type": "LucideIcon",
+        "default": "required",
+        "figma": "Icon button › icon swap"
+      },
+      {
+        "name": "IconButton.aria-label",
+        "type": "string",
+        "default": "required",
+        "figma": "— (code only)"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "input", "name": "Input", "docs": "Input", "exports": ["Input"],
-    "figma": [{ "set": "Input", "node": "26:163", "variants": 6 }],
+    "slug": "input",
+    "name": "Input",
+    "docs": "Input",
+    "exports": [
+      "Input"
+    ],
+    "figma": [
+      {
+        "set": "Input",
+        "node": "26:163",
+        "variants": 6
+      }
+    ],
     "summary": "Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message.",
     "props": [
-      { "name": "label", "type": "string", "default": "required", "figma": "label" },
-      { "name": "showLabel", "type": "boolean", "default": "true", "figma": "showLabel (false keeps it as the accessible name)" },
-      { "name": "value / defaultValue", "type": "string", "default": "—", "figma": "value" },
-      { "name": "prefix", "type": "string", "default": "—", "figma": "prefix + showPrefix" },
-      { "name": "suffix", "type": "string", "default": "—", "figma": "suffix + showSuffix" },
-      { "name": "unitLabel", "type": "string", "default": "—", "figma": "— (spoken unit, code only)" },
-      { "name": "hint", "type": "string", "default": "—", "figma": "hint text + showHint" },
-      { "name": "error", "type": "string", "default": "—", "figma": "state=error (message replaces the hint)" },
-      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
-      { "name": "readOnly", "type": "boolean", "default": "false", "figma": "state=readonly" },
-      { "name": "mono", "type": "boolean", "default": "true", "figma": "value style Data/M" }
-    ]
+      {
+        "name": "label",
+        "type": "string",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "showLabel",
+        "type": "boolean",
+        "default": "true",
+        "figma": "showLabel (false keeps it as the accessible name)"
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "—",
+        "figma": "value"
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "default": "—",
+        "figma": "prefix + showPrefix"
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "default": "—",
+        "figma": "suffix + showSuffix"
+      },
+      {
+        "name": "unitLabel",
+        "type": "string",
+        "default": "—",
+        "figma": "— (spoken unit, code only)"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "default": "—",
+        "figma": "hint text + showHint"
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "—",
+        "figma": "state=error (message replaces the hint)"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=disabled"
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=readonly"
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "default": "true",
+        "figma": "value style Data/M"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "select", "name": "Select", "docs": "Select", "exports": ["Select"],
-    "figma": [{ "set": "Select", "node": "26:225", "variants": 6 }],
+    "slug": "select",
+    "name": "Select",
+    "docs": "Select",
+    "exports": [
+      "Select"
+    ],
+    "figma": [
+      {
+        "set": "Select",
+        "node": "26:225",
+        "variants": 6
+      }
+    ],
     "summary": "Pick one option from a short list, with the consequential number next to each option.",
     "props": [
-      { "name": "label", "type": "string", "default": "required", "figma": "label" },
-      { "name": "options", "type": "{ value, label, detail?, disabled? }[]", "default": "required", "figma": "listbox options (name + detail in Mono)" },
-      { "name": "value / defaultValue", "type": "string", "default": "—", "figma": "value" },
-      { "name": "onValueChange", "type": "(value: string) => void", "default": "—", "figma": "—" },
-      { "name": "error", "type": "string", "default": "—", "figma": "state=error" },
-      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
-      { "name": "hint", "type": "string", "default": "—", "figma": "— (code only)" },
-      { "name": "(open)", "type": "Radix state", "default": "—", "figma": "state=open" }
-    ]
+      {
+        "name": "label",
+        "type": "string",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "options",
+        "type": "{ value, label, detail?, disabled? }[]",
+        "default": "required",
+        "figma": "listbox options (name + detail in Mono)"
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "—",
+        "figma": "value"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "—",
+        "figma": "state=error"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=disabled"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "default": "—",
+        "figma": "— (code only)"
+      },
+      {
+        "name": "(open)",
+        "type": "Radix state",
+        "default": "—",
+        "figma": "state=open"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "checkbox", "name": "Checkbox and switch", "docs": "Checkbox and switch", "exports": ["Checkbox", "Switch"],
-    "figma": [{ "set": "Checkbox", "node": "26:280", "variants": 12 }, { "set": "Switch", "node": "26:323", "variants": 8 }],
+    "slug": "checkbox",
+    "name": "Checkbox and switch",
+    "docs": "Checkbox and switch",
+    "exports": [
+      "Checkbox",
+      "Switch"
+    ],
+    "figma": [
+      {
+        "set": "Checkbox",
+        "node": "26:280",
+        "variants": 12
+      },
+      {
+        "set": "Switch",
+        "node": "26:323",
+        "variants": 8
+      }
+    ],
     "summary": "Checkbox includes or excludes an item. Switch turns a setting on or off immediately, with the state written.",
     "props": [
-      { "name": "Checkbox.checked", "type": "boolean | \"mixed\"", "default": "false", "figma": "checked false | true | mixed" },
-      { "name": "Checkbox.label", "type": "ReactNode", "default": "required", "figma": "label" },
-      { "name": "Checkbox.onCheckedChange", "type": "(checked) => void", "default": "—", "figma": "—" },
-      { "name": "Switch.on", "type": "boolean", "default": "false", "figma": "on false | true" },
-      { "name": "Switch.label", "type": "ReactNode", "default": "required", "figma": "label" },
-      { "name": "Switch.onOnChange", "type": "(on: boolean) => void", "default": "—", "figma": "—" },
-      { "name": "Switch.showStateText", "type": "boolean", "default": "true", "figma": "stateText (On / Off)" },
-      { "name": "disabled", "type": "boolean", "default": "false", "figma": "state=disabled" }
-    ]
+      {
+        "name": "Checkbox.checked",
+        "type": "boolean | \"mixed\"",
+        "default": "false",
+        "figma": "checked false | true | mixed"
+      },
+      {
+        "name": "Checkbox.label",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "Checkbox.onCheckedChange",
+        "type": "(checked) => void",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "Switch.on",
+        "type": "boolean",
+        "default": "false",
+        "figma": "on false | true"
+      },
+      {
+        "name": "Switch.label",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "Switch.onOnChange",
+        "type": "(on: boolean) => void",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "Switch.showStateText",
+        "type": "boolean",
+        "default": "true",
+        "figma": "stateText (On / Off)"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=disabled"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "tabs", "name": "Tabs", "docs": "Tabs", "exports": ["Tabs", "TabsList", "Tab", "TabsPanel"],
-    "figma": [{ "set": "Tab", "node": "27:164", "variants": 5 }, { "set": "Tabs", "node": "27:167", "variants": 1 }],
+    "slug": "tabs",
+    "name": "Tabs",
+    "docs": "Tabs",
+    "exports": [
+      "Tabs",
+      "TabsList",
+      "Tab",
+      "TabsPanel"
+    ],
+    "figma": [
+      {
+        "set": "Tab",
+        "node": "27:164",
+        "variants": 5
+      },
+      {
+        "set": "Tabs",
+        "node": "27:167",
+        "variants": 1
+      }
+    ],
     "summary": "Switch between views of the same subject, with counts in Mono so people see where the problems are.",
     "props": [
-      { "name": "Tab.label", "type": "string", "default": "required", "figma": "label" },
-      { "name": "Tab.count", "type": "number | string", "default": "—", "figma": "count" },
-      { "name": "Tab.showCount", "type": "boolean", "default": "true when count is set", "figma": "showCount" },
-      { "name": "Tab.disabled", "type": "boolean", "default": "false", "figma": "state=disabled" },
-      { "name": "Tabs.value / defaultValue", "type": "string", "default": "—", "figma": "state=selected" }
-    ]
+      {
+        "name": "Tab.label",
+        "type": "string",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "Tab.count",
+        "type": "number | string",
+        "default": "—",
+        "figma": "count"
+      },
+      {
+        "name": "Tab.showCount",
+        "type": "boolean",
+        "default": "true when count is set",
+        "figma": "showCount"
+      },
+      {
+        "name": "Tab.disabled",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=disabled"
+      },
+      {
+        "name": "Tabs.value / defaultValue",
+        "type": "string",
+        "default": "—",
+        "figma": "state=selected"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "data-table", "name": "Data table", "docs": "Data table", "exports": ["DataTable"],
-    "figma": [{ "set": "Table header cell", "node": "29:249", "variants": 14 }, { "set": "Table cell", "node": "29:265", "variants": 5 }, { "set": "Table row", "node": "29:322", "variants": 6 }, { "set": "Data table", "node": "57:395", "variants": 2 }],
+    "slug": "data-table",
+    "name": "Data table",
+    "docs": "Data table",
+    "exports": [
+      "DataTable"
+    ],
+    "figma": [
+      {
+        "set": "Table header cell",
+        "node": "29:249",
+        "variants": 14
+      },
+      {
+        "set": "Table cell",
+        "node": "29:265",
+        "variants": 5
+      },
+      {
+        "set": "Table row",
+        "node": "29:322",
+        "variants": 6
+      },
+      {
+        "set": "Data table",
+        "node": "57:395",
+        "variants": 2
+      }
+    ],
     "summary": "Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono; missing values say Not logged.",
     "props": [
-      { "name": "width", "type": "\"hug\" | \"fill\"", "default": "\"hug\"", "figma": "Data table › width" },
-      { "name": "columns[].kind", "type": "\"text\" | \"numeric\" | \"mono\" | \"decision\" | \"muted\"", "default": "\"text\"", "figma": "Table cell › kind" },
-      { "name": "columns[].align", "type": "\"start\" | \"end\"", "default": "end for numeric", "figma": "Table header cell › align" },
-      { "name": "columns[].sortable + sort", "type": "{ key, direction }", "default": "—", "figma": "Table header cell › sort off | none | ascending | descending" },
-      { "name": "selectedKey / onSelect", "type": "string / (key) => void", "default": "—", "figma": "Table row › state=selected" },
-      { "name": "loading", "type": "boolean", "default": "false", "figma": "Table row › kind=loading" },
-      { "name": "emptyMessage", "type": "string", "default": "\"No rows.\"", "figma": "Table row › kind=empty" },
-      { "name": "footer", "type": "ReactNode", "default": "—", "figma": "footer count" },
-      { "name": "label", "type": "string", "default": "required", "figma": "— (accessible name, code only)" }
-    ]
+      {
+        "name": "width",
+        "type": "\"hug\" | \"fill\"",
+        "default": "\"hug\"",
+        "figma": "Data table › width"
+      },
+      {
+        "name": "columns[].kind",
+        "type": "\"text\" | \"numeric\" | \"mono\" | \"decision\" | \"muted\"",
+        "default": "\"text\"",
+        "figma": "Table cell › kind"
+      },
+      {
+        "name": "columns[].align",
+        "type": "\"start\" | \"end\"",
+        "default": "end for numeric",
+        "figma": "Table header cell › align"
+      },
+      {
+        "name": "columns[].sortable + sort",
+        "type": "{ key, direction }",
+        "default": "—",
+        "figma": "Table header cell › sort off | none | ascending | descending"
+      },
+      {
+        "name": "selectedKey / onSelect",
+        "type": "string / (key) => void",
+        "default": "—",
+        "figma": "Table row › state=selected"
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "figma": "Table row › kind=loading"
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No rows.\"",
+        "figma": "Table row › kind=empty"
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "footer count"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "required",
+        "figma": "— (accessible name, code only)"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "dialog", "name": "Dialog", "docs": "Dialog", "exports": ["Dialog", "DialogClose", "DialogCancel", "DialogAction"],
-    "figma": [{ "set": "Dialog", "node": "29:461", "variants": 2 }],
+    "slug": "dialog",
+    "name": "Dialog",
+    "docs": "Dialog",
+    "exports": [
+      "Dialog",
+      "DialogClose",
+      "DialogCancel",
+      "DialogAction"
+    ],
+    "figma": [
+      {
+        "set": "Dialog",
+        "node": "29:461",
+        "variants": 2
+      }
+    ],
     "summary": "Interrupts to confirm a consequential action. Every irreversible destructive action goes through kind=destructive.",
     "props": [
-      { "name": "kind", "type": "\"default\" | \"destructive\"", "default": "\"default\"", "figma": "kind" },
-      { "name": "title", "type": "ReactNode", "default": "required", "figma": "title" },
-      { "name": "body", "type": "ReactNode", "default": "required", "figma": "body" },
-      { "name": "actions", "type": "ReactNode", "default": "required", "figma": "actions (Button instances)" },
-      { "name": "open / onOpenChange / trigger", "type": "—", "default": "—", "figma": "—" }
-    ]
+      {
+        "name": "kind",
+        "type": "\"default\" | \"destructive\"",
+        "default": "\"default\"",
+        "figma": "kind"
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "title"
+      },
+      {
+        "name": "body",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "body"
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "actions (Button instances)"
+      },
+      {
+        "name": "open / onOpenChange / trigger",
+        "type": "—",
+        "default": "—",
+        "figma": "—"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "side-drawer", "name": "Side drawer", "docs": "Side drawer", "exports": ["SideDrawer", "SideDrawerClose"],
-    "figma": [{ "set": "Side drawer", "node": "29:463", "variants": 1 }],
+    "slug": "side-drawer",
+    "name": "Side drawer",
+    "docs": "Side drawer",
+    "exports": [
+      "SideDrawer",
+      "SideDrawerClose"
+    ],
+    "figma": [
+      {
+        "set": "Side drawer",
+        "node": "29:463",
+        "variants": 1
+      }
+    ],
     "summary": "Shows detail beside the work without leaving it. Non-modal by default.",
     "props": [
-      { "name": "title", "type": "ReactNode", "default": "required", "figma": "title" },
-      { "name": "subtitle", "type": "ReactNode", "default": "—", "figma": "subtitle (ID · time in Mono)" },
-      { "name": "footer", "type": "ReactNode", "default": "—", "figma": "showFooter + footer actions" },
-      { "name": "modal", "type": "boolean", "default": "false", "figma": "— (Figma documents the modal option)" },
-      { "name": "open / onOpenChange / trigger", "type": "—", "default": "—", "figma": "—" }
-    ]
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "title"
+      },
+      {
+        "name": "subtitle",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "subtitle (ID · time in Mono)"
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "showFooter + footer actions"
+      },
+      {
+        "name": "modal",
+        "type": "boolean",
+        "default": "false",
+        "figma": "— (Figma documents the modal option)"
+      },
+      {
+        "name": "open / onOpenChange / trigger",
+        "type": "—",
+        "default": "—",
+        "figma": "—"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "tooltip", "name": "Tooltip", "docs": "Tooltip", "exports": ["Tooltip"],
-    "figma": [{ "set": "Tooltip", "node": "27:219", "variants": 2 }],
+    "slug": "tooltip",
+    "name": "Tooltip",
+    "docs": "Tooltip",
+    "exports": [
+      "Tooltip"
+    ],
+    "figma": [
+      {
+        "set": "Tooltip",
+        "node": "27:219",
+        "variants": 2
+      }
+    ],
     "summary": "Short supplementary text on hover or focus. Never essential information.",
     "props": [
-      { "name": "text", "type": "string", "default": "required", "figma": "text" },
-      { "name": "placement", "type": "\"top\" | \"bottom\"", "default": "\"top\"", "figma": "placement" },
-      { "name": "delayDuration", "type": "number (ms)", "default": "500", "figma": "— (500 ms in the spec)" }
-    ]
+      {
+        "name": "text",
+        "type": "string",
+        "default": "required",
+        "figma": "text"
+      },
+      {
+        "name": "placement",
+        "type": "\"top\" | \"bottom\"",
+        "default": "\"top\"",
+        "figma": "placement"
+      },
+      {
+        "name": "delayDuration",
+        "type": "number (ms)",
+        "default": "500",
+        "figma": "— (500 ms in the spec)"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "toast", "name": "Toast", "docs": "Toast", "exports": ["Toast", "ToastProvider"],
-    "figma": [{ "set": "Toast", "node": "27:282", "variants": 4 }],
+    "slug": "toast",
+    "name": "Toast",
+    "docs": "Toast",
+    "exports": [
+      "Toast",
+      "ToastProvider"
+    ],
+    "figma": [
+      {
+        "set": "Toast",
+        "node": "27:282",
+        "variants": 4
+      }
+    ],
     "summary": "A transient notice after an event, mirrored in the audit trail.",
     "props": [
-      { "name": "kind", "type": "\"info\" | \"executed\" | \"not-executed\" | \"needs-review\"", "default": "\"info\"", "figma": "kind" },
-      { "name": "title", "type": "string", "default": "required", "figma": "title" },
-      { "name": "body", "type": "string", "default": "—", "figma": "body" },
-      { "name": "action", "type": "{ label, onClick }", "default": "—", "figma": "action (ghost button)" },
-      { "name": "duration", "type": "number (ms)", "default": "6000 for info/executed, ∞ otherwise", "figma": "— (spec)" }
-    ]
+      {
+        "name": "kind",
+        "type": "\"info\" | \"executed\" | \"not-executed\" | \"needs-review\"",
+        "default": "\"info\"",
+        "figma": "kind"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "required",
+        "figma": "title"
+      },
+      {
+        "name": "body",
+        "type": "string",
+        "default": "—",
+        "figma": "body"
+      },
+      {
+        "name": "action",
+        "type": "{ label, onClick }",
+        "default": "—",
+        "figma": "action (ghost button)"
+      },
+      {
+        "name": "duration",
+        "type": "number (ms)",
+        "default": "6000 for info/executed, ∞ otherwise",
+        "figma": "— (spec)"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "badge", "name": "Badge and qualifier tag", "docs": "Badge and qualifier tag", "exports": ["Badge", "QualifierTag"],
-    "figma": [{ "set": "Badge", "node": "27:188", "variants": 2 }, { "set": "Qualifier tag", "node": "27:202", "variants": 6 }],
+    "slug": "badge",
+    "name": "Badge and qualifier tag",
+    "docs": "Badge and qualifier tag",
+    "exports": [
+      "Badge",
+      "QualifierTag"
+    ],
+    "figma": [
+      {
+        "set": "Badge",
+        "node": "27:188",
+        "variants": 2
+      },
+      {
+        "set": "Qualifier tag",
+        "node": "27:202",
+        "variants": 6
+      }
+    ],
     "summary": "Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged.",
     "props": [
-      { "name": "Badge.size", "type": "\"md\" | \"sm\"", "default": "\"md\"", "figma": "size" },
-      { "name": "Badge.label", "type": "ReactNode", "default": "required", "figma": "label" },
-      { "name": "QualifierTag.qualifier", "type": "\"simulated\" | \"estimated\" | \"stale\" | \"low-confidence\" | \"flagged\" | \"not-logged\"", "default": "required", "figma": "qualifier" },
-      { "name": "QualifierTag.text", "type": "string", "default": "qualifier name", "figma": "text" }
-    ]
+      {
+        "name": "Badge.size",
+        "type": "\"md\" | \"sm\"",
+        "default": "\"md\"",
+        "figma": "size"
+      },
+      {
+        "name": "Badge.label",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "QualifierTag.qualifier",
+        "type": "\"simulated\" | \"estimated\" | \"stale\" | \"low-confidence\" | \"flagged\" | \"not-logged\"",
+        "default": "required",
+        "figma": "qualifier"
+      },
+      {
+        "name": "QualifierTag.text",
+        "type": "string",
+        "default": "qualifier name",
+        "figma": "text"
+      }
+    ],
+    "group": "core"
   },
   {
-    "slug": "card", "name": "Card", "docs": "Card", "exports": ["Card"],
-    "figma": [{ "set": "Card", "node": "27:213", "variants": 3 }],
+    "slug": "card",
+    "name": "Card",
+    "docs": "Card",
+    "exports": [
+      "Card"
+    ],
+    "figma": [
+      {
+        "set": "Card",
+        "node": "27:213",
+        "variants": 3
+      }
+    ],
     "summary": "Groups related content on a surface step.",
     "props": [
-      { "name": "surface", "type": "\"base\" | \"raised\" | \"inset\"", "default": "\"raised\"", "figma": "surface" },
-      { "name": "title", "type": "ReactNode", "default": "—", "figma": "title + showTitle" },
-      { "name": "titleAs", "type": "\"h2\" | \"h3\" | \"h4\"", "default": "\"h3\"", "figma": "— (heading level, code only)" },
-      { "name": "region", "type": "boolean", "default": "false", "figma": "— (landmark, code only)" }
-    ]
+      {
+        "name": "surface",
+        "type": "\"base\" | \"raised\" | \"inset\"",
+        "default": "\"raised\"",
+        "figma": "surface"
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "title + showTitle"
+      },
+      {
+        "name": "titleAs",
+        "type": "\"h2\" | \"h3\" | \"h4\"",
+        "default": "\"h3\"",
+        "figma": "— (heading level, code only)"
+      },
+      {
+        "name": "region",
+        "type": "boolean",
+        "default": "false",
+        "figma": "— (landmark, code only)"
+      }
+    ],
+    "group": "core"
+  },
+  {
+    "slug": "decision-badge",
+    "name": "Decision badge",
+    "docs": "Decision badge",
+    "exports": [
+      "DecisionBadge"
+    ],
+    "figma": [
+      {
+        "set": "Decision badge",
+        "node": "30:175",
+        "variants": 20
+      }
+    ],
+    "summary": "One decision's state: glyph, vocabulary label and status role in a pill.",
+    "props": [
+      {
+        "name": "state",
+        "type": "DecisionState (except \"proposed\")",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "size",
+        "type": "\"md\" | \"sm\"",
+        "default": "\"md\"",
+        "figma": "size"
+      },
+      {
+        "name": "trade",
+        "type": "\"buy\" | \"sell\"",
+        "default": "—",
+        "figma": "— (Executed shows Bought / Sold with its glyph)"
+      },
+      {
+        "name": "qualifier",
+        "type": "QualifierTagProps",
+        "default": "—",
+        "figma": "showQualifier + qualifier (instance swap)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "decision-timeline",
+    "name": "Decision timeline",
+    "docs": "Decision timeline / audit trail",
+    "exports": [
+      "DecisionTimeline",
+      "TimelineRow",
+      "entryAnnouncement"
+    ],
+    "figma": [
+      {
+        "set": "Decision timeline",
+        "node": "46:1182",
+        "variants": 2
+      },
+      {
+        "set": "Timeline row",
+        "node": "31:295",
+        "variants": 20
+      },
+      {
+        "set": "Timeline row · special",
+        "node": "31:335",
+        "variants": 4
+      }
+    ],
+    "summary": "Every step in order with its state, actor and time, including countersigned, override and grouped rows.",
+    "props": [
+      {
+        "name": "entries",
+        "type": "TimelineEntry[]",
+        "default": "required",
+        "figma": "Timeline row (state) and Timeline row · special (kind countersigned | override | grouped)"
+      },
+      {
+        "name": "streaming",
+        "type": "boolean",
+        "default": "false",
+        "figma": "streaming"
+      },
+      {
+        "name": "showRunControls",
+        "type": "boolean",
+        "default": "true",
+        "figma": "showRunControls"
+      },
+      {
+        "name": "run",
+        "type": "{ current, total, onCancel }",
+        "default": "—",
+        "figma": "— (header progress and Cancel when streaming)"
+      },
+      {
+        "name": "selectedId",
+        "type": "string",
+        "default": "—",
+        "figma": "Timeline row selected=true"
+      },
+      {
+        "name": "onSelect",
+        "type": "(entry) => void",
+        "default": "—",
+        "figma": "— (rows become buttons)"
+      },
+      {
+        "name": "showMore",
+        "type": "{ label, meta, onClick }",
+        "default": "—",
+        "figma": "Timeline row · special kind=show-more"
+      },
+      {
+        "name": "count",
+        "type": "string",
+        "default": "—",
+        "figma": "header count"
+      },
+      {
+        "name": "drawSignatureFor",
+        "type": "string",
+        "default": "—",
+        "figma": "— (draw the countersign stroke for a signature that just happened)"
+      },
+      {
+        "name": "(row line)",
+        "type": "last row has none",
+        "default": "—",
+        "figma": "showLine"
+      },
+      {
+        "name": "signedBy (countersigned, override)",
+        "type": "HumanActor",
+        "default": "required",
+        "figma": "— (code only: human-only in the type system)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "explanation-card",
+    "name": "Explanation card",
+    "docs": "Explanation card",
+    "exports": [
+      "ExplanationCard",
+      "RuleCell",
+      "RuleCheckRow"
+    ],
+    "figma": [
+      {
+        "set": "Explanation card",
+        "node": "32:350",
+        "variants": 3
+      },
+      {
+        "set": "Rule cell",
+        "node": "32:204",
+        "variants": 3
+      },
+      {
+        "set": "Rule check row",
+        "node": "32:217",
+        "variants": 6
+      }
+    ],
+    "summary": "Why a decision came out the way it did: rule, limit, actual, margin, then each rule in order.",
+    "props": [
+      {
+        "name": "outcome",
+        "type": "\"rejected\" | \"approved\" | \"unavailable\"",
+        "default": "required",
+        "figma": "outcome"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "required (not for unavailable)",
+        "figma": "title"
+      },
+      {
+        "name": "cells",
+        "type": "{ rule, limit, actual, margin }",
+        "default": "required (not for unavailable)",
+        "figma": "Rule cell × 4; margin.tone = Rule cell tone over | under"
+      },
+      {
+        "name": "checks",
+        "type": "RuleCheck[]",
+        "default": "required (not for unavailable)",
+        "figma": "Rule check row result; layout follows the container width (stacked under 480 px)"
+      },
+      {
+        "name": "explanation",
+        "type": "string",
+        "default": "required for unavailable",
+        "figma": "explanation text"
+      },
+      {
+        "name": "subject / time",
+        "type": "string",
+        "default": "required",
+        "figma": "header"
+      },
+      {
+        "name": "note / actions",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "note, actions"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "review-panel",
+    "name": "Review panel",
+    "docs": "Review panel",
+    "exports": [
+      "ReviewPanel"
+    ],
+    "figma": [
+      {
+        "set": "Review panel",
+        "node": "34:717",
+        "variants": 10
+      }
+    ],
+    "summary": "Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow.",
+    "props": [
+      {
+        "name": "state",
+        "type": "ReviewState (10)",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "actor / time / expiry",
+        "type": "string",
+        "default": "required / required / —",
+        "figma": "header"
+      },
+      {
+        "name": "title / explanation",
+        "type": "string",
+        "default": "required",
+        "figma": "title, explanation"
+      },
+      {
+        "name": "details",
+        "type": "{ key, value }[]",
+        "default": "—",
+        "figma": "details rows"
+      },
+      {
+        "name": "toolCall",
+        "type": "{ name, input }",
+        "default": "—",
+        "figma": "tool call (Code block)"
+      },
+      {
+        "name": "consequence",
+        "type": "string",
+        "default": "—",
+        "figma": "consequence"
+      },
+      {
+        "name": "signedBy / signedAt",
+        "type": "HumanActor / string",
+        "default": "—",
+        "figma": "countersign (human-only in the type system)"
+      },
+      {
+        "name": "countdown",
+        "type": "number (s)",
+        "default": "—",
+        "figma": "consequence \"Runs in 3 s\" (approved)"
+      },
+      {
+        "name": "edited / diff",
+        "type": "boolean / ReactNode",
+        "default": "false",
+        "figma": "— (Edited before running, with the Diff view)"
+      },
+      {
+        "name": "allowOverride",
+        "type": "boolean",
+        "default": "false",
+        "figma": "rejected-check (policy option, off by default)"
+      },
+      {
+        "name": "overrideReason / original",
+        "type": "string",
+        "default": "—",
+        "figma": "overridden"
+      },
+      {
+        "name": "result",
+        "type": "string",
+        "default": "—",
+        "figma": "executed"
+      },
+      {
+        "name": "onApprove, onEdit, onReject(reason), onCancel, onRun, onOverride(reason), onKeepRejected, onRequestReview, onViewTimeline, onOpenRaw",
+        "type": "callbacks",
+        "default": "—",
+        "figma": "— (code only)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "tool-call-card",
+    "name": "Tool-call card",
+    "docs": "Tool-call card",
+    "exports": [
+      "ToolCallCard",
+      "CodeBlock"
+    ],
+    "figma": [
+      {
+        "set": "Tool-call card",
+        "node": "33:390",
+        "variants": 5
+      },
+      {
+        "set": "Code block",
+        "node": "33:261",
+        "variants": 1
+      }
+    ],
+    "summary": "One tool call: input, output, timing, status and the raw JSON one click away.",
+    "props": [
+      {
+        "name": "tool",
+        "type": "string",
+        "default": "required",
+        "figma": "tool"
+      },
+      {
+        "name": "status",
+        "type": "\"proposed\" | \"running\" | \"executed\" | \"not-executed\" | \"unavailable\"",
+        "default": "required",
+        "figma": "state=running | error; status glyph + word"
+      },
+      {
+        "name": "expanded / defaultExpanded",
+        "type": "boolean",
+        "default": "false",
+        "figma": "state=collapsed | expanded"
+      },
+      {
+        "name": "(Raw JSON tab)",
+        "type": "—",
+        "default": "—",
+        "figma": "state=raw"
+      },
+      {
+        "name": "input / output / error",
+        "type": "unknown",
+        "default": "—",
+        "figma": "Code block code"
+      },
+      {
+        "name": "timing / meta",
+        "type": "string",
+        "default": "—",
+        "figma": "timing, start/finish line"
+      },
+      {
+        "name": "explanation / actions",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "error explanation + actions"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "confidence-indicator",
+    "name": "Confidence indicator",
+    "docs": "Confidence indicator",
+    "exports": [
+      "ConfidenceIndicator",
+      "confidenceBand"
+    ],
+    "figma": [
+      {
+        "set": "Confidence indicator",
+        "node": "30:202",
+        "variants": 3
+      }
+    ],
+    "summary": "Model confidence as a number, a 3-step meter and a band word.",
+    "props": [
+      {
+        "name": "value",
+        "type": "number (0–1)",
+        "default": "required",
+        "figma": "value text"
+      },
+      {
+        "name": "band",
+        "type": "\"high\" | \"medium\" | \"low\"",
+        "default": "derived",
+        "figma": "band"
+      },
+      {
+        "name": "thresholds",
+        "type": "{ high, medium }",
+        "default": "{ 0.8, 0.5 }",
+        "figma": "— (code only)"
+      },
+      {
+        "name": "showLabel",
+        "type": "boolean",
+        "default": "true",
+        "figma": "label"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "data-freshness",
+    "name": "Data freshness indicator",
+    "docs": "Data freshness indicator",
+    "exports": [
+      "DataFreshness"
+    ],
+    "figma": [
+      {
+        "set": "Data freshness indicator",
+        "node": "30:223",
+        "variants": 4
+      }
+    ],
+    "summary": "How old the data behind a view is: live, updated, stale or unknown.",
+    "props": [
+      {
+        "name": "status",
+        "type": "\"live\" | \"updated\" | \"stale\" | \"unknown\"",
+        "default": "required",
+        "figma": "status"
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "default": "—",
+        "figma": "absolute time"
+      },
+      {
+        "name": "age",
+        "type": "string",
+        "default": "—",
+        "figma": "relative / stale age"
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "default": "—",
+        "figma": "detail text"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Updated\"",
+        "figma": "label (updated)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "run-status-banner",
+    "name": "Run status banner",
+    "docs": "Run status banner",
+    "exports": [
+      "RunStatusBanner"
+    ],
+    "figma": [
+      {
+        "set": "Run status banner",
+        "node": "35:587",
+        "variants": 9
+      }
+    ],
+    "summary": "The one place that says what the run is doing, with exactly one action.",
+    "props": [
+      {
+        "name": "state",
+        "type": "RunState (9)",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "summary",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "summary"
+      },
+      {
+        "name": "action",
+        "type": "{ label, onClick, variant }",
+        "default": "—",
+        "figma": "showAction + action"
+      },
+      {
+        "name": "progress",
+        "type": "{ current, total }",
+        "default": "—",
+        "figma": "progress (running)"
+      },
+      {
+        "name": "live",
+        "type": "boolean",
+        "default": "true",
+        "figma": "— (pulse while running)"
+      },
+      {
+        "name": "announcement",
+        "type": "string",
+        "default": "summary",
+        "figma": "— (live region text)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "outage-state",
+    "name": "Outage state",
+    "docs": "Outage state",
+    "exports": [
+      "OutageState"
+    ],
+    "figma": [
+      {
+        "set": "Outage state",
+        "node": "35:643",
+        "variants": 1
+      }
+    ],
+    "summary": "A whole view has no decisions because a system failed. Never drawn as a rejection.",
+    "props": [
+      {
+        "name": "body",
+        "type": "ReactNode",
+        "default": "required",
+        "figma": "body"
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "default": "—",
+        "figma": "actions"
+      },
+      {
+        "name": "scope",
+        "type": "\"panel\"",
+        "default": "\"panel\"",
+        "figma": "scope"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "diff-view",
+    "name": "Before/after diff view",
+    "docs": "Before/after diff view",
+    "exports": [
+      "DiffView",
+      "diffChange"
+    ],
+    "figma": [
+      {
+        "set": "Diff view",
+        "node": "33:422",
+        "variants": 1
+      },
+      {
+        "set": "Diff row",
+        "node": "33:419",
+        "variants": 4
+      }
+    ],
+    "summary": "What a person changed before approving, with a symbol and a word for every change.",
+    "props": [
+      {
+        "name": "fields",
+        "type": "{ field, before?, after?, change? }[]",
+        "default": "required",
+        "figma": "Diff row (change derived: changed | added | removed | unchanged)"
+      },
+      {
+        "name": "editedBy / editedAt",
+        "type": "string",
+        "default": "required",
+        "figma": "header meta"
+      },
+      {
+        "name": "beforeLabel / afterLabel",
+        "type": "string",
+        "default": "\"Proposed\" / \"Edited\"",
+        "figma": "column labels"
+      },
+      {
+        "name": "note",
+        "type": "ReactNode",
+        "default": "original-kept note",
+        "figma": "note"
+      },
+      {
+        "name": "showBadge",
+        "type": "boolean",
+        "default": "true",
+        "figma": "Edited badge"
+      },
+      {
+        "name": "surface",
+        "type": "\"raised\" | \"flat\"",
+        "default": "\"raised\"",
+        "figma": "— (flat inside another panel)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "preflight-check",
+    "name": "Pre-flight check",
+    "docs": "Pre-flight check",
+    "exports": [
+      "PreflightCheck",
+      "preflightResult",
+      "MonoNumbers"
+    ],
+    "figma": [
+      {
+        "set": "Pre-flight check",
+        "node": "36:855",
+        "variants": 4
+      },
+      {
+        "set": "Pre-flight check item",
+        "node": "36:770",
+        "variants": 4
+      }
+    ],
+    "summary": "Catches settings that will make a run fail or reject, with one-click fixes and Undo.",
+    "props": [
+      {
+        "name": "items",
+        "type": "PreflightItem[]",
+        "default": "required",
+        "figma": "Pre-flight check item (severity; state open | fixed from the chosen fix)"
+      },
+      {
+        "name": "checkCount",
+        "type": "number",
+        "default": "required",
+        "figma": "count"
+      },
+      {
+        "name": "chosen / defaultChosen / onChosenChange",
+        "type": "Record<itemId, fixId>",
+        "default": "{}",
+        "figma": "result (derived: warnings | fix-chosen | blocking | clear)"
+      },
+      {
+        "name": "onRun / onRunAnyway",
+        "type": "callbacks",
+        "default": "—",
+        "figma": "footer buttons"
+      },
+      {
+        "name": "runAnywayNote",
+        "type": "string",
+        "default": "—",
+        "figma": "footer reason (fix-chosen)"
+      },
+      {
+        "name": "clearNote",
+        "type": "string",
+        "default": "—",
+        "figma": "clear note"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "metric-tile",
+    "name": "Labelled metric tile",
+    "docs": "Labelled metric tile",
+    "exports": [
+      "MetricTile"
+    ],
+    "figma": [
+      {
+        "set": "Metric tile",
+        "node": "30:267",
+        "variants": 6
+      }
+    ],
+    "summary": "One number with its label, delta and qualifier. Missing values read Not logged.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "required",
+        "figma": "label"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "—",
+        "figma": "value"
+      },
+      {
+        "name": "delta",
+        "type": "string",
+        "default": "—",
+        "figma": "delta"
+      },
+      {
+        "name": "size",
+        "type": "\"md\" | \"lg\"",
+        "default": "\"md\"",
+        "figma": "size"
+      },
+      {
+        "name": "state",
+        "type": "\"default\" | \"not-logged\" | \"loading\"",
+        "default": "\"default\"",
+        "figma": "state"
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "default": "—",
+        "figma": "not-logged caption"
+      },
+      {
+        "name": "qualifier",
+        "type": "QualifierTagProps",
+        "default": "—",
+        "figma": "showQualifier + qualifier"
+      }
+    ],
+    "group": "trust"
   }
 ]

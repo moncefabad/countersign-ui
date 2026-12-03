@@ -30,6 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Countersign
               <span className="text-data-xs font-mono text-text-tertiary">v0.1</span>
             </Link>
+            <nav aria-label="Site" className="flex flex-wrap items-center gap-cs-4 text-body-s">
+              {[["/getting-started", "Docs"], ["/components/review-panel", "Components"], ["/demos/copilot", "Demos"]].map(([href, label]) => (
+                <Link key={href} href={href} className={cn("rounded-sm text-text-secondary hover:text-text-primary", focusRing)}>{label}</Link>
+              ))}
+            </nav>
             <SiteSettings />
           </div>
         </header>

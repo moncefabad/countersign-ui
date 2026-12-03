@@ -57,6 +57,8 @@ export type PreflightCheckProps = Omit<React.HTMLAttributes<HTMLElement>, "child
   /** "Run anyway keeps your original quantity of 100." */
   runAnywayNote?: string;
   titleAs?: "h2" | "h3" | "h4";
+  /** Title prefix: "Pre-flight" (default) or "Before the next run". */
+  name?: string;
 };
 
 export function preflightResult(items: PreflightItem[], chosen: Record<string, string>): PreflightResult {
@@ -67,7 +69,7 @@ export function preflightResult(items: PreflightItem[], chosen: Record<string, s
   return "clear";
 }
 
-export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultChosen = {}, onChosenChange, onRun, onRunAnyway, runAnywayNote, titleAs: H = "h3", className, ...props }: PreflightCheckProps) {
+export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultChosen = {}, onChosenChange, onRun, onRunAnyway, runAnywayNote, titleAs: H = "h3", name = "Pre-flight", className, ...props }: PreflightCheckProps) {
   const [inner, setInner] = React.useState(defaultChosen);
   const picks = chosen ?? inner;
   const setPicks = (next: Record<string, string>) => { setInner(next); onChosenChange?.(next); };
@@ -90,10 +92,10 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
   const nWarn = items.filter((i) => i.severity === "warning" && !picks[i.id]).length;
   const nBlock = items.filter((i) => i.severity === "blocking" && !picks[i.id]).length;
   const title =
-    result === "clear" ? `Pre-flight · all ${checkCount} checks passed`
-    : result === "fix-chosen" && nWarn === 0 ? `Pre-flight · ${chosenFixes.length} ${chosenFixes.length === 1 ? "fix" : "fixes"} applied`
-    : result === "blocking" ? `Pre-flight · ${nBlock} ${nBlock === 1 ? "blocks" : "block"} the run`
-    : `Pre-flight · ${nWarn} ${nWarn === 1 ? "warning" : "warnings"}`;
+    result === "clear" ? `${name} · all ${checkCount} checks passed`
+    : result === "fix-chosen" && nWarn === 0 ? `${name} · ${chosenFixes.length} ${chosenFixes.length === 1 ? "fix" : "fixes"} applied`
+    : result === "blocking" ? `${name} · ${nBlock} ${nBlock === 1 ? "blocks" : "block"} the run`
+    : `${name} · ${nWarn} ${nWarn === 1 ? "warning" : "warnings"}`;
   const runLabel = chosenFixes.length === 1 ? chosenFixes[0].runLabel : `Run with ${chosenFixes.length} fixes`;
 
   return (
@@ -121,7 +123,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
                   </div>
                   {fix ? (
                     <>
-                      <p className="text-body-s text-text-secondary">{fix.appliedDetail}</p>
+                      <p className="text-body-s text-text-secondary"><MonoNumbers text={fix.appliedDetail} /></p>
                       <div>
                         <Button
                           ref={(el) => { undoRefs.current[item.id] = el; }}
@@ -135,7 +137,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
                     </>
                   ) : (
                     <>
-                      <p className="text-body-s text-text-secondary">{item.detail}</p>
+                      <p className="text-body-s text-text-secondary"><MonoNumbers text={item.detail} /></p>
                       <div className="flex flex-wrap gap-cs-2">
                         {item.fixes.map((f, i) => (
                           <Button

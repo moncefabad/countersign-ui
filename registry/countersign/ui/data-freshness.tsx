@@ -22,9 +22,11 @@ export type DataFreshnessProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chi
   age?: string;
   /** Live: what is streaming ("prices stream"). Unknown: why it's unknown. */
   detail?: string;
+  /** Updated: the label before the time. Defaults to "Updated"; name the source when it helps ("Customer data updated"). */
+  label?: string;
 };
 
-export function DataFreshness({ status, time, age, detail, className, ...props }: DataFreshnessProps) {
+export function DataFreshness({ status, time, age, detail, label = "Updated", className, ...props }: DataFreshnessProps) {
   const { attach: attachPulse, on: pulseOn, paused: pulsePaused } = useLivePulse<HTMLSpanElement>(status === "live");
   return (
     <div role="status" aria-live="polite" data-freshness={status} className={cn("inline-flex flex-wrap items-center gap-cs-2", className)} {...props}>
@@ -42,7 +44,7 @@ export function DataFreshness({ status, time, age, detail, className, ...props }
         </>
       ) : status === "updated" ? (
         <>
-          <span className="text-label-s text-text-secondary">Updated</span>
+          <span className="text-label-s text-text-secondary">{label}</span>
           <span className="text-data-xs font-mono text-text-primary">{time}</span>
           {age ? <span className="text-data-xs font-mono text-text-tertiary"><span className="sr-only">, </span>{age}</span> : null}
         </>

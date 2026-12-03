@@ -21,6 +21,7 @@ import { DataFreshness } from "@/registry/countersign/ui/data-freshness";
 import { MetricTile } from "@/registry/countersign/ui/metric-tile";
 import { DiffView } from "@/registry/countersign/ui/diff-view";
 import { PreflightCheck } from "@/registry/countersign/ui/preflight-check";
+import { nameRe } from "@/tests/name";
 
 const SAM = person("Sam Reyes");
 const PANEL = { actor: "Risk check", time: "14:04:31", title: "Buy 100 ORBT at $104.69", explanation: "Rejected by Risk check · max trade size. $10,469 against a $10,000 limit, over by $469.", details: [{ key: "Rule", value: "max_trade_size" }] };
@@ -40,7 +41,7 @@ describe("Principle: status is never colour alone", () => {
     const entries: TimelineEntry[] = DECISION_STATES.map((state) => ({ id: state, state, summary: "s", actor: "Risk check", time: "14:00:00" }));
     render(<DecisionTimeline entries={entries} onSelect={() => {}} />);
     for (const state of DECISION_STATES) {
-      const row = screen.getByRole("button", { name: `${DECISION[state].label}, s, Risk check · 14:00:00` });
+      const row = screen.getByRole("button", { name: nameRe(`${DECISION[state].label}, s, Risk check · 14:00:00`) });
       expect(row.querySelector(`svg[data-state-glyph="${state}"]`), state).toBeInTheDocument();
     }
   });

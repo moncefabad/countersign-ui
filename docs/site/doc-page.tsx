@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
 import { COMPONENTS, figmaUrl, type getComponent } from "@/docs/site/content";
 import { CopyCommand } from "@/docs/site/copy-command";
+import { DocShell, PageHeader } from "@/docs/site/shell";
 
 type Entry = NonNullable<ReturnType<typeof getComponent>>;
 
@@ -27,30 +27,11 @@ export function Example({ title, description, children, className }: { title: st
 
 export function DocPage({ entry, examples }: { entry: Entry; examples: React.ReactNode }) {
   const { doc } = entry;
-  const idx = COMPONENTS.findIndex((c) => c.slug === entry.slug);
+  const group = COMPONENTS.filter((c) => c.group === entry.group);
+  const idx = group.findIndex((c) => c.slug === entry.slug);
   return (
-    <div className="mx-auto grid max-w-[1280px] gap-cs-10 px-cs-4 py-cs-10 md:px-cs-8 lg:grid-cols-[200px_minmax(0,1fr)]">
-      <nav aria-label="Components" className="lg:sticky lg:top-24 lg:self-start">
-        <p className="mb-cs-2 text-overline text-text-tertiary uppercase">Core components</p>
-        <ul className="flex flex-wrap gap-cs-1 lg:flex-col">
-          {COMPONENTS.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/components/${c.slug}`}
-                aria-current={c.slug === entry.slug ? "page" : undefined}
-                className={cn("block rounded-sm px-cs-2 py-cs-1 text-body-s", c.slug === entry.slug ? "bg-surface-raised text-text-primary shadow-[inset_2px_0_0_var(--cs-text-primary)]" : "text-text-secondary hover:text-text-primary", focusRing)}
-              >
-                {c.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <article className="flex min-w-0 flex-col gap-cs-12">
-        <header className="flex flex-col gap-cs-4">
-          <p className="text-overline text-text-tertiary uppercase">Core · {String(idx + 1).padStart(2, "0")} of {COMPONENTS.length}</p>
-          <h1 className="text-display-l text-text-primary max-md:text-heading-1">{entry.name}</h1>
-          <p className="max-w-[680px] text-body-l text-text-secondary">{doc.purpose}</p>
+    <DocShell current={`/components/${entry.slug}`}>
+        <PageHeader overline={`${entry.group === "trust" ? "Trust" : "Core"} · ${String(idx + 1).padStart(2, "0")} of ${group.length}`} title={entry.name} lede={doc.purpose}>
           <div className="flex flex-wrap gap-cs-2">
             {entry.figma.map((f) => (
               <a key={f.node} href={figmaUrl(f.node)} className={cn("inline-flex items-center gap-cs-1 rounded-pill px-cs-2 py-cs-0-5 text-label-s text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-border-default)] hover:text-text-primary", focusRing)}>
@@ -60,7 +41,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
               </a>
             ))}
           </div>
-        </header>
+        </PageHeader>
 
         <Section title="Install" id="install">
           <CopyCommand command={`npx shadcn@latest add @countersign/${entry.slug}`} />
@@ -119,7 +100,6 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
             <ul className="flex max-w-[680px] list-disc flex-col gap-cs-2 pl-cs-5 text-body-s text-text-secondary">{doc.copy.map((d) => <li key={d}>{d}</li>)}</ul>
           </div>
         </Section>
-      </article>
-    </div>
+    </DocShell>
   );
 }

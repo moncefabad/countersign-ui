@@ -2,12 +2,16 @@ import { expect, test } from "@playwright/test";
 import { open, SLUGS } from "./helpers";
 
 test.describe("keyboard", () => {
-  test("home: tab order starts with the skip link, then the logo, then the theme setting", async ({ page }) => {
+  test("home: tab order starts with the skip link, then the logo, the site links, then the theme setting", async ({ page }) => {
     await open(page, "/");
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: /Countersign/ }).first()).toBeFocused();
+    for (const name of ["Docs", "Components", "Demos"]) {
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name })).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     await expect(page.getByRole("radio", { name: "Dark" })).toBeFocused();
   });

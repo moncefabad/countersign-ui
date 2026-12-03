@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DecisionTimeline, type TimelineEntry } from "@/registry/countersign/ui/decision-timeline";
 import { person } from "@/registry/countersign/lib/decision";
+import { nameRe } from "@/tests/name";
 
 const ENTRIES: TimelineEntry[] = [
   { id: "a", state: "needs-review", summary: "refund policy · $240.00 against a $100.00 limit", meta: "expires in 28 min", amount: "$240.00" },
@@ -18,10 +19,10 @@ describe("DecisionTimeline", () => {
     const rows = screen.getAllByRole("button");
     expect(rows.filter((r) => r.tabIndex === 0)).toHaveLength(1);
     const selected = screen.getByRole("button", { current: true });
-    expect(selected).toHaveAccessibleName("Rejected, max trade size · $10,469 against $10,000, Risk check · 14:04:31, $10,469");
+    expect(selected).toHaveAccessibleName(nameRe("Rejected, max trade size · $10,469 against $10,000, Risk check · 14:04:31, $10,469"));
     selected.focus();
     await userEvent.keyboard("{ArrowDown}");
-    expect(screen.getByRole("button", { name: /countersigned by Sam Reyes/ })).toHaveFocus();
+    expect(screen.getByRole("button", { name: nameRe("Approved by Sam Reyes, countersigned · 14:05:12") })).toHaveFocus();
     await userEvent.keyboard("{End}");
     expect(screen.getByRole("button", { name: /steps 88–96/ })).toHaveFocus();
     await userEvent.keyboard("{Home}{Enter}");

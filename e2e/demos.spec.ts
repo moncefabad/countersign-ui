@@ -1,0 +1,189 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { open, tabTo } from "./helpers";
+import { nameRe } from "../tests/name";
+
+const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+async function axe(page: Page, label: string) {
+  // Let finite animations (fades, the stroke, the audit line) settle, so contrast is measured on the final frame.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity));
+  const r = await new AxeBuilder({ page }).withTags([...WCAG, "best-practice"]).analyze();
+  expect(r.violations.map((v) => `${label} · ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+}
+const focused = (page: Page) => page.locator(":focus");
+const panel = (page: Page) => page.getByRole("region", { name: /order #/ });
+
+for (const reduce of [false, true]) {
+  const suffix = reduce ? " · reduced motion" : "";
+
+  test.describe(`copilot demo${suffix}`, () => {
+    test(`approve with the keyboard: countdown, countersign, audit line, executed${suffix}`, async ({ page }) => {
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      const row = page.getByRole("row", { name: /order 4821/ });
+      await tabTo(page, row);
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
+      await page.keyboard.press("Enter");
+      const cancel = page.getByRole("button", { name: "Cancel before it runs" });
+      await expect(cancel).toBeFocused();
+      await expect(panel(page).getByRole("status")).toHaveText("Runs in 3 seconds. You can cancel until it runs.");
+      const stroke = panel(page).locator("[data-countersign-stroke] path");
+      const anim = await stroke.evaluate((el) => getComputedStyle(el).animationName);
+      expect(anim).toBe(reduce ? "cs-fade-in" : "cs-draw");
+      await axe(page, "approved, countdown running");
+      await expect(page.getByText("Ran at", { exact: false })).toBeFocused({ timeout: 6000 });
+      await expect(panel(page).getByText("Executed", { exact: true })).toBeVisible();
+      const tl = page.getByRole("region", { name: "Decision timeline" });
+      await expect(tl.getByRole("button", { name: nameRe("Executed, refunds.issue · order 4821", { prefix: true }) })).toBeVisible();
+      await expect(tl.getByRole("button", { name: /^Approved by Sam Reyes\s*,\s*countersigned · \d\d:\d\d:\d\d · order 4821/ })).toBeVisible();
+      const line = tl.locator('[data-audit-line="draw"]');
+      await expect(line).toHaveCount(1);
+      expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe(reduce ? "none" : "cs-line-grow");
+      await expect(page.getByRole("row", { name: /order 4821/ })).toContainText("Executed");
+      await axe(page, "executed");
+    });
+
+    test(`cancel before it runs: nothing runs${suffix}`, async ({ page }) => {
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      await tabTo(page, page.getByRole("button", { name: "Approve", exact: true }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Cancel before it runs" })).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
+      await page.waitForTimeout(3500);
+      await expect(panel(page).getByText("Needs review", { exact: true })).toBeVisible();
+      await expect(page.getByText("Ran at", { exact: false })).toHaveCount(0);
+    });
+
+    test(`override with a written reason${suffix}`, async ({ page }) => {
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      await tabTo(page, page.getByRole("row", { name: /order 4821/ }));
+      for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown");
+      await expect(focused(page)).toContainText("order 4790");
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Override…" })).toBeFocused();
+      await page.keyboard.press("Enter");
+      const reason = page.getByLabel(/Reason \(required\)/);
+      await expect(reason).toBeFocused();
+      await page.keyboard.press("Tab");
+      const confirm = page.getByRole("button", { name: "Override and approve" });
+      await expect(confirm).toBeFocused();
+      await expect(confirm).toHaveAttribute("aria-disabled", "true");
+      await expect(confirm).toHaveAccessibleDescription("Write a reason to enable Override and approve.");
+      await axe(page, "override, reason empty");
+      await page.keyboard.press("Enter");
+      await expect(confirm).toBeVisible();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.type("Verified damage claim with photos.");
+      await page.keyboard.press("Tab");
+      await expect(confirm).not.toHaveAttribute("aria-disabled");
+      await page.keyboard.press("Enter");
+      const signer = panel(page).locator('[data-countersign] p[tabindex="-1"]');
+      await expect(signer).toBeFocused();
+      await expect(signer).toHaveText("Approved by Sam Reyes, overriding Refund policy");
+      await expect(panel(page).getByText("Original: Rejected by Refund policy, kept on the record")).toBeVisible();
+      await expect(panel(page).getByText("Reason: Verified damage claim with photos.")).toBeVisible();
+      await expect(page.getByRole("region", { name: "Decision timeline" }).getByText("Original: Rejected by Refund policy · refund over $500 · $620.00 against $500.00").first()).toBeVisible();
+      await axe(page, "overridden");
+    });
+
+    test(`edit before running, then reject another with a reason${suffix}`, async ({ page }) => {
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/copilot", "dark", { reduceMotion: reduce });
+      await tabTo(page, page.getByRole("button", { name: "Edit before running" }));
+      await page.keyboard.press("Enter");
+      const drawer = page.getByRole("dialog", { name: /Edit before running/ });
+      await expect(drawer).toBeVisible();
+      await tabTo(page, drawer.getByLabel("Refund amount"));
+      await page.keyboard.press("ControlOrMeta+A");
+      await page.keyboard.type("180");
+      await tabTo(page, drawer.getByRole("button", { name: "Approve edited version" }));
+      await axe(page, "edit drawer");
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Cancel before it runs" })).toBeFocused();
+      await expect(panel(page).getByText("Edited before running", { exact: true })).toBeVisible();
+      await expect(panel(page).getByRole("table")).toContainText("240.00");
+      await expect(panel(page).getByText(/fields changed/)).toBeVisible();
+      // Reject the email.send item with a reason: the queue is one tab stop, then arrows.
+      await tabTo(page, page.getByRole("row", { name: /order 4821/ }));
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("ArrowDown");
+      await expect(focused(page)).toContainText("delay notice");
+      await page.keyboard.press("Enter");
+      await tabTo(page, page.getByRole("button", { name: "Reject", exact: true }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByLabel("Reason (optional)")).toBeFocused();
+      await page.keyboard.type("Wait for the carrier’s new date first.");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(page.getByText(/^Rejected by Sam Reyes/)).toBeFocused();
+      await expect(page.getByRole("row", { name: /delay notice/ })).toContainText("Rejected");
+    });
+  });
+
+  test.describe(`trading demo${suffix}`, () => {
+    test(`banner → problems → rejected step → pre-flight fix → live run, keyboard only${suffix}`, async ({ page }) => {
+      test.setTimeout(60_000);
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/trading", "dark", { reduceMotion: reduce });
+      await tabTo(page, page.getByRole("button", { name: "View problems" }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByLabel("Problems: steps 88–96")).toBeFocused();
+      const group = page.getByRole("button", { name: /steps 88–96 \(9\)/ });
+      await expect(group).toHaveAttribute("tabindex", "0");
+      await tabTo(page, group);
+      await page.keyboard.press("Enter");
+      await expect(group).toHaveAttribute("aria-expanded", "true");
+      await page.keyboard.press("Home");
+      for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowDown");
+      await expect(focused(page)).toHaveAccessibleName(nameRe("Rejected, max trade size", { prefix: true }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("region", { name: "Rejected by Risk check · Max trade size" })).toBeVisible();
+      await axe(page, "problems view");
+      await tabTo(page, page.getByRole("button", { name: "Set quantity to 66" }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Undo: Set quantity to 66" })).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("button", { name: "Run with quantity 66" })).toBeFocused();
+      await page.keyboard.press("Enter");
+      const banner = page.locator("[data-run-state]");
+      await expect(banner).toHaveAttribute("data-run-state", "running");
+      const glyph = banner.locator('[data-state-glyph="running"]');
+      await expect(glyph).toHaveAttribute("data-pulse", "on");
+      expect(await glyph.locator(".cs-pulse-ring").evaluate((el) => getComputedStyle(el).animationName)).toBe(reduce ? "none" : "cs-pulse");
+      await expect(page.locator("[data-live-pulse]")).toHaveCount(1); // one pulse per run
+      await expect(page.getByRole("region", { name: "Decisions" }).getByRole("listitem").first()).toBeVisible({ timeout: 10_000 });
+      await axe(page, "live run");
+      await expect(banner).toHaveAttribute("data-run-state", /completed/, { timeout: 30_000 });
+      await expect(glyph).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("Run 7f2f");
+      await tabTo(page, page.getByRole("button", { name: "Back to run 7f2e" }));
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("9 steps had no risk review");
+    });
+
+    test(`cancel a live run with the keyboard${suffix}`, async ({ page }) => {
+      if (reduce) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/demos/trading", "dark", { reduceMotion: reduce });
+      await tabTo(page, page.getByRole("button", { name: "Run anyway" }));
+      await page.keyboard.press("Enter");
+      await tabTo(page, page.getByRole("button", { name: "Cancel" }));
+      await page.keyboard.press("Enter");
+      const banner = page.locator("[data-run-state]");
+      await expect(banner).toHaveAttribute("data-run-state", "cancelled");
+      await expect(banner).toContainText("Results so far are shown.");
+    });
+  });
+}
+
+test("demos reset to the start", async ({ page }) => {
+  await open(page, "/demos/copilot");
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Cancel before it runs" })).toBeVisible();
+  await page.getByRole("button", { name: "Reset demo" }).click();
+  await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Three actions need your signature");
+});
