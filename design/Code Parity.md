@@ -81,6 +81,8 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | P | Phone metric tile size was code-only | **Figma**: Metric tile `size=lg-narrow` (lg below 480 px). **Code**: the step-down moved from 768 px to 480 px, as decided |
 | R | Copilot demo had 5 rows in Figma | **Figma**: order 4790 (Rejected by Refund policy, $620.00) added to both demo frames and the 12 prototype frames; "6 of 14". The fill table's main component gained a sixth row (14:01:52 · Unavailable · email.send, Not logged), mirrored in the code parity specimen. Found and fixed on the way: since the Step 5b R5 swap, the demo's order 4815 showed "Not logged" instead of $180.00 |
 
+| S | (new, agent test) Review panel couldn't say Approve isn't allowed | Added to both at once, so no disagreement to resolve: **Code** `approveUnavailable` (the reason); **Figma** `state=approve-unavailable` (Approve secondary + disabled, Edit before running primary, the reason line). The Review panel sheets were regenerated (13 states each side) |
+
 The core sheets were regenerated on 2026-12-03 from a fresh Figma export, so they show the outline-style focus ring and the Light shadows. All 52 sheets are current.
 
 ### Differences kept on purpose (trust)
