@@ -55,7 +55,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
         </Section>
 
         <Section title="Props" id="props">
-          <div className="overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+          <div className="relative overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <caption className="sr-only">{entry.name} props and the Figma property each one maps to</caption>
               <thead>

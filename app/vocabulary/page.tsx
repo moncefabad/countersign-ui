@@ -19,7 +19,7 @@ const RUN_WHEN: Record<string, string> = {
 
 function Table({ head, children, caption }: { head: string[]; children: React.ReactNode; caption: string }) {
   return (
-    <div className="overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+    <div className="relative overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
       <table className="w-full min-w-[720px] border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
         <thead><tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">{head.map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>

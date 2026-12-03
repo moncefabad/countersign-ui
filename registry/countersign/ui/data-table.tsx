@@ -111,7 +111,7 @@ export function DataTable<Row>({
 
   return (
     <div className={cn("overflow-hidden rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
-      <div className="overflow-x-auto p-px">
+      <div className="relative overflow-x-auto p-px">
         <table
           role={selectable ? "grid" : undefined}
           aria-label={label}

@@ -22,7 +22,7 @@ export type ToolCallStatus = "proposed" | "running" | "executed" | "not-executed
 
 export function CodeBlock({ code, label, className }: { code: string; label?: string; className?: string }) {
   return (
-    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono whitespace-pre-wrap break-words text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", focusRing, className)}>
+    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", focusRing, className)}>
       <code>{code}</code>
     </pre>
   );
@@ -128,7 +128,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
         )}
         {explanation ? <p className="text-body-s text-text-primary">{explanation}</p> : null}
         {actions ? <div className="flex flex-wrap gap-cs-2">{actions}</div> : null}
-        {meta ? <p className="text-data-2xs font-mono text-text-tertiary">{meta}</p> : null}
+        {meta ? <p className="text-data-2xs font-mono text-text-tertiary [overflow-wrap:anywhere]">{meta}</p> : null}
       </div>
     </div>
   );

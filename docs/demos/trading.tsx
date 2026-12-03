@@ -88,7 +88,7 @@ function Review({ onReset, onRun }: { onReset: () => void; onRun: (s: { quantity
 
   const right = [
     <div key="explain" ref={explainRef}><Explanation id={selected} /></div>,
-    <div key="bottom" className="grid items-start gap-cs-6 xl:grid-cols-2">
+    <div key="bottom" className="grid grid-cols-1 items-start gap-cs-6 xl:grid-cols-2">
       {!problems ? <Outage ref={outageRef} /> : null}
       <PreflightCheck titleAs="h2" name="Before the next run" items={[PREFLIGHT]} checkCount={4} runAnywayNote="Run anyway keeps your original quantity of 100."
         onRun={(chosen) => onRun(chosen.exits === "cap15k" ? { quantity: 100, cap: 15000 } : { quantity: 66, cap: 10000 }, chosen.exits === "cap15k" ? "cap $15,000" : "quantity 66")}
@@ -100,13 +100,13 @@ function Review({ onReset, onRun }: { onReset: () => void; onRun: (s: { quantity
     <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-10 md:px-cs-10">
       <Header eyebrow="Strategy run 7f2e · ORBT (synthetic) · finished 14:06" title="9 steps had no risk review" onReset={onReset} />
       <RunStatusBanner state="completed-errors" summary="500 steps · 6 executed, 2 rejected · 9 steps had no risk review because Risk check was unavailable." action={{ label: "View problems", onClick: viewProblems }} />
-      <div className="grid gap-cs-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-cs-3 md:gap-cs-4 xl:grid-cols-4">
         <MetricTile size="lg" label="Executed" value="6" delta="4 buys, 2 sells" />
         <MetricTile size="lg" label="Rejected" value="2" delta="by Risk check" />
         <MetricTile size="lg" label="Unavailable" value="9" delta="steps 88–96 · no decision" />
         <MetricTile size="lg" label="Portfolio" value="$99,491" delta="−$509 since step 0" qualifier={{ qualifier: "simulated" }} />
       </div>
-      <div className="grid items-start gap-cs-6 lg:grid-cols-[400px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[400px_minmax(0,1fr)]">
         <DecisionTimeline id="run-timeline" titleAs="h2" entries={REVIEW_TIMELINE} count="14 of 500 steps" selectedId={selected} onSelect={(e) => setSelected(e.id)} showMore={{ label: "Show 486 more steps", meta: "older steps", onClick: () => {} }} />
         <div className="flex min-w-0 flex-col gap-cs-6">
           {problems ? <Outage ref={outageRef} /> : null}
@@ -178,13 +178,13 @@ function Live({ settings, label, onBack, onReset }: { settings: { quantity: numb
       <Header eyebrow={`Strategy run 7f2f · ORBT (synthetic) · ${label} · quantity ${settings.quantity}, cap ${money(settings.cap, { cents: false })}`} title={title} onReset={onReset} />
       <RunStatusBanner state={state} summary={summary} announcement={state === "running" ? "Run started, 500 steps." : undefined} progress={{ current: at, total: 500 }}
         action={state === "running" ? { label: "Cancel", onClick: () => setCancelled(true) } : { label: "Back to run 7f2e", onClick: onBack }} />
-      <div className="grid gap-cs-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-cs-3 md:gap-cs-4 xl:grid-cols-4">
         <MetricTile size="lg" label="Executed" value={String(t.executed)} delta={`${t.buys} ${t.buys === 1 ? "buy" : "buys"}, ${t.sells} ${t.sells === 1 ? "sell" : "sells"}`} />
         <MetricTile size="lg" label="Rejected" value={String(t.rejected)} delta="by Risk check" />
         <MetricTile size="lg" label="Unavailable" value={String(t.unavailable)} delta={t.unavailable ? "no decision · Risk check down" : "none so far"} />
         <MetricTile size="lg" label="Portfolio" value={money(portfolio, { cents: false })} delta={`${money(delta, { cents: false, sign: true })} since step 0`} qualifier={{ qualifier: "simulated" }} />
       </div>
-      <div className="grid items-start gap-cs-6 lg:grid-cols-[400px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[400px_minmax(0,1fr)]">
         <DecisionTimeline id="live-timeline" titleAs="h2" title="Decisions" streaming showRunControls={false} entries={events.slice(0, 12)} count={`${Math.min(12, events.length)} of ${events.length}`} selectedId={sel?.id} onSelect={(e) => setSelected(e.id)} />
         <div className="flex min-w-0 flex-col gap-cs-6">
           {sel ? <LiveExplanation e={sel} cap={settings.cap} /> : <Card titleAs="h2" title="No decisions yet" region><p className="text-body-m text-text-secondary">The strategy proposes a trade when the 5-step average crosses the 30-step average, from step 30.</p></Card>}

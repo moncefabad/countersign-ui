@@ -31,7 +31,7 @@ export default function DataTableExamples() {
       <Example title="width=hug" description="Fixed column widths (720 px), for narrow panels." className="block">
         <DataTable label="Tool calls" columns={COLUMNS.map((c) => (c.key === "action" ? { ...c, width: 290 } : c))} rows={ROWS.slice(0, 3)} rowKey={(r) => r.id} width="hug" footer="3 of 12 tool calls" />
       </Example>
-      <Example title="Empty and loading" description="Loading rows are static: no shimmer." className="flex-col items-stretch">
+      <Example title="Empty and loading" description="Loading rows are static: no shimmer." className="flex-col flex-nowrap items-stretch">
         <DataTable label="Rejected decisions" columns={COLUMNS} rows={[]} rowKey={(r) => r.id} width="fill" emptyMessage="No rejected decisions in this run." />
         <DataTable label="Loading decisions" columns={COLUMNS} rows={[]} rowKey={(r) => r.id} width="fill" loading />
       </Example>

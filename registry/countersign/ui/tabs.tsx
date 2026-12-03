@@ -12,7 +12,8 @@ import { cn, focusRing, stateTransition } from "@/registry/countersign/lib/utils
 export const Tabs = TabsPrimitive.Root;
 
 export function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
-  return <TabsPrimitive.List className={cn("flex items-end shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", className)} {...props} />;
+  // Scrolls sideways when the tabs don't fit (phones); the 4 px padding keeps focus rings inside the scroller.
+  return <TabsPrimitive.List className={cn("-mx-1 -mt-1 flex max-w-[calc(100%+0.5rem)] items-end overflow-x-auto px-1 pt-1 [scrollbar-width:thin] shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", className)} {...props} />;
 }
 
 export type TabProps = Omit<React.ComponentProps<typeof TabsPrimitive.Trigger>, "children"> & {

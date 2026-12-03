@@ -218,7 +218,7 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
           action={waiting > 0 ? { label: "Review now", variant: "secondary", onClick: () => { const next = ITEMS.find((i) => decisions[i.id] === "needs-review"); if (next) setSelected(next.id); panelRef.current?.querySelector<HTMLElement>("button")?.focus(); } } : undefined}
         />
 
-        <div className="grid items-start gap-cs-6 lg:grid-cols-[minmax(0,1fr)_480px]">
+        <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[minmax(0,1fr)_480px]">
           <div className="flex min-w-0 flex-col gap-cs-6">
             <DataFreshness status="updated" label="Customer data updated" time="14:05:12" age="2 min ago" />
             <DataTable label="Review queue" width="fill" columns={COLUMNS} rows={rows} rowKey={(r) => r.id} selectedKey={selected} onSelect={setSelected} onActivate={(k) => { setSelected(k); requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("button:not([disabled])")?.focus()); }} footer={`${ITEMS.length} of 14 actions today · newest first`} />
@@ -226,7 +226,8 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
             <DiffView editedBy="Sam Reyes" editedAt="14:05:02 · order 4815" fields={EDIT_4815} />
           </div>
 
-          <div className="flex min-w-0 flex-col gap-cs-6">
+          {/* On phones the review panel comes first, right after the banner (Figma: Copilot · 390). */}
+          <div className="flex min-w-0 flex-col gap-cs-6 max-lg:order-first">
             <div ref={panelRef}>
               <ReviewPanel
                 key={selected}

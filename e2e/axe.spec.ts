@@ -9,6 +9,10 @@ for (const theme of ["dark", "light"] as const) {
   test.describe(`axe · ${theme}`, () => {
     for (const path of PAGES) {
       test(`${path} has no violations`, async ({ page }) => {
+        // axe on the long component pages takes several seconds; under machine load one run (2026-12-03)
+        // ran 3.6x slower and 6 of these tests failed without captured output. Not reproducible in 5 reruns
+        // (cold server, 2x concurrent load); the most likely cause is the 30 s default timeout, so allow 60 s.
+        test.setTimeout(60_000);
         await open(page, path, theme);
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();

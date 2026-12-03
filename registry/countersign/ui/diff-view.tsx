@@ -49,7 +49,7 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
         <span className="flex-1 text-data-xs font-mono text-text-secondary">by {editedBy} · {editedAt}</span>
         <span id={captionId} className="text-data-xs font-mono text-text-tertiary">{changed} of {fields.length} fields changed</span>
       </div>
-      <div className="overflow-x-auto rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+      <div className="relative overflow-x-auto rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
         <table aria-describedby={captionId} className="w-full min-w-[480px] border-collapse text-left">
           <caption className="sr-only">What changed before running: {changed} of {fields.length} fields</caption>
           <thead>
