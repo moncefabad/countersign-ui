@@ -57,7 +57,7 @@ export function Toast({ kind = "info", title, body, action, open, defaultOpen = 
       data-kind={kind}
       className={cn(
         "flex w-[380px] max-w-full items-start gap-cs-3 rounded-md bg-surface-overlay p-cs-3",
-        "shadow-[inset_0_0_0_1px_var(--cs-border-default),var(--cs-elevation-overlay)]",
+        "inset-ring inset-ring-border-default shadow-overlay",
         "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)] data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)] reduce-motion:animate-none",
         className,
       )}

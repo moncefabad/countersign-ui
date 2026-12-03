@@ -99,7 +99,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
   const runLabel = chosenFixes.length === 1 ? chosenFixes[0].runLabel : `Run with ${chosenFixes.length} fixes`;
 
   return (
-    <section aria-labelledby={titleId} data-result={result} className={cn("flex min-w-0 flex-col rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)} {...props}>
+    <section aria-labelledby={titleId} data-result={result} className={cn("flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
       <div className="flex items-center gap-cs-2 px-cs-4 pt-cs-3 pb-cs-2">
         <Glyph state="checking" size={16} />
         <H id={titleId} className="flex-1 text-label-m text-text-primary">{title}</H>

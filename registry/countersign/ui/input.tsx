@@ -46,11 +46,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           "flex h-control-height-md items-center gap-cs-2 rounded-sm px-control-pad-x",
           stateTransition,
           disabled || readOnly
-            ? "bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]"
+            ? "bg-surface-raised inset-ring inset-ring-border-subtle"
             : error
-              ? "bg-surface-inset shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"
-              : "bg-surface-inset shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
-          !disabled && "has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
+              ? "bg-surface-inset inset-ring-[1.5px] inset-ring-status-fault-border"
+              : "bg-surface-inset inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+          !disabled && "has-[input:focus-visible]:inset-ring-[1.5px] has-[input:focus-visible]:inset-ring-accent-focus-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
         )}
       >
         {prefix ? <span aria-hidden="true" className={cn("text-data-m font-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{prefix}</span> : null}

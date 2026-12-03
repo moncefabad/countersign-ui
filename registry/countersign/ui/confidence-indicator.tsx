@@ -36,7 +36,7 @@ export function ConfidenceIndicator({ value, band, thresholds, showLabel = true,
       <span className="text-data-s font-mono text-text-primary">{v}</span>
       <span aria-hidden="true" className="flex gap-cs-0-5">
         {[0, 1, 2].map((i) => (
-          <span key={i} className={cn("h-1.5 w-3 rounded-sm", i < FILLED[b] ? "bg-text-primary" : "shadow-[inset_0_0_0_1px_var(--cs-border-strong)]")} />
+          <span key={i} className={cn("h-1.5 w-3 rounded-sm", i < FILLED[b] ? "bg-text-primary" : "inset-ring inset-ring-border-strong")} />
         ))}
       </span>
       <span className="sr-only">, </span>

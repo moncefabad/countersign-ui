@@ -21,11 +21,11 @@ const buttonVariants = cva(
       variant: {
         // One ion primary per view.
         primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed",
-        secondary: "shadow-[inset_0_0_0_1px_var(--cs-border-strong)] text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        secondary: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
         // Ghost is neutral in every state: never ion.
         ghost: "text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
         // Destructive is neutral too: colour only ever means a state. The trash icon and an explicit verb carry it.
-        destructive: "shadow-[inset_0_0_0_1px_var(--cs-border-strong)] text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        destructive: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
       },
       size: {
         md: "h-control-height-md px-control-pad-x text-label-m",
@@ -39,9 +39,9 @@ const buttonVariants = cva(
 // Disabled (exempt from contrast): primary keeps a neutral fill; secondary and destructive keep only a
 // subtle outline; ghost is text only. Same as the Figma variants.
 const DISABLED: Record<string, string> = {
-  primary: "disabled:bg-surface-overlay disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
-  secondary: "disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
-  destructive: "disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+  primary: "disabled:bg-surface-overlay disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
+  secondary: "disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
+  destructive: "disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
   ghost: "disabled:text-text-disabled",
 };
 
@@ -97,8 +97,8 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed disabled:bg-surface-overlay disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
-        secondary: "shadow-[inset_0_0_0_1px_var(--cs-border-strong)] text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset disabled:shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]",
+        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed disabled:bg-surface-overlay disabled:inset-ring disabled:inset-ring-border-subtle",
+        secondary: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset disabled:inset-ring disabled:inset-ring-border-subtle",
         ghost: "text-text-secondary enabled:hover:bg-surface-overlay enabled:hover:text-text-primary enabled:active:bg-surface-inset",
       },
       size: { md: "size-control-height-md", sm: "size-control-height-sm" },

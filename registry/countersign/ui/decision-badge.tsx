@@ -12,12 +12,12 @@ import { QualifierTag, type QualifierTagProps } from "@/registry/countersign/ui/
  */
 
 const ROLE: Record<string, string> = {
-  neutral: "bg-status-neutral-bg text-status-neutral-fg shadow-[inset_0_0_0_1px_var(--cs-status-neutral-border)]",
-  attention: "bg-status-attention-bg text-status-attention-fg shadow-[inset_0_0_0_1px_var(--cs-status-attention-border)]",
-  positive: "bg-status-positive-bg text-status-positive-fg shadow-[inset_0_0_0_1px_var(--cs-status-positive-border)]",
-  negative: "bg-status-negative-bg text-status-negative-fg shadow-[inset_0_0_0_1px_var(--cs-status-negative-border)]",
-  fault: "bg-status-fault-bg text-status-fault-fg shadow-[inset_0_0_0_1px_var(--cs-status-fault-border)]",
-  unavailable: "bg-status-unavailable-bg text-status-unavailable-fg shadow-[inset_0_0_0_1px_var(--cs-status-unavailable-border)]",
+  neutral: "bg-status-neutral-bg text-status-neutral-fg inset-ring inset-ring-status-neutral-border",
+  attention: "bg-status-attention-bg text-status-attention-fg inset-ring inset-ring-status-attention-border",
+  positive: "bg-status-positive-bg text-status-positive-fg inset-ring inset-ring-status-positive-border",
+  negative: "bg-status-negative-bg text-status-negative-fg inset-ring inset-ring-status-negative-border",
+  fault: "bg-status-fault-bg text-status-fault-fg inset-ring inset-ring-status-fault-border",
+  unavailable: "bg-status-unavailable-bg text-status-unavailable-fg inset-ring inset-ring-status-unavailable-border",
 };
 
 export type DecisionBadgeProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {

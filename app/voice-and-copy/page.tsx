@@ -53,7 +53,7 @@ export default function VoiceAndCopy() {
         <h2 id="ba" className="text-heading-2 text-text-primary">Before and after</h2>
         <div className="grid gap-cs-3">
           {BEFORE_AFTER.map(([b, a]) => (
-            <div key={b} className="grid gap-cs-2 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] md:grid-cols-2">
+            <div key={b} className="grid gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle md:grid-cols-2">
               <p className="text-body-s text-text-tertiary"><span className="text-overline uppercase">Before · </span>{b}</p>
               <p className="text-body-s text-text-primary"><span className="text-overline text-text-tertiary uppercase">After · </span>{a}</p>
             </div>

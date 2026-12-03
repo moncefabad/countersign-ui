@@ -79,7 +79,7 @@ export function ExplanationCard(props: ExplanationCardProps) {
     <section
       aria-labelledby={titleId}
       data-outcome={outcome}
-      className={cn("@container flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
+      className={cn("@container flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...(domProps as React.HTMLAttributes<HTMLElement>)}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
@@ -92,7 +92,7 @@ export function ExplanationCard(props: ExplanationCardProps) {
       ) : (
         <>
           <H id={titleId} className="text-heading-3 text-text-primary">{props.title}</H>
-          <dl className="grid grid-cols-2 overflow-hidden rounded-sm bg-surface-inset shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] @[600px]:grid-cols-4">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-sm bg-surface-inset inset-ring inset-ring-border-subtle @[600px]:grid-cols-4">
             <RuleCell label="Rule" value={props.cells.rule.value} sub={props.cells.rule.sub} mono={false} />
             <RuleCell label="Limit" {...props.cells.limit} />
             <RuleCell label="Actual" {...props.cells.actual} />

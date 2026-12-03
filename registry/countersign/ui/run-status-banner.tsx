@@ -50,7 +50,7 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
       data-run-state={state}
       className={cn(
         "flex flex-col gap-cs-2 rounded-md bg-surface-raised px-cs-4 py-cs-3",
-        fault ? "shadow-[inset_0_0_0_1px_var(--cs-status-fault-border),var(--cs-elevation-raised)]" : "shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]",
+        fault ? "inset-ring inset-ring-status-fault-border shadow-raised" : "inset-ring inset-ring-border-subtle shadow-raised",
         className,
       )}
       {...props}

@@ -111,7 +111,7 @@ export function DataTable<Row>({
 
   const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
-    <div className={cn("overflow-hidden rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
+    <div className={cn("overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
       <div ref={scrollRef} {...scrollRegionProps(overflows, label)} className={cn("relative overflow-x-auto p-px", focusRing, "focus-visible:-outline-offset-2")}>
         <table
           role={selectable ? "grid" : undefined}

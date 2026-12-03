@@ -6,7 +6,7 @@ import { IconButton } from "@/registry/countersign/ui/button";
 export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = React.useState(false);
   return (
-    <div className="flex items-center gap-cs-2 rounded-md bg-surface-inset py-cs-1 pr-cs-1 pl-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+    <div className="flex items-center gap-cs-2 rounded-md bg-surface-inset py-cs-1 pr-cs-1 pl-cs-3 inset-ring inset-ring-border-subtle">
       <code className="min-w-0 flex-1 text-code-m font-mono text-text-primary [overflow-wrap:anywhere]">{command}</code>
       <IconButton
         icon={copied ? Check : Copy}

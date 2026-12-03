@@ -207,7 +207,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
       onFocus={() => { hadFocus.current = true; }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hadFocus.current = false; }}
       onKeyDown={(e) => { if (e.key === "Escape" && rejecting) { e.preventDefault(); setRejecting(false); } }}
-      className={cn("flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-5 shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
+      className={cn("flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-5 inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...rest}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
@@ -241,7 +241,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
         <>
           {consequence ? <p className="text-caption text-text-tertiary">{consequence}</p> : null}
           {rejecting ? (
-            <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+            <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3 inset-ring inset-ring-border-subtle">
               <p className="text-label-m text-text-primary">Reject this proposal</p>
               <Input ref={rejectReasonRef} id={reasonFieldId} label="Reason (optional)" mono={false} hint="Saved in the audit trail and sent back to the copilot." value={rejectText} onChange={(e) => setRejectText(e.target.value)} />
               <div className="flex flex-wrap gap-cs-2">
@@ -259,7 +259,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
                 aria-disabled
                 aria-describedby={unavailableId}
                 data-unavailable
-                className="cursor-not-allowed text-text-disabled shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] hover:bg-transparent active:bg-transparent"
+                className="cursor-not-allowed text-text-disabled inset-ring inset-ring-border-subtle hover:bg-transparent active:bg-transparent"
                 onClick={() => undefined}
               />
             ) : (
@@ -321,7 +321,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
 
       {/* ---- override (policy option, off by default) ---- */}
       {showOverride ? (
-        <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+        <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3 inset-ring inset-ring-border-subtle">
           {!overrideOpen ? (
             <>
               <p className="text-label-m text-text-primary">Policy allows an override</p>
@@ -342,7 +342,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
                   aria-disabled={!reasonReady || undefined}
                   aria-describedby={!reasonReady ? hintId : undefined}
                   data-unavailable={!reasonReady || undefined}
-                  className={cn(!reasonReady && "cursor-not-allowed text-text-disabled shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] hover:bg-transparent active:bg-transparent")}
+                  className={cn(!reasonReady && "cursor-not-allowed text-text-disabled inset-ring inset-ring-border-subtle hover:bg-transparent active:bg-transparent")}
                   onClick={() => { if (!reasonReady) return; setActed(true); onOverride?.(reason.trim()); }}
                 />
                 <Button variant="secondary" label="Keep rejected" onClick={() => { pendingFocus.current = overrideEntryRef; setOverrideOpen(false); setReason(""); onKeepRejected?.(); }} />

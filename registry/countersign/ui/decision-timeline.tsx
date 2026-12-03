@@ -267,7 +267,7 @@ export function DecisionTimeline({
     <section
       aria-labelledby={titleId}
       data-streaming={streaming || undefined}
-      className={cn("flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
+      className={cn("flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...props}
     >
       <div className="flex items-center gap-cs-2 px-panel-pad pt-cs-3 pb-cs-2">

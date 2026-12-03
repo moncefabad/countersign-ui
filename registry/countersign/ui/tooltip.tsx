@@ -27,7 +27,7 @@ export function Tooltip({ text, placement = "top", children, delayDuration = 500
             sideOffset={6}
             className={cn(
               "z-50 max-w-[260px] rounded-sm bg-surface-overlay px-cs-2 py-cs-1-5 text-body-s text-text-primary",
-              "shadow-[inset_0_0_0_1px_var(--cs-border-default),var(--cs-elevation-floating)]",
+              "inset-ring inset-ring-border-default shadow-floating",
               "data-[state=delayed-open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)] data-[state=instant-open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)]",
             )}
           >

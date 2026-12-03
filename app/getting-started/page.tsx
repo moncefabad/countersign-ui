@@ -6,7 +6,7 @@ import { REGISTRY_URL } from "@/docs/site/content";
 export const metadata: Metadata = { title: "Getting started", description: "Set up the @countersign registry and install your first component." };
 
 function Code({ children }: { children: string }) {
-  return <pre tabIndex={0} className="overflow-x-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]"><code>{children}</code></pre>;
+  return <pre tabIndex={0} className="overflow-x-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono text-text-primary inset-ring inset-ring-border-subtle"><code>{children}</code></pre>;
 }
 
 export default function GettingStarted() {

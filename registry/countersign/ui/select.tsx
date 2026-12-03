@@ -54,13 +54,13 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
             "group flex h-control-height-md w-full items-center gap-cs-2 rounded-sm pr-cs-2 pl-control-pad-x text-left text-body-m outline-none",
             stateTransition,
             disabled
-              ? "cursor-not-allowed bg-surface-raised text-text-disabled shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]"
+              ? "cursor-not-allowed bg-surface-raised text-text-disabled inset-ring inset-ring-border-subtle"
               : error
-                ? "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1.5px_var(--cs-status-fault-border)]"
-                : "bg-surface-inset text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
-            "focus-visible:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
+                ? "bg-surface-inset text-text-primary inset-ring-[1.5px] inset-ring-status-fault-border"
+                : "bg-surface-inset text-text-primary inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+            "focus-visible:inset-ring-[1.5px] focus-visible:inset-ring-accent-focus-ring focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
             // Open keeps the focus treatment on the trigger while focus is in the list (as in Figma state=open).
-            "data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--cs-accent-focus-ring)] data-[state=open]:outline-2 data-[state=open]:outline-solid data-[state=open]:outline-offset-2 data-[state=open]:outline-accent-focus-ring",
+            "data-[state=open]:inset-ring-[1.5px] data-[state=open]:inset-ring-accent-focus-ring data-[state=open]:outline-2 data-[state=open]:outline-solid data-[state=open]:outline-offset-2 data-[state=open]:outline-accent-focus-ring",
           )}
         >
           <span className="min-w-0 flex-1 truncate data-placeholder:text-text-tertiary">
@@ -75,7 +75,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
             position="popper"
             sideOffset={4}
             className={cn(
-              "z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-md bg-surface-overlay p-cs-1 shadow-[inset_0_0_0_1px_var(--cs-border-default),var(--cs-elevation-floating)]",
+              "z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-md bg-surface-overlay p-cs-1 inset-ring inset-ring-border-default shadow-floating",
               "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)] reduce-motion:animate-none",
             )}
           >

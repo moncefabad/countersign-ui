@@ -23,7 +23,7 @@ export function DocShell({ current, children }: { current: string; children: Rea
             </div>
           ))}
         </div>
-        <details className="rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)] lg:hidden">
+        <details className="rounded-md bg-surface-raised inset-ring inset-ring-border-subtle lg:hidden">
           <summary className={cn("cursor-pointer list-none rounded-md px-cs-3 py-cs-2 text-label-m text-text-primary", focusRing)}>Contents</summary>
           <div className="flex flex-col gap-cs-4 px-cs-3 pb-cs-3">
             {NAV.map((g) => (

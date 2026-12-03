@@ -22,7 +22,7 @@ export type ToolCallStatus = "proposed" | "running" | "executed" | "not-executed
 
 export function CodeBlock({ code, label, className }: { code: string; label?: string; className?: string }) {
   return (
-    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", focusRing, className)}>
+    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary inset-ring inset-ring-border-subtle", focusRing, className)}>
       <code>{code}</code>
     </pre>
   );
@@ -69,7 +69,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
   };
 
   return (
-    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)} {...props}>
+    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
       <div className="flex min-h-6 items-center gap-cs-2">
         <button
           type="button"

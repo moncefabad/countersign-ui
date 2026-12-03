@@ -32,7 +32,7 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       aria-labelledby={labelId}
       aria-busy={state === "loading" || undefined}
       data-state={state}
-      className={cn("flex min-w-0 flex-col gap-cs-1 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
+      className={cn("flex min-w-0 flex-col gap-cs-1 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...props}
     >
       <div className="flex min-h-5 items-center gap-cs-2">

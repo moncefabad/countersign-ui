@@ -37,7 +37,7 @@ export default function Home() {
         <h2 id="principles" className="text-heading-2 text-text-primary">Five principles</h2>
         <ol className="grid list-none gap-cs-3 p-0 md:grid-cols-2 lg:grid-cols-5">
           {PRINCIPLES.map(([t, d], i) => (
-            <li key={t} className="flex flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]">
+            <li key={t} className="flex flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised">
               <span className="text-data-xs font-mono text-text-tertiary">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="text-heading-4 text-text-primary">{t}</h3>
               <p className="text-body-s text-text-secondary">{d}</p>
@@ -54,7 +54,7 @@ export default function Home() {
         <ul className="grid list-none gap-cs-3 p-0 md:grid-cols-2">
           {[["/demos/copilot", "Copilot review queue", "Approve with a countdown and a countersign, edit before running, reject with a reason, and override with a written reason."], ["/demos/trading", "Strategy run review", "A simulated run with an outage and a rejected step explained, a pre-flight with one-click fixes, and a seeded live run."]].map(([href, t, d]) => (
             <li key={href}>
-              <Link href={href} className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)] hover:bg-surface-overlay", focusRing)}>
+              <Link href={href} className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised hover:bg-surface-overlay", focusRing)}>
                 <span className="flex items-center justify-between gap-cs-2 text-heading-4 text-text-primary">{t}<ArrowRight aria-hidden="true" className="size-4 text-text-tertiary group-hover:text-text-primary" strokeWidth={1.5} absoluteStrokeWidth /></span>
                 <span className="text-body-s text-text-secondary">{d}</span>
               </Link>
@@ -73,7 +73,7 @@ export default function Home() {
             <li key={c.slug}>
               <Link
                 href={`/components/${c.slug}`}
-                className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)] hover:bg-surface-overlay", focusRing)}
+                className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised hover:bg-surface-overlay", focusRing)}
               >
                 <span className="flex items-center justify-between gap-cs-2 text-heading-4 text-text-primary">
                   {c.name}
@@ -97,7 +97,7 @@ export default function Home() {
             <li key={c.slug}>
               <Link
                 href={`/components/${c.slug}`}
-                className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)] hover:bg-surface-overlay", focusRing)}
+                className={cn("group flex h-full flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised hover:bg-surface-overlay", focusRing)}
               >
                 <span className="flex items-center justify-between gap-cs-2 text-heading-4 text-text-primary">
                   {c.name}
@@ -118,7 +118,7 @@ export default function Home() {
             The 197 Figma variables are exported as W3C design tokens and generated into <code className="font-mono text-data-s text-text-primary">--cs-*</code> custom properties. A parity check fails the build on any drift.
           </p>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-cs-6 gap-y-cs-2 self-start rounded-md bg-surface-inset p-panel-pad text-body-s shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-cs-6 gap-y-cs-2 self-start rounded-md bg-surface-inset p-panel-pad text-body-s inset-ring inset-ring-border-subtle">
           <dt className="text-text-tertiary">Theme</dt><dd className="text-text-primary">Dark by default; <code className="font-mono text-data-s">data-theme=&quot;light&quot;</code> or the OS preference</dd>
           <dt className="text-text-tertiary">Density</dt><dd className="text-text-primary">Compact by default; <code className="font-mono text-data-s">data-density=&quot;comfortable&quot;</code></dd>
           <dt className="text-text-tertiary">Motion</dt><dd className="text-text-primary">OS reduced motion or <code className="font-mono text-data-s">data-motion=&quot;reduce&quot;</code></dd>

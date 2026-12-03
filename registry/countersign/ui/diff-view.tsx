@@ -44,7 +44,7 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
   const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
     <div
-      className={cn("flex min-w-0 flex-col gap-cs-3", surface === "raised" && "rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
+      className={cn("flex min-w-0 flex-col gap-cs-3", surface === "raised" && "rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
@@ -52,7 +52,7 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
         <span className="flex-1 text-data-xs font-mono text-text-secondary">by {editedBy} · {editedAt}</span>
         <span id={captionId} className="text-data-xs font-mono text-text-tertiary">{changed} of {fields.length} fields changed</span>
       </div>
-      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", focusRing)}>
+      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm inset-ring inset-ring-border-subtle", focusRing)}>
         <table aria-describedby={captionId} className="w-full min-w-[360px] border-collapse text-left">
           <caption className="sr-only">What changed before running: {changed} of {fields.length} fields</caption>
           <thead>

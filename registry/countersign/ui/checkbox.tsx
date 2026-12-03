@@ -41,9 +41,9 @@ export function Checkbox({ label, checked, defaultChecked, onCheckedChange, disa
         className={cn(
           "peer flex size-4 shrink-0 items-center justify-center rounded-sm",
           stateTransition,
-          "bg-surface-inset shadow-[inset_0_0_0_1px_var(--cs-border-strong)] hover:shadow-[inset_0_0_0_1px_var(--cs-text-tertiary)]",
-          "data-[state=checked]:bg-text-primary data-[state=checked]:shadow-none data-[state=indeterminate]:bg-text-primary data-[state=indeterminate]:shadow-none",
-          "disabled:bg-border-subtle disabled:shadow-none disabled:data-[state=checked]:bg-border-subtle",
+          "bg-surface-inset inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+          "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0 data-[state=indeterminate]:bg-text-primary data-[state=indeterminate]:inset-ring-0",
+          "disabled:bg-border-subtle disabled:inset-ring-0 disabled:data-[state=checked]:bg-border-subtle",
           control,
         )}
         {...props}
@@ -92,9 +92,9 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
         className={cn(
           "flex h-5 w-8 shrink-0 items-center rounded-pill px-cs-0-5",
           stateTransition,
-          "bg-surface-inset shadow-[inset_0_0_0_1px_var(--cs-border-strong)]",
-          "data-[state=checked]:bg-text-primary data-[state=checked]:shadow-none",
-          "disabled:bg-border-subtle disabled:shadow-none",
+          "bg-surface-inset inset-ring inset-ring-border-strong",
+          "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0",
+          "disabled:bg-border-subtle disabled:inset-ring-0",
           control,
         )}
         {...props}

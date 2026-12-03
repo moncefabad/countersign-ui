@@ -27,14 +27,14 @@ const LEDE: Record<string, string> = {
 function Swatches({ group }: { group: Parameters<typeof colorGroup>[0] }) {
   const rows = colorGroup(group);
   return (
-    <ScrollX label={`${group} tokens`} className="rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+    <ScrollX label={`${group} tokens`} className="rounded-md inset-ring inset-ring-border-subtle">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <caption className="sr-only">{group} tokens with their Dark and Light values</caption>
         <thead><tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">{["Swatch (current theme)", "Token", "Dark", "Light"].map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.name} className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
-              <td className="px-cs-3 py-cs-2"><span aria-hidden="true" className="block h-6 w-16 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-default)]" style={{ background: `var(${r.cssVar})` }} /></td>
+              <td className="px-cs-3 py-cs-2"><span aria-hidden="true" className="block h-6 w-16 rounded-sm inset-ring inset-ring-border-default" style={{ background: `var(${r.cssVar})` }} /></td>
               <th scope="row" className="px-cs-3 py-cs-2 text-data-s font-mono font-normal text-text-primary">{r.name}<span className="block text-data-2xs text-text-tertiary">var({r.cssVar})</span></th>
               <td className="px-cs-3 py-cs-2 text-data-xs font-mono text-text-secondary">{r.dark} <span className="text-text-tertiary">{r.alias[0]}</span></td>
               <td className="px-cs-3 py-cs-2 text-data-xs font-mono text-text-secondary">{r.light} <span className="text-text-tertiary">{r.alias[1]}</span></td>
@@ -91,14 +91,14 @@ export default async function Foundation({ params }: { params: Promise<{ slug: s
       ) : null}
       {slug === "radius" ? (
         <div className="flex flex-wrap gap-cs-4">
-          {scale("radius").map((r) => <div key={r.name} className="flex flex-col items-center gap-cs-2"><span aria-hidden="true" className="block h-16 w-24 bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-strong)]" style={{ borderRadius: `var(${r.cssVar})` }} /><span className="text-data-xs font-mono text-text-secondary">{r.name} · {r.value}</span></div>)}
+          {scale("radius").map((r) => <div key={r.name} className="flex flex-col items-center gap-cs-2"><span aria-hidden="true" className="block h-16 w-24 bg-surface-raised inset-ring inset-ring-border-strong" style={{ borderRadius: `var(${r.cssVar})` }} /><span className="text-data-xs font-mono text-text-secondary">{r.name} · {r.value}</span></div>)}
           <Prose><p><code>none</code> table cells and full-bleed rows · <code>sm</code> inputs and code blocks · <code>md</code> cards, panels, dialogs · <code>pill</code> buttons, badges, tags.</p></Prose>
         </div>
       ) : null}
       {slug === "elevation" ? (
         <>
           <div className="grid gap-cs-4 sm:grid-cols-3">
-            {(["raised", "floating", "overlay"] as const).map((e) => <div key={e} className="flex h-28 flex-col justify-end rounded-md bg-surface-raised p-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]" style={{ boxShadow: `inset 0 0 0 1px var(--cs-border-subtle), var(--cs-elevation-${e})` }}><span className="text-label-m text-text-primary">Elevation/{e[0].toUpperCase() + e.slice(1)}</span><span className="text-data-2xs font-mono text-text-tertiary">var(--cs-elevation-{e})</span></div>)}
+            {(["raised", "floating", "overlay"] as const).map((e) => <div key={e} className="flex h-28 flex-col justify-end rounded-md bg-surface-raised p-cs-3 inset-ring inset-ring-border-subtle" style={{ boxShadow: `inset 0 0 0 1px var(--cs-border-subtle), var(--cs-elevation-${e})` }}><span className="text-label-m text-text-primary">Elevation/{e[0].toUpperCase() + e.slice(1)}</span><span className="text-data-2xs font-mono text-text-tertiary">var(--cs-elevation-{e})</span></div>)}
           </div>
           <Prose><p>Dark: Raised is transparent (depth is the surface step); Floating and Overlay cast a dark shadow. Light: three small shadows. The Figma styles are mode-aware through <code>effect/*</code> variables, so a dialog in a Light frame gets the Light shadow.</p></Prose>
           <section aria-labelledby="focus" className="flex flex-col gap-cs-3">
