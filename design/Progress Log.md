@@ -373,19 +373,29 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 | Full suite, repeat 5, 24 workers (after) | 850 | 2 | `clock.pauseAt` raced: a 50 ms margin, and the round trip took longer under load |
 | **Full suite, repeat 5, 24 workers (final)** | **855** | **0** | — |
 
-**Cause.**
-- **Proven:** every failure I could reproduce came from test structure, not from the components or from axe being slow:
-  - tests that loaded several pages in one 30 s budget (the overlay test with 4 pages, the target-size test with 24);
-  - live content changing while axe ran;
-  - a timing race in the new clock helper.
-- **Not reproduced:** the original 6 single-page failures did not recur in about 1,700 single-page axe runs under load. Their output is gone, so their exact cause can't be proven. The closest match is a timeout under heavy load: that run took 3.6× longer than normal, and at 6× throttling page tests time out the same way.
+**The original 6 failures: not reproduced, output lost because the logs were filtered.** They are not fixed, and nothing here proves what caused them. They didn't recur in about 1,700 single-page axe runs under load (24 workers, and 4× and 6× CPU throttling). Their error output was printed but discarded by my `grep`, and their traces were deleted by the next run. The closest match is a timeout under heavy load (that run took 3.6× longer than normal, and at 6× throttling page tests time out the same way), but that's a guess, not a finding.
 
-**Fixes**
-- One page per test: four overlay tests and 24 target-size tests.
-- No fixed sleeps anywhere in `e2e/`. The copilot countdown and the trading live run use a paused `page.clock` and `runFor()`. Audits wait for finite animations to finish (`settle()`, polled from the test side).
-- Live content is audited with the clock resumed, but arrivals rendered in their final state.
-- The demos move focus in an effect instead of `requestAnimationFrame`.
-- **No timeout was raised:** the traces show axe takes at most 1.9 s, against the default 30 s. The Step 5b 60 s raise is removed.
+**What the load runs did reproduce (all test structure, not the components or axe):**
+- tests that loaded several pages within one 30 s budget: the overlay test with 4 pages, the target-size test with 24;
+- live content changing while axe ran (a streaming row mid-fade);
+- a timing race in the new clock helper.
+
+Extracts of those errors are in `design/Load Run Failures.md` (traces and screenshots aren't committed).
+
+**What changed so it can't happen again**
+- **Evidence on every failure:**
+  - each error is printed with the full list of axe violations;
+  - a JSON report goes to `e2e-report/`, outside `test-results/`, so the next run can't delete it;
+  - a trace and a screenshot are kept for each failure;
+  - every axe analysis records its time.
+- **No fixed sleeps** anywhere in `e2e/`: state-based waits, with `settle()` for finite animations, polled from the test side.
+- **Paused page clock:** the copilot countdown and the trading live run advance only with `page.clock.runFor()`. Audits of live content resume the clock and render animations at their final frame (see `e2e/README.md`).
+- **One page per test** (4 overlay tests, 24 target-size tests). No timeout was raised: axe takes at most 1.9 s against the default 30 s. The Step 5b 60 s raise is removed.
+- **Result:** 855 of 855 tests passed under load (full suite, 5 repeats, 24 workers).
+- **Test artifacts out of git:**
+  - `.gitignore` now covers `test-results*/` and `playwright-report*/`;
+  - the 26 load-run artifacts committed by mistake in c9d3414 (24 MB, traces included) are removed from the index;
+  - removing them from history needs Moncef's OK before the first push.
 
 **Found on the way, real bugs:**
 - the install command scrolled sideways at 390 px but couldn't take focus;

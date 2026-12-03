@@ -13,3 +13,7 @@ coverage/
 next-env.d.ts
 .lighthouse-tmp/
 e2e-report
+
+# Playwright output (never commit traces or failure screenshots)
+test-results*/
+playwright-report*/
