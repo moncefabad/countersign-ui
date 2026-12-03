@@ -19,7 +19,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "check": "npm run tokens:parity && npm run tokens:contrast && npm run design-md:check && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e",
+    "check": "npm run tokens:parity && npm run tokens:contrast && npm run design-md:check && npm run typecheck && npm run lint && npm run test && npm run build && E2E_FRESH_SERVER=1 npm run test:e2e",
     "parity:build": "PARITY=1 next build",
     "bundle-size": "node scripts/bundle-size.mjs",
     "parity:trust": "node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py",
