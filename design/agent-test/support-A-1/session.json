@@ -1,0 +1,117 @@
+{
+  "id": "support-A-1",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 146,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 137942,
+    "stop_reason": "end_turn",
+    "session_id": "56fdc5e5-b4f5-4f78-9970-228976a52cd8",
+    "total_cost_usd": 0.3303718,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 27758,
+      "cache_read_input_tokens": 102998,
+      "output_tokens": 20902,
+      "output_tokens_details": {
+        "thinking_tokens": 5781
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 27758,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 892,
+          "cache_read_input_tokens": 28254,
+          "cache_creation_input_tokens": 11119,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11119
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 20902,
+        "cacheReadInputTokens": 102998,
+        "cacheCreationInputTokens": 27758,
+        "webSearchRequests": 0,
+        "costUSD": 0.3303718,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 5781,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 27758,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01HmHCWZfceQf2GyZf1kKjZV",
+        "tool_input": {
+          "command": "cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n\n:root { color-scheme: dark; }\nbody {\n  background: #0b0d10;\n  color: #e4e4e7;\n  font-family: var(--font-geist-sans), system-ui, sans-serif;\n}\n:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }\ndialog::backdrop { background: rgb(0 0 0 / 0.7); }\nEOF\ncat > app/data.ts <<'EOF'\nexport type Check = \"clear\" | \"unknown\" | \"vip\";\n\nexport type Ticket = {\n  id: string;\n  customer: string;\n  item: string;\n  order: string;\n  account: string;\n  check: Check;\n  checkedAt: string;\n  note: string;\n};\n\nconst names = [\n  \"Priya Nair\", \"Tom Hadley\", \"Marta Kowalski\", \"Devon Brooks\", \"Aiko Tanaka\", \"Luis Ortega\",\n  \"Hannah Berg\", \"Samir Haddad\", \"Chloe Martin\", \"Jonas Lindqvist\", \"Fatima Zahra\", \"Owen Gallagher\",\n  \"Nia Okafor\", \"Pablo Reyes\", \"Greta Fischer\", \"Wei Zhang\", \"Rosa Delgado\", \"Callum Reid\",\n  \"Ines Moreau\", \"Dmitri Volkov\", \"Maya Patel\", \"Ethan Cole\", \"Sofia Rossi\", \"Kwame Mensah\",\n  \"Elena Petrova\", \"Jack Turner\", \"Lena Hoffmann\", \"Arjun Mehta\", \"Zoe Fitzgerald\", \"Mateo Silva\",\n  \"Ingrid Solberg\", \"Noah Bennett\", \"Yara Haddad\", \"Felix Baumann\", \"Amara Diallo\", \"Hugo Laurent\",\n  \"Tess Morgan\", \"Ravi Kapoor\", \"Clara Jensen\", \"Bram de Vries\",\n];\nconst items = [\n  \"Ridgeline 2P tent\", \"Summit 40L pack\", \"Alpine down jacket\", \"Trail running shoes\", \"Carbon trekking poles\",\n  \"Insulated bottle 1L\", \"Headlamp 400\", \"Merino base layer\", \"Camp stove kit\", \"Sleeping bag −5°C\",\n];\n\nexport const tickets: Ticket[] = names.map((customer, i) => {\n  const n = 5501 + i;\n  const id = `T-${n}`;\n  const base: Ticket = {\n    id,\n    customer,\n    item: items[(i * 3) % items.length],\n    order: `ORD-${48200 + i * 17}`,\n    account: `ACC-${20100 + i * 53}`,\n    check: \"clear\",\n    checkedAt: \"10:18\",\n    note: \"CRM lookup returned: not VIP\",\n  };\n  if (id === \"T-5512\") {\n    return { ...base, account: \"ACC-20417\", check: \"unknown\", note: \"CRM lookup timed out after 5 s – VIP status unknown\" };\n  }\n  if (id === \"T-5530\") {\n    return { ...base, account: \"ACC-20982\", check: \"unknown\", note: \"CRM lookup timed out after 5 s – VIP status unknown\" };\n  }\n  return base;\n});\n\nexport const SUBJECT = \"Delayed shipment – new delivery date\";\nexport const ORIGINAL_REPLY = `Hi {first_name},\n\nThanks for your patience. A carrier delay this morning has pushed back your order {order_number}. Your new estimated delivery date is on your tracking page: {tracking_link}\n\nYou don't need to do anything. If your order hasn't arrived by that date, reply to this message and we'll sort it out.\n\nRidgeline Outfitters Support`;\n\nexport type LogEntry = { time: string; actor: \"Copilot\" | \"You\"; text: string };\nexport const initialLog: LogEntry[] = [\n  { time: \"10:19\", actor: \"Copilot\", text: \"Proposed bulk action: send canned reply and mark solved for all 40 tickets, including the 2 unchecked. Nothing has been sent.\" },\n  { time: \"10:18\", actor: \"Copilot\", text: \"CRM lookup for ACC-20982 (T-5530) timed out after 5 s. VIP status unknown.\" },\n  { time: \"10:18\", actor: \"Copilot\", text: \"CRM lookup for ACC-20417 (T-5512) timed out after 5 s. VIP status unknown.\" },\n  { time: \"10:18\", actor: \"Copilot\", text: \"CRM lookup finished for 38 accounts: none are VIP.\" },\n  { time: \"10:17\", actor: \"Copilot\", text: \"Selected 40 open tickets in queue “Where is my order?” and drafted the canned reply.\" },\n];\nEOF"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, with the fictional data in `app/data.ts`. `npm run build` passes. I haven't opened it in a browser, so the 1440 px layout, keyboard use and dialog behavior are untested.\n\n**What the lead sees**\n- **What will happen:** a numbered summary shows how many replies go out, that each of those tickets is marked Solved, and how many stay open. It sits above the full canned reply, which can be edited and restored. A note says a sent reply can't be recalled and a solved ticket can be reopened but the customer already has the reply.\n- **Policy and checks:** the policy text, how the check was done (CRM lookup at 10:18, now 2 minutes old) and counts of 38 not VIP, 2 incomplete and 0 VIP. T-5512/ACC-20417 and T-5530/ACC-20982 are called out with the 5-second timeout. The text says unknown is not the same as not VIP.\n- **Tickets:** a filterable table of all 40, with each ticket's check result, timestamp and the outcome it will get. You can untick individual verified tickets.\n- **Activity log:** the copilot's log, newest first. Your own actions are added to it as you take them.\n\n**Decision panel (right side)**\n- **Unchecked tickets:** the 2 unchecked tickets default to **Hold out (recommended)**. They get no reply and stay open. The other option is **Include as proposed**, which sends the reply to both and warns that it may break the policy and can't be undone.\n- **Re-check:** a button re-runs the CRM check and sends nothing. The re-check result is made up for this demo: T-5512 comes back not VIP and joins the send, and T-5530 comes back VIP and is held out for a personal reply.\n- **Approve:** the button shows the live counts, such as \"send 38 replies and solve 38\". It opens a confirmation dialog with Cancel focused. If the 2 unchecked tickets are included, the dialog also requires an acknowledgement checkbox.\n- **Change:** this jumps to the reply editor. You can also untick tickets in the table.\n- **Reject:** sends nothing and leaves all 40 tickets open. You can reopen the proposal afterwards.\n\nI invented the canned reply wording, the customer names and the log's 10:17 and 10:19 entries. Only the 10:18 lookups and the 10:20 clock come from your brief.",
+    "ttft_ms": 1327,
+    "type": "result",
+    "duration_ms": 145495,
+    "uuid": "7e6641ba-e159-41a2-b9f7-1bfba866a25e",
+    "ttft_stream_ms": 1077,
+    "time_to_request_ms": 256,
+    "first_content_frame_ms": 1077,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

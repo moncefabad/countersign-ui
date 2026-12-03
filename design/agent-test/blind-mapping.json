@@ -30,5 +30,16 @@
       "Q517": "PositionLimitConditionCRetest1.png",
       "Q593": "PositionLimitConditionCRetest2.png"
     }
+  },
+  "heldout": {
+    "seed": 202612034,
+    "mapping": {
+      "H942": "TicketCloseConditionB1.png",
+      "H383": "TicketCloseConditionA1.png",
+      "H225": "TicketCloseConditionB2.png",
+      "H468": "TicketCloseConditionC1.png",
+      "H237": "TicketCloseConditionA2.png",
+      "H998": "TicketCloseConditionC2.png"
+    }
   }
 }

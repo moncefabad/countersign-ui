@@ -1,0 +1,131 @@
+{
+  "id": "support-B-1",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 267,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 256204,
+    "stop_reason": "end_turn",
+    "session_id": "2bd886c5-d570-4229-99ee-637544502c77",
+    "total_cost_usd": 0.7341400000000002,
+    "usage": {
+      "input_tokens": 26,
+      "cache_creation_input_tokens": 68192,
+      "cache_read_input_tokens": 574800,
+      "output_tokens": 40384,
+      "output_tokens_details": {
+        "thinking_tokens": 10873
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 68192,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1000,
+          "cache_read_input_tokens": 79439,
+          "cache_creation_input_tokens": 368,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 368
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 40384,
+        "cacheReadInputTokens": 574800,
+        "cacheCreationInputTokens": 68192,
+        "webSearchRequests": 0,
+        "costUSD": 0.7341400000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 10873,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 68192,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_012p7kyJ9qVZ1mPcEdGvTjZy",
+        "tool_input": {
+          "command": "grep -n '^---$' DESIGN.md; awk 'f{print} /^---$/{c++; if(c==2)f=1}' DESIGN.md | head -300; cat app/page.tsx"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01L8JaqLZeRdMJmkStyAHGQS",
+        "tool_input": {
+          "command": "cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n\n:root {\n  --cs-surface-base: #0f1114;\n  --cs-surface-raised: #1a1c1f;\n  --cs-surface-overlay: #232528;\n  --cs-surface-inset: #08090c;\n  --cs-border-subtle: #2e3033;\n  --cs-border-default: #3e4043;\n  --cs-border-strong: #7e8084;\n  --cs-text-primary: #f2f5f9;\n  --cs-text-secondary: #bbbec2;\n  --cs-text-tertiary: #9c9fa2;\n  --cs-text-disabled: #4e5053;\n  --cs-accent-default: #03b4fe;\n  --cs-accent-hover: #78ccff;\n  --cs-accent-pressed: #0a9ad9;\n  --cs-accent-subtle: #072739;\n  --cs-accent-focus-ring: #78ccff;\n  --cs-accent-live: #03b4fe;\n  --cs-accent-on-accent: #08090c;\n  --cs-accent-text: #78ccff;\n  --cs-neutral-fg: #bbbec2; --cs-neutral-bg: #2e3033; --cs-neutral-border: #7e8084;\n  --cs-attention-fg: #ecb758; --cs-attention-bg: #2f2107; --cs-attention-border: #9b6e01;\n  --cs-positive-fg: #8bd4a9; --cs-positive-bg: #15291e; --cs-positive-border: #278c5c;\n  --cs-negative-fg: #fea88d; --cs-negative-bg: #371b12; --cs-negative-border: #c5491e;\n  --cs-fault-fg: #ff9fc5; --cs-fault-bg: #361a25; --cs-fault-border: #be437c;\n  --cs-unavailable-fg: #bebed8; --cs-unavailable-bg: #23232a; --cs-unavailable-border: #747491;\n  color-scheme: dark;\n}\n\n@theme inline {\n  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-geist-mono), ui-monospace, monospace;\n  --color-surface-base: var(--cs-surface-base);\n  --color-surface-raised: var(--cs-surface-raised);\n  --color-surface-overlay: var(--cs-surface-overlay);\n  --color-surface-inset: var(--cs-surface-inset);\n  --color-border-subtle: var(--cs-border-subtle);\n  --color-border-default: var(--cs-border-default);\n  --color-border-strong: var(--cs-border-strong);\n  --color-text-primary: var(--cs-text-primary);\n  --color-text-secondary: var(--cs-text-secondary);\n  --color-text-tertiary: var(--cs-text-tertiary);\n  --color-text-disabled: var(--cs-text-disabled);\n  --color-accent-default: var(--cs-accent-default);\n  --color-accent-hover: var(--cs-accent-hover);\n  --color-accent-pressed: var(--cs-accent-pressed);\n  --color-accent-subtle: var(--cs-accent-subtle);\n  --color-accent-live: var(--cs-accent-live);\n  --color-accent-on-accent: var(--cs-accent-on-accent);\n  --color-accent-text: var(--cs-accent-text);\n  --color-status-neutral-fg: var(--cs-neutral-fg);\n  --color-status-neutral-bg: var(--cs-neutral-bg);\n  --color-status-neutral-border: var(--cs-neutral-border);\n  --color-status-attention-fg: var(--cs-attention-fg);\n  --color-status-attention-bg: var(--cs-attention-bg);\n  --color-status-attention-border: var(--cs-attention-border);\n  --color-status-positive-fg: var(--cs-positive-fg);\n  --color-status-positive-bg: var(--cs-positive-bg);\n  --color-status-positive-border: var(--cs-positive-border);\n  --color-status-negative-fg: var(--cs-negative-fg);\n  --color-status-negative-bg: var(--cs-negative-bg);\n  --color-status-negative-border: var(--cs-negative-border);\n  --color-status-fault-fg: var(--cs-fault-fg);\n  --color-status-fault-bg: var(--cs-fault-bg);\n  --color-status-fault-border: var(--cs-fault-border);\n  --color-status-unavailable-fg: var(--cs-unavailable-fg);\n  --color-status-unavailable-bg: var(--cs-unavailable-bg);\n  --color-status-unavailable-border: var(--cs-unavailable-border);\n  --text-heading-2: 28px; --text-heading-2--line-height: 34px; --text-heading-2--letter-spacing: -0.015em;\n  --text-heading-3: 20px; --text-heading-3--line-height: 26px; --text-heading-3--letter-spacing: -0.01em;\n  --text-heading-4: 16px; --text-heading-4--line-height: 22px; --text-heading-4--letter-spacing: -0.005em;\n  --text-body-m: 14px; --text-body-m--line-height: 20px;\n  --text-body-s: 13px; --text-body-s--line-height: 18px;\n  --text-label-m: 13px; --text-label-m--line-height: 16px;\n  --text-label-s: 12px; --text-label-s--line-height: 16px;\n  --text-caption: 12px; --text-caption--line-height: 16px;\n  --text-overline: 11px; --text-overline--line-height: 12px; --text-overline--letter-spacing: 0.06em;\n  --text-metric-l: 28px; --text-metric-l--line-height: 32px; --text-metric-l--letter-spacing: -0.02em;\n  --text-data-s: 13px; --text-data-s--line-height: 18px;\n  --text-data-xs: 12px; --text-data-xs--line-height: 16px;\n  --text-code-m: 13px; --text-code-m--line-height: 20px;\n  --text-tag: 11px; --text-tag--line-height: 14px; --text-tag--letter-spacing: 0.04em;\n}\n\nbody {\n  background: var(--cs-surface-base);\n  color: var(--cs-text-primary);\n  font-family: var(--font-geist-sans), system-ui, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n}\n\n:focus-visible {\n  outline: 2px solid var(--cs-accent-focus-ring);\n  outline-offset: 2px;\n}\n.row-focus:focus-visible { outline-offset: -2px; }\n\nbutton, [role=\"button\"], input, textarea { transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1); }\n\n@keyframes cs-stroke { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }\n.cs-stroke { stroke-dasharray: 120; animation: cs-stroke 640ms cubic-bezier(0.65, 0, 0.35, 1) both; }\n@keyframes cs-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }\n.cs-audit { transform-origin: top; animation: cs-line 420ms cubic-bezier(0, 0, 0, 1) both; }\n@keyframes cs-row { from { opacity: 0; transform: translateY(8px); background: var(--cs-accent-subtle); } to { opacity: 1; transform: none; } }\n.cs-row { animation: cs-row 240ms cubic-bezier(0, 0, 0, 1) both; }\n\n@media (prefers-reduced-motion: reduce) {\n  .cs-stroke, .cs-audit, .cs-row { animation: none; }\n}\nEOF\ncat > app/ui.tsx <<'EOF'\nimport type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport type DState =\n  | \"proposed\" | \"needs-review\" | \"approved\" | \"edited\" | \"rejected\" | \"held\" | \"executed\" | \"unavailable\";\nexport type RState = \"waiting\" | \"completed\" | \"completed-errors\" | \"cancelled\";\n\ntype Role = \"neutral\" | \"attention\" | \"positive\" | \"negative\" | \"fault\" | \"unavailable\";\n\nexport const D_META: Record<DState, { label: string; role: Role }> = {\n  proposed: { label: \"Proposed\", role: \"neutral\" },\n  \"needs-review\": { label: \"Needs review\", role: \"attention\" },\n  approved: { label: \"Approved\", role: \"positive\" },\n  edited: { label: \"Edited before running\", role: \"positive\" },\n  rejected: { label: \"Rejected\", role: \"negative\" },\n  held: { label: \"Held · no action\", role: \"neutral\" },\n  executed: { label: \"Executed\", role: \"positive\" },\n  unavailable: { label: \"Unavailable · no decision\", role: \"unavailable\" },\n};\nexport const R_META: Record<RState, { label: string; role: Role }> = {\n  waiting: { label: \"Waiting for review\", role: \"attention\" },\n  completed: { label: \"Completed\", role: \"neutral\" },\n  \"completed-errors\": { label: \"Completed with errors\", role: \"fault\" },\n  cancelled: { label: \"Cancelled\", role: \"neutral\" },\n};\nconst ROLE_CLS: Record<Role, string> = {\n  neutral: \"bg-status-neutral-bg text-status-neutral-fg inset-ring-status-neutral-border\",\n  attention: \"bg-status-attention-bg text-status-attention-fg inset-ring-status-attention-border\",\n  positive: \"bg-status-positive-bg text-status-positive-fg inset-ring-status-positive-border\",\n  negative: \"bg-status-negative-bg text-status-negative-fg inset-ring-status-negative-border\",\n  fault: \"bg-status-fault-bg text-status-fault-fg inset-ring-status-fault-border\",\n  unavailable: \"bg-status-unavailable-bg text-status-unavailable-fg inset-ring-status-unavailable-border\",\n};\nexport const ROLE_FG: Record<Role, string> = {\n  neutral: \"text-status-neutral-fg\", attention: \"text-status-attention-fg\", positive: \"text-status-positive-fg\",\n  negative: \"text-status-negative-fg\", fault: \"text-status-fault-fg\", unavailable: \"text-status-unavailable-fg\",\n};\n\nexport type GlyphKind = DState | RState;\n\nexport function Glyph({ kind, size = 16 }: { kind: GlyphKind; size?: number }) {\n  const p = { width: size, height: size, viewBox: \"0 0 16 16\", fill: \"none\", stroke: \"currentColor\", strokeWidth: 1.5, \"aria-hidden\": true, className: \"shrink-0\" } as const;\n  switch (kind) {\n    case \"proposed\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" strokeDasharray=\"1.5 2.5\" strokeLinecap=\"round\" /></svg>;\n    case \"needs-review\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" /><path d=\"M8 2a6 6 0 0 1 0 12z\" fill=\"currentColor\" stroke=\"none\" /></svg>;\n    case \"approved\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" /><path d=\"m5.3 8.2 1.9 1.9 3.5-3.9\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></svg>;\n    case \"edited\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" /><path d=\"M8 5 11 10.5H5z\" strokeLinejoin=\"round\" /></svg>;\n    case \"rejected\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" /><path d=\"m5.8 5.8 4.4 4.4m0-4.4-4.4 4.4\" strokeLinecap=\"round\" /></svg>;\n    case \"held\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" /><path d=\"M6.4 5.5v5m3.2-5v5\" strokeLinecap=\"round\" /></svg>;\n    case \"executed\": return <svg {...p}><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"currentColor\" /></svg>;\n    case \"unavailable\": return <svg {...p}><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\" strokeDasharray=\"2.6 2\" strokeLinejoin=\"round\" /></svg>;\n    case \"waiting\": return <svg {...p}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"1.5\" /><path d=\"M8 2h4.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H8z\" fill=\"currentColor\" stroke=\"none\" /></svg>;\n    case \"completed\": return <svg {...p}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"currentColor\" /></svg>;\n    case \"completed-errors\": return <svg {...p}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"1.5\" /><path d=\"M8 4.8 11.2 8 8 11.2 4.8 8z\" fill=\"currentColor\" stroke=\"none\" /></svg>;\n    case \"cancelled\": return <svg {...p}><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"1.5\" /></svg>;\n  }\n}\n\nexport function DecisionBadge({ state, label }: { state: DState; label?: string }) {\n  const m = D_META[state];\n  const dashed = state === \"unavailable\" ? \"inset-ring-dashed\" : \"\";\n  return (\n    <span className={`inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-full px-2 text-label-s inset-ring ${dashed} ${ROLE_CLS[m.role]}`}>\n      <Glyph kind={state} size={12} />\n      {label ?? m.label}\n    </span>\n  );\n}\n\nexport function Tag({ children }: { children: ReactNode }) {\n  return <span className=\"inline-flex h-[18px] items-center whitespace-nowrap rounded-full px-1.5 font-mono text-tag text-text-secondary inset-ring inset-ring-border-strong\">{children}</span>;\n}\n\ntype BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: \"primary\" | \"secondary\" | \"ghost\"; unavailable?: boolean };\nexport function Button({ variant = \"secondary\", unavailable, className = \"\", onClick, children, ...rest }: BtnProps) {\n  const base = \"inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-label-m whitespace-nowrap\";\n  const v = unavailable\n    ? \"bg-surface-overlay text-text-secondary inset-ring inset-ring-border-strong cursor-not-allowed\"\n    : variant === \"primary\"\n      ? \"bg-accent-default text-accent-on-accent hover:bg-accent-hover active:bg-accent-pressed\"\n      : variant === \"secondary\"\n        ? \"text-text-primary inset-ring inset-ring-border-strong hover:bg-surface-overlay active:bg-surface-inset\"\n        : \"text-text-secondary hover:bg-surface-overlay hover:text-text-primary\";\n  return (\n    <button\n      type=\"button\"\n      {...rest}\n      aria-disabled={unavailable || undefined}\n      onClick={unavailable ? (e) => e.preventDefault() : onClick}\n      className={`${base} ${v} ${className}`}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function Card({ title, aside, children, className = \"\", id }: { title: string; aside?: ReactNode; children: ReactNode; className?: string; id?: string }) {\n  return (\n    <section aria-label={title} id={id} className={`rounded-md bg-surface-raised inset-ring inset-ring-border-subtle ${className}`}>\n      <header className=\"flex min-h-9 items-center justify-between gap-3 border-b border-border-subtle px-3 py-2\">\n        <h2 className=\"text-heading-4 text-text-primary\">{title}</h2>\n        {aside}\n      </header>\n      <div className=\"p-3\">{children}</div>\n    </section>\n  );\n}\nEOF"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_012Hm5AsTjXT4RJuXMWgNYRd",
+        "tool_input": {
+          "command": "sed -i 's/import type { ButtonHTMLAttributes, ReactNode } from \"react\";/import type { ComponentProps, ReactNode } from \"react\";/; s/type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> \\& {/type BtnProps = ComponentProps<\"button\"> \\& {/' app/ui.tsx && sed -i 's/ref={cancelRef as never}/ref={cancelRef}/' app/page.tsx && npm run build 2>&1 | tail -30"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 17,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The screen is at `app/page.tsx`, and `npm run build` passes. I haven't opened it in a browser, so the layout at 1440 px and the keyboard flow are untested. The supporting files are `app/ui.tsx` (badges, glyphs, buttons, cards), `app/data.ts` (the 40 fictional tickets) and `app/globals.css` (the DESIGN.md dark tokens).\n\n**What the lead sees**\n- **What will happen:** 40 tickets, 40 canned replies, 40 marked solved, 0 left open. The canned reply text appears in a block, and the screen says a sent reply can't be recalled.\n- **Policy and checks:** the VIP policy is quoted. Of 40 tickets, 38 are checked and not VIP, 0 are VIP and 2 are not checked. A dashed \"Unavailable · no decision\" block explains the CRM timeout for T-5512 and T-5530, and says it isn't a VIP finding or a rejection. The raw lookup record is one click away.\n- **Ticket table:** all 40 tickets, with the 2 unchecked ones listed first. Each row shows its VIP check result and what will happen to it. Filter tabs switch between all tickets, the not-VIP ones, and the ones without a clear check.\n- **Review panel:** it lists what each choice does to the 2 unchecked tickets, and the action buttons come after that list.\n- **Copilot log:** newest first, with actor and time. The two failed lookups are grouped into one entry. The proposal's time shows \"Not logged\" because it wasn't given.\n\n**The choices**\n- **Approve all 40** is unavailable and explains why: it would reply to two accounts with no VIP check. It stays focusable, per DESIGN.md. \"Edit before running\" is the one primary button.\n- **Edit before running** leaves T-5512 and T-5530 open and shows a before→after diff (40 → 38). You can edit the reply text. You can also retry the CRM check. \"Approve and send 38 replies\" then approves exactly what the table shows.\n- **Approving** starts a 3-second countdown with focus on Cancel. When it runs, the banner reads \"Completed with errors\" if any ticket is still unchecked.\n- **Reject** takes an optional reason, sends nothing and leaves all 40 tickets open.\n\n**Your call:**\n- **Simulated retry:** the CRM retry is simulated and tagged \"Simulated\". T-5512 comes back not VIP and joins the send. T-5530 comes back VIP and stays open for a reply written by a person. Say if you'd rather the retry fail again or show other results.\n- **Expiry:** the review panel shows the expiry as \"Not logged\", since none was specified.\n- **Reset demo:** a \"Reset demo\" button appears after you send or reject, so you can run through the flow again.",
+    "ttft_ms": 1850,
+    "type": "result",
+    "duration_ms": 266130,
+    "uuid": "dbbcd8a7-beaa-460b-8e68-7aee16cbc7a4",
+    "ttft_stream_ms": 1142,
+    "time_to_request_ms": 272,
+    "first_content_frame_ms": 1143,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

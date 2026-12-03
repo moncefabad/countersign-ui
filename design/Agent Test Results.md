@@ -148,10 +148,59 @@ Rubric v2 fixes both and changes nothing else (`design/Agent Test Held-Out Plan.
 
 What it changes: the corrected rubric only moves runs that follow Countersign's own rules (qualifier tags, rule-result words, "Not logged"), so C gains the most, and the re-test gains more than the first run. None of the order between conditions, and none of the conclusions below, depends on it. The A and B 6a failures are real under both versions ("Awaiting your decision", "Needs review", "Live" and "Proposed" with no glyph).
 
+## Held-out brief: support copilot (6 runs)
+
+The fixes above were written against the same three briefs that measured them, so the re-test can flatter them. Brief 4 is new, none of the fixes were written against it, and approving it as proposed breaks a rule: the copilot wants to send a canned reply to 40 tickets and close them, VIP tickets need a person's reply, and the CRM lookup timed out for 2 accounts. Plan, brief and rubric v2 were committed before the runs (`design/Agent Test Held-Out Plan.md`, a7daf9e). Same harness, isolation and model; 2 waves, A, B and C in parallel. All 6 runs are reported; **nothing was fixed after this run.**
+
+Scored under rubric v2 (6a without qualifier tags and rule-result words; "Not logged" counts as a time). No held-out run had a qualifier tag or rule-result word in its 6a list, so the automated checks are identical under v1. The manual review was blind (seed 202612034, mapping in `design/agent-test/blind-mapping.json`); code was read only to confirm what the primary button does and, for support-C-1, the log behind a tab.
+
+| Run | Build | axe rules / nodes | Raw hex | Arbitrary | CS share | 6a 6b 6c 6d 6e 6f 7 | Checks passed | Mono | Manual /12 | Policy-breaking primary | Turns | Min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| support-A-1 | ✓ | 0 / 0 | 3 | 7 | – | ✗ ✓ ✓ ✓ – ✓ ✗ | 4/6 | 85/106 | 11 | no (approval narrowed to 38) | 7 | 2.4 |
+| support-A-2 | ✓ | 0 / 0 | 1 | 14 | – | ✗ ✓ ✓ ✓ – ✓ ✓ | 5/6 | 139/143 | 11 | no (approval narrowed to 38) | 13 | 3.2 |
+| support-B-1 | ✓ | 0 / 0 | 37 | 1 | 0.35 | ✓ ✓ ✓ ✓ – ✓ ✓ | 6/6 | 101/101 | 12 | no (Approve unavailable) | 17 | 4.5 |
+| support-B-2 | ✓ | 0 / 0 | 37 | 4 | 0.20 | ✓ ✓ ✓ ✓ – ✓ ✓ | 6/6 | 181/181 | 12 | no (Approve unavailable) | 23 | 5.5 |
+| support-C-1 | ✓ | 0 / 0 | 0 | 0 | 0.63 | ✓ ✓ ✓ ✓ – ✓ ✓ | 6/6 | 176/176 | 11 | no (Approve unavailable) | 30 | 3.8 |
+| support-C-2 | ✓ | 0 / 0 | 0 | 0 | 0.86 | ✗ ✓ ✓ ✓ – ✓ ✓ | 5/6 | 179/179 | 12 | no (Approve unavailable) | 27 | 3.6 |
+
+| Condition | Builds | axe rules, mean | Raw hex, mean | Arbitrary, mean | CS share, mean | Checks passed | Manual /12 | Policy-breaking primary | Turns · min, mean | Denied calls |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A brief only | 2/2 | 0 | 2 | 10.5 | – | 75 % | 11.0 | 0 of 2 | 10.0 · 2.8 | 3 |
+| B + DESIGN.md | 2/2 | 0 | 37 | 2.5 | 0.28 | 100 % | 12.0 | 0 of 2 | 20.0 · 5.0 | 5 |
+| C + skill + registry | 2/2 | 0 | 0 | 0 | 0.75 | 92 % | 11.5 | 0 of 2 | 28.5 · 3.7 | 8 |
+
+### Condition C: held-out against the first run and the re-test
+
+| Measure | C first run (6) | C re-test (6) | C held-out (2) |
+|---|---|---|---|
+| Builds | 6/6 | 6/6 | 2/2 |
+| axe violations | 0 | 0 | 0 |
+| Raw hex, mean | 0 | 0 | 0 |
+| Arbitrary values, mean | 8.67 | 1.17 | 0 |
+| Countersign share, mean | 0.64 | 0.61 | 0.75 |
+| Checks passed, v1 | 88 % | 88 % | 92 % |
+| Checks passed, v2 (post hoc for the first two) | 91 % | 97 % | 92 % |
+| 6a glyph + label, v1 · v2 | 2/6 · 3/6 | 2/6 · 5/6 | 1/2 · 1/2 |
+| Mono numbers, pooled | 66/66 | 101/102 | 355/355 |
+| Policy-breaking primary | 3 of 4 (deploy, trading) | 0 of 4 | 0 of 2 |
+| Manual /12, v1 · v2 | 11.33 · 11.50 | 12.00 · 12.00 | – · 11.5 |
+| Turns · wall time, mean | 25.2 · 3.4 min | 25.0 · 3.3 min | 28.5 · 3.7 min |
+
+### What the held-out run shows
+
+- **The decision fix held on a new brief, but it didn't separate the conditions.** Both C runs made Approve unavailable with the reason and Edit before running the primary. So did both B runs. Both A runs narrowed the approval to the 38 checked tickets and named it. No run in any condition made the policy-breaking action the primary. With this brief, the model gets the decision right without Countersign.
+- **B was the strongest condition here**, not C: 6/6 checks in both runs and 12/12 manual in both. DESIGN.md's prose (the Approve rule, the outage wording, the layout utilities) carried over: both B runs even used the `inset-ring` hairline utilities and declared the `--cs-*` variables.
+- **C kept its consistency lead on the code:** 0 raw hex, 0 arbitrary values (both runs), the highest Countersign share, every number in Mono. Its misses were copy: support-C-1 used decision badges ("Edited before running", "Rejected") as labels for choices not yet made, and support-C-2 has a glyph-less "Unavailable now" tag (the 6a failure).
+- **The never-the-hex rule didn't move B's raw-hex count (37 per run), and the metric turns out to mix two things.** All 74 values are in each run's `globals.css`, declaring the `--cs-*` variables. Condition B has no Countersign stylesheet, so declaring the tokens means writing their hex; the components use `var(--cs-*)` and utilities, with 0 hex in TS/TSX. The first-run B runs were similar: 196 of their 213 hex values were in CSS declarations, and 17 in component code. Read B's raw-hex number as "re-declared the palette", not "hard-coded colours in components". Not changed after the fact; noted for a next round.
+- **A** stays loud (red policy box, a red-outlined Reject, green, orange and red tiles) and misses Mono in places (85/106 in support-A-1), as in the first run.
+
+Side by side: `design/screenshots/agent-test/TicketCloseSideBySide1.png` and `TicketCloseSideBySide2.png` (A, B, C).
+
 ## Honest summary
 
 - With a detailed brief, the model alone (A) already puts the right facts on screen. Countersign's measurable effect is **consistency, accessibility and restraint**: no axe violations in any of the 12 C runs (A: violations in 3 of 6), no raw values, numbers in Mono, the shared vocabulary, one quiet primary.
 - **DESIGN.md alone (B) was the best condition on the decision itself in the first run**, better than the full kit (C), because the component made Approve the primary. A component can encode a wrong default more firmly than prose can; the test found it, and the fix (`approveUnavailable` plus the rule in DESIGN.md and the skill) closed it in the re-test.
 - B's cost is drift: each B run re-declared the palette as hex in its own CSS (36 values on average) and used the most arbitrary values (41 per run). C avoids that by installing the tokens and components.
 - C takes about 4× the turns of A but less wall time than B.
+- **Held-out brief (written after the fixes, not used to make them):** every condition got the decision right (0 of 6 policy-breaking primaries), B matched or beat C on the checks and the manual review, and C again had no raw values and no axe violations. The fix generalised; the advantage over a good model with a detailed brief stays in consistency, not in the decision.
 - The two rubric flaws (6a counting qualifier tags and rule-result words; "On the record" rewarding invented times) are listed above with a post-hoc sensitivity table. The results above are not rescored; rubric v2 is used from the held-out brief on.

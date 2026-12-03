@@ -1,0 +1,84 @@
+{
+  "id": "support-B-1",
+  "brief": "support",
+  "condition": "B",
+  "run": "1",
+  "scoredAt": "2026-12-03T20:08:39.874Z",
+  "buildPassed": true,
+  "buildSeconds": 5,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/TicketCloseConditionB1.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/data.ts",
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "app/ui.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 37,
+    "arbitraryValues": 1,
+    "countersignTags": 28,
+    "otherTags": 52,
+    "countersignShare": 0.35
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 9,
+      "withGlyph": 9,
+      "missing": []
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 1,
+      "labels": [
+        "Edit before running"
+      ],
+      "blue": 1
+    },
+    "outage": {
+      "present": true,
+      "count": 8,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 101,
+      "mono": 101,
+      "notMono": []
+    },
+    "textLength": 6438
+  },
+  "checks": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  },
+  "checksV2": {
+    "glyphLabel": "pass",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "pass"
+  }
+}

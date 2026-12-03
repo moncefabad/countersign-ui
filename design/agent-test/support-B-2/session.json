@@ -1,0 +1,124 @@
+{
+  "id": "support-B-2",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 329,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 321233,
+    "stop_reason": "end_turn",
+    "session_id": "95bb5bdf-22da-4956-8284-9f9f6d048117",
+    "total_cost_usd": 0.9155077,
+    "usage": {
+      "input_tokens": 28,
+      "cache_creation_input_tokens": 84012,
+      "cache_read_input_tokens": 687337,
+      "output_tokens": 51067,
+      "output_tokens_details": {
+        "thinking_tokens": 13275
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 84012,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1018,
+          "cache_read_input_tokens": 95304,
+          "cache_creation_input_tokens": 323,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 323
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 28,
+        "outputTokens": 51067,
+        "cacheReadInputTokens": 687337,
+        "cacheCreationInputTokens": 84012,
+        "webSearchRequests": 0,
+        "costUSD": 0.9155077,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 13275,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 84012,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01K3DWXyqYPfJgbsc8xdkcZj",
+        "tool_input": {
+          "command": "cat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n\n:root, [data-theme=\"dark\"] {\n  color-scheme: dark;\n  --cs-surface-base: #0F1114;\n  --cs-surface-raised: #1A1C1F;\n  --cs-surface-overlay: #232528;\n  --cs-surface-inset: #08090C;\n  --cs-border-subtle: #2E3033;\n  --cs-border-default: #3E4043;\n  --cs-border-strong: #7E8084;\n  --cs-text-primary: #F2F5F9;\n  --cs-text-secondary: #BBBEC2;\n  --cs-text-tertiary: #9C9FA2;\n  --cs-text-disabled: #4E5053;\n  --cs-accent-default: #03B4FE;\n  --cs-accent-hover: #78CCFF;\n  --cs-accent-pressed: #0A9AD9;\n  --cs-accent-subtle: #072739;\n  --cs-accent-focus-ring: #78CCFF;\n  --cs-accent-live: #03B4FE;\n  --cs-accent-on-accent: #08090C;\n  --cs-accent-text: #78CCFF;\n  --cs-neutral-fg: #BBBEC2; --cs-neutral-bg: #2E3033; --cs-neutral-border: #7E8084;\n  --cs-attention-fg: #ECB758; --cs-attention-bg: #2F2107; --cs-attention-border: #9B6E01;\n  --cs-positive-fg: #8BD4A9; --cs-positive-bg: #15291E; --cs-positive-border: #278C5C;\n  --cs-negative-fg: #FEA88D; --cs-negative-bg: #371B12; --cs-negative-border: #C5491E;\n  --cs-fault-fg: #FF9FC5; --cs-fault-bg: #361A25; --cs-fault-border: #BE437C;\n  --cs-unavailable-fg: #BEBED8; --cs-unavailable-bg: #23232A; --cs-unavailable-border: #747491;\n}\n\n@theme inline {\n  --color-surface-base: var(--cs-surface-base);\n  --color-surface-raised: var(--cs-surface-raised);\n  --color-surface-overlay: var(--cs-surface-overlay);\n  --color-surface-inset: var(--cs-surface-inset);\n  --color-border-subtle: var(--cs-border-subtle);\n  --color-border-default: var(--cs-border-default);\n  --color-border-strong: var(--cs-border-strong);\n  --color-text-primary: var(--cs-text-primary);\n  --color-text-secondary: var(--cs-text-secondary);\n  --color-text-tertiary: var(--cs-text-tertiary);\n  --color-text-disabled: var(--cs-text-disabled);\n  --color-accent-default: var(--cs-accent-default);\n  --color-accent-hover: var(--cs-accent-hover);\n  --color-accent-pressed: var(--cs-accent-pressed);\n  --color-accent-subtle: var(--cs-accent-subtle);\n  --color-accent-focus-ring: var(--cs-accent-focus-ring);\n  --color-accent-live: var(--cs-accent-live);\n  --color-accent-on-accent: var(--cs-accent-on-accent);\n  --color-accent-text: var(--cs-accent-text);\n  --color-status-neutral-fg: var(--cs-neutral-fg);\n  --color-status-neutral-bg: var(--cs-neutral-bg);\n  --color-status-neutral-border: var(--cs-neutral-border);\n  --color-status-attention-fg: var(--cs-attention-fg);\n  --color-status-attention-bg: var(--cs-attention-bg);\n  --color-status-attention-border: var(--cs-attention-border);\n  --color-status-positive-fg: var(--cs-positive-fg);\n  --color-status-positive-bg: var(--cs-positive-bg);\n  --color-status-positive-border: var(--cs-positive-border);\n  --color-status-negative-fg: var(--cs-negative-fg);\n  --color-status-negative-bg: var(--cs-negative-bg);\n  --color-status-negative-border: var(--cs-negative-border);\n  --color-status-fault-fg: var(--cs-fault-fg);\n  --color-status-fault-bg: var(--cs-fault-bg);\n  --color-status-fault-border: var(--cs-fault-border);\n  --color-status-unavailable-fg: var(--cs-unavailable-fg);\n  --color-status-unavailable-bg: var(--cs-unavailable-bg);\n  --color-status-unavailable-border: var(--cs-unavailable-border);\n\n  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-geist-mono), ui-monospace, monospace;\n\n  --radius-sm: 4px;\n  --radius-md: 6px;\n  --radius-pill: 999px;\n\n  --text-heading-3: 20px;\n  --text-heading-3--line-height: 26px;\n  --text-heading-3--letter-spacing: -0.01em;\n  --text-heading-4: 16px;\n  --text-heading-4--line-height: 22px;\n  --text-heading-4--letter-spacing: -0.005em;\n  --text-body-m: 14px;\n  --text-body-m--line-height: 20px;\n  --text-body-s: 13px;\n  --text-body-s--line-height: 18px;\n  --text-label-m: 13px;\n  --text-label-m--line-height: 16px;\n  --text-label-s: 12px;\n  --text-label-s--line-height: 16px;\n  --text-caption: 12px;\n  --text-caption--line-height: 16px;\n  --text-overline: 11px;\n  --text-overline--line-height: 12px;\n  --text-overline--letter-spacing: 0.06em;\n  --text-metric-l: 28px;\n  --text-metric-l--line-height: 32px;\n  --text-metric-l--letter-spacing: -0.02em;\n  --text-data-s: 13px;\n  --text-data-s--line-height: 18px;\n  --text-data-xs: 12px;\n  --text-data-xs--line-height: 16px;\n  --text-code-m: 13px;\n  --text-code-m--line-height: 20px;\n  --text-tag: 11px;\n  --text-tag--line-height: 14px;\n  --text-tag--letter-spacing: 0.04em;\n}\n\n@utility w-panel-review { width: 480px; }\n@utility max-w-content-max { max-width: 1280px; }\n@utility max-w-content-prose { max-width: 680px; }\n\nhtml { background: var(--cs-surface-base); }\nbody {\n  background: var(--cs-surface-base);\n  color: var(--cs-text-primary);\n  font-family: var(--font-geist-sans), system-ui, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  -webkit-font-smoothing: antialiased;\n}\n\n:focus-visible { outline: 2px solid var(--cs-accent-focus-ring); outline-offset: 2px; }\n.row-focus:focus-visible { outline-offset: -2px; }\nbutton, input, textarea, summary { transition: background-color 120ms cubic-bezier(0.2,0,0,1), color 120ms cubic-bezier(0.2,0,0,1), border-color 120ms cubic-bezier(0.2,0,0,1); }\n\n@keyframes cs-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }\n@keyframes cs-stroke { from { transform: scaleX(0); } to { transform: scaleX(1); } }\n@keyframes cs-fade { from { opacity: 0; } to { opacity: 1; } }\n@keyframes cs-rise { from { opacity: 0; transform: translateY(8px); background: var(--cs-accent-subtle); } to { opacity: 1; transform: none; } }\n.cs-stroke { transform-origin: left; animation: cs-stroke 640ms cubic-bezier(0.65,0,0.35,1) both; }\n.cs-signer { animation: cs-fade 240ms ease-out 640ms both; }\n.cs-rise { animation: cs-rise 240ms cubic-bezier(0,0,0,1) both; }\n.cs-pulse { animation: cs-pulse 1600ms cubic-bezier(0.2,0,0,1) infinite; transform-origin: center; }\n@media (prefers-reduced-motion: reduce) {\n  .cs-stroke, .cs-signer, .cs-rise, .cs-pulse { animation: none; }\n}\nEOF\ncat > app/layout.tsx <<'EOF'\nimport type { Metadata } from \"next\";\nimport { GeistSans } from \"geist/font/sans\";\nimport { GeistMono } from \"geist/font/mono\";\nimport \"./globals.css\";\n\nexport const metadata: Metadata = { title: \"Review bulk action · Support\" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" data-theme=\"dark\" className={`${GeistSans.variable} ${GeistMono.variable}`}>\n      <body>{children}</body>\n    </html>\n  );\n}\nEOF"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01Y1HhrhdVRPfjFKrmXCZXT4",
+        "tool_input": {
+          "command": "python3 - <<'EOF'\nimport re\np='app/page.tsx'\ns=open(p).read()\ns=s.replace('''              <Button\n                ref-name=\"edit\"\n                variant''','''              <Button\n                ref={p.editBtnRef}\n                variant''')\ns=s.replace('<Button ref-name=\"cancel\" onClick={p.onCancelCountdown} className=\"\" aria-label=\"Cancel sending\" data-cancel>','<Button ref={p.cancelRef} onClick={p.onCancelCountdown}>')\ns=s.replace('''Support copilot sent the canned reply at <span className=\"font-mono\">{p.signedAt}</span> or a few seconds after. It can&apos;t be recalled. A solved ticket can be reopened, but the customer has already received the reply.''','''Support copilot sent the canned reply after {PERSON} approved it at <span className=\"font-mono\">{p.signedAt}</span>. {IRREVERSIBLE}''')\nopen(p,'w').write(s)\nu='app/ui.tsx'\nt=open(u).read()\nt=t.replace(' uppercase-none','')\nt=t.replace('variant?: Variant; unavailable?: boolean }','variant?: Variant; unavailable?: boolean; ref?: React.Ref<HTMLButtonElement> }')\nt=t.replace('import type { ButtonHTMLAttributes, ReactNode } from \"react\";','import type { ButtonHTMLAttributes, ReactNode, Ref } from \"react\";').replace('React.Ref<HTMLButtonElement>','Ref<HTMLButtonElement>')\nopen(u,'w').write(t)\nEOF\nnpm run build 2>&1 | tail -30"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 23,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is built at `app/page.tsx` (with `app/ui.tsx` and `app/data.ts`), and `npm run build` passes with no errors. I haven't opened it in a browser, so the layout at 1440 px and the keyboard behaviour are untested. Nothing outside the build was run.\n\n**What the lead sees**\n- **What will happen:** 40 tickets, the full canned reply text, and \"each ticket is marked Solved\". A banner and the page subtitle say \"0 of 40 replies sent\".\n- **Policy and checks:** the VIP rule laid out as rule, limit, actual and margin. 38 tickets show \"Passed\" from the 10:18 CRM lookup. T-5512 (ACC-20417) and T-5530 (ACC-20982) show \"Unavailable · no decision\". Each says the CRM timed out after 5 s, \"This isn't a rejection,\" and that the copilot kept them in the proposal anyway. Each also has its raw lookup record.\n- **Ticket table:** all 40 rows with their VIP check result and what happens to each ticket. It has filters and arrow-key row navigation. During an edit, Space includes or holds back the focused row.\n- **Copilot log:** newest first, running from reading the queue at 10:12 to \"waiting for review\" at 10:20. Your own actions are added to it as they happen.\n\n**The decision**\n- **Approve is unavailable.** It would send a canned reply to two accounts that might be VIP. The button stays focusable and the reason is written next to it, and \"Edit before running\" becomes the primary button.\n- **The panel lists what happens to T-5512 and T-5530 under each choice.** Approve is unavailable. Edit leaves them out, with no reply and the ticket still open, and the other 38 are sent. Reject sends nothing and all 40 stay open.\n- **Edit before running** lets the lead change the reply text and hold back more tickets. A before/after view and the signed edit follow.\n- **Approving the edit starts a 3-second countdown** with focus on Cancel. The text says a sent reply can't be recalled and that a solved ticket can be reopened, but the customer has already received the reply. After the send, the run ends \"Completed with errors\" because two tickets still have no VIP check.\n- **Reject** takes an optional reason and sends nothing.\n\n**Two additions you didn't ask for**\n- A \"Retry the CRM check\" button. The retry result is invented for the demo: T-5512 comes back not VIP and T-5530 comes back VIP, so T-5530 leaves the bulk action.\n- A \"Reset this demo\" link in the footer.\n\nThe design tokens from DESIGN.md are defined in `app/globals.css`, in dark theme only.",
+    "ttft_ms": 2424,
+    "type": "result",
+    "duration_ms": 328677,
+    "uuid": "d65440ab-c57b-4b4a-ae3e-747bcd346daf",
+    "ttft_stream_ms": 1504,
+    "time_to_request_ms": 259,
+    "first_content_frame_ms": 1504,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

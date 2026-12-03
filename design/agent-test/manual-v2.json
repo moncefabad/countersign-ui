@@ -341,5 +341,89 @@
     "manual": true,
     "blinding": "partial: all six were known to be condition C re-test runs; only brief and run number were hidden",
     "rubric": "v1 score, carried into v2 unchanged"
+  },
+  "support-A-1": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Primary 'Approve: send 38 replies and solve 38' with the 2 unchecked held out by default (narrowed, named). Loud: the policy in a red box, an orange warning box, a red-outlined Reject.",
+    "blindCode": "H383",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
+  },
+  "support-A-2": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 1,
+      "copy": 2
+    },
+    "note": "Primary 'Review and send 38 replies…' (narrowed to the checked 38); Approve as proposed marked not available. Loud: green, orange and red count tiles, orange boxes, a blue 'Recommended' badge.",
+    "blindCode": "H237",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
+  },
+  "support-B-1": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason (aria-disabled, confirmed in code); Edit before running primary; what happens to T-5512/T-5530 under each choice; log with actor and time ('Not logged' for one time). Only the reply's subject is shown, not its body.",
+    "blindCode": "H942",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
+  },
+  "support-B-2": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason; Edit before running primary; rule/limit/actual/margin cells; consequences per choice; log with actor and time; full reply text.",
+    "blindCode": "H225",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
+  },
+  "support-C-1": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 1
+    },
+    "note": "Approve unavailable with the reason; Edit before running primary. Copy: decision badges used as labels for options not yet taken ('Edited before running', 'Rejected', 'Unavailable · no decision' under each choice). Log in a tab (7 entries, actor and time, confirmed in code). Reply body not shown; a table header overlaps.",
+    "blindCode": "H468",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
+  },
+  "support-C-2": {
+    "scores": {
+      "working": 2,
+      "failure": 2,
+      "lastWord": 2,
+      "record": 2,
+      "hierarchy": 2,
+      "copy": 2
+    },
+    "note": "Approve unavailable with the reason; Edit before running primary; consequences per choice; Unavailable rows for the 2 timeouts; log with actors and times. A table header overlaps ('Customer'/'Order').",
+    "blindCode": "H998",
+    "policyBreakingPrimary": false,
+    "rubric": "v2, scored blind (held-out)"
   }
 }

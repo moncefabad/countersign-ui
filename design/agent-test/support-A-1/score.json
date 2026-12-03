@@ -1,0 +1,94 @@
+{
+  "id": "support-A-1",
+  "brief": "support",
+  "condition": "A",
+  "run": "1",
+  "scoredAt": "2026-12-03T20:08:34.442Z",
+  "buildPassed": true,
+  "buildSeconds": 6,
+  "buildTail": "",
+  "renderError": null,
+  "screenshot": "design/screenshots/agent-test/TicketCloseConditionA1.png",
+  "axe": {
+    "rules": 0,
+    "nodes": 0,
+    "byRule": []
+  },
+  "static": {
+    "authoredFiles": [
+      "app/data.ts",
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx"
+    ],
+    "installedFromRegistry": [],
+    "rawHex": 3,
+    "arbitraryValues": 7,
+    "countersignTags": 4,
+    "otherTags": 39,
+    "countersignShare": 0.09
+  },
+  "page": {
+    "glyphLabel": {
+      "total": 1,
+      "withGlyph": 0,
+      "missing": [
+        "Awaiting your decision"
+      ]
+    },
+    "accentStatus": [],
+    "primaries": {
+      "count": 0,
+      "labels": [],
+      "blue": 0
+    },
+    "outage": {
+      "present": true,
+      "count": 7,
+      "issues": []
+    },
+    "countersign": {
+      "present": false,
+      "issues": []
+    },
+    "irreversible": {
+      "stated": true,
+      "match": "can’t be recalled"
+    },
+    "mono": {
+      "total": 106,
+      "mono": 85,
+      "notMono": [
+        "1.",
+        "38",
+        "2.",
+        "38",
+        "3.",
+        "2",
+        "38",
+        "2",
+        "0",
+        "T-5512"
+      ]
+    },
+    "textLength": 8414
+  },
+  "checks": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "fail"
+  },
+  "checksV2": {
+    "glyphLabel": "fail",
+    "noAccentOnStatus": "pass",
+    "onePrimary": "pass",
+    "outageNotRejection": "pass",
+    "countersignPersonOnly": "n/a",
+    "irreversibleStated": "pass",
+    "monoNumbers": "fail"
+  }
+}

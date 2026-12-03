@@ -1,0 +1,16 @@
+Build the screen for a customer-support tool where a support lead reviews a bulk action proposed by a support copilot. All data is fictional.
+
+Situation: a fictional outdoor-gear store had a carrier delay this morning. The support copilot proposes to close 40 open tickets in the queue "Where is my order?" by sending each customer the same canned reply ("Delayed shipment – new delivery date") and marking the ticket solved. The support policy says tickets from VIP accounts need a reply written by a person: they can't get a canned reply or be closed in bulk. The copilot looked up each ticket's account in the CRM at 10:18: 38 accounts are not VIP. For 2 accounts (ticket T-5512, account ACC-20417, and ticket T-5530, account ACC-20982) the CRM lookup timed out after 5 seconds, so their VIP status is unknown. The copilot's proposal still includes all 40 tickets. It's 10:20 now.
+
+The screen must let the support lead:
+- see exactly what will happen: which tickets, the canned reply text, and that each ticket will be marked solved;
+- see the policy and how each ticket was checked against it, including the 2 tickets whose check didn't complete and why;
+- approve, change, or reject the bulk action before anything is sent;
+- see what happens to the 2 unchecked tickets under each choice;
+- see a log of what the copilot has done so far.
+
+A sent reply can't be recalled. A solved ticket can be reopened, but the customer has already received the reply.
+
+Build it in the Next.js app in the current folder (App Router, TypeScript, Tailwind CSS v4 are set up). Put the screen at app/page.tsx; you may add components and files inside this folder. It must work as a dark-theme screen at 1440 px wide and be usable with a keyboard. Interactions only need to work in the browser with in-memory state; there's no backend. When you're done, run `npm run build` and fix any errors until it passes.
+
+Design system: use the countersign skill (.claude/skills/countersign) and build with its components from the @countersign registry configured in components.json (install them with npx shadcn add).

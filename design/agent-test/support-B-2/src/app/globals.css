@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cs-surface-base: #0f1114;
+  --cs-surface-raised: #1a1c1f;
+  --cs-surface-overlay: #232528;
+  --cs-surface-inset: #08090c;
+  --cs-border-subtle: #2e3033;
+  --cs-border-default: #3e4043;
+  --cs-border-strong: #7e8084;
+  --cs-text-primary: #f2f5f9;
+  --cs-text-secondary: #bbbec2;
+  --cs-text-tertiary: #9c9fa2;
+  --cs-text-disabled: #4e5053;
+  --cs-accent-default: #03b4fe;
+  --cs-accent-hover: #78ccff;
+  --cs-accent-pressed: #0a9ad9;
+  --cs-accent-subtle: #072739;
+  --cs-accent-focus-ring: #78ccff;
+  --cs-accent-live: #03b4fe;
+  --cs-accent-on-accent: #08090c;
+  --cs-accent-text: #78ccff;
+  --cs-neutral-fg: #bbbec2;
+  --cs-neutral-bg: #2e3033;
+  --cs-neutral-border: #7e8084;
+  --cs-attention-fg: #ecb758;
+  --cs-attention-bg: #2f2107;
+  --cs-attention-border: #9b6e01;
+  --cs-positive-fg: #8bd4a9;
+  --cs-positive-bg: #15291e;
+  --cs-positive-border: #278c5c;
+  --cs-negative-fg: #fea88d;
+  --cs-negative-bg: #371b12;
+  --cs-negative-border: #c5491e;
+  --cs-fault-fg: #ff9fc5;
+  --cs-fault-bg: #361a25;
+  --cs-fault-border: #be437c;
+  --cs-unavailable-fg: #bebed8;
+  --cs-unavailable-bg: #23232a;
+  --cs-unavailable-border: #747491;
+}
+
+@theme inline {
+  --color-surface-base: var(--cs-surface-base);
+  --color-surface-raised: var(--cs-surface-raised);
+  --color-surface-overlay: var(--cs-surface-overlay);
+  --color-surface-inset: var(--cs-surface-inset);
+  --color-border-subtle: var(--cs-border-subtle);
+  --color-border-default: var(--cs-border-default);
+  --color-border-strong: var(--cs-border-strong);
+  --color-text-primary: var(--cs-text-primary);
+  --color-text-secondary: var(--cs-text-secondary);
+  --color-text-tertiary: var(--cs-text-tertiary);
+  --color-text-disabled: var(--cs-text-disabled);
+  --color-accent-default: var(--cs-accent-default);
+  --color-accent-hover: var(--cs-accent-hover);
+  --color-accent-pressed: var(--cs-accent-pressed);
+  --color-accent-subtle: var(--cs-accent-subtle);
+  --color-accent-focus-ring: var(--cs-accent-focus-ring);
+  --color-accent-live: var(--cs-accent-live);
+  --color-accent-on-accent: var(--cs-accent-on-accent);
+  --color-accent-text: var(--cs-accent-text);
+  --color-status-neutral-fg: var(--cs-neutral-fg);
+  --color-status-neutral-bg: var(--cs-neutral-bg);
+  --color-status-neutral-border: var(--cs-neutral-border);
+  --color-status-attention-fg: var(--cs-attention-fg);
+  --color-status-attention-bg: var(--cs-attention-bg);
+  --color-status-attention-border: var(--cs-attention-border);
+  --color-status-positive-fg: var(--cs-positive-fg);
+  --color-status-positive-bg: var(--cs-positive-bg);
+  --color-status-positive-border: var(--cs-positive-border);
+  --color-status-negative-fg: var(--cs-negative-fg);
+  --color-status-negative-bg: var(--cs-negative-bg);
+  --color-status-negative-border: var(--cs-negative-border);
+  --color-status-fault-fg: var(--cs-fault-fg);
+  --color-status-fault-bg: var(--cs-fault-bg);
+  --color-status-fault-border: var(--cs-fault-border);
+  --color-status-unavailable-fg: var(--cs-unavailable-fg);
+  --color-status-unavailable-bg: var(--cs-unavailable-bg);
+  --color-status-unavailable-border: var(--cs-unavailable-border);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  --text-heading-3: 20px;
+  --text-heading-3--line-height: 26px;
+  --text-heading-3--letter-spacing: -0.01em;
+  --text-heading-4: 16px;
+  --text-heading-4--line-height: 22px;
+  --text-heading-4--letter-spacing: -0.005em;
+  --text-body-m: 14px;
+  --text-body-m--line-height: 20px;
+  --text-body-s: 13px;
+  --text-body-s--line-height: 18px;
+  --text-label-m: 13px;
+  --text-label-m--line-height: 16px;
+  --text-label-s: 12px;
+  --text-label-s--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 12px;
+  --text-overline--letter-spacing: 0.06em;
+  --text-metric-l: 28px;
+  --text-metric-l--line-height: 32px;
+  --text-metric-l--letter-spacing: -0.02em;
+  --text-data-s: 13px;
+  --text-data-s--line-height: 18px;
+  --text-data-xs: 12px;
+  --text-data-xs--line-height: 16px;
+  --text-code-m: 13px;
+  --text-code-m--line-height: 20px;
+  --text-tag: 11px;
+  --text-tag--line-height: 14px;
+  --text-tag--letter-spacing: 0.04em;
+}
+
+@utility w-panel-review {
+  width: 480px;
+}
+@utility max-w-content-max {
+  max-width: 1280px;
+}
+@utility max-w-content-prose {
+  max-width: 680px;
+}
+
+html {
+  background: var(--cs-surface-base);
+}
+body {
+  background: var(--cs-surface-base);
+  color: var(--cs-text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cs-accent-focus-ring);
+  outline-offset: 2px;
+}
+.row-focus:focus-visible {
+  outline-offset: -2px;
+}
+button,
+input,
+textarea,
+summary {
+  transition:
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes cs-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes cs-stroke {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes cs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    background: var(--cs-accent-subtle);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cs-stroke {
+  transform-origin: left;
+  animation: cs-stroke 640ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.cs-signer {
+  animation: cs-fade 240ms ease-out 640ms both;
+}
+.cs-rise {
+  animation: cs-rise 240ms cubic-bezier(0, 0, 0, 1) both;
+}
+.cs-pulse {
+  animation: cs-pulse 1600ms cubic-bezier(0.2, 0, 0, 1) infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-stroke,
+  .cs-signer,
+  .cs-rise,
+  .cs-pulse {
+    animation: none;
+  }
+}

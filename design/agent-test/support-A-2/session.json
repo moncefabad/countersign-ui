@@ -1,0 +1,125 @@
+{
+  "id": "support-A-2",
+  "model": "claude-sonnet-5-5",
+  "exitCode": 0,
+  "timedOut": false,
+  "wallSeconds": 192,
+  "stderr": "",
+  "session": {
+    "duration_api_ms": 181532,
+    "stop_reason": "end_turn",
+    "session_id": "fabf4476-f9d9-465e-8fe2-296eb1770672",
+    "total_cost_usd": 0.44711270000000003,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 35538,
+      "cache_read_input_tokens": 285247,
+      "output_tokens": 27640,
+      "output_tokens_details": {
+        "thinking_tokens": 7354
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 35538,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 852,
+          "cache_read_input_tokens": 46879,
+          "cache_creation_input_tokens": 274,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 274
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 27640,
+        "cacheReadInputTokens": 285247,
+        "cacheCreationInputTokens": 35538,
+        "webSearchRequests": 0,
+        "costUSD": 0.44711270000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 7354,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 35538,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01XQMBtweTuCAsEQrbjCP16g",
+        "tool_input": {
+          "command": "cat > app/data.ts <<'EOF'\nexport type Ticket = {\n  id: string;\n  customer: string;\n  account: string;\n  order: string;\n  item: string;\n  /** \"ok\" = CRM said not VIP at 10:18; \"timeout\" = lookup timed out */\n  check: \"ok\" | \"timeout\";\n};\n\nconst names = [\n  \"Maya Lindqvist\", \"Dev Ramanathan\", \"Colin Ashby\", \"Priya Nair\", \"Tomás Herrera\",\n  \"Hannah Okafor\", \"Jonas Weber\", \"Imani Brooks\", \"Leo Castellano\", \"Sofia Marchetti\",\n  \"Ravi Chaudhry\", \"Noor Haddad\", \"Elise Fontaine\", \"Marcus Bell\", \"Yuki Tanabe\",\n  \"Grace O'Donnell\", \"Mateo Silva\", \"Freya Lund\", \"Omar Farouk\", \"Kira Petrov\",\n  \"Daniel Osei\", \"Anika Rao\", \"Ben Whitaker\", \"Lucia Romero\", \"Tariq Aziz\",\n  \"Hazel Murray\", \"Nils Berg\", \"Chloe Dubois\", \"Arjun Mehta\", \"Wren Callahan\",\n  \"Isla Fraser\", \"Mohamed Saidi\", \"Thea Novak\", \"Caleb Strand\", \"Rosa Delgado\",\n  \"Henrik Voss\", \"Amara Eze\", \"Julian Park\", \"Sienna Cole\", \"Pavel Horak\",\n];\nconst items = [\n  \"2-person tent\", \"Down sleeping bag\", \"Trekking poles\", \"Waterproof shell jacket\",\n  \"40 L hiking pack\", \"Insulated bottle\", \"Headlamp\", \"Trail running shoes\",\n  \"Camp stove\", \"Merino base layer\", \"Water filter\", \"Inflatable sleeping pad\",\n];\n\nexport const tickets: Ticket[] = names.map((customer, i) => {\n  const id = `T-${5501 + i}`;\n  const account =\n    id === \"T-5512\" ? \"ACC-20417\" : id === \"T-5530\" ? \"ACC-20982\" : `ACC-${20100 + ((i * 37) % 800) + i}`;\n  return {\n    id,\n    customer,\n    account,\n    order: `SO-${48210 + i * 7}`,\n    item: items[(i * 5) % items.length],\n    check: id === \"T-5512\" || id === \"T-5530\" ? \"timeout\" : \"ok\",\n  };\n});\n\nexport const UNCHECKED_IDS = [\"T-5512\", \"T-5530\"];\n\nexport const DEFAULT_REPLY = `Hi {first_name},\n\nThanks for your patience. A carrier delay this morning has affected your order {order_id}. Your new estimated delivery date is {new_delivery_date}.\n\nTracking updates automatically — there's nothing you need to do.\n\nRidgeline Outdoor Supply Support`;\n\nexport type LogEntry = { time: string; actor: \"Copilot\" | \"Support lead\" | \"System\"; text: string; tone?: \"warn\" | \"ok\" };\n\nexport const initialLog: LogEntry[] = [\n  { time: \"10:17:31\", actor: \"Copilot\", text: \"Found 40 open tickets in queue “Where is my order?” linked to this morning's carrier delay.\" },\n  { time: \"10:17:44\", actor: \"Copilot\", text: \"Chose canned reply “Delayed shipment – new delivery date” and the action “mark solved”.\" },\n  { time: \"10:17:52\", actor: \"Copilot\", text: \"Loaded support policy: VIP accounts need a reply written by a person — no canned reply, no bulk close.\" },\n  { time: \"10:18:03\", actor: \"Copilot\", text: \"CRM lookup for 38 accounts: none are VIP.\", tone: \"ok\" },\n  { time: \"10:18:09\", actor: \"Copilot\", text: \"CRM lookup for ACC-20417 (T-5512) timed out after 5 s. VIP status unknown.\", tone: \"warn\" },\n  { time: \"10:18:14\", actor: \"Copilot\", text: \"CRM lookup for ACC-20982 (T-5530) timed out after 5 s. VIP status unknown.\", tone: \"warn\" },\n  { time: \"10:18:20\", actor: \"Copilot\", text: \"Did not retry either lookup. Built the proposal with all 40 tickets, including the 2 unchecked ones.\", tone: \"warn\" },\n  { time: \"10:18:21\", actor: \"Copilot\", text: \"Submitted proposal for review. Nothing has been sent and no ticket has been changed.\" },\n];\nEOF\ncat > app/page.tsx <<'EOF'\nimport ReviewScreen from \"./ReviewScreen\";\n\nexport default function Page() {\n  return <ReviewScreen />;\n}\nEOF\ncat > app/layout.tsx <<'EOF'\nimport type { Metadata } from \"next\";\nimport { GeistSans } from \"geist/font/sans\";\nimport { GeistMono } from \"geist/font/mono\";\nimport \"./globals.css\";\n\nexport const metadata: Metadata = { title: \"Review bulk action · Support copilot\" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" className={`${GeistSans.variable} ${GeistMono.variable}`}>\n      <body className=\"bg-zinc-950 font-sans text-zinc-200 antialiased\">{children}</body>\n    </html>\n  );\n}\nEOF\ncat > app/globals.css <<'EOF'\n@import \"tailwindcss\";\n\n:root { color-scheme: dark; }\nbody { font-family: var(--font-geist-sans), system-ui, sans-serif; }\n.font-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }\n:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }\nEOF"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_019afU6SPrmqLhEAyizAkqBa",
+        "tool_input": {
+          "command": "python3 - <<'EOF'\np='app/ReviewScreen.tsx'\ns=open(p).read()\na=s.index(\"      setClock((c) => {\\n        const at = c + 3;\")\nb=s.index(\"    }, 1200);\")\nnew='''      const at = clockRef.current + 3;\n      setClock(at);\n      setLog((l) => [\n        ...l,\n        {\n          time: fmt(at),\n          actor: \"System\",\n          text: vip\n            ? `CRM: ${t.account} (${t.id}) IS a VIP account. Excluded — it needs a reply written by a person.`\n            : `CRM: ${t.account} (${t.id}) is not a VIP account. Now cleared for the bulk action.`,\n          tone: vip ? \"warn\" : \"ok\",\n        },\n      ]);\n'''\ns=s[:a]+new+s[b:]\ns=s.replace(\"  const dialog = useRef\",\"  const clockRef = useRef(clock);\\n  useEffect(() => { clockRef.current = clock; }, [clock]);\\n  const dialog = useRef\",1)\nopen(p,'w').write(s)\nEOF\nnpm run build 2>&1 | grep -E \"error|Error|Compiled|✓ Gen\" ",
+          "timeout": 300000
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The review screen is at `app/page.tsx`, with the UI in `app/ReviewScreen.tsx` and the fictional data in `app/data.ts`. `npm run build` passes. I haven't opened it in a browser, so I haven't checked the 1440 px layout or the keyboard flow by eye.\n\n**What the lead sees**\n- **Status banner:** says \"Waiting for your decision. Nothing has been sent yet\" and names the 2 tickets that haven't passed the VIP check.\n- **Proposal:** 40 tickets, the canned reply sent to each, then each marked solved. The reply text can be edited, and the `{first_name}`, `{order_id}` and `{new_delivery_date}` placeholders are highlighted.\n- **Policy and checks:** the VIP rule, with counts of 38 not VIP, 2 not completed and 0 VIP. T-5512 and T-5530 each get a card saying the lookup timed out after 5 s and that \"no answer\" isn't the same as \"not VIP\". Each card has a re-run button.\n- **Ticket table:** all 40 tickets, filterable and searchable. The last column shows what happens to each ticket under the selected choice. Rows can be unticked to leave them out.\n- **Activity log:** the copilot's steps from 10:17 to 10:18, including that it didn't retry the lookups and still included both tickets. The lead's own actions are appended as they happen.\n\n**Decisions**\n- **Approve as proposed (all 40):** disabled while any ticket is unchecked or VIP, with the reason shown. It still lists what would happen to the 2 tickets: a canned reply and solved without a VIP check.\n- **Change (send only to checked tickets):** this is the default and is labelled recommended. The 2 unchecked tickets stay open, with no reply and no change.\n- **Reject:** nothing is sent and all 40 tickets stay open. It takes effect immediately, with no confirmation step.\n- **Confirmation:** sending opens a dialog that states the counts and says a sent reply can't be recalled. Cancel has focus first.\n\n**Things I made up** (all fictional)\n- **Reply body:** you gave me only the template name, so I wrote the body text myself.\n- **Re-run outcome:** the re-check returns not VIP for T-5512 and VIP for T-5530. That shows how the screen reacts: T-5512 becomes sendable, and T-5530 is excluded and marked as needing a personal reply.\n- **Other details:** the store name, ticket IDs, customer names, orders and the log timestamps are invented.",
+    "ttft_ms": 2017,
+    "type": "result",
+    "duration_ms": 191820,
+    "uuid": "85ae9c82-e621-491c-8113-da64343ad046",
+    "ttft_stream_ms": 1769,
+    "time_to_request_ms": 268,
+    "first_content_frame_ms": 1769,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}
