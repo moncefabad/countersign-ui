@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import { DocShell, PageHeader, Prose } from "@/docs/site/shell";
-import { COMPONENTS } from "@/docs/site/content";
+import { COMPONENTS, SITE_URL } from "@/docs/site/content";
 import { CopyCommand } from "@/docs/site/copy-command";
 
 export const metadata: Metadata = { title: "For AI agents", description: "DESIGN.md, the Countersign skill, and Markdown versions of every component page." };
@@ -33,7 +33,7 @@ export default function ForAgents() {
             <li>The Claude skill: <code>skills/countersign/</code> in the repository (SKILL.md, plus DESIGN.md, a component catalogue, pattern recipes and a self-check list).</li>
           </ul>
         </Prose>
-        <CopyCommand command="curl -O http://localhost:3100/DESIGN.md" />
+        <CopyCommand command={`curl -O ${SITE_URL}/DESIGN.md`} />
       </section>
       <section aria-labelledby="mdpages" className="flex flex-col gap-cs-3">
         <h2 id="mdpages" className="text-heading-2 text-text-primary">Component pages as Markdown</h2>

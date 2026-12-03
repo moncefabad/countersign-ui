@@ -6,8 +6,16 @@ import type { NextConfig } from "next";
 const pageExtensions = ["tsx", "ts", "jsx", "js"];
 if (process.env.PARITY === "1") pageExtensions.unshift("parity.tsx");
 
+// Where this docs site lives, for the registry URL and copy-paste commands. Locally http://localhost:3100. On Vercel
+// (not set up yet): the production alias for production builds, the deployment's own URL for previews. Override with
+// NEXT_PUBLIC_SITE_URL.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_ENV === "production" ? "https://countersign-ui.vercel.app" : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3100");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_SITE_URL: SITE_URL },
   poweredByHeader: false,
   pageExtensions,
   // The registry JSON in public/r is served as static files for `npx shadcn add`.

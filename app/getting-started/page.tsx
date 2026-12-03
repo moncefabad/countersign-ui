@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DocShell, PageHeader, Prose } from "@/docs/site/shell";
 import { CopyCommand } from "@/docs/site/copy-command";
-import { REGISTRY_URL } from "@/docs/site/content";
+import { IS_LOCAL, REGISTRY_URL } from "@/docs/site/content";
 
 export const metadata: Metadata = { title: "Getting started", description: "Set up the @countersign registry and install your first component." };
 
@@ -15,7 +15,7 @@ export default function GettingStarted() {
       <PageHeader overline="Start" title="Getting started" lede="Countersign is a shadcn registry: components are copied into your project as source you own, restyled with the Countersign tokens. You need React 19, Tailwind CSS v4 and a project set up for shadcn." />
       <section aria-labelledby="s1" className="flex flex-col gap-cs-3">
         <h2 id="s1" className="text-heading-2 text-text-primary">1. Add the registry</h2>
-        <Prose><p>In <code>components.json</code>, add the <code>@countersign</code> namespace. This site serves the registry locally at <code>{REGISTRY_URL}</code>; nothing is published yet.</p></Prose>
+        <Prose><p>In <code>components.json</code>, add the <code>@countersign</code> namespace. {IS_LOCAL ? <>This site serves the registry locally at <code>{REGISTRY_URL}</code>; nothing is published yet.</> : <>This site serves the registry at <code>{REGISTRY_URL}</code>.</>}</p></Prose>
         <Code>{`{
   "registries": {
     "@countersign": "${REGISTRY_URL}/{name}.json"

@@ -1,26 +1,62 @@
 # Countersign
 
-An open-source design system for interfaces where automation makes decisions and AI copilots propose them. Every decision it shows can be read, checked and overridden.
+An open-source design system for interfaces where automation makes decisions and AI agents propose them, and a person can read, check and override every one. A countersign is a second signature that confirms a decision: automation proposes, a person signs it off, on the record.
 
-Status: Step 5b (24 components in code, two live demos, full local docs site). Not published.
+![The copilot review queue demo, built only from Countersign components: a decision table, a tool call, an edited proposal, the review panel and the decision timeline. All data is fictional.](design/screenshots/demos-code/CopilotDemoDark1440.png)
 
-A countersign is a second signature that confirms a decision. Automation proposes; a person can sign it off.
+Status: v0.1, not published yet. 24 React components (12 core, 12 trust), a Figma library, two live demos, a docs site, a DESIGN.md and a Claude skill for coding agents. MIT.
 
-- `design/Countersign Principles.md`: the five principles
-- `design/Decision State Vocabulary.md`: decision states, run states, qualifiers, glyphs and colour roles
-- `design/Voice And Copy.md`: microcopy rules
-- `design/Reference Scan.md`: patterns studied, with sources
-- `design/Name And Availability.md`: name checks
-- `design/Foundations.md`, `design/Tokens And Contrast.md`, `design/Motion Spec.md`: foundations
-- `design/Components.md`: the 24 v0.1 components (inventory and per-component notes)
-- `design/Demo Screens.md`: the two demo screens and the prototype flows
-- `design/Code Parity.md`: Figma ↔ code parity sheets and differences
-- `design/Lighthouse Results.md`: local Lighthouse runs
-- `design/Bundle Sizes.md`: gzipped size per registry item
-- `design/Recording/`: screen recordings of the copilot approve and override flows
-- `THIRD PARTY NOTICES.md`: every dependency and its licence
-- `design/Progress Log.md`: running log
-- `tokens/`, `scripts/`: colour tokens, contrast check and glyph SVG generator (`python3 scripts/tokens.py`, `scripts/component_contrast.py`, `scripts/component_spec.py`, `scripts/glyphs.py`)
+## What it's for
+
+Review queues, approval flows, audit trails, agent tool calls, run status, outages and pre-flight checks: anywhere a system acts and a person is accountable. Five principles (`design/Countersign Principles.md`):
+
+1. **Show the working.** Every decision shows its rule, limit, actual value and margin.
+2. **A failure is never a decision.** A timeout is "Unavailable", never "Rejected".
+3. **Nothing happens off the record.** Every step has a state, an actor and a time; a value never recorded says "Not logged".
+4. **The person has the last word.** Approve, Edit before running, Reject, before anything runs. Approve runs exactly what's on screen. The countersign stroke is drawn only for a person (`signedBy` takes a `HumanActor`; a policy or agent is a type error).
+5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label; the accent is never a status.
+
+## Install (shadcn registry)
+
+Countersign is a [shadcn](https://ui.shadcn.com) registry: components are copied into your project as source you own. You need React 19, Tailwind CSS v4 and a project set up for shadcn. Until the docs site is deployed, run it locally (below) and point the namespace at it:
+
+```json
+{
+  "registries": {
+    "@countersign": "http://localhost:3100/r/{name}.json"
+  }
+}
+```
+
+```sh
+npx shadcn@latest add @countersign/review-panel @countersign/decision-timeline
+```
+
+Registry dependencies (the glyphs, the decision model, the tokens) come automatically. Import `styles/countersign.css` after Tailwind in your global CSS. Every component page lists its props, named like the Figma properties.
+
+## For coding agents
+
+- **`DESIGN.md`** (repository root, also served at `/DESIGN.md`): the whole system in the open DESIGN.md format: tokens for both themes, the decision-state vocabulary, components, layout patterns and anti-patterns. Generated from the tokens, the decision model and the component catalogue; `npm run check` fails if it drifts. Linted with Google's `@google/design.md` 0.4.0: 0 errors (`design/DESIGN.md Lint.md`).
+- **The Claude skill** in `skills/countersign/`: a workflow, the non-negotiables, the component catalogue, pattern recipes and a self-check list.
+- Markdown versions of every component page at `/components/<slug>.md`, and `/llms.txt`.
+
+## Does it help agents? (agent test)
+
+Same brief, same model (`claude-sonnet-5-5`), fresh app per run, three conditions: **A** the brief only, **B** plus DESIGN.md, **C** plus the skill and the registry. The plan and rubric were committed before the first run. Full results, with every run and the caveats: `design/Agent Test Results.md`.
+
+| Condition | Runs | axe violations | Raw hex, mean | Arbitrary values, mean | Checks passed | Manual /12 |
+|---|---|---|---|---|---|---|
+| A, brief only | 6 + 2 held-out | in 3 of 6 first-run apps, 0 held-out | 0.8 · 2 | 5.7 · 10.5 | 73 % · 75 % | 11.0 · 11.0 |
+| B, + DESIGN.md | 6 + 2 held-out | in 3 of 6, 0 held-out | 36.2 · 37 | 40.7 · 2.5 | 85 % · 100 % | 11.8 · 12.0 |
+| C, + skill + registry | 6 + 2 held-out | 0 (also 0 in the 6-run re-test) | 0 · 0 | 8.7 · 0 | 88 % · 92 % | 11.3 · 11.5 |
+
+First run · held-out brief (a new brief written after the fixes). What it found:
+
+- **Countersign's effect is consistency, accessibility and restraint, not the facts.** With a detailed brief, the model alone already puts the right facts on screen. Every C app had 0 axe violations and no raw colour values.
+- **The kit first made one decision worse.** In 3 of 4 C runs on the two briefs where approving as proposed broke a rule, the review panel's fixed Approve primary would have run the change anyway; A and B got all 4 right. The fix went into the component API (`approveUnavailable`: Approve stays in place but is unavailable, with the reason, and Edit before running becomes the primary), plus the rule in DESIGN.md and the skill. Re-test: 0 of 4. Held-out brief: 0 of 2 in C, and also 0 in A and B.
+- **DESIGN.md alone (B) did best on the held-out brief.** B's raw-hex count is the agent re-declaring the palette in its own CSS (B has no stylesheet to import), not colours in components.
+
+Caveats, as written in the results: one manual reviewer (Claude, the same model family that built Countersign), scoring blind from screenshots; the automated checks are heuristics on the initial render; small samples (2 runs per brief and condition); two rubric flaws found after the first run are listed with a post-hoc sensitivity table, and the first results aren't rescored.
 
 ## Run the docs site locally
 
@@ -28,18 +64,22 @@ A countersign is a second signature that confirms a decision. Automation propose
 npm ci && npm run docs
 ```
 
-`npm run docs` regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at http://localhost:3100/r/). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
+This regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at `/r/`). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
 
-## Code
+`npm run check` runs everything: token parity with the Figma variables, contrast (194 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 138 unit and principle tests, the production build, and 175 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
 
-- `registry/countersign/ui/*`: the 12 core and 12 trust components, the glyph and the countersign stroke; `registry/countersign/lib/decision.ts`: the decision model (`@countersign/*` shadcn registry items; `node scripts/registry.mjs` writes `registry.json` with dependencies read from the imports; built to `public/r/`)
-- `registry/countersign/styles/countersign.css`: generated `--cs-*` tokens + Tailwind v4 theme
-- `tokens/figma-variables.snapshot.json` → `tokens/countersign.tokens.json` (W3C design tokens) → CSS: `npm run tokens`
-- Checks: `npm run check` (token parity, contrast, typecheck, lint, unit + principle tests, build, keyboard, demo flows, axe, 390 layout); `npm run lighthouse`; `npm run bundle-size`; parity sheets: `npm run parity:trust` (trust and demos) and `npm run parity:build && npm start` then `node scripts/parity.mjs` (core)
-- `.github/workflows/ci.yml`: CI for when the repository exists
+## Repository
 
-Figma: "Countersign" (M&M team, private).
+- `registry/countersign/ui/`: the components; `registry/countersign/lib/decision.ts`: the decision model; `registry/countersign/styles/countersign.css`: generated `--cs-*` tokens and the Tailwind v4 theme
+- `tokens/`: Figma variables snapshot → W3C design tokens → CSS (`npm run tokens`)
+- `design/`: principles, vocabulary, voice and copy, foundations, the component docs, Figma ↔ code parity sheets, the agent test, and the progress log (`design/Progress Log.md`)
+- `skills/countersign/`: the Claude skill
+- `THIRD PARTY NOTICES.md`: every dependency and its licence
 
-Example domains (trading, AI copilots) are fictional.
+Figma: the Countersign library is a private Figma file for now; the parity sheets in `design/screenshots/parity/` compare every component, Figma beside code, in both themes.
 
-Licence: MIT.
+All example data (trading, support, CRM, deployments) is fictional.
+
+## Licence
+
+MIT. See `LICENSE` and `THIRD PARTY NOTICES.md`.
