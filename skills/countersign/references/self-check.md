@@ -11,6 +11,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 - [ ] No state, badge or label uses the accent (ion blue / `accent-*`). Accent appears only on: the focus outline, the **one** primary button, links (`accent-text`), selection and arrival washes (`accent-subtle`), and the Running live pulse.
 - [ ] **Exactly one ion primary button per view.** Override and Run anyway are never primary.
 - [ ] No raw hex or arbitrary colour values (`text-[#…]`, `bg-[rgb…]`, inline `style={{ color }}`): use the token utilities.
+- [ ] No arbitrary layout values where a named utility exists: `max-w-content-max` / `max-w-content-prose`, `w-panel-review` / `w-panel-timeline` / `w-panel-detail` with `shrink-0` beside `min-w-0 flex-1`, hairlines as `inset-ring inset-ring-border-subtle` or `border-b border-border-subtle`.
 - [ ] Destructive actions are neutral (secondary + trash icon + explicit verb + confirmation), never red.
 
 ## Failures
@@ -20,6 +21,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 ## People
 - [ ] The countersign stroke appears only for a person's approval, edit or override, with `signedBy={person("…")}`. Never for a policy, check or agent.
 - [ ] Reviews offer Approve, Edit before running, Reject in that order; the consequence and expiry come before the buttons.
+- [ ] **Approve runs exactly what's on screen.** If that would break a policy or run an item with no check result, Approve isn't the primary: pass `approveUnavailable` with the reason (Edit before running becomes the primary), or narrow the approval to the checked items and name them. No invented "approve anyway" path.
 - [ ] Overrides require a written reason (confirm unavailable until the trimmed reason has text) and keep the original rejection visible.
 
 ## Copy and numbers

@@ -37,12 +37,13 @@ export function Review() {
     { id: "r", state: "needs-review", summary: "refund policy · $240.00 against a $100.00 limit", actor: "Refund policy", time: "14:02:11", amount: "$240.00" },
   ]);
   return (
-    <main className="mx-auto flex max-w-[1280px] flex-col gap-cs-6 p-cs-8">
+    <main className="mx-auto flex max-w-content-max flex-col gap-cs-6 p-cs-8">
       <h1 className="text-heading-1">One action needs your signature</h1>
       {/* One ion primary per view: the banner's action is secondary while the panel is open. */}
       <RunStatusBanner state="waiting" summary="1 action needs you. The session continues after." action={{ label: "Review now", variant: "secondary" }} />
-      <div className="grid gap-cs-6 lg:grid-cols-[480px_minmax(0,1fr)]">
+      <div className="flex flex-col gap-cs-6 lg:flex-row lg:items-start">
         <ReviewPanel
+          className="lg:w-panel-review lg:shrink-0"
           titleAs="h2"
           state={state}
           actor="Ops copilot" time="14:02:11" expiry="expires in 28 min"
@@ -60,7 +61,9 @@ export function Review() {
           onReject={() => setState("rejected")}
           onEdit={() => { /* open the editable fields, then show <DiffView> via edited + diff */ }}
         />
-        <DecisionTimeline titleAs="h2" title="Order 4821" entries={trail} drawSignatureFor="c" onSelect={() => {}} />
+        <div className="min-w-0 flex-1">
+          <DecisionTimeline titleAs="h2" title="Order 4821" entries={trail} drawSignatureFor="c" onSelect={() => {}} />
+        </div>
       </div>
     </main>
   );
@@ -68,6 +71,26 @@ export function Review() {
 ```
 
 Focus moves for you: after Approve to "Cancel before it runs" (the countdown is announced), after Reject to the decision line, after it runs to the result.
+
+### 1b. When approving as proposed isn't allowed
+
+Approve runs exactly what's on screen. Before you make it the primary, ask what it would run. If that breaks a policy (outside a change window, over a limit) or includes something with no check result (an order whose check is Unavailable), don't make Approve the primary and don't invent an "approve anyway" path. Pass the reason instead: Approve stays in place, unavailable and explained, and Edit before running becomes the one primary.
+
+```tsx
+<ReviewPanel
+  titleAs="h2"
+  state="needs-review"
+  actor="Deploy agent" time="14:10:05"
+  title="Run 0087_add_orders_status_index on orders-prod"
+  explanation="Needs review · change policy. 14:10 UTC is outside the 22:00–06:00 UTC window."
+  consequence="Nothing has run. This migration can't be rolled back automatically."
+  approveUnavailable="policy allows production migrations only 22:00–06:00 UTC. Use Edit before running to schedule it."
+  onEdit={() => { /* edit the run time; approving the edit shows the Diff view */ }}
+  onReject={() => setState("rejected")}
+/>
+```
+
+Or narrow the approval to what was checked, and name it in the title and the consequence: `title="Sell 300 NOVA (orders 1 and 2)"`, `consequence="Order 3 has no risk check result and isn't sent. Filled orders can't be recalled."`.
 
 ## 2. Override with a reason (policy option, off by default)
 

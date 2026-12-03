@@ -428,6 +428,8 @@ Space: `0` 0 · `0-5` 2 · `1` 4 · `1-5` 6 · `2` 8 · `3` 12 · `4` 16 · `5` 
 
 Breakpoints: 390 (4 columns, 16 px margin), 768 (8 columns, 24), 1280 and 1440 (12 columns, 32–40). Fixed panels keep their width (timeline 360, review 480, detail 440, drawer 480); the table or chart between them takes the rest. Below 1024 the panels stack, with the review panel first after the run status banner. No horizontal page scroll at 390: wide tables scroll inside their own box, which becomes focusable when it scrolls.
 
+Use the named utilities, not arbitrary values: page width `max-w-content-max` (1280) or `max-w-content-prose` (680); fixed panels `w-panel-review`, `w-panel-timeline`, `w-panel-detail` with `shrink-0` beside a `min-w-0 flex-1` column (a flex row that wraps below `lg`, rather than `grid-cols-[…]`); hairline borders `inset-ring inset-ring-border-subtle` (or `-default`, `-strong`) and single edges `border-b border-border-subtle`, rather than `shadow-[inset_…]`.
+
 ## Elevation & Depth
 
 Dark builds depth from the surface step (inset → base → raised → overlay) plus a 1 px `border-subtle`; Light adds three small shadows. The three elevation styles follow the theme.
@@ -595,6 +597,8 @@ Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 
 
 Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One ion primary per view: when the panel is open, the banner's action is secondary.
 
+**Approve runs exactly what's on screen.** Before making Approve the primary, check what it would run. If running the proposal as it stands would break a policy (outside a change window, over a limit with no override) or would run something that has no check result (an order whose check is Unavailable), Approve isn't the primary: pass `approveUnavailable` with the reason ("policy allows production migrations only 22:00–06:00 UTC. Use Edit before running to schedule it."). Approve keeps its place but is unavailable (`aria-disabled`, focusable, explained), and Edit before running becomes the primary. When only part of a proposal is checked, either make the approval cover only that part and say so in the title and the consequence ("Sell 300 NOVA (orders 1 and 2). Order 3 has no risk check result and isn't sent."), or make Approve unavailable until the missing check has a result. Never offer an exception path ("approve anyway, with a reason") unless the policy has one; that's the override pattern, off by default.
+
 ### Override with a reason (policy option, off by default)
 
 Review panel `rejected-check` keeps the original rejection (rule, limit, actual) and offers "Override…" (secondary). The reason field is required: "Override and approve" stays unavailable (`aria-disabled`, explained by `aria-describedby`) until the trimmed reason has text, and it has the same weight as "Keep rejected"; overriding is never nudged. After: the "Overridden · {person}" marker, the original rejection ghosted and kept, the reason, and the countersign stroke.
@@ -643,6 +647,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 - **An outage worded or coloured as a decision:** never "rejected", "denied", "blocked", the rejection cross or the negative colour for a timeout, error or unavailable system.
 - **A countersign on an automated action:** the stroke is for a person's approval, edit or override only; never for a check, a policy or an agent.
 - **More than one ion primary per view,** or a primary for "Override and approve" or "Run anyway".
+- **An Approve that breaks policy or runs unchecked items:** Approve as the primary when running the proposal as it stands is outside policy, or includes an item with no check result. Make Approve unavailable with the reason and Edit before running the primary, or narrow the approval to the checked items and name them.
 - **Shimmer or decorative motion:** no skeleton shimmer, bounce, parallax, counting numbers or confetti.
 - **Destructive buttons in a status colour:** destructive actions are neutral, with a trash icon, an explicit verb and a confirmation that names the object.
 - **Green "Completed"** or "Completed" after any fault.
