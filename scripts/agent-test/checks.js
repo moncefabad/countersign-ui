@@ -51,7 +51,7 @@
     }
     return false;
   };
-  const glyphLabel = { total: statusEls.length, withGlyph: statusEls.filter(hasGlyph).length, missing: statusEls.filter((e) => !hasGlyph(e)).map((e) => ownText(e)).slice(0, 12) };
+  const glyphLabel = { total: statusEls.length, withGlyph: statusEls.filter(hasGlyph).length, missing: statusEls.filter((e) => !hasGlyph(e)).map((e) => ownText(e)).slice(0, 60) };
 
   // ---- accent on status ----
   const colorsOf = (el) => { const s = getComputedStyle(el); return [s.color, s.backgroundColor, s.borderTopColor, s.borderLeftColor]; };

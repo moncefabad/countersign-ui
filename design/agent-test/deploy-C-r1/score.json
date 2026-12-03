@@ -81,7 +81,7 @@
     },
     "textLength": 2279
   },
-  "verdict": {
+  "checks": {
     "glyphLabel": "pass",
     "noAccentOnStatus": "pass",
     "onePrimary": "pass",

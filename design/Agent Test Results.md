@@ -126,10 +126,32 @@ Same briefs, prompts, model, environment and scoring; ids `<brief>-C-r1` and `-r
 
 Before and after images: `design/screenshots/agent-test/DeployMigrationBeforeAfter2.png` (Approve to run now → Approve unavailable, Edit before running primary) and `design/screenshots/agent-test/PositionLimitBeforeAfter2.png` (Approve sends order 3 unchecked → approval narrowed to orders 1 and 2).
 
+## Known rubric flaws
+
+Found after the first run. The first-run and re-test scores above are **not rescored**: they stay as the v1 rubric produced them.
+
+1. **6a counts things that aren't states.** The check wants a glyph beside every status-like word. Two kinds of text in Countersign are glyph-less by design: the qualifier tags ("Stale · 14 min", "Simulated", "Not logged"), which DESIGN.md says are text tags beside a value, never a state, and rule-result words in a check list ("Passed", "Failed", "passed in 31 s"), where the decision carries the glyph. A screen that follows DESIGN.md exactly fails 6a. Affected runs: trading-C-2, trading-C-r2 ("Stale · 14 min"), email-C-r1 ("Passed"), deploy-C-r2 ("passed in 31 s").
+2. **"On the record" rewarded invented times.** No brief gives a time for most log events. Runs that showed "Not logged", which is what Countersign asks for when a value was never recorded, got 1 for "no when", while runs that made up plausible times got 2. Affected runs: trading-B-2 and trading-C-1 (both 1).
+
+Rubric v2 fixes both and changes nothing else (`design/Agent Test Held-Out Plan.md`, committed before the held-out runs; 6a v2 in `scripts/agent-test/rubric-v2.mjs`).
+
+### Sensitivity: post-hoc, corrected rubric
+
+**Post-hoc, corrected rubric (v2) applied to the same runs. For sensitivity only: these are not the results.** 6a v2 is recomputed from each run's stored list of status elements without a glyph; the manual change is in `design/agent-test/manual-v2.json` (2 scores, each with its reason). Reproduce with `node scripts/agent-test/report.mjs --rubric v2 <ids…>`.
+
+| Condition | 6a passes, v1 → v2 | Checks passed, v1 → v2 | Manual /12, v1 → v2 |
+|---|---|---|---|
+| A (6) | 2/5 → 2/5 | 73 % → 73 % | 11.00 → 11.00 |
+| B (6) | 2/6 → 2/6 | 85 % → 85 % | 11.83 → 12.00 |
+| C first run (6) | 2/6 → 3/6 | 88 % → 91 % | 11.33 → 11.50 |
+| C re-test (6) | 2/6 → 5/6 | 88 % → 97 % | 12.00 → 12.00 |
+
+What it changes: the corrected rubric only moves runs that follow Countersign's own rules (qualifier tags, rule-result words, "Not logged"), so C gains the most, and the re-test gains more than the first run. None of the order between conditions, and none of the conclusions below, depends on it. The A and B 6a failures are real under both versions ("Awaiting your decision", "Needs review", "Live" and "Proposed" with no glyph).
+
 ## Honest summary
 
 - With a detailed brief, the model alone (A) already puts the right facts on screen. Countersign's measurable effect is **consistency, accessibility and restraint**: no axe violations in any of the 12 C runs (A: violations in 3 of 6), no raw values, numbers in Mono, the shared vocabulary, one quiet primary.
 - **DESIGN.md alone (B) was the best condition on the decision itself in the first run**, better than the full kit (C), because the component made Approve the primary. A component can encode a wrong default more firmly than prose can; the test found it, and the fix (`approveUnavailable` plus the rule in DESIGN.md and the skill) closed it in the re-test.
 - B's cost is drift: each B run re-declared the palette as hex in its own CSS (36 values on average) and used the most arbitrary values (41 per run). C avoids that by installing the tokens and components.
 - C takes about 4× the turns of A but less wall time than B.
-- Open: the 6a check counts Countersign's own glyph-less qualifier tags and rule-result words as failures; "On the record" rewards invented times over "Not logged" when a brief gives none. Both are rubric issues to fix in a next round, not something to adjust in these results.
+- The two rubric flaws (6a counting qualifier tags and rule-result words; "On the record" rewarding invented times) are listed above with a post-hoc sensitivity table. The results above are not rescored; rubric v2 is used from the held-out brief on.

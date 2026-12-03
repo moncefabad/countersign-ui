@@ -13,9 +13,11 @@ const BASE = process.env.AGENT_TEST_DIR;            // folder that holds templat
 if (!BASE) { console.error("Set AGENT_TEST_DIR (folder with template/)"); process.exit(2); }
 const MODEL = "claude-sonnet-5-5";
 const TIMEOUT_MS = 40 * 60_000;
-const plan = readFileSync(path.join(ROOT, "design/Agent Test Plan.md"), "utf8");
+// The first plan (frozen at the first run) holds briefs 1–3, the common instructions and the condition lines; the
+// held-out plan holds brief 4. Both are read verbatim.
+const plan = readFileSync(path.join(ROOT, "design/Agent Test Plan.md"), "utf8") + "\n" + readFileSync(path.join(ROOT, "design/Agent Test Held-Out Plan.md"), "utf8");
 const block = (name) => { const m = plan.match(new RegExp("<!-- " + name + " -->\\n```text\\n([\\s\\S]*?)\\n```")); if (!m) throw new Error("missing " + name); return m[1]; };
-const BRIEF = { trading: block("brief:trading"), email: block("brief:email"), deploy: block("brief:deploy") };
+const BRIEF = { trading: block("brief:trading"), email: block("brief:email"), deploy: block("brief:deploy"), support: block("brief:support") };
 const COMMON = block("instructions:common");
 const SUFFIX = { A: "", B: block("condition:B"), C: block("condition:C") };
 
@@ -73,6 +75,6 @@ function runOne(id) {
 const ids = process.argv.slice(2);
 // Guard (added after the first attempt, 2026-12-03): a zsh loop passed three ids as one argument, which ran a
 // single baseline session per wave. Malformed ids now stop the runner before anything starts.
-const bad = ids.filter((id) => !/^(trading|email|deploy)-[ABC]-r?\d$/.test(id));
+const bad = ids.filter((id) => !/^(trading|email|deploy|support)-[ABC]-r?\d$/.test(id));
 if (!ids.length || bad.length) { console.error(`Invalid run id(s): ${bad.map((b) => JSON.stringify(b)).join(", ") || "(none given)"}`); process.exit(2); }
 await Promise.all(ids.map(runOne));

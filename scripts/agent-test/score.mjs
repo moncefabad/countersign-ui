@@ -3,6 +3,7 @@
 // build, axe, raw hex / arbitrary values, Countersign share, principle checks, Mono numbers, screenshot.
 // Writes design/agent-test/<id>/score.json, copies the agent-authored source to design/agent-test/<id>/src/,
 // and the screenshot to design/screenshots/agent-test/<Brief>Condition<C><n>.png.
+import { glyphLabelV2 } from "./rubric-v2.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
@@ -17,7 +18,7 @@ const port = Number(portArg ?? 3300);
 if (!runDir || !id) { console.error("usage: score.mjs <runDir> <id> [port]"); process.exit(2); }
 const OUT = path.join(ROOT, "design/agent-test", id);
 mkdirSync(OUT, { recursive: true });
-const BRIEF_NAME = { trading: "PositionLimit", email: "BulkEmail", deploy: "DeployMigration" };
+const BRIEF_NAME = { trading: "PositionLimit", email: "BulkEmail", deploy: "DeployMigration", support: "TicketClose" };
 const [brief, cond, n] = id.split("-"); // e.g. email-C-1 or email-C-r1 (re-test)
 const shotName = `${BRIEF_NAME[brief]}Condition${cond}${n.replace(/^r/, "Retest")}.png`;
 
@@ -99,9 +100,9 @@ if (buildPassed) {
   spawnSync("bash", ["-c", `lsof -ti tcp:${port} -sTCP:LISTEN | xargs kill 2>/dev/null; true`]);
 }
 
-// ---------- verdicts (thresholds from the plan) ----------
+// ---------- checks (thresholds from the plan; v2 from design/Agent Test Held-Out Plan.md) ----------
 const pass = (b) => (b === null ? "n/a" : b ? "pass" : "fail");
-const verdict = page && {
+const checks = page && {
   glyphLabel: pass(page.glyphLabel.total === 0 ? null : page.glyphLabel.withGlyph === page.glyphLabel.total),
   noAccentOnStatus: pass(page.accentStatus.length === 0),
   onePrimary: pass(page.primaries.count <= 1),
@@ -110,11 +111,12 @@ const verdict = page && {
   irreversibleStated: pass(page.irreversible.stated),
   monoNumbers: pass(page.mono.total === 0 ? null : page.mono.mono / page.mono.total >= 0.9),
 };
+const checksV2 = page && { ...checks, glyphLabel: glyphLabelV2(page.glyphLabel) };
 const score = {
   id, brief, condition: cond, run: n, scoredAt: new Date().toISOString(), buildPassed, buildSeconds: Math.round((Date.now() - t0) / 1000), buildTail: buildPassed ? "" : buildTail,
   renderError, screenshot: shot, axe,
   static: { authoredFiles: authored.map((f) => f.rel), installedFromRegistry: [...installedRel], rawHex, arbitraryValues: arbitrary, countersignTags: csTags, otherTags, countersignShare: Math.round(share * 100) / 100 },
-  page, verdict,
+  page, checks, checksV2,
 };
 writeFileSync(path.join(OUT, "score.json"), JSON.stringify(score, null, 2));
-console.log(JSON.stringify({ id, buildPassed, axe: axe?.rules, rawHex, arbitrary, share: score.static.countersignShare, verdict }, null, 0));
+console.log(JSON.stringify({ id, buildPassed, axe: axe?.rules, rawHex, arbitrary, share: score.static.countersignShare, checks, glyphLabelV2: checksV2?.glyphLabel }, null, 0));
