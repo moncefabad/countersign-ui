@@ -485,3 +485,11 @@ Partial reproductions on the way: a rebuild with unchanged CSS gave 62 failures,
 - Vercel ready but not linked or deployed: `vercel.json` (Next.js, `npm ci`, the build runs the token parity and DESIGN.md drift checks first). The docs site's URL follows the environment (`NEXT_PUBLIC_SITE_URL`, else the production alias on Vercel production, the deployment URL on previews, else localhost:3100), so the getting-started registry URL and the DESIGN.md command are right once deployed. A simulated production build (`VERCEL_ENV=production next build`) shows `https://countersign-ui.vercel.app/r/{name}.json` and no localhost.
 - Launch drafts in `design/Launch/`: case study, three CV and LinkedIn lines, a 7-post X thread. Every claim has its source file next to it; no users, adoption or metrics beyond the repository's own tests.
 - Licence notices: every direct dependency is named in `THIRD PARTY NOTICES.md`; the production tree is MIT, Apache-2.0, ISC, BSD-3-Clause, 0BSD and OFL, plus the two documented exceptions (`caniuse-lite` CC-BY-4.0 with attribution; `@img/sharp-libvips-*` LGPL, optional and unused).
+
+## 2026-12-03 · History rewrite (approved, done once)
+
+One pass of `git filter-branch` over all 37 commits, after a verified local bundle backup:
+- removed the load-test result folders and a committed Python bytecode file (it held an absolute local path);
+- scrubbed the scratch-folder path from the agent-test session records;
+- remapped every commit hash quoted in this log and in `design/Agent Test Results.md` to the rewritten commits.
+Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan `be17c33` still precedes the first results `e6dd873`, and the held-out plan `a7daf9e` the held-out results `51a7806`. A full-history scan finds 0 local paths. `.git`: 128 MB repacked before, 113 MB after. Hashes from before today's rewrite (for example in older review messages) no longer exist: the old → new table is in `design/History Rewrite.md`.
