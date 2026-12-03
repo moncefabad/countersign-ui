@@ -285,36 +285,178 @@ motion:
     duration: 1600ms
     timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
 components:
-  button-primary:
-    backgroundColor: "{colors.dark.accent-default}"
-    textColor: "{colors.dark.accent-on-accent}"
-    typography: "{typography.label-m}"
-    rounded: "{rounded.pill}"
-    height: 32px
-  button-secondary:
-    backgroundColor: transparent
+  page-dark:
+    backgroundColor: "{colors.dark.surface-base}"
     textColor: "{colors.dark.text-primary}"
-    typography: "{typography.label-m}"
-    rounded: "{rounded.pill}"
-    height: 32px
-  panel:
+    typography: "{typography.body-m}"
+  panel-dark:
     backgroundColor: "{colors.dark.surface-raised}"
+    textColor: "{colors.dark.text-primary}"
     rounded: "{rounded.md}"
     padding: 12px
-  code-block:
+  panel-overlay-dark:
+    backgroundColor: "{colors.dark.surface-overlay}"
+    textColor: "{colors.dark.text-primary}"
+    rounded: "{rounded.md}"
+    padding: 16px
+  code-block-dark:
     backgroundColor: "{colors.dark.surface-inset}"
     textColor: "{colors.dark.text-primary}"
     typography: "{typography.code-m}"
     rounded: "{rounded.sm}"
     padding: 12px
-  decision-badge-rejected:
+  button-primary-dark:
+    backgroundColor: "{colors.dark.accent-default}"
+    textColor: "{colors.dark.accent-on-accent}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  button-primary-hover-dark:
+    backgroundColor: "{colors.dark.accent-hover}"
+  button-primary-pressed-dark:
+    backgroundColor: "{colors.dark.accent-pressed}"
+  button-primary-disabled-dark:
+    backgroundColor: "{colors.dark.surface-overlay}"
+    textColor: "{colors.dark.text-disabled}"
+  button-secondary-dark:
+    textColor: "{colors.dark.text-primary}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  button-secondary-hover-dark:
+    backgroundColor: "{colors.dark.surface-overlay}"
+  button-secondary-pressed-dark:
+    backgroundColor: "{colors.dark.surface-inset}"
+  text-secondary-dark:
+    textColor: "{colors.dark.text-secondary}"
+    typography: "{typography.body-s}"
+  caption-dark:
+    textColor: "{colors.dark.text-tertiary}"
+    typography: "{typography.caption}"
+  link-dark:
+    textColor: "{colors.dark.accent-text}"
+  row-selected-dark:
+    backgroundColor: "{colors.dark.accent-subtle}"
+  tooltip-dark:
+    backgroundColor: "{colors.dark.surface-overlay}"
+    textColor: "{colors.dark.text-primary}"
+    typography: "{typography.body-s}"
+    rounded: "{rounded.sm}"
+  decision-badge-neutral-dark:
+    backgroundColor: "{colors.dark.status-neutral-bg}"
+    textColor: "{colors.dark.status-neutral-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-attention-dark:
+    backgroundColor: "{colors.dark.status-attention-bg}"
+    textColor: "{colors.dark.status-attention-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-positive-dark:
+    backgroundColor: "{colors.dark.status-positive-bg}"
+    textColor: "{colors.dark.status-positive-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-negative-dark:
     backgroundColor: "{colors.dark.status-negative-bg}"
     textColor: "{colors.dark.status-negative-fg}"
     typography: "{typography.label-s}"
     rounded: "{rounded.pill}"
-  decision-badge-unavailable:
+  decision-badge-fault-dark:
+    backgroundColor: "{colors.dark.status-fault-bg}"
+    textColor: "{colors.dark.status-fault-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-unavailable-dark:
     backgroundColor: "{colors.dark.status-unavailable-bg}"
     textColor: "{colors.dark.status-unavailable-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  page-light:
+    backgroundColor: "{colors.light.surface-base}"
+    textColor: "{colors.light.text-primary}"
+    typography: "{typography.body-m}"
+  panel-light:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.light.text-primary}"
+    rounded: "{rounded.md}"
+    padding: 12px
+  panel-overlay-light:
+    backgroundColor: "{colors.light.surface-overlay}"
+    textColor: "{colors.light.text-primary}"
+    rounded: "{rounded.md}"
+    padding: 16px
+  code-block-light:
+    backgroundColor: "{colors.light.surface-inset}"
+    textColor: "{colors.light.text-primary}"
+    typography: "{typography.code-m}"
+    rounded: "{rounded.sm}"
+    padding: 12px
+  button-primary-light:
+    backgroundColor: "{colors.light.accent-default}"
+    textColor: "{colors.light.accent-on-accent}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  button-primary-hover-light:
+    backgroundColor: "{colors.light.accent-hover}"
+  button-primary-pressed-light:
+    backgroundColor: "{colors.light.accent-pressed}"
+  button-primary-disabled-light:
+    backgroundColor: "{colors.light.surface-overlay}"
+    textColor: "{colors.light.text-disabled}"
+  button-secondary-light:
+    textColor: "{colors.light.text-primary}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  button-secondary-hover-light:
+    backgroundColor: "{colors.light.surface-overlay}"
+  button-secondary-pressed-light:
+    backgroundColor: "{colors.light.surface-inset}"
+  text-secondary-light:
+    textColor: "{colors.light.text-secondary}"
+    typography: "{typography.body-s}"
+  caption-light:
+    textColor: "{colors.light.text-tertiary}"
+    typography: "{typography.caption}"
+  link-light:
+    textColor: "{colors.light.accent-text}"
+  row-selected-light:
+    backgroundColor: "{colors.light.accent-subtle}"
+  tooltip-light:
+    backgroundColor: "{colors.light.surface-overlay}"
+    textColor: "{colors.light.text-primary}"
+    typography: "{typography.body-s}"
+    rounded: "{rounded.sm}"
+  decision-badge-neutral-light:
+    backgroundColor: "{colors.light.status-neutral-bg}"
+    textColor: "{colors.light.status-neutral-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-attention-light:
+    backgroundColor: "{colors.light.status-attention-bg}"
+    textColor: "{colors.light.status-attention-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-positive-light:
+    backgroundColor: "{colors.light.status-positive-bg}"
+    textColor: "{colors.light.status-positive-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-negative-light:
+    backgroundColor: "{colors.light.status-negative-bg}"
+    textColor: "{colors.light.status-negative-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-fault-light:
+    backgroundColor: "{colors.light.status-fault-bg}"
+    textColor: "{colors.light.status-fault-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-unavailable-light:
+    backgroundColor: "{colors.light.status-unavailable-bg}"
+    textColor: "{colors.light.status-unavailable-fg}"
     typography: "{typography.label-s}"
     rounded: "{rounded.pill}"
 ---
@@ -324,6 +466,8 @@ components:
 <!-- Generated by scripts/design-md.mjs from design/DESIGN.template.md, tokens/countersign.tokens.json, registry/countersign/lib/decision.ts and content/components.json. Do not edit DESIGN.md by hand: edit the template or the sources and run `npm run design-md`. `npm run check` fails if this file is out of date. -->
 
 ## Overview
+
+> **Hex values in this file are reference, not code.** The front matter and the colour tables list hex because the DESIGN.md format needs it. In code, write the Tailwind utility (`bg-surface-raised`, `text-status-negative-fg`, `inset-ring-border-subtle`) or `var(--cs-*)`, never the hex: the hex is one theme's value, and the variables switch between Dark and Light.
 
 Countersign is a design system for interfaces where automation makes decisions and AI copilots propose them, and a person can read, check and override every one. It looks like a careful terminal: monochrome surfaces, Geist for words and Geist Mono for every number, and colour that appears only when something has a state. A countersign is a second signature: automation proposes, and a person signs it off, on the record. Dark is the default theme; Light is a full equal. The system ships as a shadcn registry (`@countersign/*`) for React 19 and Tailwind CSS v4.
 
@@ -338,6 +482,9 @@ Countersign is a design system for interfaces where automation makes decisions a
 ## Colors
 
 The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. Ion blue (`primary`) means focus, the primary action or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
+
+
+**In code, never the hex.** Use the utility (`bg-status-attention-bg`, `text-text-secondary`) or `var(--cs-status-attention-bg)`. The hex values below are for reference and for tools that read this file.
 
 ### Semantic tokens
 

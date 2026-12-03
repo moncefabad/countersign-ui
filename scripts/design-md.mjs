@@ -97,14 +97,32 @@ function frontmatter() {
   }
   L.push("motion:");
   for (const [k, v] of Object.entries(MOTION)) L.push(`  ${k}:`, `    duration: ${v.duration}`, `    timingFunction: ${y(v.timingFunction)}`);
-  L.push("components:",
-    "  button-primary:", "    backgroundColor: \"{colors.dark.accent-default}\"", "    textColor: \"{colors.dark.accent-on-accent}\"", "    typography: \"{typography.label-m}\"", "    rounded: \"{rounded.pill}\"", "    height: 32px",
-    "  button-secondary:", "    backgroundColor: transparent", "    textColor: \"{colors.dark.text-primary}\"", "    typography: \"{typography.label-m}\"", "    rounded: \"{rounded.pill}\"", "    height: 32px",
-    "  panel:", "    backgroundColor: \"{colors.dark.surface-raised}\"", "    rounded: \"{rounded.md}\"", "    padding: 12px",
-    "  code-block:", "    backgroundColor: \"{colors.dark.surface-inset}\"", "    textColor: \"{colors.dark.text-primary}\"", "    typography: \"{typography.code-m}\"", "    rounded: \"{rounded.sm}\"", "    padding: 12px",
-    "  decision-badge-rejected:", "    backgroundColor: \"{colors.dark.status-negative-bg}\"", "    textColor: \"{colors.dark.status-negative-fg}\"", "    typography: \"{typography.label-s}\"", "    rounded: \"{rounded.pill}\"",
-    "  decision-badge-unavailable:", "    backgroundColor: \"{colors.dark.status-unavailable-bg}\"", "    textColor: \"{colors.dark.status-unavailable-fg}\"", "    typography: \"{typography.label-s}\"", "    rounded: \"{rounded.pill}\"",
-    "---");
+  // Component tokens, generated for both themes (the format has no theme concept, so each entry ends in -dark or -light).
+  // button-secondary has no backgroundColor: it is transparent over whatever surface holds it (the linter reads "transparent" as black).
+  // Borders, outlines and the live pulse have no component property in the format; they stay in the colour map and the prose.
+  const C = (t) => (k) => `"{colors.${t}.${k}}"`;
+  const comp = (t) => { const c = C(t); return {
+    "page": { backgroundColor: c("surface-base"), textColor: c("text-primary"), typography: '"{typography.body-m}"' },
+    "panel": { backgroundColor: c("surface-raised"), textColor: c("text-primary"), rounded: '"{rounded.md}"', padding: "12px" },
+    "panel-overlay": { backgroundColor: c("surface-overlay"), textColor: c("text-primary"), rounded: '"{rounded.md}"', padding: "16px" },
+    "code-block": { backgroundColor: c("surface-inset"), textColor: c("text-primary"), typography: '"{typography.code-m}"', rounded: '"{rounded.sm}"', padding: "12px" },
+    "button-primary": { backgroundColor: c("accent-default"), textColor: c("accent-on-accent"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "32px" },
+    "button-primary-hover": { backgroundColor: c("accent-hover") },
+    "button-primary-pressed": { backgroundColor: c("accent-pressed") },
+    "button-primary-disabled": { backgroundColor: c("surface-overlay"), textColor: c("text-disabled") },
+    "button-secondary": { textColor: c("text-primary"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "32px" },
+    "button-secondary-hover": { backgroundColor: c("surface-overlay") },
+    "button-secondary-pressed": { backgroundColor: c("surface-inset") },
+    "text-secondary": { textColor: c("text-secondary"), typography: '"{typography.body-s}"' },
+    "caption": { textColor: c("text-tertiary"), typography: '"{typography.caption}"' },
+    "link": { textColor: c("accent-text") },
+    "row-selected": { backgroundColor: c("accent-subtle") },
+    "tooltip": { backgroundColor: c("surface-overlay"), textColor: c("text-primary"), typography: '"{typography.body-s}"', rounded: '"{rounded.sm}"' },
+    ...Object.fromEntries(["neutral", "attention", "positive", "negative", "fault", "unavailable"].map((r) => [`decision-badge-${r}`, { backgroundColor: c(`status-${r}-bg`), textColor: c(`status-${r}-fg`), typography: '"{typography.label-s}"', rounded: '"{rounded.pill}"' }])),
+  }; };
+  L.push("components:");
+  for (const t of ["dark", "light"]) for (const [name, props] of Object.entries(comp(t))) L.push(`  ${name}-${t}:`, ...Object.entries(props).map(([k, v]) => `    ${k}: ${v}`));
+  L.push("---");
   return L.join("\n");
 }
 

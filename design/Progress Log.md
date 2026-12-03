@@ -456,3 +456,14 @@ Plan and rubric committed first (be17c33). Full results: `design/Agent Test Resu
 **Not changed, open:** the 6a check counts Countersign's own glyph-less qualifier tags ("Stale · 14 min") and rule-result words as failures (2/6 C runs pass before and after); "On the record" rewards invented log times over "Not logged" when the brief gives none. Both are rubric issues for a next round. The scoring scripts weren't changed after the first run.
 
 Also: the agent-test source copies are excluded from typecheck and lint (37d6b75).
+
+## 2026-12-03 · Step 6 review: hairlines, raw-hex rule, DESIGN.md lint
+
+**Hairlines to `inset-ring`.** Every uniform 1 px inset hairline (`shadow-[inset_0_0_0_1px_var(--cs-…)]`, 81 in components, docs and pages) is now `inset-ring inset-ring-<colour>`; outlines with an elevation are `inset-ring inset-ring-border-subtle shadow-raised` (or `shadow-floating`, `shadow-overlay`); the 1.5 px invalid and focus rings are `inset-ring-[1.5px]`. One-sided rules (row dividers, tab underlines, the selected-row edge) stay as `shadow-[inset_0_-1px_0_…]`: `inset-ring` draws all four sides.
+- Proof of no visual change, both themes, 2x: 96 full-page screenshots (every docs route and every `/parity/<slug>` page), the 52 parity sheets (hover, focus-visible, active and open forced through CDP) and the 28 trust-component code captures, before and after. All identical except the For AI agents page, which renders DESIGN.md and grew by the new raw-hex paragraph (identical above it and in the last 19,657 rows). Images: `design/screenshots/hairline/HairlineProof{Dark,Light}.png`.
+- Caught on the way: the first comparison said 0 differences everywhere because Pillow's `getbbox()` on RGBA images looks only at alpha. With RGB it showed the checkbox and switch: their checked, mixed and disabled states removed the outline with `shadow-none`, which doesn't clear an `inset-ring`. Now `inset-ring-0`; re-run: identical.
+- Registry rebuilt (`public/r`).
+
+**Raw hex rule.** Condition B copied hex from DESIGN.md's front matter (36 per run). The hex stays (the format needs it), with a plain rule near the top and in the colour section: in code, write the utility or `var(--cs-*)`, never the hex. The skill's self-check now says the same and asks the agent to search its files for hex.
+
+**`@google/design.md` 0.4.0 lint (approved; scratch folder, `--ignore-scripts`, not in package.json).** The package.json has no `license` field; the repository's LICENSE (also in the tarball) is Apache-2.0. 0 errors; warnings 68 → 27. Fixed: the front-matter component map covered only the dark theme and 2 of 6 status roles (now both themes, 44 components). Disagreed: border and focus-ring tokens (the format has no border property), disabled-button contrast (WCAG exempts inactive controls), the `motion` key (unknown content is preserved). Details: `design/DESIGN.md Lint.md`.

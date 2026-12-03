@@ -6,6 +6,8 @@
 
 ## Overview
 
+> **Hex values in this file are reference, not code.** The front matter and the colour tables list hex because the DESIGN.md format needs it. In code, write the Tailwind utility (`bg-surface-raised`, `text-status-negative-fg`, `inset-ring-border-subtle`) or `var(--cs-*)`, never the hex: the hex is one theme's value, and the variables switch between Dark and Light.
+
 Countersign is a design system for interfaces where automation makes decisions and AI copilots propose them, and a person can read, check and override every one. It looks like a careful terminal: monochrome surfaces, Geist for words and Geist Mono for every number, and colour that appears only when something has a state. A countersign is a second signature: automation proposes, and a person signs it off, on the record. Dark is the default theme; Light is a full equal. The system ships as a shadcn registry (`@countersign/*`) for React 19 and Tailwind CSS v4.
 
 ### Principles, as rules
@@ -19,6 +21,9 @@ Countersign is a design system for interfaces where automation makes decisions a
 ## Colors
 
 The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. Ion blue (`primary`) means focus, the primary action or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
+
+
+**In code, never the hex.** Use the utility (`bg-status-attention-bg`, `text-text-secondary`) or `var(--cs-status-attention-bg)`. The hex values below are for reference and for tools that read this file.
 
 {{colors}}
 
