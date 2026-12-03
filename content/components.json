@@ -965,16 +965,16 @@
       {
         "set": "Review panel",
         "node": "34:717",
-        "variants": 10
+        "variants": 12
       }
     ],
     "summary": "Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow.",
     "props": [
       {
         "name": "state",
-        "type": "ReviewState (10)",
+        "type": "ReviewState (12)",
         "default": "required",
-        "figma": "state"
+        "figma": "state (incl. rejecting, approved-edited)"
       },
       {
         "name": "actor / time / expiry",
@@ -1063,7 +1063,7 @@
       {
         "set": "Tool-call card",
         "node": "33:390",
-        "variants": 5
+        "variants": 6
       },
       {
         "set": "Code block",
@@ -1083,7 +1083,7 @@
         "name": "status",
         "type": "\"proposed\" | \"running\" | \"executed\" | \"not-executed\" | \"unavailable\"",
         "default": "required",
-        "figma": "state=running | error; status glyph + word"
+        "figma": "state=running | error | unavailable; status glyph + word"
       },
       {
         "name": "expanded / defaultExpanded",
@@ -1095,7 +1095,7 @@
         "name": "(Raw JSON tab)",
         "type": "—",
         "default": "—",
-        "figma": "state=raw"
+        "figma": "Formatted / Raw JSON tabs in every expanded state (state=raw selects Raw JSON)"
       },
       {
         "name": "input / output / error",
@@ -1437,7 +1437,7 @@
       {
         "set": "Metric tile",
         "node": "30:267",
-        "variants": 6
+        "variants": 9
       }
     ],
     "summary": "One number with its label, delta and qualifier. Missing values read Not logged.",
@@ -1464,7 +1464,7 @@
         "name": "size",
         "type": "\"md\" | \"lg\"",
         "default": "\"md\"",
-        "figma": "size"
+        "figma": "size (lg-narrow = lg below 480 px, automatic in code)"
       },
       {
         "name": "state",

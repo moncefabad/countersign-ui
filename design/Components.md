@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 271 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 277 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
 v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
 
@@ -23,15 +23,15 @@ v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision tim
 | 13 | Decision badge | Trust | Decision badge (18) | state · size · showQualifier · qualifier |
 | 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
-| 16 | Review panel | Trust | Review panel (10) | state · width |
-| 17 | Tool-call card | Trust | Tool-call card (5); Code block (1) | state · Code block |
+| 16 | Review panel | Trust | Review panel (12) | state · width |
+| 17 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
 | 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
 | 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
 | 20 | Run status banner | Trust | Run status banner (9) | state · showAction |
 | 21 | Outage state | Trust | Outage state (1) | scope |
 | 22 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
 | 23 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
-| 24 | Labelled metric tile | Trust | Metric tile (6) | size · state · label · showQualifier, qualifier swap |
+| 24 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
 
 Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
@@ -693,7 +693,7 @@ Where a person approves, edits or rejects before anything runs.
 
 **Properties and variants**
 
-- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden | executed
+- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden | executed | rejecting (inline reject reason, optional) | approved-edited (Edited before running badge, the Diff view, "Edited and approved by")
 - width: panel/review (480)
 
 **States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, rejected-check (policy allows an override: Override… entry), override (reason empty → disabled), override-ready, overridden (marker + original + countersign), executed (result, countersign, links to the timeline entry and the raw call; the panel stays where the person acted and never just disappears)
@@ -737,7 +737,7 @@ One tool call: input, output, timing, status and the raw JSON.
 
 **Properties and variants**
 
-- state: collapsed | expanded | raw | error | running
+- state: collapsed | expanded | raw | error | running | unavailable (Formatted / Raw JSON tabs in every expanded state)
 - Code block: code text
 
 **States:** collapsed, expanded, raw JSON, error output, running
@@ -1009,7 +1009,7 @@ One number with its label, delta and qualifier.
 
 **Properties and variants**
 
-- size: md | lg
+- size: md | lg | lg-narrow (lg below 480 px: Metric/L, so two tiles fit on a phone)
 - state: default | not-logged | loading
 - label: text
 - showQualifier, qualifier swap
@@ -1058,15 +1058,15 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Decision badge | Decision badge (30:175, 18) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
 | Decision timeline | Decision timeline (46:1182, 2)<br>Timeline row (31:295, 20)<br>Timeline row · special (31:335, 4) | `DecisionTimeline`, `TimelineRow`, `entryAnnouncement` | `@countersign/decision-timeline` | `registry/countersign/ui/decision-timeline.tsx` |
 | Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
-| Review panel | Review panel (34:717, 10) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
-| Tool-call card | Tool-call card (33:390, 5)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
+| Review panel | Review panel (34:717, 12) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
+| Tool-call card | Tool-call card (33:390, 6)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
 | Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
 | Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
 | Run status banner | Run status banner (35:587, 9) | `RunStatusBanner` | `@countersign/run-status-banner` | `registry/countersign/ui/run-status-banner.tsx` |
 | Outage state | Outage state (35:643, 1) | `OutageState` | `@countersign/outage-state` | `registry/countersign/ui/outage-state.tsx` |
 | Before/after diff view | Diff view (33:422, 1)<br>Diff row (33:419, 4) | `DiffView`, `diffChange` | `@countersign/diff-view` | `registry/countersign/ui/diff-view.tsx` |
 | Pre-flight check | Pre-flight check (36:855, 4)<br>Pre-flight check item (36:770, 4) | `PreflightCheck`, `preflightResult`, `MonoNumbers` | `@countersign/preflight-check` | `registry/countersign/ui/preflight-check.tsx` |
-| Labelled metric tile | Metric tile (30:267, 6) | `MetricTile` | `@countersign/metric-tile` | `registry/countersign/ui/metric-tile.tsx` |
+| Labelled metric tile | Metric tile (30:267, 9) | `MetricTile` | `@countersign/metric-tile` | `registry/countersign/ui/metric-tile.tsx` |
 
 ### Button and icon button
 
@@ -1247,7 +1247,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 
 | Code prop | Type | Default | Figma property |
 |---|---|---|---|
-| `state` | `ReviewState (10)` | required | state |
+| `state` | `ReviewState (12)` | required | state (incl. rejecting, approved-edited) |
 | `actor / time / expiry` | `string` | required / required / — | header |
 | `title / explanation` | `string` | required | title, explanation |
 | `details` | `{ key, value }[]` | — | details rows |
@@ -1266,9 +1266,9 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Code prop | Type | Default | Figma property |
 |---|---|---|---|
 | `tool` | `string` | required | tool |
-| `status` | `"proposed" &#124; "running" &#124; "executed" &#124; "not-executed" &#124; "unavailable"` | required | state=running | error; status glyph + word |
+| `status` | `"proposed" &#124; "running" &#124; "executed" &#124; "not-executed" &#124; "unavailable"` | required | state=running | error | unavailable; status glyph + word |
 | `expanded / defaultExpanded` | `boolean` | false | state=collapsed | expanded |
-| `(Raw JSON tab)` | `—` | — | state=raw |
+| `(Raw JSON tab)` | `—` | — | Formatted / Raw JSON tabs in every expanded state (state=raw selects Raw JSON) |
 | `input / output / error` | `unknown` | — | Code block code |
 | `timing / meta` | `string` | — | timing, start/finish line |
 | `explanation / actions` | `ReactNode` | — | error explanation + actions |
@@ -1340,7 +1340,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `label` | `string` | required | label |
 | `value` | `string` | — | value |
 | `delta` | `string` | — | delta |
-| `size` | `"md" &#124; "lg"` | "md" | size |
+| `size` | `"md" &#124; "lg"` | "md" | size (lg-narrow = lg below 480 px, automatic in code) |
 | `state` | `"default" &#124; "not-logged" &#124; "loading"` | "default" | state |
 | `reason` | `string` | — | not-logged caption |
 | `qualifier` | `QualifierTagProps` | — | showQualifier + qualifier |

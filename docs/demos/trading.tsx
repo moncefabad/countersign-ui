@@ -78,12 +78,15 @@ function Review({ onReset, onRun }: { onReset: () => void; onRun: (s: { quantity
   const [selected, setSelected] = React.useState("s177");
   const [problems, setProblems] = React.useState(false);
   const outageRef = React.useRef<HTMLDivElement>(null);
+  // After View problems the outage panel moves to the top; focus it once it has rendered there.
+  const [focusOutage, setFocusOutage] = React.useState(0);
+  React.useEffect(() => { if (focusOutage) outageRef.current?.focus(); }, [focusOutage]);
   const explainRef = React.useRef<HTMLDivElement>(null);
 
   const viewProblems = () => {
     setProblems(true);
     setSelected("g88");
-    requestAnimationFrame(() => outageRef.current?.focus());
+    setFocusOutage((n) => n + 1);
   };
 
   const right = [

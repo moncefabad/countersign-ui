@@ -1,0 +1,650 @@
+---
+version: alpha
+name: Countersign
+description: "Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, the primary action and the live pulse."
+colors:
+  primary: "#03B4FE"
+  dark:
+    surface-base: "#0F1114"
+    surface-raised: "#1A1C1F"
+    surface-overlay: "#232528"
+    surface-inset: "#08090C"
+    border-subtle: "#2E3033"
+    border-default: "#3E4043"
+    border-strong: "#7E8084"
+    text-primary: "#F2F5F9"
+    text-secondary: "#BBBEC2"
+    text-tertiary: "#9C9FA2"
+    text-disabled: "#4E5053"
+    text-inverse: "#0F1114"
+    accent-default: "#03B4FE"
+    accent-hover: "#78CCFF"
+    accent-pressed: "#0A9AD9"
+    accent-subtle: "#072739"
+    accent-focus-ring: "#78CCFF"
+    accent-live: "#03B4FE"
+    accent-on-accent: "#08090C"
+    accent-text: "#78CCFF"
+    status-neutral-fg: "#BBBEC2"
+    status-neutral-bg: "#2E3033"
+    status-neutral-border: "#7E8084"
+    status-attention-fg: "#ECB758"
+    status-attention-bg: "#2F2107"
+    status-attention-border: "#9B6E01"
+    status-positive-fg: "#8BD4A9"
+    status-positive-bg: "#15291E"
+    status-positive-border: "#278C5C"
+    status-negative-fg: "#FEA88D"
+    status-negative-bg: "#371B12"
+    status-negative-border: "#C5491E"
+    status-fault-fg: "#FF9FC5"
+    status-fault-bg: "#361A25"
+    status-fault-border: "#BE437C"
+    status-unavailable-fg: "#BEBED8"
+    status-unavailable-bg: "#23232A"
+    status-unavailable-border: "#747491"
+  light:
+    surface-base: "#F7FAFE"
+    surface-raised: "#FFFFFF"
+    surface-overlay: "#FFFFFF"
+    surface-inset: "#F2F5F9"
+    border-subtle: "#E8EBEF"
+    border-default: "#D2D4D8"
+    border-strong: "#7E8084"
+    text-primary: "#0B0D0F"
+    text-secondary: "#4E5053"
+    text-tertiary: "#67696C"
+    text-disabled: "#BBBEC2"
+    text-inverse: "#F7FAFE"
+    accent-default: "#03B4FE"
+    accent-hover: "#78CCFF"
+    accent-pressed: "#0A9AD9"
+    accent-subtle: "#ECF7FE"
+    accent-focus-ring: "#0880B6"
+    accent-live: "#0880B6"
+    accent-on-accent: "#08090C"
+    accent-text: "#026895"
+    status-neutral-fg: "#4E5053"
+    status-neutral-bg: "#F2F5F9"
+    status-neutral-border: "#7E8084"
+    status-attention-fg: "#7E5902"
+    status-attention-bg: "#FFF4E1"
+    status-attention-border: "#9B6E01"
+    status-positive-fg: "#127248"
+    status-positive-bg: "#E2FDEC"
+    status-positive-border: "#278C5C"
+    status-negative-fg: "#A5360B"
+    status-negative-bg: "#FEF2EE"
+    status-negative-border: "#C5491E"
+    status-fault-fg: "#9E3065"
+    status-fault-bg: "#FFF1F6"
+    status-fault-border: "#BE437C"
+    status-unavailable-fg: "#5E5D77"
+    status-unavailable-bg: "#F4F4FE"
+    status-unavailable-border: "#747491"
+typography:
+  display-xl:
+    fontFamily: Geist
+    fontSize: 72px
+    fontWeight: 600
+    lineHeight: 76px
+    letterSpacing: -0.035em
+  display-l:
+    fontFamily: Geist
+    fontSize: 56px
+    fontWeight: 600
+    lineHeight: 60px
+    letterSpacing: -0.03em
+  heading-1:
+    fontFamily: Geist
+    fontSize: 40px
+    fontWeight: 600
+    lineHeight: 44px
+    letterSpacing: -0.025em
+  heading-2:
+    fontFamily: Geist
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 34px
+    letterSpacing: -0.015em
+  heading-3:
+    fontFamily: Geist
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 26px
+    letterSpacing: -0.01em
+  heading-4:
+    fontFamily: Geist
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 22px
+    letterSpacing: -0.005em
+  body-l:
+    fontFamily: Geist
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0em
+  body-m:
+    fontFamily: Geist
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0em
+  body-s:
+    fontFamily: Geist
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: 0em
+  label-m:
+    fontFamily: Geist
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 16px
+    letterSpacing: 0em
+  label-s:
+    fontFamily: Geist
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+    letterSpacing: 0em
+  caption:
+    fontFamily: Geist
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    letterSpacing: 0em
+  overline:
+    fontFamily: Geist
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 12px
+    letterSpacing: 0.06em
+  metric-xl:
+    fontFamily: "Geist Mono"
+    fontSize: 40px
+    fontWeight: 500
+    lineHeight: 44px
+    letterSpacing: -0.03em
+  metric-l:
+    fontFamily: "Geist Mono"
+    fontSize: 28px
+    fontWeight: 500
+    lineHeight: 32px
+    letterSpacing: -0.02em
+  data-l:
+    fontFamily: "Geist Mono"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0em
+  data-m:
+    fontFamily: "Geist Mono"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0em
+  data-s:
+    fontFamily: "Geist Mono"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: 0em
+  data-xs:
+    fontFamily: "Geist Mono"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    letterSpacing: 0em
+  data-2xs:
+    fontFamily: "Geist Mono"
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 14px
+    letterSpacing: 0em
+  code-m:
+    fontFamily: "Geist Mono"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0em
+  tag:
+    fontFamily: "Geist Mono"
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 14px
+    letterSpacing: 0.04em
+rounded:
+  none: 0px
+  sm: 4px
+  md: 6px
+  pill: 999px
+spacing:
+  0: 0px
+  0-5: 2px
+  1: 4px
+  1-5: 6px
+  2: 8px
+  3: 12px
+  4: 16px
+  5: 20px
+  6: 24px
+  7: 28px
+  8: 32px
+  9: 36px
+  10: 40px
+  12: 48px
+  16: 64px
+  20: 80px
+  24: 96px
+  compact:
+    control-height-sm: 24px
+    control-height-md: 32px
+    control-height-lg: 36px
+    row-height: 28px
+    cell-pad-x: 8px
+    cell-pad-y: 4px
+    control-pad-x: 12px
+    panel-pad: 12px
+    stack-gap: 8px
+    section-gap: 24px
+    inline-gap: 6px
+  comfortable:
+    control-height-sm: 28px
+    control-height-md: 36px
+    control-height-lg: 40px
+    row-height: 40px
+    cell-pad-x: 12px
+    cell-pad-y: 8px
+    control-pad-x: 16px
+    panel-pad: 20px
+    stack-gap: 12px
+    section-gap: 40px
+    inline-gap: 8px
+motion:
+  state-change:
+    duration: 120ms
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+  overlay-in:
+    duration: 200ms
+    timingFunction: "cubic-bezier(0, 0, 0, 1)"
+  overlay-out:
+    duration: 120ms
+    timingFunction: "cubic-bezier(0.3, 0, 1, 1)"
+  stream-row:
+    duration: 240ms
+    timingFunction: "cubic-bezier(0, 0, 0, 1)"
+  audit-line:
+    duration: 420ms
+    timingFunction: "cubic-bezier(0, 0, 0, 1)"
+  countersign-stroke:
+    duration: 640ms
+    timingFunction: "cubic-bezier(0.65, 0, 0.35, 1)"
+  live-pulse:
+    duration: 1600ms
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+components:
+  button-primary:
+    backgroundColor: "{colors.dark.accent-default}"
+    textColor: "{colors.dark.accent-on-accent}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  button-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.dark.text-primary}"
+    typography: "{typography.label-m}"
+    rounded: "{rounded.pill}"
+    height: 32px
+  panel:
+    backgroundColor: "{colors.dark.surface-raised}"
+    rounded: "{rounded.md}"
+    padding: 12px
+  code-block:
+    backgroundColor: "{colors.dark.surface-inset}"
+    textColor: "{colors.dark.text-primary}"
+    typography: "{typography.code-m}"
+    rounded: "{rounded.sm}"
+    padding: 12px
+  decision-badge-rejected:
+    backgroundColor: "{colors.dark.status-negative-bg}"
+    textColor: "{colors.dark.status-negative-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+  decision-badge-unavailable:
+    backgroundColor: "{colors.dark.status-unavailable-bg}"
+    textColor: "{colors.dark.status-unavailable-fg}"
+    typography: "{typography.label-s}"
+    rounded: "{rounded.pill}"
+---
+
+# Countersign
+
+<!-- Generated by scripts/design-md.mjs from design/DESIGN.template.md, tokens/countersign.tokens.json, registry/countersign/lib/decision.ts and content/components.json. Do not edit DESIGN.md by hand: edit the template or the sources and run `npm run design-md`. `npm run check` fails if this file is out of date. -->
+
+## Overview
+
+Countersign is a design system for interfaces where automation makes decisions and AI copilots propose them, and a person can read, check and override every one. It looks like a careful terminal: monochrome surfaces, Geist for words and Geist Mono for every number, and colour that appears only when something has a state. A countersign is a second signature: automation proposes, and a person signs it off, on the record. Dark is the default theme; Light is a full equal. The system ships as a shadcn registry (`@countersign/*`) for React 19 and Tailwind CSS v4.
+
+### Principles, as rules
+
+1. **Show the working.** Every decision shows its rule, limit, actual value and margin. Never show "Rejected", "Approved" or "Low confidence" on its own. Rules that didn't run are listed as "Not checked", never implied to have passed. The raw record (tool call, request, response, timing, JSON) is one click from any summary.
+2. **A failure is never a decision.** When a system fails, say so with the diamond family (Unavailable, Approved, not executed), its own label and colour. Never draw a timeout, error or outage as a rejection, even when the system fails closed. A run with any fault ends "Completed with errors", never "Completed". Count faults and rejections apart.
+3. **Nothing happens off the record.** Every step has a state, an actor and a time, including Held ("no action, already in a position"). Label what isn't plain observed fact: Simulated, Estimated, Stale · 14 min, Not logged. A value that was never recorded is never shown as 0, a dash or a blank.
+4. **The person has the last word.** Always offer Approve, Edit before running, Reject, in that order, before anything runs. Keep anything still cancellable visibly cancellable until it runs. Record overrides with the person, the time, the reason and the decision overridden; the original rejection stays visible. The countersign stroke is for people only.
+5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label, never the only one. Ion blue is kept for focus, the one primary action per view and the live pulse, never for a status. Motion is kept for three moments: the countersign stroke, an audit line drawing to a new entry, a streaming row arriving.
+
+## Colors
+
+The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. Ion blue (`primary`) means focus, the primary action or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
+
+### Semantic tokens
+
+| Token | CSS variable | Dark | Light | Use |
+|---|---|---|---|---|
+| `surface/base` | `--cs-surface-base` | #0F1114 | #F7FAFE | Page background |
+| `surface/raised` | `--cs-surface-raised` | #1A1C1F | #FFFFFF | Cards, panels, table body |
+| `surface/overlay` | `--cs-surface-overlay` | #232528 | #FFFFFF | Dialogs, drawers, popovers, toasts |
+| `surface/inset` | `--cs-surface-inset` | #08090C | #F2F5F9 | Code blocks, raw JSON, input wells, loading placeholders |
+| `border/subtle` | `--cs-border-subtle` | #2E3033 | #E8EBEF | Row dividers, hairlines (decorative) |
+| `border/default` | `--cs-border-default` | #3E4043 | #D2D4D8 | Panel outlines (decorative) |
+| `border/strong` | `--cs-border-strong` | #7E8084 | #7E8084 | Input, checkbox and secondary button boundaries (3:1) |
+| `text/primary` | `--cs-text-primary` | #F2F5F9 | #0B0D0F | Body text, headings, primary values |
+| `text/secondary` | `--cs-text-secondary` | #BBBEC2 | #4E5053 | Supporting text, explanations |
+| `text/tertiary` | `--cs-text-tertiary` | #9C9FA2 | #67696C | Metadata, timestamps, captions (still 4.5:1) |
+| `text/disabled` | `--cs-text-disabled` | #4E5053 | #BBBEC2 | Disabled controls only (exempt) |
+| `text/inverse` | `--cs-text-inverse` | #0F1114 | #F7FAFE | Text on an inverted chip |
+| `accent/default` | `--cs-accent-default` | #03B4FE | #03B4FE | The one primary button fill (ion) |
+| `accent/hover` | `--cs-accent-hover` | #78CCFF | #78CCFF | Primary hover |
+| `accent/pressed` | `--cs-accent-pressed` | #0A9AD9 | #0A9AD9 | Primary pressed |
+| `accent/subtle` | `--cs-accent-subtle` | #072739 | #ECF7FE | Selected row wash; streaming arrival wash |
+| `accent/focus-ring` | `--cs-accent-focus-ring` | #78CCFF | #0880B6 | Keyboard focus outline |
+| `accent/live` | `--cs-accent-live` | #03B4FE | #0880B6 | The live pulse only |
+| `accent/on-accent` | `--cs-accent-on-accent` | #08090C | #08090C | Text on the primary fill |
+| `accent/text` | `--cs-accent-text` | #78CCFF | #026895 | Links and text buttons (never a status) |
+
+### Status roles
+
+| Role | fg (Dark / Light) | bg (Dark / Light) | border | Means |
+|---|---|---|---|---|
+| `status/neutral` | #BBBEC2 / #4E5053 | #2E3033 / #F2F5F9 | #7E8084 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen |
+| `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFF4E1 | #9B6E01 | Needs review; run Waiting for review. Asks for a person |
+| `status/positive` | #8BD4A9 / #127248 | #15291E / #E2FDEC | #278C5C | Approved, Edited before running, Executed. Muted, never celebratory |
+| `status/negative` | #FEA88D / #A5360B | #371B12 / #FEF2EE | #C5491E | Rejected. A rule worked; not an error colour |
+| `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFF1F6 | #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. Something broke |
+| `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #F4F4FE | #747491 | Unavailable · no decision. Slate, drawn dashed; distinct from neutral and fault |
+
+Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 194 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
+
+## Typography
+
+Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
+
+| Style | Family · weight | Size / line | Tracking | Tailwind |
+|---|---|---|---|---|
+| Display/XL | Geist 600 | 72 / 76 | -3.5% | `text-display-xl` |
+| Display/L | Geist 600 | 56 / 60 | -3.0% | `text-display-l` |
+| Heading/1 | Geist 600 | 40 / 44 | -2.5% | `text-heading-1` |
+| Heading/2 | Geist 600 | 28 / 34 | -1.5% | `text-heading-2` |
+| Heading/3 | Geist 600 | 20 / 26 | -1.0% | `text-heading-3` |
+| Heading/4 | Geist 600 | 16 / 22 | -0.5% | `text-heading-4` |
+| Body/L | Geist 400 | 16 / 24 | 0 | `text-body-l` |
+| Body/M | Geist 400 | 14 / 20 | 0 | `text-body-m` |
+| Body/S | Geist 400 | 13 / 18 | 0 | `text-body-s` |
+| Label/M | Geist 500 | 13 / 16 | 0 | `text-label-m` |
+| Label/S | Geist 500 | 12 / 16 | 0 | `text-label-s` |
+| Caption | Geist 400 | 12 / 16 | 0 | `text-caption` |
+| Overline | Geist 500 | 11 / 12 | 6.0% | `text-overline` |
+| Metric/XL | Geist Mono 500 | 40 / 44 | -3.0% | `text-metric-xl` |
+| Metric/L | Geist Mono 500 | 28 / 32 | -2.0% | `text-metric-l` |
+| Data/L | Geist Mono 400 | 16 / 24 | 0 | `text-data-l` |
+| Data/M | Geist Mono 400 | 14 / 20 | 0 | `text-data-m` |
+| Data/S | Geist Mono 400 | 13 / 18 | 0 | `text-data-s` |
+| Data/XS | Geist Mono 400 | 12 / 16 | 0 | `text-data-xs` |
+| Data/2XS | Geist Mono 400 | 11 / 14 | 0 | `text-data-2xs` |
+| Code/M | Geist Mono 400 | 13 / 20 | 0 | `text-code-m` |
+| Tag | Geist Mono 500 | 11 / 14 | 4.0% | `text-tag` |
+
+## Layout
+
+A 4 px spacing scale. **Page level is generous; panels are compact.** Page sections, headings and the gaps between panels use the larger steps (24–64 px). Inside every panel, table, timeline, card and log, use Compact density (28 px rows, 12 px panel padding), so a review screen shows the whole decision without scrolling. Comfortable density (`data-density="comfortable"`) is for review panels on touch devices and docs.
+
+Space: `0` 0 · `0-5` 2 · `1` 4 · `1-5` 6 · `2` 8 · `3` 12 · `4` 16 · `5` 20 · `6` 24 · `7` 28 · `8` 32 · `9` 36 · `10` 40 · `12` 48 · `16` 64 · `20` 80 · `24` 96 (px).
+
+| Density token | Compact (default) | Comfortable |
+|---|---|---|
+| `control-height-sm` | 24 px | 28 px |
+| `control-height-md` | 32 px | 36 px |
+| `control-height-lg` | 36 px | 40 px |
+| `row-height` | 28 px | 40 px |
+| `cell-pad-x` | 8 px | 12 px |
+| `cell-pad-y` | 4 px | 8 px |
+| `control-pad-x` | 12 px | 16 px |
+| `panel-pad` | 12 px | 20 px |
+| `stack-gap` | 8 px | 12 px |
+| `section-gap` | 24 px | 40 px |
+| `inline-gap` | 6 px | 8 px |
+
+Breakpoints: 390 (4 columns, 16 px margin), 768 (8 columns, 24), 1280 and 1440 (12 columns, 32–40). Fixed panels keep their width (timeline 360, review 480, detail 440, drawer 480); the table or chart between them takes the rest. Below 1024 the panels stack, with the review panel first after the run status banner. No horizontal page scroll at 390: wide tables scroll inside their own box, which becomes focusable when it scrolls.
+
+## Elevation & Depth
+
+Dark builds depth from the surface step (inset → base → raised → overlay) plus a 1 px `border-subtle`; Light adds three small shadows. The three elevation styles follow the theme.
+
+| Elevation | Dark | Light | Use |
+|---|---|---|---|
+| `--cs-elevation-raised` | `0px 1px 2px 0px #00000000, 0px 1px 1px 0px #00000000` | `0px 1px 2px 0px #00000000, 0px 1px 1px 0px #00000000` | Cards, panels |
+| `--cs-elevation-floating` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | Menus, listboxes, popovers, tooltips |
+| `--cs-elevation-overlay` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | Dialogs, drawers, toasts |
+
+**Focus ring:** a 2 px outline in `accent-focus-ring`, 2 px outside the control, with a transparent gap; table cells and rows draw it 2 px inside. Always an outline, never a box-shadow, so it survives Windows high-contrast (forced-colors) mode.
+
+## Shapes
+
+| Token | Value | Use |
+|---|---|---|
+| `rounded-none` | 0 px | Table cells, full-bleed rows |
+| `rounded-sm` | 4 px | Inputs, code blocks, swatches |
+| `rounded-md` | 6 px | Cards, panels, dialogs |
+| `rounded-pill` | 999 px | Buttons, badges, tags |
+
+Buttons, badges and tags are pills. Cards, panels and dialogs use `md`. Inputs, code blocks and swatches use `sm`. Nothing bigger than `md` except pills.
+
+## Motion & Micro-interaction
+
+Three signature motions and one status indicator. Everything else stays still: state changes cross-fade colour over 120 ms and never move. Reduced motion (the OS setting, or `data-motion="reduce"` from the product's own setting, which every product must expose) turns each into an instant change or a 120 ms fade.
+
+| Motion token | Duration | Easing |
+|---|---|---|
+| `state-change` | 120ms | `cubic-bezier(0.2, 0, 0, 1)` |
+| `overlay-in` | 200ms | `cubic-bezier(0, 0, 0, 1)` |
+| `overlay-out` | 120ms | `cubic-bezier(0.3, 0, 1, 1)` |
+| `stream-row` | 240ms | `cubic-bezier(0, 0, 0, 1)` |
+| `audit-line` | 420ms | `cubic-bezier(0, 0, 0, 1)` |
+| `countersign-stroke` | 640ms | `cubic-bezier(0.65, 0, 0.35, 1)` |
+| `live-pulse` | 1600ms | `cubic-bezier(0.2, 0, 0, 1)` |
+
+1. **Countersign stroke:** draws under a decision a person approved, edited or overrode (640 ms, pen easing), then the signer line fades in. Never on an automated approval; never replayed when a past decision scrolls into view.
+2. **Audit line:** when a new entry joins the timeline while the person watches, the connector draws to it (420 ms), then the entry appears. A burst draws only the last line.
+3. **Streaming row:** a new row rises 8 px and fades in (240 ms), with a short accent wash. The list never reflows under the reader: with focus or the pointer inside it, new rows queue behind an "{n} new decisions" button.
+4. **Live pulse (status indicator, not a signature):** the ring inside the Running square scales and fades every 1.6 s while a run is live. One per run, never per row. It stops on its static frame when the state changes, pauses in a hidden tab, and is static under reduced motion.
+
+Never: bounce, spring overshoot, parallax, skeleton shimmer, numbers counting up, confetti, or any motion on an automated approval.
+
+## Voice & Content Strategy
+
+Plain, specific, calm: a careful colleague reading out the log. Say what happened, then why, then what to do next, one sentence each.
+
+- **Numbers over adjectives:** "$12,400", "4.7% over", "10.2 s"; never "large", "risky", "slow".
+- **Name the actor:** "Risk check", "Refund policy", "Ops copilot", "Sam Reyes". Never a passive "was rejected".
+- **Rule · limit · actual · margin, in that order:** "{actual} against a {limit} limit, over by {margin}."
+- **Never call a failure a decision:** "no decision", "didn't respond"; never "rejected", "denied", "blocked". Add "This isn't a rejection." where it could be confused.
+- **Never blame the person:** "The quantity is over the cap", not "You entered too many shares".
+- **Calm, not cheerful:** no exclamation marks, no "Oops", no "Success!".
+- **State labels verbatim** from the vocabulary, on screen, in screen-reader labels and in tests.
+- **Irreversible actions say so** before the button: "A sent refund can't be recalled from here." "This migration can't be rolled back automatically."
+- **Buttons are verbs that say what happens:** "Approve", "Edit before running", "Reject", "Retry", "Run anyway", "Set quantity to 66". Never "OK", "Submit", "Continue".
+
+| Slot | Template |
+|---|---|
+| Rejection | Rejected by {actor} · {rule}. {actual} against a {limit} limit, over by {margin}. {next step} |
+| Approval | Approved by {actor}. {k} of {n} rules passed. |
+| Held | No action. {reason}. |
+| Needs review | Needs review · {policy}. {actual} against a {limit} limit. Expires in {duration}. |
+| Edited | Edited by {person} before running: {field} {before} → {after}. |
+| Not executed | Approved, but it didn't run: {reason}. {next step} |
+| Unavailable | No decision. {system} didn't respond, so nothing ran. This isn't a rejection. |
+| Run with faults | Completed with errors · {k} {steps} had no {review type} because {system} was unavailable. |
+| Not checked | Not checked: {rule}. {actor} stops at the first rule that fails. |
+| Pre-flight | {Consequence}. With {setting A} and {setting B}, {mechanism}. [Fix 1] [Fix 2] [Run anyway] |
+
+## Decision-State Vocabulary
+
+Three layers: **decision states** (what happened to one proposed action, exactly one at a time), **run states** (what happened to the job producing decisions) and **qualifiers** (facts about the evidence; any number; never states). Glyph frames mean one thing each: **circle** = a decision, **diamond** = the system failed, **square** = the run. Interface icons are never framed. Next to a visible label the glyph is decorative (`aria-hidden`); without one, the element carries the label. The Unicode references are for plain text only; the interface always draws the SVG glyph.
+
+### Decision states
+
+| State (code) | UI label | Glyph | Ref | Colour role | Meaning | Can the person act? |
+|---|---|---|---|---|---|---|
+| `proposed` | **Proposed** | dotted circle | ◌ | `status/neutral` | Automation produced a candidate action; nothing and no one has decided yet. | No. It goes straight to a check or a person. |
+| `needs-review` | **Needs review** | half-filled circle | ◐ | `status/attention` | The policy says a person must decide before it runs. | Approve, Edit before running, Reject. |
+| `approved` | **Approved** | circle with a check | ✓ | `status/positive` | A check or a person said yes, as proposed. It hasn't run yet, or is running. | Cancel, only until it runs. |
+| `edited` | **Edited before running** | circle with a delta | Δ | `status/positive` | A person changed the proposal, then approved the changed version. Both are kept. | Cancel until it runs; view the diff. |
+| `rejected` | **Rejected** | circle with a cross | ⊗ | `status/negative` | A check or a person said no. A decision, often the system working as intended. Never used for outages. | View the reason. Override only if the policy allows it, with a written reason. |
+| `held` | **Held · no action** | circle with pause bars | ‖ | `status/neutral` | The decider ran and chose not to act. Nothing failed; it always has a reason. | No. View why. |
+| `executed` | **Executed** | filled circle (trading: with ▲ or ▼ knocked out, labelled Bought or Sold) | ● | `status/positive` | The approved action ran and the result came back. | View the result; Undo where the tool supports it. |
+| `expired` | **Expired** | circle with an hourglass | ⧖ | `status/neutral` | It needed review and nobody acted in time. Nothing ran. | Request review again. |
+| `not-executed` | **Approved, not executed** | solid diamond with ! | ◆! | `status/fault` | Approved, but the action failed when it tried to run. A system fault, not a decision. | Retry; open the raw call. |
+| `unavailable` | **Unavailable · no decision** | dashed hollow diamond | ◇ | `status/unavailable` | A system that had to decide didn't respond or returned something unusable, so no decision was made. Never shown as Rejected. | Retry; check the system. |
+
+### Run states
+
+| State (code) | UI label | Glyph | Ref | Colour role | Meaning |
+|---|---|---|---|---|---|
+| `ready` | **Ready** | none | — | `text/secondary` | Configured, not started. |
+| `checking` | **Checking** | square with two short lines (checklist) | ▤ | `status/neutral` | Pre-flight checks are running or showing results. |
+| `running` | **Running** | square with the ion live pulse inside (the only ion mark in any glyph) | ⊡ | `status/neutral` frame + `accent/live` pulse | Decisions are arriving. One pulse per run. |
+| `waiting` | **Waiting for review** | half-filled square | ◧ | `status/attention` | The run is paused until a person acts on a Needs review item. |
+| `cancelled` | **Cancelled** | hollow square | □ | `status/neutral` | A person stopped it; results so far stay visible. |
+| `completed` | **Completed** | filled square | ■ | `status/neutral` | Finished, every decision has a state, no faults. Never green. |
+| `completed-errors` | **Completed with errors** | square with a diamond inside | ▣ | `status/fault` | Finished, but at least one decision is Unavailable or Approved, not executed. |
+| `stopped` | **Stopped** | square with a cross | ⊠ | `status/fault` | The system halted mid-run. |
+| `couldnt-start` | **Couldn’t start** | square with a bar | ⊟ | `status/fault` | Failed before the first decision. |
+
+### Qualifiers (not states)
+
+Outline text tags, no glyph, no status colour.
+
+| Qualifier | Tag text | Applies to |
+|---|---|---|
+| `simulated` | `Simulated` | Any value or decision made on synthetic data |
+| `estimated` | `Estimated` | Derived or projected values; the method is one click away |
+| `stale` | `Stale · 14 min` | Inputs older than their freshness budget |
+| `low-confidence` | `Confidence 0.58 · low` | Model-made proposals; never on Unavailable |
+| `flagged` | `Flagged · {reason}` | A check raised a concern but didn’t block it |
+| `not-logged` | `Not logged` | A value that was never recorded; never shown as 0, a dash or blank |
+
+### Actors
+
+Every state after Proposed names its actor: an automated check, an agent, or a person. In code: `HumanActor`, `AgentActor`, `CheckActor`, `SystemActor` (from `@countersign/decision`). The countersign stroke's `signedBy` accepts only a `HumanActor`: passing an agent or a check is a TypeScript error.
+
+## Components
+
+Install from the local registry after adding `"registries": { "@countersign": "<registry url>/r/{name}.json" }` to `components.json`. Every item brings its registry dependencies (tokens, utils, glyph, button…) and npm dependencies. Props are named like the Figma properties.
+
+### Trust components
+
+| Component | Use it for | Key props | Install |
+|---|---|---|---|
+| **Decision badge** (`DecisionBadge`) | One decision's state: glyph, vocabulary label and status role in a pill. | `state`, `size`, `trade`, `qualifier` | `npx shadcn@latest add @countersign/decision-badge` |
+| **Decision timeline** (`DecisionTimeline`) | Every step in order with its state, actor and time, including countersigned, override and grouped rows. | `entries`, `streaming`, `showRunControls`, `run`, `selectedId` | `npx shadcn@latest add @countersign/decision-timeline` |
+| **Explanation card** (`ExplanationCard`) | Why a decision came out the way it did: rule, limit, actual, margin, then each rule in order. | `outcome`, `title`, `cells`, `checks`, `explanation` | `npx shadcn@latest add @countersign/explanation-card` |
+| **Review panel** (`ReviewPanel`) | Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow. | `state`, `actor / time / expiry`, `title / explanation`, `details`, `toolCall` | `npx shadcn@latest add @countersign/review-panel` |
+| **Tool-call card** (`ToolCallCard`) | One tool call: input, output, timing, status and the raw JSON one click away. | `tool`, `status`, `expanded / defaultExpanded`, `input / output / error`, `timing / meta` | `npx shadcn@latest add @countersign/tool-call-card` |
+| **Confidence indicator** (`ConfidenceIndicator`) | Model confidence as a number, a 3-step meter and a band word. | `value`, `band`, `thresholds`, `showLabel` | `npx shadcn@latest add @countersign/confidence-indicator` |
+| **Data freshness indicator** (`DataFreshness`) | How old the data behind a view is: live, updated, stale or unknown. | `status`, `time`, `age`, `detail`, `label` | `npx shadcn@latest add @countersign/data-freshness` |
+| **Run status banner** (`RunStatusBanner`) | The one place that says what the run is doing, with exactly one action. | `state`, `summary`, `action`, `progress`, `live` | `npx shadcn@latest add @countersign/run-status-banner` |
+| **Outage state** (`OutageState`) | A whole view has no decisions because a system failed. Never drawn as a rejection. | `body`, `actions`, `scope` | `npx shadcn@latest add @countersign/outage-state` |
+| **Before/after diff view** (`DiffView`) | What a person changed before approving, with a symbol and a word for every change. | `fields`, `editedBy / editedAt`, `beforeLabel / afterLabel`, `note`, `showBadge` | `npx shadcn@latest add @countersign/diff-view` |
+| **Pre-flight check** (`PreflightCheck`) | Catches settings that will make a run fail or reject, with one-click fixes and Undo. | `items`, `checkCount`, `chosen / defaultChosen / onChosenChange`, `runAnywayNote`, `clearNote` | `npx shadcn@latest add @countersign/preflight-check` |
+| **Labelled metric tile** (`MetricTile`) | One number with its label, delta and qualifier. Missing values read Not logged. | `label`, `value`, `delta`, `size`, `state` | `npx shadcn@latest add @countersign/metric-tile` |
+
+### Core components
+
+| Component | Use it for | Key props | Install |
+|---|---|---|---|
+| **Button and icon button** (`Button`) | Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral. | `variant`, `size`, `label`, `showIcon`, `icon` | `npx shadcn@latest add @countersign/button` |
+| **Input** (`Input`) | Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message. | `label`, `showLabel`, `value / defaultValue`, `prefix`, `suffix` | `npx shadcn@latest add @countersign/input` |
+| **Select** (`Select`) | Pick one option from a short list, with the consequential number next to each option. | `label`, `options`, `value / defaultValue`, `error`, `disabled` | `npx shadcn@latest add @countersign/select` |
+| **Checkbox and switch** (`Checkbox`) | Checkbox includes or excludes an item. Switch turns a setting on or off immediately, with the state written. | `Checkbox.checked`, `Checkbox.label`, `Checkbox.onCheckedChange`, `Switch.on`, `Switch.label` | `npx shadcn@latest add @countersign/checkbox` |
+| **Tabs** (`Tabs`) | Switch between views of the same subject, with counts in Mono so people see where the problems are. | `Tab.label`, `Tab.count`, `Tab.showCount`, `Tab.disabled`, `Tabs.value / defaultValue` | `npx shadcn@latest add @countersign/tabs` |
+| **Data table** (`DataTable`) | Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono; missing values say Not logged. | `width`, `columns[].kind`, `columns[].align`, `columns[].sortable + sort`, `selectedKey / onSelect` | `npx shadcn@latest add @countersign/data-table` |
+| **Dialog** (`Dialog`) | Interrupts to confirm a consequential action. Every irreversible destructive action goes through kind=destructive. | `kind`, `title`, `body`, `actions`, `open / onOpenChange / trigger` | `npx shadcn@latest add @countersign/dialog` |
+| **Side drawer** (`SideDrawer`) | Shows detail beside the work without leaving it. Non-modal by default. | `title`, `subtitle`, `footer`, `modal`, `open / onOpenChange / trigger` | `npx shadcn@latest add @countersign/side-drawer` |
+| **Tooltip** (`Tooltip`) | Short supplementary text on hover or focus. Never essential information. | `text`, `placement`, `delayDuration` | `npx shadcn@latest add @countersign/tooltip` |
+| **Toast** (`Toast`) | A transient notice after an event, mirrored in the audit trail. | `kind`, `title`, `body`, `action`, `duration` | `npx shadcn@latest add @countersign/toast` |
+| **Badge and qualifier tag** (`Badge`) | Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged. | `Badge.size`, `Badge.label`, `QualifierTag.qualifier`, `QualifierTag.text` | `npx shadcn@latest add @countersign/badge` |
+| **Card** (`Card`) | Groups related content on a surface step. | `surface`, `title`, `titleAs`, `region` | `npx shadcn@latest add @countersign/card` |
+
+Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).
+
+## Layout Patterns
+
+### Review and approve (a person decides before it runs)
+
+Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One ion primary per view: when the panel is open, the banner's action is secondary.
+
+### Override with a reason (policy option, off by default)
+
+Review panel `rejected-check` keeps the original rejection (rule, limit, actual) and offers "Override…" (secondary). The reason field is required: "Override and approve" stays unavailable (`aria-disabled`, explained by `aria-describedby`) until the trimmed reason has text, and it has the same weight as "Keep rejected"; overriding is never nudged. After: the "Overridden · {person}" marker, the original rejection ghosted and kept, the reason, and the countersign stroke.
+
+### Outage (a system failed)
+
+Outage state for a whole view: the dashed Unavailable diamond, "Unavailable · no decision", what failed and since when, "nothing ran", "This isn't a rejection" where it could be confused, then Retry and the service status. In timelines, consecutive Unavailable entries collapse into one grouped row with the step range and count. The run ends "Completed with errors" with the count; tiles show "Rejected 0 · Unavailable 9" apart.
+
+### Explanation (why a decision came out this way)
+
+Explanation card: Decision badge, subject in Mono, time; the title "{outcome} by {actor} · {rule}"; four cells (Rule, Limit, Actual, Margin; the over-limit margin in the negative role); then every rule in order as Passed, Failed or Not checked. Unavailable has no cells and no rule rows.
+
+### Streaming run
+
+Run status banner `running` (the one pulse, one Cancel, progress "step 143 of 500") with a Decision timeline `streaming` and `showRunControls={false}`, so there is never a second pulse or Cancel. Rows arrive newest first with the arrival motion; screen-reader announcements are throttled to one summary every 4 s.
+
+### Pre-flight with one-click fixes
+
+Before a run, list what will fail or be rejected, with the mechanism in plain words and the numbers in Mono ("With 100 shares and a $10,000 cap, any BUY above $100.00 is over the cap"). Fixes are labelled with their result ("Set quantity to 66"). Before a fix is chosen there's only a neutral ghost "Run anyway"; once chosen, the fix shows its new value with Undo and the primary names it ("Run with quantity 66"). Blocking items remove the run buttons.
+
+## Accessibility
+
+- WCAG 2.2 AA: text 4.5:1, glyphs, control borders and focus rings 3:1, in both themes.
+- Status is never colour alone: every state has a glyph, a label and a colour role; the label is in the accessible name.
+- Keyboard: everything works without a pointer. Lists and tables are one tab stop with arrow keys, Home and End. Visible focus everywhere (the 2 px outline). Esc never approves.
+- Focus moves sensibly after actions: after Approve to Cancel; after Reject to the decision line; Override… to the reason field; after an override to the signer line; when an action runs, to its result. Panels never just disappear.
+- Live regions: run status changes and new timeline entries are announced politely, throttled while streaming; faults are announced once as an alert.
+- Names match visible text (WCAG 2.5.3); targets at least 24 × 24 px; no horizontal page scroll at 390 px; scroll boxes that scroll are focusable.
+- Motion: three signature motions only, all respecting reduced motion; the live pulse can be stopped (reduced motion, the product setting, or Cancel).
+
+## Do's and Don'ts
+
+### Do
+
+- Write every decision as rule · limit · actual · margin, with the actor and the time.
+- Give every state its glyph and its vocabulary label, and keep qualifiers as text tags beside it.
+- Keep one ion primary per view: the action the screen exists for.
+- Put numbers, IDs, times and money in Geist Mono, with signs and units.
+- Say before the button when an action can't be undone.
+- Keep the original proposal and the original rejection on the record.
+
+### Don't (anti-patterns)
+
+- **Accent as status:** never colour a state, label or badge ion blue. Ion is focus, the primary action and the live pulse only.
+- **Colour-only state:** never a coloured dot, row or bar without a glyph and a label.
+- **An outage worded or coloured as a decision:** never "rejected", "denied", "blocked", the rejection cross or the negative colour for a timeout, error or unavailable system.
+- **A countersign on an automated action:** the stroke is for a person's approval, edit or override only; never for a check, a policy or an agent.
+- **More than one ion primary per view,** or a primary for "Override and approve" or "Run anyway".
+- **Shimmer or decorative motion:** no skeleton shimmer, bounce, parallax, counting numbers or confetti.
+- **Destructive buttons in a status colour:** destructive actions are neutral, with a trash icon, an explicit verb and a confirmation that names the object.
+- **Green "Completed"** or "Completed" after any fault.
+- **0, "—", "N/A" or blank for a missing value:** say "Not logged".
+- **Framed interface icons** (circle-check, circle-x, square-x): they read as state glyphs.

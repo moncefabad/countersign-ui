@@ -3,6 +3,7 @@ import { cn, focusRing } from "@/registry/countersign/lib/utils";
 import { COMPONENTS, figmaUrl, type getComponent } from "@/docs/site/content";
 import { CopyCommand } from "@/docs/site/copy-command";
 import { DocShell, PageHeader } from "@/docs/site/shell";
+import { ScrollX } from "@/docs/site/scroll-x";
 
 type Entry = NonNullable<ReturnType<typeof getComponent>>;
 
@@ -40,6 +41,9 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
                 <span className="sr-only">(opens Figma)</span>
               </a>
             ))}
+            <a href={`/components/${entry.slug}.md`} className={cn("inline-flex items-center gap-cs-1 rounded-pill px-cs-2 py-cs-0-5 text-label-s text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-border-default)] hover:text-text-primary", focusRing)}>
+              Markdown for agents <span className="font-mono text-data-2xs">.md</span>
+            </a>
           </div>
         </PageHeader>
 
@@ -55,7 +59,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
         </Section>
 
         <Section title="Props" id="props">
-          <div className="relative overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+          <ScrollX label={`${entry.name} props`} className="rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <caption className="sr-only">{entry.name} props and the Figma property each one maps to</caption>
               <thead>
@@ -74,7 +78,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         </Section>
 
         <Section title="Accessibility" id="a11y">

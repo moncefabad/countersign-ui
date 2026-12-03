@@ -19,16 +19,19 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "check": "npm run tokens:parity && npm run tokens:contrast && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e",
+    "check": "npm run tokens:parity && npm run tokens:contrast && npm run design-md:check && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e",
     "parity:build": "PARITY=1 next build",
     "bundle-size": "node scripts/bundle-size.mjs",
-    "parity:trust": "node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py"
+    "parity:trust": "node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py",
+    "design-md": "node scripts/design-md.mjs",
+    "design-md:check": "node scripts/design-md.mjs --check"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "geist": "1.9.2",
     "lucide-react": "1.86.0",
+    "marked": "18.4.0",
     "next": "16.4.6",
     "radix-ui": "1.8.1",
     "react": "19.3.1",

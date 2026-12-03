@@ -47,6 +47,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `clsx` | 2.1.1 | dependency | MIT | Class names (registry) |
 | `geist` | 1.9.2 | dependency | SIL OPEN FONT LICENSE | Fonts (docs site; recommended for consumers) |
 | `lucide-react` | 1.86.0 | dependency | ISC | Interface icons (registry) |
+| `marked` | 18.4.0 | dependency | MIT | Renders DESIGN.md on the For AI agents page (server-side, at build time) |
 | `next` | 16.4.6 | dependency | MIT | Docs site framework |
 | `radix-ui` | 1.8.1 | dependency | MIT | Accessible primitives: dialog, select, tabs, tooltip, toast, checkbox, switch (registry) |
 | `react` | 19.3.1 | dependency | MIT | UI runtime |
@@ -74,7 +75,7 @@ None of these ships in the registry or in the docs site's client bundle.
 
 ## All installed packages
 
-715 packages are installed by `npm ci` (direct and transitive). By licence: MIT 599, Apache-2.0 43, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, CC0-1.0 1.
+716 packages are installed by `npm ci` (direct and transitive). By licence: MIT 600, Apache-2.0 43, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, CC0-1.0 1.
 
 <details>
 <summary>Full inventory</summary>
@@ -572,6 +573,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `lucide-react` | 1.86.0 | ISC |
 | `lz-string` | 1.5.0 | MIT |
 | `magic-string` | 1.4.5 | MIT |
+| `marked` | 18.4.0 | MIT |
 | `marky` | 1.3.0 | Apache-2.0 |
 | `math-intrinsics` | 1.1.0 | MIT |
 | `merge-stream` | 2.0.0 | MIT |

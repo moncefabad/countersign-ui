@@ -7,7 +7,7 @@ export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = React.useState(false);
   return (
     <div className="flex items-center gap-cs-2 rounded-md bg-surface-inset py-cs-1 pr-cs-1 pl-cs-3 shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
-      <code className="min-w-0 flex-1 overflow-x-auto text-code-m font-mono whitespace-nowrap text-text-primary">{command}</code>
+      <code className="min-w-0 flex-1 text-code-m font-mono text-text-primary [overflow-wrap:anywhere]">{command}</code>
       <IconButton
         icon={copied ? Check : Copy}
         aria-label={copied ? "Copied" : "Copy install command"}

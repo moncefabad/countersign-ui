@@ -40,3 +40,27 @@ export function useInertOutside(active: boolean) {
     return () => { cancelAnimationFrame(raf); for (const el of marked) el.removeAttribute("inert"); };
   }, [active]);
 }
+
+/**
+ * Horizontal scroll containers must be reachable by keyboard when they actually scroll (WCAG 2.1.1; axe
+ * scrollable-region-focusable). Returns a callback ref and whether the element overflows; give it
+ * `tabIndex={0}`, `role="region"` and a label only while it does, so wide screens get no extra tab stop.
+ */
+export function useOverflowX<T extends HTMLElement>() {
+  const [el, ref] = React.useState<T | null>(null);
+  const [overflows, setOverflows] = React.useState(false);
+  React.useEffect(() => {
+    if (!el || typeof ResizeObserver === "undefined") return;
+    // ResizeObserver calls back once on observe, then on every size change.
+    const ro = new ResizeObserver(() => setOverflows(el.scrollWidth > el.clientWidth + 1));
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, [el]);
+  return [ref, overflows] as const;
+}
+
+/** Props for a scroll container while it overflows: focusable, a named region, with the focus ring. */
+export function scrollRegionProps(overflows: boolean, label: string) {
+  return overflows ? { tabIndex: 0, role: "region", "aria-label": `${label} (scrolls sideways)` } : {};
+}

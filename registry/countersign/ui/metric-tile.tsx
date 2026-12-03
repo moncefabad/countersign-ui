@@ -7,7 +7,7 @@ import { QualifierTag, type QualifierTagProps } from "@/registry/countersign/ui/
  * Figma properties: label, size md | lg, state default | not-logged | loading, showQualifier + qualifier.
  * One number with its label, delta and qualifier. Deltas have a reference ("since step 0") and a true
  * minus; they're never coloured green or red. A missing value reads Not logged, never 0.
- * size=lg uses Metric/XL from 768 px up and steps down to Metric/L on phones, so two tiles fit side by side.
+ * size=lg uses Metric/XL from 480 px up and steps down to Metric/L below (Figma size=lg-narrow), so two tiles fit side by side on a phone.
  */
 
 export type MetricTileProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
@@ -46,12 +46,12 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
         </>
       ) : state === "not-logged" ? (
         <>
-          <span className={cn("text-text-tertiary", size === "lg" ? "text-heading-3 md:text-heading-2" : "text-heading-3")}>Not logged</span>
+          <span className={cn("text-text-tertiary", size === "lg" ? "text-heading-3 min-[480px]:text-heading-2" : "text-heading-3")}>Not logged</span>
           {reason ? <span className="text-caption text-text-tertiary">{reason}</span> : null}
         </>
       ) : (
         <>
-          <span className={cn("font-mono text-text-primary", size === "lg" ? "text-metric-l md:text-metric-xl" : "text-metric-l")}>{value}</span>
+          <span className={cn("font-mono text-text-primary", size === "lg" ? "text-metric-l min-[480px]:text-metric-xl" : "text-metric-l")}>{value}</span>
           {delta ? <span className="text-data-xs font-mono text-text-tertiary">{delta}</span> : null}
         </>
       )}

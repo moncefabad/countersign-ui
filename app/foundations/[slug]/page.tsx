@@ -5,6 +5,7 @@ import { FOUNDATIONS } from "@/docs/site/nav";
 import { colorGroup, motionTokens, scale, typeStyles } from "@/docs/site/tokens";
 import { MotionDemos } from "@/docs/site/motion-demos";
 import { Button } from "@/registry/countersign/ui/button";
+import { ScrollX } from "@/docs/site/scroll-x";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return FOUNDATIONS.map((f) => ({ slug: f.slug })); }
@@ -26,7 +27,7 @@ const LEDE: Record<string, string> = {
 function Swatches({ group }: { group: Parameters<typeof colorGroup>[0] }) {
   const rows = colorGroup(group);
   return (
-    <div className="relative overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+    <ScrollX label={`${group} tokens`} className="rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <caption className="sr-only">{group} tokens with their Dark and Light values</caption>
         <thead><tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">{["Swatch (current theme)", "Token", "Dark", "Light"].map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>
@@ -41,7 +42,7 @@ function Swatches({ group }: { group: Parameters<typeof colorGroup>[0] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollX>
   );
 }
 

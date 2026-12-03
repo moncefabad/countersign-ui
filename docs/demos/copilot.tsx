@@ -117,6 +117,11 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
   const [editValues, setEditValues] = React.useState<Record<string, string>>({});
   const [now, setNow] = React.useState("14:05:12");
   const panelRef = React.useRef<HTMLDivElement>(null);
+  // Enter on a queue row moves focus to the panel's first action, after the panel has rendered that item.
+  const [focusPanel, setFocusPanel] = React.useState(0);
+  React.useEffect(() => {
+    if (focusPanel) panelRef.current?.querySelector<HTMLElement>("button:not([disabled])")?.focus();
+  }, [focusPanel]);
   const timers = React.useRef<number[]>([]);
   React.useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
@@ -221,7 +226,7 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
         <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[minmax(0,1fr)_480px]">
           <div className="flex min-w-0 flex-col gap-cs-6">
             <DataFreshness status="updated" label="Customer data updated" time="14:05:12" age="2 min ago" />
-            <DataTable label="Review queue" width="fill" columns={COLUMNS} rows={rows} rowKey={(r) => r.id} selectedKey={selected} onSelect={setSelected} onActivate={(k) => { setSelected(k); requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("button:not([disabled])")?.focus()); }} footer={`${ITEMS.length} of 14 actions today · newest first`} />
+            <DataTable label="Review queue" width="fill" columns={COLUMNS} rows={rows} rowKey={(r) => r.id} selectedKey={selected} onSelect={setSelected} onActivate={(k) => { setSelected(k); setFocusPanel((n) => n + 1); }} footer={`${ITEMS.length} of 14 actions today · newest first`} />
             <ToolCallCard tool="refunds.issue" status="executed" timing="840 ms" defaultExpanded input={json({ order_id: 4815, amount: 180.0, currency: "USD", reason: "item_damaged", note: "Partial refund: one item kept" })} output={json({ refund_id: "rf_3M2X", status: "succeeded", amount: 180.0 })} meta="order 4815 · edited by Sam Reyes at 14:05:02 · started 14:05:05.180 · finished 14:05:06.020 · 840 ms" />
             <DiffView editedBy="Sam Reyes" editedAt="14:05:02 · order 4815" fields={EDIT_4815} />
           </div>

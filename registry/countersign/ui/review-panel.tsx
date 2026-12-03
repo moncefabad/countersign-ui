@@ -14,7 +14,8 @@ import { CountersignStroke } from "@/registry/countersign/ui/countersign-stroke"
 
 /*
  * Review panel. Figma: Trust › Review panel (34:717). Figma property `state`: needs-review | approving |
- * approved | rejected | expired | rejected-check | override | override-ready | overridden | executed.
+ * approved | rejected | expired | rejected-check | override | override-ready | overridden | executed |
+ * rejecting (the inline reject-reason step) | approved-edited (Edited before running, with the diff).
  * Width panel/review (480).
  *
  * Where a person approves, edits or rejects before anything runs. The three actions are always in the same
@@ -33,7 +34,7 @@ import { CountersignStroke } from "@/registry/countersign/ui/countersign-stroke"
  * - Esc never approves.
  */
 
-export type ReviewState = "needs-review" | "approving" | "approved" | "rejected" | "expired" | "rejected-check" | "override" | "override-ready" | "overridden" | "executed";
+export type ReviewState = "needs-review" | "approving" | "approved" | "rejected" | "expired" | "rejected-check" | "override" | "override-ready" | "overridden" | "executed" | "rejecting" | "approved-edited";
 
 export type ReviewPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "title"> & {
   state: ReviewState;
@@ -90,14 +91,18 @@ export type ReviewPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children
   titleAs?: "h2" | "h3";
 };
 
-const BADGE: Record<ReviewState, "needs-review" | "approved" | "edited" | "rejected" | "expired" | "executed"> = {
+const BADGE: Record<Exclude<ReviewState, "rejecting" | "approved-edited">, "needs-review" | "approved" | "edited" | "rejected" | "expired" | "executed"> = {
   "needs-review": "needs-review", approving: "needs-review", approved: "approved", rejected: "rejected", expired: "expired",
   "rejected-check": "rejected", override: "rejected", "override-ready": "rejected", overridden: "approved", executed: "executed",
 };
 
-export function ReviewPanel(props: ReviewPanelProps) {
+export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }: ReviewPanelProps) {
+  // The two Figma-only names map onto the base states: rejecting = needs review with the reason form open;
+  // approved-edited = approved with the Edited badge and the diff.
+  const state = figmaState === "rejecting" ? "needs-review" : figmaState === "approved-edited" ? "approved" : figmaState;
+  const edited = editedProp || figmaState === "approved-edited";
   const {
-    state, actor, time, expiry, expiredAt, title, explanation, details, toolCall, consequence, signedBy, signedAt, edited, diff, countdown, result,
+    actor, time, expiry, expiredAt, title, explanation, details, toolCall, consequence, signedBy, signedAt, diff, countdown, result,
     rejectedBy, rejectedAt, rejectReason, allowOverride = false, overrideReason, original,
     onApprove, onEdit, onReject, onCancel, onRun, onRequestReview, onOverride, onKeepRejected, onViewTimeline, onOpenRaw, drawSignature, titleAs: H = "h3", className, ...rest
   } = props;
@@ -106,7 +111,7 @@ export function ReviewPanel(props: ReviewPanelProps) {
   const reasonFieldId = React.useId();
 
   // ---- local UI state: the inline reject and override forms ----
-  const [rejecting, setRejecting] = React.useState(false);
+  const [rejecting, setRejecting] = React.useState(figmaState === "rejecting");
   const [rejectText, setRejectText] = React.useState("");
   const [overrideOpen, setOverrideOpen] = React.useState(state === "override" || state === "override-ready");
   const [reason, setReason] = React.useState(state === "override-ready" ? overrideReason ?? "" : "");

@@ -350,3 +350,75 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Next**
 - Wait for the Step 5b review before Step 6 (DESIGN.md and the Claude skill).
+
+## 2026-12-03 · Root cause of the Step 5b axe failures (closed)
+
+**What happened.** One full Playwright run in Step 5b had 6 failing axe page tests (dark: review-panel, tool-call-card, confidence-indicator, data-freshness, run-status-banner, outage-state). I reported them as "failed with no output". That was wrong: Playwright printed every error, but I piped the run through `grep` for test names only, and the next run cleared `test-results/` (traces included). I then reran five times and raised the axe timeout to 60 s without evidence. Both broke the flaky-test rule.
+
+**Harness fixes, so a failure can't be lost again**
+- `playwright.config.ts`: list reporter plus a JSON report in `e2e-report/` (outside `test-results/`, which each run clears), traces and screenshots on failure.
+- `e2e/axe-helper.ts`: failures print every violation (rule, impact, targets); the raw violations are attached as JSON; each analysis time is recorded as an `axe-ms` annotation.
+- Load runs use separate `--output` folders. One background run had deleted another run's traces.
+
+**Measurements and reproduction**
+
+| Run | Tests | Failed | What failed and why |
+|---|---|---|---|
+| Baseline timing, normal run | 82 axe analyses | 0 | axe median 0.93 s, max 1.88 s (review-panel); slowest test 6.9 s |
+| `--repeat-each=10 --workers=24`, axe spec | 760 | 2 | Both the combined overlay test, test timeout |
+| `THROTTLE=4` (CDP `Emulation.setCPUThrottlingRate`), repeat 5, 12 workers | 380 | 8 | All the combined overlay test. Trace: four page loads in a row of 2–8 s each; axe itself 0.5–1.3 s |
+| Experiment: pre-fix page test (no settle), `THROTTLE=6`, 16 workers | 96 | 63 | Every one a timeout in page load at that extreme load; no violations |
+| Same experiment, `THROTTLE=4` | 60 | 0 | — |
+| Full suite, repeat 5, 24 workers (before test fixes) | 730 | 5 | 4× touch-target test, which loaded all 24 component pages in one test: timeout. 1× live-run axe: color-contrast on a streaming row mid-fade. `clock.install()` leaves time running, so a row arrived while axe ran |
+| Full suite, repeat 5, 24 workers (after) | 850 | 2 | `clock.pauseAt` raced: a 50 ms margin, and the round trip took longer under load |
+| **Full suite, repeat 5, 24 workers (final)** | **855** | **0** | — |
+
+**Cause.**
+- **Proven:** every failure I could reproduce came from test structure, not from the components or from axe being slow:
+  - tests that loaded several pages in one 30 s budget (the overlay test with 4 pages, the target-size test with 24);
+  - live content changing while axe ran;
+  - a timing race in the new clock helper.
+- **Not reproduced:** the original 6 single-page failures did not recur in about 1,700 single-page axe runs under load. Their output is gone, so their exact cause can't be proven. The closest match is a timeout under heavy load: that run took 3.6× longer than normal, and at 6× throttling page tests time out the same way.
+
+**Fixes**
+- One page per test: four overlay tests and 24 target-size tests.
+- No fixed sleeps anywhere in `e2e/`. The copilot countdown and the trading live run use a paused `page.clock` and `runFor()`. Audits wait for finite animations to finish (`settle()`, polled from the test side).
+- Live content is audited with the clock resumed, but arrivals rendered in their final state.
+- The demos move focus in an effect instead of `requestAnimationFrame`.
+- **No timeout was raised:** the traces show axe takes at most 1.9 s, against the default 30 s. The Step 5b 60 s raise is removed.
+
+**Found on the way, real bugs:**
+- the install command scrolled sideways at 390 px but couldn't take focus;
+- docs props, vocabulary and colour tables, the Data table and the Diff view had scroll boxes keyboard users couldn't reach. They now become focusable, labelled regions only while they overflow (`useOverflowX`).
+- New test: axe runs on every page at 390 px.
+
+## 2026-12-03 · Step 5b review decisions, Display menu
+
+- **Figma:**
+  - tool-call tabs in `expanded` and `error`, plus `state=unavailable`;
+  - Review panel `state=rejecting` and `state=approved-edited`;
+  - Metric tile `size=lg-narrow`;
+  - the copilot demo and 12 prototype frames now have order 4790 ("6 of 14"; Figma exports at 2x in `screenshots/demos/`).
+  - 277 variants. Code accepts the same review panel state names.
+- **Parity:** all 52 sheets regenerated; the core ones now show the Step 5b Figma fixes.
+- **Bundle sizes:** `tailwind-merge` kept, with the note in `Bundle Sizes.md`.
+- **Docs header below 768 px:** one "Display" button opens a popover with theme, density and motion (Radix Popover; Enter opens, Tab moves, Esc closes and returns focus). An e2e test checks keyboard use, axe, and a header under 120 px tall at 390.
+
+## 2026-12-03 · Step 6a and 6b: DESIGN.md and the Claude skill
+
+**Format, read at the source:**
+- The Google Labs DESIGN.md specification: https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md, marked `version: alpha`. It describes YAML front matter with `name`, `colors` (at least `primary`), `typography`, `rounded`, `spacing`, `motion` and `components` (references like `{colors.primary}`); then `##` sections in this order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts. Unknown sections are kept, not rejected.
+- VoltAgent/awesome-design-md, README plus one example (`design-md/anthropic/DESIGN.md`): https://github.com/VoltAgent/awesome-design-md. It extends that with "Agent Prompt Guide", "Responsive Behavior" and similar sections.
+- Countersign follows the spec's front matter and section order, and adds four sections: Decision-State Vocabulary, Layout Patterns, Accessibility, and an anti-patterns list under Don'ts.
+
+**Built**
+- `DESIGN.md` at the repo root (39 kB, 651 lines), generated by `scripts/design-md.mjs`:
+  - the template holds the prose;
+  - tokens come from `tokens/countersign.tokens.json`;
+  - the vocabulary from `lib/decision.ts` (now with glyph, Unicode reference and meaning per state, plus the qualifiers);
+  - the catalogue from `content/components.json`.
+- `npm run design-md:check` is part of `npm run check` and fails on drift.
+- The same script writes the skill's `references/DESIGN.md` and `references/components.md`, `public/DESIGN.md`, `public/llms.txt`, and a Markdown version of each component page (`/components/<slug>.md`).
+- Docs: a "For AI agents" page renders DESIGN.md (`marked`, MIT, at build time).
+- Skill: `skills/countersign/SKILL.md` (Agent Skills format: name, description, a 6-step workflow, non-negotiables) with references: `DESIGN.md`, `components.md`, `patterns.md` (7 recipes) and `self-check.md`.
+- Google's DESIGN.md linter (`@google/design.md` on npm) wasn't run: running an unvetted npm package was blocked. Open question.

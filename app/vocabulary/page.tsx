@@ -4,6 +4,7 @@ import { Glyph } from "@/registry/countersign/ui/glyph";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 import { QualifierTag } from "@/registry/countersign/ui/badge";
 import { DECISION, DECISION_STATES, RUN, RUN_STATES, ROLE_TEXT } from "@/registry/countersign/lib/decision";
+import { ScrollX } from "@/docs/site/scroll-x";
 
 export const metadata: Metadata = { title: "Decision-state vocabulary", description: "Every decision and run state with its glyph, label and colour role." };
 
@@ -19,13 +20,13 @@ const RUN_WHEN: Record<string, string> = {
 
 function Table({ head, children, caption }: { head: string[]; children: React.ReactNode; caption: string }) {
   return (
-    <div className="relative overflow-x-auto rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
+    <ScrollX label={caption} className="rounded-md shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
       <table className="w-full min-w-[720px] border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
         <thead><tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">{head.map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>
         <tbody>{children}</tbody>
       </table>
-    </div>
+    </ScrollX>
   );
 }
 

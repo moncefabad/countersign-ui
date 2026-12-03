@@ -50,7 +50,6 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 - **Left:** the Figma component set(s) exported at **2x** (Compact), cropped from one export per theme (`screenshots/parity/figma-trust/`); for the demos, the Figma demo frames at 2x (`screenshots/demos/`).
 - **Right:** Chromium at **2x** (device scale factor 2, reduced motion, so pulses and draws show their static frame): the component page's "Variants and states" section, or the demo page at 1440 in its initial state.
 - **Command:** with the production site on :3100, `node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py`.
-- The core sheets above were made in Step 5a and weren't regenerated, so their Figma side still shows the old focus ring and the Dark overlay shadow in Light (R1–R2). `screenshots/fixes/Step5bFigmaFixes{Dark,Light}.png` shows the fixed Figma components.
 
 ### Fixed in code
 
@@ -71,15 +70,22 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | F3 | Decision badge | The set still had `state=proposed` (md, sm), but the vocabulary says Proposed is never a standalone badge | Removed both variants (no instances used them). The set is 18 variants; Figma total 271 |
 | F4 | Labelled metric tile (loading) | Placeholder `surface/overlay` on `surface/raised`: invisible in Light, the same issue as R4 | `surface/inset`, as the table loading rows |
 
+### Resolved after the Step 5b review (decisions 1–5, 2026-12-03)
+
+| # | Was | Now |
+|---|---|---|
+| L | Tool-call tabs only in `state=raw` | **Figma**: Formatted / Raw JSON tabs added to `expanded` and `error` |
+| M | No tool-call Unavailable in Figma | **Figma**: `state=unavailable` (email.send, malformed reply, "This isn't a rejection", Retry) |
+| N | Inline reject reason was code-only | **Figma**: Review panel `state=rejecting`. **Code**: `state="rejecting"` accepted too, so the names map 1:1 |
+| O | Edited-and-approved was code-only | **Figma**: Review panel `state=approved-edited` (Edited badge, Diff view, "Edited and approved by"). **Code**: `state="approved-edited"`. Making the diff fit the 480 px panel needed the Diff row's field / before / after columns to share the row width (FILL) instead of fixed 120 / 140 px; the column header now lines up with the rows |
+| P | Phone metric tile size was code-only | **Figma**: Metric tile `size=lg-narrow` (lg below 480 px). **Code**: the step-down moved from 768 px to 480 px, as decided |
+| R | Copilot demo had 5 rows in Figma | **Figma**: order 4790 (Rejected by Refund policy, $620.00) added to both demo frames and the 12 prototype frames; "6 of 14". The fill table's main component gained a sixth row (14:01:52 · Unavailable · email.send, Not logged), mirrored in the code parity specimen. Found and fixed on the way: since the Step 5b R5 swap, the demo's order 4815 showed "Not logged" instead of $180.00 |
+
+The core sheets were regenerated on 2026-12-03 from a fresh Figma export, so they show the outline-style focus ring and the Light shadows. All 52 sheets are current.
+
 ### Differences kept on purpose (trust)
 
 | # | Component | Figma | Code | Why |
 |---|---|---|---|---|
-| L | Tool-call card | Formatted / Raw JSON tabs only in `state=raw`; `expanded` and `error` have no tabs | Tabs in every expanded state | Components.md: "raw JSON one click away". The code matches the spec; **Figma follow-up:** add the tabs to `expanded` and `error` |
-| M | Tool-call card | No Unavailable variant (only `error` = Approved, not executed) | `status="unavailable"` (diamond, slate, error payload, "This isn't a rejection") | The vocabulary lists Unavailable for the tool-call card. **Figma follow-up:** add `state=unavailable` |
-| N | Review panel | No state between Reject and Rejected | Reject opens an inline form with an optional reason, then Reject / Back | Principle 4: "Reject asks for an optional reason that's saved in the trail". **Figma follow-up:** `state=rejecting` |
-| O | Review panel | No Edited-and-approved state | `edited` + `diff`: Edited before running badge, the Diff view inside the panel, "Edited and approved by {person}", then the countdown | The copilot flow's Edit before running needs it. **Figma follow-up:** `state=approved-edited` |
-| P | Labelled metric tile | lg is always Metric/XL | lg steps down to Metric/L below 768 px | Two tiles fit side by side at 390 (Figma's 390 frame uses md tiles) |
 | Q | Run status banner, Data freshness, Decision timeline | The live pulse is a static frame | It loops while live, pauses in a hidden tab, stops on the static frame | Motion: Figma can't loop a status indicator. The sheets use reduced motion, so they compare the static frame |
-| R | Copilot demo | 5 queue rows, "5 of 14 actions today" | 6 rows: order 4790 (Rejected by Refund policy, override allowed) is added for the override flow; "6 of 14" | The brief asks for the override flow on the copilot demo; Figma shows the override already countersigned in the timeline |
 | S | Both demos | Static frames | Interactive: Reset demo, live timers, a live trading run from a seeded simulator | Demos are live pages by design |

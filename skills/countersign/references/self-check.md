@@ -1,0 +1,37 @@
+# Self-check before you finish
+
+Go through every item. Fix failures, then check again. Don't finish with a failing item.
+
+## States
+- [ ] Every decision and run state on screen renders a **glyph and its vocabulary label** (`DecisionBadge`, `Glyph` + label, `TimelineRow`, `RunStatusBanner`). No coloured dot, row tint or bar stands alone.
+- [ ] Labels are verbatim: "Needs review", "Held · no action", "Unavailable · no decision", "Approved, not executed", "Edited before running", "Completed with errors".
+- [ ] Qualifiers (Simulated, Estimated, Stale · 14 min, Low confidence, Flagged, Not logged) are text tags beside the value, never a state colour.
+
+## Colour
+- [ ] No state, badge or label uses the accent (ion blue / `accent-*`). Accent appears only on: the focus outline, the **one** primary button, links (`accent-text`), selection and arrival washes (`accent-subtle`), and the Running live pulse.
+- [ ] **Exactly one ion primary button per view.** Override and Run anyway are never primary.
+- [ ] No raw hex or arbitrary colour values (`text-[#…]`, `bg-[rgb…]`, inline `style={{ color }}`): use the token utilities.
+- [ ] Destructive actions are neutral (secondary + trash icon + explicit verb + confirmation), never red.
+
+## Failures
+- [ ] Timeouts, errors, malformed replies and stale feeds are **Unavailable** (dashed diamond, slate) or **Approved, not executed** (fault diamond), never "Rejected", "denied", "blocked" or the negative colour. Add "This isn't a rejection." where it could be confused.
+- [ ] A run with any fault says "Completed with errors" with the count; fault and rejection counts are shown apart.
+
+## People
+- [ ] The countersign stroke appears only for a person's approval, edit or override, with `signedBy={person("…")}`. Never for a policy, check or agent.
+- [ ] Reviews offer Approve, Edit before running, Reject in that order; the consequence and expiry come before the buttons.
+- [ ] Overrides require a written reason (confirm unavailable until the trimmed reason has text) and keep the original rejection visible.
+
+## Copy and numbers
+- [ ] Decisions read rule · limit · actual · margin, with the actor and the time ("Rejected by Risk check · max trade size. $10,469 against a $10,000 limit, over by $469.").
+- [ ] **Irreversible actions say so** before the button ("A sent email can't be recalled.", "This migration can't be rolled back automatically.").
+- [ ] Every number, ID, time and amount is `font-mono`, with signs (`+$469`, `−$1,210`) and units (`840 ms`).
+- [ ] Missing values say "Not logged", never 0, "—" or blank.
+
+## Accessibility
+- [ ] Everything works by keyboard; focus is visible; Esc never approves.
+- [ ] Headings are in order (one `h1`, then `h2`…); landmarks present; names match visible text.
+- [ ] Live status uses the components' live regions (don't add your own toasts that repeat them).
+
+## Build
+- [ ] `npm run build` passes with no type errors.

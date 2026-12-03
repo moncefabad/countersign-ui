@@ -13,7 +13,7 @@ export const FOUNDATIONS = [
 ] as const;
 
 export const NAV: NavGroup[] = [
-  { title: "Start", items: [{ href: "/getting-started", label: "Getting started" }, { href: "/principles", label: "Principles" }, { href: "/vocabulary", label: "Decision-state vocabulary" }, { href: "/voice-and-copy", label: "Voice and copy" }] },
+  { title: "Start", items: [{ href: "/getting-started", label: "Getting started" }, { href: "/principles", label: "Principles" }, { href: "/vocabulary", label: "Decision-state vocabulary" }, { href: "/voice-and-copy", label: "Voice and copy" }, { href: "/for-ai-agents", label: "For AI agents" }] },
   { title: "Foundations", items: FOUNDATIONS.map((f) => ({ href: `/foundations/${f.slug}`, label: f.label })) },
   { title: "Trust components", items: COMPONENTS.filter((c) => c.group === "trust").map((c) => ({ href: `/components/${c.slug}`, label: c.name })) },
   { title: "Core components", items: COMPONENTS.filter((c) => c.group === "core").map((c) => ({ href: `/components/${c.slug}`, label: c.name })) },

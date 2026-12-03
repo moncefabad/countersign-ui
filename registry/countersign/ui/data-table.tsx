@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { cn, focusRing, stateTransition } from "@/registry/countersign/lib/utils";
+import { cn, focusRing, scrollRegionProps, stateTransition, useOverflowX } from "@/registry/countersign/lib/utils";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import type { GlyphState } from "@/registry/countersign/lib/glyphs";
 
@@ -109,9 +109,10 @@ export function DataTable<Row>({
   const colStyle = (c: Column<Row>) => (c.width ? { width: c.width } : undefined);
   const tableWidth = width === "hug" ? columns.reduce((n, c) => n + (c.width ?? 160), 0) : undefined;
 
+  const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
     <div className={cn("overflow-hidden rounded-md bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
-      <div className="relative overflow-x-auto p-px">
+      <div ref={scrollRef} {...scrollRegionProps(overflows, label)} className={cn("relative overflow-x-auto p-px", focusRing, "focus-visible:-outline-offset-2")}>
         <table
           role={selectable ? "grid" : undefined}
           aria-label={label}

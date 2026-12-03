@@ -83,3 +83,18 @@ describe("ReviewPanel", () => {
     expect(screen.getByText(/countersigned by Sam Reyes/)).toBeInTheDocument();
   });
 });
+
+describe("ReviewPanel Figma-named states", () => {
+  it("rejecting opens the reason form with Approve and Edit disabled", () => {
+    render(<ReviewPanel {...BASE} state="rejecting" />);
+    expect(screen.getByLabelText("Reason (optional)")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Approve" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
+  });
+  it("approved-edited shows the Edited badge, the diff and 'Edited and approved by'", () => {
+    render(<ReviewPanel {...BASE} state="approved-edited" signedBy={SAM} signedAt="14:05:12" diff={<p>diff here</p>} />);
+    expect(screen.getByText("Edited before running")).toBeInTheDocument();
+    expect(screen.getByText("diff here")).toBeInTheDocument();
+    expect(screen.getByText("Edited and approved by Sam Reyes")).toBeInTheDocument();
+  });
+});

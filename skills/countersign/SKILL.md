@@ -1,0 +1,26 @@
+---
+name: countersign
+description: Build interfaces where automation or an AI agent proposes or makes decisions and a person reviews, approves, edits, rejects or overrides them (review queues, approval flows, audit trails, agent tool calls, run status, outages, pre-flight checks), using the Countersign design system and its @countersign shadcn registry components. Use whenever a screen shows decisions, agent actions, approvals or automated runs.
+---
+
+# Countersign
+
+Countersign is a design system for trust UIs: every decision shows its working, failures never look like decisions, and a person has the last word. Build from the `@countersign` registry components; don't hand-roll badges, timelines or review panels.
+
+## Workflow
+
+1. **Read** `references/DESIGN.md` (tokens, the decision-state vocabulary, rules) and skim `references/components.md` (props and install commands).
+2. **Map the brief to states.** Name every decision state (vocabulary labels, verbatim), run state, actor and qualifier the screen needs. If something failed or timed out, it's Unavailable or Approved, not executed, never Rejected.
+3. **Pick a recipe** from `references/patterns.md` (review and approve, override with a reason, outage, explanation, streaming run, pre-flight, irreversible actions).
+4. **Install** what you use: `npx shadcn@latest add @countersign/<item>` (registry dependencies come automatically). Import `styles/countersign.css` after Tailwind in the global CSS.
+5. **Build** with the components and Tailwind utilities from the tokens (`bg-surface-raised`, `text-text-secondary`, `text-status-negative-fg`, `font-mono`). No raw hex, no arbitrary colour values.
+6. **Run `references/self-check.md`** before you finish, and fix anything that fails. Then build the app.
+
+## Non-negotiables
+
+- Every state: glyph + vocabulary label (never colour alone).
+- Ion blue (accent) is never a status. One ion primary per view.
+- An outage is never worded or coloured as a rejection.
+- The countersign stroke is for a person only (`signedBy` takes a `HumanActor`).
+- Numbers, IDs, times and money in Geist Mono (`font-mono`), with signs and units.
+- Irreversible actions say so before the button.

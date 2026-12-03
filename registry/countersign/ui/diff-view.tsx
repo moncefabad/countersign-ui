@@ -1,5 +1,7 @@
+"use client";
+
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, focusRing, scrollRegionProps, useOverflowX } from "@/registry/countersign/lib/utils";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 
 /*
@@ -39,6 +41,7 @@ export type DiffViewProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
 export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed", afterLabel = "Edited", note = "The original proposal is kept in the audit trail. Approve runs the edited version.", showBadge = true, surface = "raised", className, ...props }: DiffViewProps) {
   const changed = fields.filter((f) => diffChange(f) !== "unchanged").length;
   const captionId = React.useId();
+  const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
     <div
       className={cn("flex min-w-0 flex-col gap-cs-3", surface === "raised" && "rounded-md bg-surface-raised p-panel-pad shadow-[inset_0_0_0_1px_var(--cs-border-subtle),var(--cs-elevation-raised)]", className)}
@@ -49,8 +52,8 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
         <span className="flex-1 text-data-xs font-mono text-text-secondary">by {editedBy} · {editedAt}</span>
         <span id={captionId} className="text-data-xs font-mono text-text-tertiary">{changed} of {fields.length} fields changed</span>
       </div>
-      <div className="relative overflow-x-auto rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]">
-        <table aria-describedby={captionId} className="w-full min-w-[480px] border-collapse text-left">
+      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm shadow-[inset_0_0_0_1px_var(--cs-border-subtle)]", focusRing)}>
+        <table aria-describedby={captionId} className="w-full min-w-[360px] border-collapse text-left">
           <caption className="sr-only">What changed before running: {changed} of {fields.length} fields</caption>
           <thead>
             <tr>
