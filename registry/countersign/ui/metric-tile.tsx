@@ -41,12 +41,12 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       </div>
       {state === "loading" ? (
         <>
-          <span aria-hidden="true" className={cn("rounded-sm bg-surface-inset", size === "lg" ? "h-11 w-44" : "h-7 w-36")} />
+          <span aria-hidden="true" className={cn("w-[140px] rounded-sm bg-surface-inset", size === "lg" ? "h-10" : "h-7")} />
           <span className="text-data-xs font-mono text-text-tertiary">Loading…</span>
         </>
       ) : state === "not-logged" ? (
         <>
-          <span className="text-heading-3 text-text-tertiary">Not logged</span>
+          <span className={cn("text-text-tertiary", size === "lg" ? "text-heading-3 md:text-heading-2" : "text-heading-3")}>Not logged</span>
           {reason ? <span className="text-caption text-text-tertiary">{reason}</span> : null}
         </>
       ) : (

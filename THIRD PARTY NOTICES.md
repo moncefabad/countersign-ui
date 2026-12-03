@@ -66,6 +66,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `eslint-config-next` | 16.4.6 | devDependency | MIT | Lint rules |
 | `jsdom` | 31.0.1 | devDependency | MIT | Unit tests |
 | `lighthouse` | 13.6.0 | devDependency | Apache-2.0 | Local Lighthouse |
+| `rolldown` | 1.3.4 | devDependency | MIT | Bundle-size measurement (scripts/bundle-size.mjs) |
 | `shadcn` | 4.23.1 | devDependency | MIT | Registry build and install (CLI) |
 | `tailwindcss` | 4.3.5 | devDependency | MIT | Styling (registry peer) |
 | `typescript` | 6.0.3 | devDependency | Apache-2.0 | Type checking |
@@ -73,7 +74,7 @@ None of these ships in the registry or in the docs site's client bundle.
 
 ## All installed packages
 
-714 packages are installed by `npm ci` (direct and transitive). By licence: MIT 598, Apache-2.0 43, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, CC0-1.0 1.
+715 packages are installed by `npm ci` (direct and transitive). By licence: MIT 599, Apache-2.0 43, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, CC0-1.0 1.
 
 <details>
 <summary>Full inventory</summary>
@@ -438,6 +439,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `flatted` | 3.5.1 | ISC |
 | `for-each` | 0.3.5 | MIT |
 | `fs-extra` | 11.4.1 | MIT |
+| `fsevents` | 2.3.3 | MIT |
 | `function-bind` | 1.1.2 | MIT |
 | `function.prototype.name` | 1.2.0 | MIT |
 | `functions-have-names` | 1.2.3 | MIT |

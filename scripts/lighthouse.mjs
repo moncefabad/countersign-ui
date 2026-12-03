@@ -6,7 +6,7 @@ import desktopConfig from "lighthouse/core/config/desktop-config.js";
 import * as chromeLauncher from "chrome-launcher";
 
 const BASE = process.env.LH_BASE ?? "http://localhost:3100";
-const PAGES = ["/", "/components/data-table"];
+const PAGES = ["/", "/components/review-panel", "/demos/copilot", "/demos/trading"];
 const CATS = ["performance", "accessibility", "best-practices", "seo"];
 const rows = [];
 mkdirSync(".lighthouse-tmp", { recursive: true });

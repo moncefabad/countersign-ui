@@ -752,7 +752,7 @@
       {
         "set": "Decision badge",
         "node": "30:175",
-        "variants": 20
+        "variants": 18
       }
     ],
     "summary": "One decision's state: glyph, vocabulary label and status role in a pill.",

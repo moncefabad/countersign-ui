@@ -43,3 +43,43 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | I | Switch | — | The On / Off text sits inside the `<label>` (aria-hidden) | Ties the state text to the disabled control (contrast exemption); visually identical |
 | J | All | Figma font rendering | Chromium rendering of Geist 1.9.2 from `next/font` | Sub-pixel antialiasing and ±1 px text widths differ. The close and X icons look lighter in Chromium at 1x with the same token and stroke |
 | K | Parity specimens | — | Data differs where it doesn't affect layout (tab counts 14 / 1 instead of 500 / 9; qualifier "Flagged" instead of "Flagged · new payee") | Specimen data only |
+
+## Trust components and demos (Step 5b)
+
+- **Sheets:** `design/screenshots/parity/<Component>Parity<Dark|Light>.png` for the 12 trust components, plus `CopilotDemoParity*` and `TradingDemoParity*` (28 sheets).
+- **Left:** the Figma component set(s) exported at **2x** (Compact), cropped from one export per theme (`screenshots/parity/figma-trust/`); for the demos, the Figma demo frames at 2x (`screenshots/demos/`).
+- **Right:** Chromium at **2x** (device scale factor 2, reduced motion, so pulses and draws show their static frame): the component page's "Variants and states" section, or the demo page at 1440 in its initial state.
+- **Command:** with the production site on :3100, `node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py`.
+- The core sheets above were made in Step 5a and weren't regenerated, so their Figma side still shows the old focus ring and the Dark overlay shadow in Light (R1–R2). `screenshots/fixes/Step5bFigmaFixes{Dark,Light}.png` shows the fixed Figma components.
+
+### Fixed in code
+
+| # | Component | Difference | Fix |
+|---|---|---|---|
+| T1 | Outage state | Code left-aligned the panel; Figma centres glyph, label, body and actions | Centred, as Figma |
+| T2 | Data freshness indicator | Copilot demo reads "Customer data updated"; the code label was fixed to "Updated" | New `label` prop (default "Updated") |
+| T3 | Pre-flight check | Numbers in the item detail were Geist; Figma sets them in Mono | Detail and applied-fix text use the same Mono-numbers rendering as the maths |
+| T4 | Labelled metric tile | lg not-logged used Heading/3; Figma uses Heading/2. Placeholder sizes differed | Heading/2 for lg (from 768 px up); placeholders 140 × 28 / 140 × 40 as Figma |
+| T5 | Decision timeline | Found by axe, not by eye: row names were an `aria-label` that didn't match the visible text (WCAG 2.5.3) | Names come from the visible text, with screen-reader commas between the parts |
+
+### Fixed in Figma (the rule: Foundations, or the spec it points to, wins)
+
+| # | Component | Was | Fix |
+|---|---|---|---|
+| F1 | Timeline row, Timeline row · special | Audit line 2 px wide | 1.5 px, as Components.md and Motion Spec.md specify (23 line layers) |
+| F2 | Pre-flight check item (fixed) | "BUYs fit the $10,000 cap up to $151.51" | $151.50, the same number as the fix's maths |
+| F3 | Decision badge | The set still had `state=proposed` (md, sm), but the vocabulary says Proposed is never a standalone badge | Removed both variants (no instances used them). The set is 18 variants; Figma total 271 |
+| F4 | Labelled metric tile (loading) | Placeholder `surface/overlay` on `surface/raised`: invisible in Light, the same issue as R4 | `surface/inset`, as the table loading rows |
+
+### Differences kept on purpose (trust)
+
+| # | Component | Figma | Code | Why |
+|---|---|---|---|---|
+| L | Tool-call card | Formatted / Raw JSON tabs only in `state=raw`; `expanded` and `error` have no tabs | Tabs in every expanded state | Components.md: "raw JSON one click away". The code matches the spec; **Figma follow-up:** add the tabs to `expanded` and `error` |
+| M | Tool-call card | No Unavailable variant (only `error` = Approved, not executed) | `status="unavailable"` (diamond, slate, error payload, "This isn't a rejection") | The vocabulary lists Unavailable for the tool-call card. **Figma follow-up:** add `state=unavailable` |
+| N | Review panel | No state between Reject and Rejected | Reject opens an inline form with an optional reason, then Reject / Back | Principle 4: "Reject asks for an optional reason that's saved in the trail". **Figma follow-up:** `state=rejecting` |
+| O | Review panel | No Edited-and-approved state | `edited` + `diff`: Edited before running badge, the Diff view inside the panel, "Edited and approved by {person}", then the countdown | The copilot flow's Edit before running needs it. **Figma follow-up:** `state=approved-edited` |
+| P | Labelled metric tile | lg is always Metric/XL | lg steps down to Metric/L below 768 px | Two tiles fit side by side at 390 (Figma's 390 frame uses md tiles) |
+| Q | Run status banner, Data freshness, Decision timeline | The live pulse is a static frame | It loops while live, pauses in a hidden tab, stops on the static frame | Motion: Figma can't loop a status indicator. The sheets use reduced motion, so they compare the static frame |
+| R | Copilot demo | 5 queue rows, "5 of 14 actions today" | 6 rows: order 4790 (Rejected by Refund policy, override allowed) is added for the override flow; "6 of 14" | The brief asks for the override flow on the copilot demo; Figma shows the override already countersigned in the timeline |
+| S | Both demos | Static frames | Interactive: Reset demo, live timers, a live trading run from a seeded simulator | Demos are live pages by design |

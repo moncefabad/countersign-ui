@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 273 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 271 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
 v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
 
@@ -20,7 +20,7 @@ v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision tim
 | 10 | Toast | Core | Toast (4) | kind |
 | 11 | Badge and qualifier tag | Core | Badge (2); Qualifier tag (6) | Badge size · Qualifier |
 | 12 | Card | Core | Card (3) | surface · title · showTitle |
-| 13 | Decision badge | Trust | Decision badge (20) | state · size · showQualifier · qualifier |
+| 13 | Decision badge | Trust | Decision badge (18) | state · size · showQualifier · qualifier |
 | 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
 | 16 | Review panel | Trust | Review panel (10) | state · width |
@@ -560,12 +560,12 @@ Shows one decision's state with glyph, label and status role.
 
 **Properties and variants**
 
-- state: proposed | needs-review | approved | edited | rejected | held | executed | expired | not-executed | unavailable
+- state: needs-review | approved | edited | rejected | held | executed | expired | not-executed | unavailable (no proposed: never a standalone badge)
 - size: md | sm
 - showQualifier: boolean
 - qualifier: instance swap (Qualifier tag)
 
-**States:** ten decision states × two sizes
+**States:** nine decision states × two sizes (Proposed appears only in the timeline and the tool-call card)
 
 **Do**
 
@@ -595,7 +595,7 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 **Anatomy**
 
-- rail (glyph + 1.5 px audit line)
+- rail (glyph + 1.5 px audit line, border/strong)
 - label (state fg) + summary + meta (actor · time in Mono)
 - amount (Mono)
 - special rows: countersigned (stroke), override (ghost original + marker + reason + stroke), grouped (consecutive same-state entries in one row with a disclosure), show more
@@ -627,9 +627,9 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 **Accessibility**
 
-- role: listbox with options (or a list of buttons)
-- keyboard: ↑/↓ move, Enter opens detail, Home/End
-- focus: focus ring; selected adds wash + bar + aria-selected
+- role: an ordered list; selectable rows are buttons (one tab stop, roving focus)
+- keyboard: ↑/↓ move, Home/End jump, Enter/Space select or expand a grouped row
+- focus: focus ring drawn inside the row; selected adds wash + bar + aria-current
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
 **Tokens:** status/*/fg; border/strong (line); accent/subtle, focus-ring; text/secondary, tertiary; density/panel-pad; space/1 to space/3
@@ -1055,7 +1055,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Toast | Toast (27:282, 4) | `Toast`, `ToastProvider` | `@countersign/toast` | `registry/countersign/ui/toast.tsx` |
 | Badge and qualifier tag | Badge (27:188, 2)<br>Qualifier tag (27:202, 6) | `Badge`, `QualifierTag` | `@countersign/badge` | `registry/countersign/ui/badge.tsx` |
 | Card | Card (27:213, 3) | `Card` | `@countersign/card` | `registry/countersign/ui/card.tsx` |
-| Decision badge | Decision badge (30:175, 20) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
+| Decision badge | Decision badge (30:175, 18) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
 | Decision timeline | Decision timeline (46:1182, 2)<br>Timeline row (31:295, 20)<br>Timeline row · special (31:335, 4) | `DecisionTimeline`, `TimelineRow`, `entryAnnouncement` | `@countersign/decision-timeline` | `registry/countersign/ui/decision-timeline.tsx` |
 | Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
 | Review panel | Review panel (34:717, 10) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |

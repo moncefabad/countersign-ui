@@ -280,3 +280,73 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Next**
 - Wait for the Step 5a review. Then Step 5b: trust components and the full docs.
+
+## 2026-12-03 · Step 5b: trust components, live demos, full docs
+
+**Step 5a review decisions, applied**
+- Licences: the rule is now written into `THIRD PARTY NOTICES.md`. What ships must be permissive (MIT, ISC, Apache-2.0, BSD, 0BSD, OFL). Dev-only tools may use any OSI licence, unmodified. Named exceptions: Sentry in Lighthouse while reporting is off; caniuse-lite with attribution. `@axe-core/playwright` stays.
+- Figma, Light shadows: the three Elevation styles are mode-aware. 11 `effect/*` variables in the Color collection hold the values that differ between Dark and Light. `Elevation/Light/*` and `Elevation/Dark/Overlay` became `Elevation/Raised`, `Floating` and `Overlay`, so every user updated. The Select listbox moved to Floating. The token pipeline resolves them per mode, and the CSS output is unchanged. Snapshot: 197 variables.
+- Figma, disabled hint: `text/tertiary`.
+- Loading rows: `surface/inset` in Figma and code (the metric tile placeholder too).
+- Figma, table example: the muted "Not logged" cell, right-aligned.
+- Focus ring: the Figma `Focus/Ring` effect is replaced by a `Focus ring` layer on 30 focus variants (2 px, 2 px outside, transparent gap; inset on table cells). Focus variants keep their resting fill, and the effect style is removed. Foundations.md explains why (forced-colors mode).
+- Parity pages: `/parity` exists only in `PARITY=1` builds (`npm run parity:build`). An e2e test checks that production returns 404.
+- Rule: whichever side matches Foundations wins. Every case is logged in `Code Parity.md` (R1–R5, F1–F4).
+
+**Built**
+- **Building blocks:**
+  - `lib/decision.ts`: states, vocabulary labels, colour roles, actor types and number formatting;
+  - `Glyph` (12/16/20 by family; the Running pulse follows `accent/live` per mode);
+  - `CountersignStroke`.
+- **12 trust components**, with props named like the Figma properties: DecisionBadge, DecisionTimeline (streaming, grouped, countersigned, override, show-more, showRunControls), ExplanationCard, ReviewPanel (all 10 states, plus the inline reject reason and edited approval), ToolCallCard, ConfidenceIndicator, DataFreshness, RunStatusBanner, OutageState, DiffView, PreflightCheck, MetricTile.
+- **Principles in code:**
+  - `signedBy: HumanActor`, so an agent, check or system actor is a TypeScript error (`tests/types/human-only.tsx`, 7 expected errors, also asserted by a Vitest test);
+  - a runtime guard for JavaScript callers;
+  - tests for: status never colour alone, accent never status (only the live pulse uses `accent/live`), failure never a decision, and override needs a reason.
+- **Motion:**
+  - stroke draw (640 ms, pen easing);
+  - a real audit-line draw (scaleY, 420 ms), in both directions;
+  - streaming row arrival with a wash;
+  - live pulse: loops only while live, finishes its cycle, pauses in a hidden tab, static under reduced motion or the docs Motion toggle.
+- **Registry:** 29 items. Dependencies come from each file's imports (`scripts/registry.mjs`).
+- **Demos** (`/demos/copilot`, `/demos/trading`), built only from registry components:
+  - copilot: approve → countdown → executed (with the stroke and the audit line), edit before running (drawer and diff), reject with a reason, and the override flow;
+  - trading: banner → View problems → outage and grouped row, the rejected step explained, a pre-flight fix that names itself, and a live run from a seeded simulator (`docs/demos/sim.ts`, no market data, no network);
+  - both have Reset.
+- **Docs:** getting started, principles, the decision-state vocabulary, voice and copy, 6 foundations pages (colour, type, spacing and density, radius, elevation and focus, motion with live demos) and 12 trust component pages, all on one template with a sectioned nav.
+
+**Bugs found and fixed**
+- **Timeline row names didn't match their visible text** (axe label-content-name-mismatch, WCAG 2.5.3): names now come from the visible text, with screen-reader commas.
+- **Heading levels skipped** in the demos and the motion page.
+- **Horizontal scroll at 390:**
+  - implicit grid tracks sized to wide tables;
+  - absolutely positioned sr-only text escaping scroll containers;
+  - column examples that wrap;
+  - the tab list (a Step 5a leftover).
+  - A 390 no-overflow test now covers all 37 pages.
+
+**Checks** (`npm run check`, green)
+- Token parity: 197 variables, 257 mode values, 0 drift. The Color collection and effect styles were re-pulled from Figma.
+- Contrast: 194 pairs, 0 fail.
+- Typecheck, lint and build clean.
+- 135 unit tests in 27 files, including 15 principle tests and the type test.
+- 141 Playwright tests:
+  - 14 keyboard;
+  - 13 demo flows, keyboard only, with reduced-motion versions;
+  - 76 axe: 37 pages × 2 themes plus overlays, including the demos mid-flow (countdown, override with an empty reason, edit drawer, executed, live run);
+  - 37 at 390;
+  - 1 production check.
+- Lighthouse: 100/100/100/100 for home, Review panel, and both demos, mobile and desktop.
+- Install test: `npx shadcn add @countersign/review-panel @countersign/decision-timeline` in a throwaway Next 16 app created 14 files with every registry dependency, then built and rendered (`screenshots/docs/InstallTestTrust*.png`).
+- **Flaky-run investigation:** one full run had 6 axe failures with no captured output. It ran 3.6× slower than usual. Five reruns all passed: a cold server, 2× concurrent load, the axe spec alone, and two full runs. The most likely cause is the 30 s timeout under load, so the axe tests now allow 60 s. Recorded in `e2e/axe.spec.ts`.
+
+**Deliverables**
+- Screenshots:
+  - `screenshots/demos-code/{Copilot,Trading}Demo{Dark,Light}{1440,390}.png`;
+  - `screenshots/docs/Docs{ReviewPanel,DecisionTimeline,ExplanationCard}{Dark,Light}.png`.
+- Recordings: `design/Recording/CopilotApproveFlow.{mp4,gif}` and `CopilotOverrideFlow.{mp4,gif}`.
+- Parity: 28 new sheets (Figma 2x next to Chromium 2x). Differences are in `Code Parity.md`: T1–T5 fixed in code, F1–F4 fixed in Figma, L–S kept.
+- Bundle sizes: `design/Bundle Sizes.md`.
+
+**Next**
+- Wait for the Step 5b review before Step 6 (DESIGN.md and the Claude skill).
