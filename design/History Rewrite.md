@@ -4,13 +4,13 @@ Done once, before the first push, with Moncef's approval. Every commit kept its 
 
 1. **Removed from every commit:** the load-test result folders (`test-results-load1` to `test-results-load4`, `test-results-quick`: Playwright traces and screenshots) and `scripts/__pycache__/` (a Python bytecode file committed in the second commit, before `.gitignore` covered it; it contained an absolute local path).
 2. **Scrubbed in every commit:** the local scratch-folder path in agent-test session records (`design/agent-test/invalid-harness-attempt/*/session.json` and `design/agent-test/trading-C-r2/session.json`), replaced with `$AGENT_TEST_DIR`.
-3. **Commit hashes quoted in the docs** (`design/Progress Log.md`, `design/Agent Test Results.md`) now name the rewritten commits, in every commit that quotes them, so the pre-registration claims stay checkable.
+3. **Commit hashes quoted in the docs** (`design/Progress Log.md`, `design/Agent Test Results.md`) now name the rewritten commits, in every commit that quotes them, so the claim that each plan and its scoring were committed before the runs stays checkable.
 
 Before the rewrite: a local bundle of the old history, kept outside the repository (`git bundle verify`: "is okay"; a clone of it restores all 37 commits and passes `git fsck --full`). Scan before and after: every blob in every commit (binary files included), plus commit metadata and messages, for absolute local paths (the macOS home folder, the system temp folders and the per-user var folders), the scratch folder, the local user name and email addresses. After: 0 path hits. The user name appears only as the public GitHub handle, in the planned repository name and the name checks. The only email addresses are the repository's GitHub noreply address (author and committer), `noreply@anthropic.com` in the Co-Authored-By trailers, and fictional addresses on reserved domains (`.example`, `example.com`) in the agent-test data.
 
 Size of `.git`: 128 MB repacked before (138 MB as it was, unpacked), 113 MB after.
 
-Dates that matter for the pre-registration, unchanged: the plan `be17c33` (11:56:28 UTC) is earlier than the first results `e6dd873` (12:43:10 UTC); the held-out plan `a7daf9e` (19:58:57 UTC) is earlier than the held-out results `51a7806` (20:12:35 UTC).
+Dates that show each plan and its scoring were committed before the runs, unchanged: the plan `be17c33` (11:56:28 UTC) is earlier than the first results `e6dd873` (12:43:10 UTC); the held-out plan `a7daf9e` (19:58:57 UTC) is earlier than the held-out results `51a7806` (20:12:35 UTC).
 
 ## Old → new
 

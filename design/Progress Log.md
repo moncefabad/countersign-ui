@@ -1,6 +1,6 @@
 # Progress Log
 
-Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, decisions, open items, next.
+Running log for Countersign. Each entry: done, decisions, open items, next.
 
 ---
 
@@ -8,24 +8,21 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 
 **Done**
 - Name and availability checked (`Name And Availability.md`). Nothing created publicly.
-  - Free: GitHub moncefabad/verdict and moncefabad/verdict-ui; npm verdict-ui; verdict-ui.vercel.app; `@verdict` in the shadcn registry directory.
-  - Taken: npm `verdict` (2022 rules engine), verdict.vercel.app, verdict-ds.vercel.app.
-  - Collision found: verdict-ds.vercel.app is a third-party "Verdict Design System" Storybook with a `VerdictStamp` and a `RiskBadge`. Only its story titles were read. Not in team MandM.
-- Local workspace: `~/verdict` with `git init` (branch `main`), `design/`, README and MIT LICENSE. Repo-local commit identity set to Moncef Abad's GitHub noreply address, matching the trading console. No remote.
-- `Verdict Principles.md`: 5 principles, each with 2 rules and a trading and a copilot example.
+- Local workspace with `git init` (branch `main`), `design/`, README and MIT LICENSE. Repo-local commit identity set to Moncef Abad's GitHub noreply address, matching the trading console. No remote.
+- Principles (now `Countersign Principles.md`): 5 principles, each with 2 rules and a trading and a copilot example.
 - `Decision State Vocabulary.md`: 10 decision states, 9 run states, 6 qualifiers, glyph frame system (circle = decision, diamond = fault, square = run), colour roles, two Mermaid diagrams, and a mapping to the 13 trust components.
 - `Reference Scan.md`: 8 products with sources and method; top 3 takeaways.
 - `Voice And Copy.md`: 10 rules, 6 before/after examples, templates.
 
 **Decisions made (proposed, pending Moncef's approval)**
-- Recommended name: Verdict, identifiers `verdict-ui` (repo, npm, docs URL) and registry namespace `@verdict`. Fallback for full distance: Countersign UI.
+- Recommended a working name, with Countersign UI as the fallback for full distance.
 - "Flagged" is a qualifier, not a state, because it can apply alongside any decision (e.g. Approved and flagged).
 - Interface chrome icons never use a frame, so they can't collide with state glyphs (close ✕ vs Rejected, checkbox tick vs Approved).
 - Glyphs ship as SVG. Unicode is a text reference only (Geist Mono coverage of ◐ ⧖ ◇ and similar isn't verified).
 - Completed runs use `status.neutral`: no success green.
 
 **Open**
-- Name: keep Verdict despite verdict-ds, or rename (Countersign UI)?
+- Name: keep the working name, or rename (Countersign UI)?
 - Override of automated rejections in v0.1: on as a policy option (off by default)?
 - Proposed as a standalone badge, or only in the timeline and tool-call card?
 - I read the cut-off word in the brief's state list as "flagged". To confirm.
@@ -38,8 +35,8 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 ## 2026-12-01 · Step 1 decisions and Step 2: foundations in Figma
 
 **Decisions from Moncef (Step 1 review)**
-- Renamed to **Countersign**. Identifiers: repo moncefabad/countersign-ui, registry `@countersign`, docs countersign-ui.vercel.app (countersign.vercel.app is taken), npm countersign-ui later. All re-checked free on 2026-12-01; re-check before Step 5.
-- "Verdict" dropped everywhere: Verdict badge → Decision badge. The signature motion changed to the **countersign stroke**, drawn only for human sign-off.
+- Renamed to **Countersign** (the working name clashed with an existing project). Identifiers: repo moncefabad/countersign-ui, registry `@countersign`, docs countersign-ui.vercel.app (countersign.vercel.app is taken), npm countersign-ui later. All re-checked free on 2026-12-01; re-check before Step 5.
+- The working name dropped everywhere: the badge is the **Decision badge**. The signature motion changed to the **countersign stroke**, drawn only for human sign-off.
 - Override of automated rejections: a policy option, off by default; written reason required; recorded with actor, time and reason; its own visible marker, with the original rejection kept visible.
 - Proposed appears only in the timeline and the tool-call card. Flagged is a qualifier.
 - Keep the repo-local noreply git identity.
@@ -47,8 +44,8 @@ Running log for Countersign (named Verdict until 2026-12-01). Each entry: done, 
 - Reference-scan claims need a direct re-read before going public.
 
 **Done**
-- `~/verdict` renamed to `~/countersign`; all docs updated (`Countersign Principles.md`, vocabulary with Override marker and Countersign stroke sections, README, Name And Availability).
-- Figma file **Countersign** in the M&M team: https://www.figma.com/design/MVpDNiTesFds85zGJX91RN. Pages: Cover, Foundations, Glyphs, Motion, Directions, Specimens.
+- Local folder renamed to `~/countersign`; all docs updated (`Countersign Principles.md`, vocabulary with Override marker and Countersign stroke sections, README, Name And Availability).
+- Figma file **Countersign** in the author's Figma team: https://www.figma.com/design/MVpDNiTesFds85zGJX91RN. Pages: Cover, Foundations, Glyphs, Motion, Directions, Specimens.
 - **Variables:** 186 in 8 collections.
   - Primitives (85).
   - Color, Dark/Light (38).
@@ -474,7 +471,7 @@ Also: the agent-test source copies are excluded from typecheck and lint (37d6b75
 3. That server's build predated the registry rebuild (Tailwind also scans `public/r`), so when the check's `next build` replaced `.next` underneath it, its pages pointed at a stylesheet that now returned 500. Every page rendered unstyled.
 Partial reproductions on the way: a rebuild with unchanged CSS gave 62 failures, all `scrollable-region-focusable` (a JS chunk missing, no hydration). Fix, in the harness: `npm run check` sets `E2E_FRESH_SERVER=1`, so a server already on :3100 fails the run loudly ("http://localhost:3100 is already used", verified) instead of being reused. The components weren't at fault. Then `npm run check` on a free port: all green, 175/175 e2e.
 
-**Rubric v2 and the held-out brief, committed before any new run.** `design/Agent Test Held-Out Plan.md`: brief 4 (a support copilot proposes to close 40 tickets with a canned reply; VIP accounts need a person's reply; the CRM lookup timed out for 2 accounts), A, B and C × 2 runs with the same harness, and rubric v2 (6a no longer counts qualifier tags or rule-result words; a "Not logged" time scores at least as well as an invented one). No fixes after the held-out run. `design/Agent Test Results.md` gets "Known rubric flaws" and a separate post-hoc sensitivity table (v2 on the first runs and the re-test; the results themselves aren't rescored). `design/agent-test/README.md` explains the folder and how to rerun the scorer. The scorer's `verdict` field is now `checks` (24 score files renamed key-for-key, values unchanged).
+**Rubric v2 and the held-out brief, committed before any new run.** `design/Agent Test Held-Out Plan.md`: brief 4 (a support copilot proposes to close 40 tickets with a canned reply; VIP accounts need a person's reply; the CRM lookup timed out for 2 accounts), A, B and C × 2 runs with the same harness, and rubric v2 (6a no longer counts qualifier tags or rule-result words; a "Not logged" time scores at least as well as an invented one). No fixes after the held-out run. `design/Agent Test Results.md` gets "Known rubric flaws" and a separate post-hoc sensitivity table (v2 on the first runs and the re-test; the results themselves aren't rescored). `design/agent-test/README.md` explains the folder and how to rerun the scorer. The scorer's results field is renamed `checks` (24 score files renamed key-for-key, values unchanged).
 
 **Held-out run (6 runs, brief 4, rubric v2; no fixes after it).** All builds pass, 0 axe violations in every run. Policy-breaking primary: 0 of 6 (A narrowed the approval to the 38 checked tickets; B and C made Approve unavailable with the reason). Means: A 75 % checks, manual 11.0; B 100 %, 12.0; C 92 %, 11.5, with 0 raw hex and 0 arbitrary values. B was the strongest condition on this brief. B's 37 raw hex per run are all `--cs-*` declarations in its `globals.css` (0 in components); B has no stylesheet to import, so the never-the-hex rule can't lower that number. Results: `design/Agent Test Results.md`, "Held-out brief".
 
@@ -493,3 +490,11 @@ One pass of `git filter-branch` over all 37 commits, after a verified local bund
 - scrubbed the scratch-folder path from the agent-test session records;
 - remapped every commit hash quoted in this log and in `design/Agent Test Results.md` to the rewritten commits.
 Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan `be17c33` still precedes the first results `e6dd873`, and the held-out plan `a7daf9e` the held-out results `51a7806`. A full-history scan finds 0 local paths. `.git`: 128 MB repacked before, 113 MB after. Hashes from before today's rewrite (for example in older review messages) no longer exist: the old → new table is in `design/History Rewrite.md`.
+
+## 2026-12-04 · Before the first push
+
+- Moncef's answers: the Figma team is "the author's Figma team" in the docs; the earlier working name keeps one honest line in `Name And Availability.md` (changed to avoid a clash with an existing project), and the third-party project's name and URL are gone from the docs (Name And Availability cut to the Countersign checks; Reference Scan's "also seen" note removed; Step 1 log entries reworded). No history rewrite for these. Co-Authored-By trailers kept.
+- Launch copy: "plan and scoring committed before the first run" instead of "pre-registered" (also in `design/History Rewrite.md`); CV line 2 no longer implies the held-out run proves the fix, and the case study and results summary say the same: C didn't repeat the error on the held-out brief, but no condition made it.
+- Left as written: the two frozen agent-test plans keep their original wording (one says "verdicts" for the check results; the held-out plan says "pre-registered" for its policy question and names the scorer's old field).
+- `npm run check`: all green, 175/175 e2e.
+- Public actions agreed, each on Moncef's explicit go: 1 private repo, 2 push, 3 Vercel project without a Git link, 4 preview deploy, 5 production deploy, 6 README registry URL commit, 7 make the repo public, 8 case study (portfolio repo), 9 posts.

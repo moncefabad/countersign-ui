@@ -77,7 +77,3 @@ Eight public products studied for **patterns**, not visuals. Nothing here gets c
 1. **Meaning must survive without colour** (Bloomberg, TradingView, Vercel's dots). This confirms the frame-based glyph system and the six-role status palette.
 2. **A proposal is a diff you can apply, edit or reject, and a decision about old input is stale** (Copilot code review). This shapes the review panel, the diff view and the Stale qualifier.
 3. **Lead with the decision, keep the trace one click below** (LangSmith, Stripe). The explanation card and tool-call card use two layers: a sentence with numbers first, raw structure underneath.
-
-## Also seen, deliberately not studied
-
-`verdict-ds.vercel.app`, a third-party "Verdict Design System" Storybook found during the name check. Only its story titles were read (see `Name And Availability.md`). Its pages and visuals were not opened, so Verdict stays independent of it.
