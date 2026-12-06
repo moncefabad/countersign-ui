@@ -498,3 +498,13 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - Left as written: the two frozen agent-test plans keep their original wording (one says "verdicts" for the check results; the held-out plan says "pre-registered" for its policy question and names the scorer's old field).
 - `npm run check`: all green, 175/175 e2e.
 - Public actions agreed, each on Moncef's explicit go: 1 private repo, 2 push, 3 Vercel project without a Git link, 4 preview deploy, 5 production deploy, 6 README registry URL commit, 7 make the repo public, 8 case study (portfolio repo), 9 posts.
+
+## 2026-12-06 · Steps 3 and 4: Vercel project and preview (and an accidental production deploy)
+
+- Step 3: Vercel project `countersign-ui` in the MandM team, created with `npx vercel` (no global install), no Git link. Deployed from a `git archive` export of the pushed commit (b17d262), so nothing outside the commit was uploaded. A `.vercelignore` leaves out `design/screenshots`, `design/Recording`, `design/agent-test` and `.env*`: the build doesn't need them, and without it the upload is 93 MB against the Hobby limit of 100 MB.
+- **Incident: the first deploy went to production.** A Vercel project's first deployment is assigned to production even without `--prod`; the deploy command didn't pass `--target preview`. The docs site was public at countersign-ui.vercel.app from 15:07 to about 15:16 UTC on 2026-12-06 (under 10 minutes).
+  - What was public: only the docs site from b17d262 (component pages, the two demos, `/r/*.json`, `/llms.txt`, `/DESIGN.md`). All data on it is fictional. The GitHub repo stayed private, and nothing linked to the URL.
+  - Fix: Moncef approved removing that deployment; the production alias then returned 404. Vercel refuses a preview until a production deployment exists, so with his OK the next one was `--prod --skip-domain`: a production deployment that takes no public alias and stays behind Vercel Authentication. Then one preview deployment, also behind Vercel Authentication. countersign-ui.vercel.app returned 404 throughout.
+  - Rule from now on: every deploy passes `--target preview`; `--prod` only on Moncef's explicit go.
+- Build on Vercel: token parity 0 drift, DESIGN.md up to date, `npm ci` 0 vulnerabilities, TypeScript passed, 41 static pages; the only warnings are npm peer-dependency notices (the same as locally).
+- Deployment Protection (Vercel Authentication) stays on. For the preview checks Moncef approved a temporary "Protection Bypass for Automation" secret, used only as a request header and revoked afterwards; it is never written to the repo.
