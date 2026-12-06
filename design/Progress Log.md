@@ -480,7 +480,7 @@ Partial reproductions on the way: a rebuild with unchanged CSS gave 62 failures,
 - Names re-checked free at 19:59 UTC: GitHub `moncefabad/countersign-ui` (404, `gh repo view`: not found), npm `countersign-ui` (404), `countersign-ui.vercel.app` (`DEPLOYMENT_NOT_FOUND`).
 - README rewritten for the public repository: what it is, the copilot demo screenshot, shadcn install, DESIGN.md and the skill, the agent test summary with the caveats as written in the results, licence.
 - Vercel ready but not linked or deployed: `vercel.json` (Next.js, `npm ci`, the build runs the token parity and DESIGN.md drift checks first). The docs site's URL follows the environment (`NEXT_PUBLIC_SITE_URL`, else the production alias on Vercel production, the deployment URL on previews, else localhost:3100), so the getting-started registry URL and the DESIGN.md command are right once deployed. A simulated production build (`VERCEL_ENV=production next build`) shows `https://countersign-ui.vercel.app/r/{name}.json` and no localhost.
-- Launch drafts in `design/Launch/`: case study, three CV and LinkedIn lines, a 7-post X thread. Every claim has its source file next to it; no users, adoption or metrics beyond the repository's own tests.
+- Launch drafts written, every claim traced to a file in the repository. Removed from the repository on 2026-12-06.
 - Licence notices: every direct dependency is named in `THIRD PARTY NOTICES.md`; the production tree is MIT, Apache-2.0, ISC, BSD-3-Clause, 0BSD and OFL, plus the two documented exceptions (`caniuse-lite` CC-BY-4.0 with attribution; `@img/sharp-libvips-*` LGPL, optional and unused).
 
 ## 2026-12-03 · History rewrite (approved, done once)
@@ -494,7 +494,7 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 ## 2026-12-04 · Before the first push
 
 - Moncef's answers: the Figma team is "the author's Figma team" in the docs; the earlier working name keeps one honest line in `Name And Availability.md` (changed to avoid a clash with an existing project), and the third-party project's name and URL are gone from the docs (Name And Availability cut to the Countersign checks; Reference Scan's "also seen" note removed; Step 1 log entries reworded). No history rewrite for these. Co-Authored-By trailers kept.
-- Launch copy: "plan and scoring committed before the first run" instead of "pre-registered" (also in `design/History Rewrite.md`); CV line 2 no longer implies the held-out run proves the fix, and the case study and results summary say the same: C didn't repeat the error on the held-out brief, but no condition made it.
+- Wording: "plan and scoring committed before the first run" instead of "pre-registered" (in `design/History Rewrite.md`); the results summary no longer implies the held-out run proves the fix: C didn't repeat the error on the held-out brief, but no condition made it.
 - Left as written: the two frozen agent-test plans keep their original wording (one says "verdicts" for the check results; the held-out plan says "pre-registered" for its policy question and names the scorer's old field).
 - `npm run check`: all green, 175/175 e2e.
 - Public actions agreed, each on Moncef's explicit go: 1 private repo, 2 push, 3 Vercel project without a Git link, 4 preview deploy, 5 production deploy, 6 README registry URL commit, 7 make the repo public, 8 case study (portfolio repo), 9 posts.
