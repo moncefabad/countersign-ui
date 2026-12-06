@@ -27,7 +27,7 @@ export function OutageState({ body, actions, scope = "panel", titleAs: H = "h3",
       role="alert"
       data-scope={scope}
       data-state="unavailable"
-      className={cn("flex flex-col items-center gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
+      className={cn("font-cs-sans flex flex-col items-center gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
       {...props}
     >
       <div className="flex items-center gap-cs-2">

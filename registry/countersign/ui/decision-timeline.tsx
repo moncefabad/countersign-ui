@@ -115,7 +115,7 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
       data-kind={entry.kind ?? "decision"}
       data-selected={selected || undefined}
       className={cn(
-        "grid w-full grid-cols-[16px_minmax(0,1fr)_auto] gap-x-cs-3 px-panel-pad pt-cs-2 text-left",
+        "font-cs-sans grid w-full grid-cols-[16px_minmax(0,1fr)_auto] gap-x-cs-3 px-panel-pad pt-cs-2 text-left",
         indent && "pl-[calc(var(--cs-density-panel-pad)+28px)]",
         selected && "bg-accent-subtle shadow-[inset_2px_0_0_var(--cs-accent-focus-ring)]",
         motion?.arrive && "animate-[cs-row-arrive_var(--cs-motion-duration-stream)_var(--cs-motion-easing-enter)_both,cs-wash-out_960ms_linear_var(--cs-motion-duration-stream)_both] reduce-motion:animate-none",
@@ -140,20 +140,20 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
             <span className="text-body-s text-text-tertiary">Original: {entry.original}<Comma /></span>
             <span className="text-body-s text-text-secondary">Reason: {entry.reason}<Comma /></span>
             <StrokeMark draw={drawSignature} />
-            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
+            <span className="text-data-xs font-cs-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
           </>
         ) : entry.kind === "countersigned" ? (
           <>
             <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}<Comma /></span>
             {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}<Comma /></span> : null}
             <StrokeMark draw={drawSignature} />
-            <span className="text-data-xs font-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
+            <span className="text-data-xs font-cs-mono text-text-tertiary">countersigned{entry.time ? ` · ${entry.time}` : ""}<Comma when={!!entry.amount} /></span>
           </>
         ) : (
           <>
             <span className={cn("text-label-s", ROLE_TEXT[DECISION[state].role])}>{label}<Comma when={!!(entry.summary || metaOf(entry) || entry.amount || entry.kind === "grouped")} /></span>
             {entry.summary ? <span className="text-body-s text-text-secondary">{entry.summary}<Comma when={!!(metaOf(entry) || entry.amount || entry.kind === "grouped")} /></span> : null}
-            {metaOf(entry) ? <span className="text-data-xs font-mono text-text-tertiary">{metaOf(entry)}<Comma when={!!(entry.amount || entry.kind === "grouped")} /></span> : null}
+            {metaOf(entry) ? <span className="text-data-xs font-cs-mono text-text-tertiary">{metaOf(entry)}<Comma when={!!(entry.amount || entry.kind === "grouped")} /></span> : null}
             {entry.kind === "grouped" ? (
               <span className="flex items-center gap-cs-1 text-label-s text-text-primary">
                 
@@ -164,7 +164,7 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
           </>
         )}
       </span>
-      <span className="text-data-xs font-mono text-text-secondary">{entry.amount}</span>
+      <span className="text-data-xs font-cs-mono text-text-secondary">{entry.amount}</span>
     </div>
   );
 }
@@ -267,7 +267,7 @@ export function DecisionTimeline({
     <section
       aria-labelledby={titleId}
       data-streaming={streaming || undefined}
-      className={cn("flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...props}
     >
       <div className="flex items-center gap-cs-2 px-panel-pad pt-cs-3 pb-cs-2">
@@ -275,7 +275,7 @@ export function DecisionTimeline({
         <H id={titleId} className="min-w-0 flex-1 text-heading-4 text-text-primary">
           {streaming && run && showRunControls ? `Streaming · step ${run.current} of ${run.total}` : title}
         </H>
-        {streaming && showRunControls && run?.onCancel ? <Button variant="secondary" size="sm" label="Cancel" aria-label="Cancel the run" onClick={run.onCancel} /> : count ? <span className="text-data-xs font-mono text-text-tertiary">{count}</span> : null}
+        {streaming && showRunControls && run?.onCancel ? <Button variant="secondary" size="sm" label="Cancel" aria-label="Cancel the run" onClick={run.onCancel} /> : count ? <span className="text-data-xs font-cs-mono text-text-tertiary">{count}</span> : null}
       </div>
       {streaming && showRunControls && run ? (
         <div className="px-panel-pad pb-cs-2">
@@ -288,7 +288,7 @@ export function DecisionTimeline({
         <div className="px-panel-pad pb-cs-2">
           <button type="button" onClick={() => setFrozen(entries.map((e) => e.id))} className={cn("flex w-full items-center gap-cs-2 rounded-sm py-cs-1 text-left", focusRing)}>
             <span className="text-label-m text-accent-text">{queued.length} new {queued.length === 1 ? "decision" : "decisions"}</span>
-            <span className="text-data-xs font-mono text-text-tertiary">arrived while you were reading</span>
+            <span className="text-data-xs font-cs-mono text-text-tertiary">arrived while you were reading</span>
           </button>
         </div>
       ) : null}
@@ -328,7 +328,7 @@ export function DecisionTimeline({
           <li className="flex">
             <button type="button" data-timeline-item="__more" tabIndex={tabStop === "__more" ? 0 : -1} onFocus={() => setActiveId("__more")} onClick={showMore.onClick} className={cn("flex w-full items-center gap-cs-2 px-panel-pad py-cs-2 text-left hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
               <span className="text-label-m text-accent-text">{showMore.label}</span>
-              {showMore.meta ? <span className="text-data-xs font-mono text-text-tertiary">{showMore.meta}</span> : null}
+              {showMore.meta ? <span className="text-data-xs font-cs-mono text-text-tertiary">{showMore.meta}</span> : null}
             </button>
           </li>
         ) : null}

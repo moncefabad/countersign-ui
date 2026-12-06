@@ -29,7 +29,7 @@ describe("Tabs", () => {
 
   it("counts render in Mono; zero-count tab stays visible but disabled", () => {
     render(<Demo />);
-    expect(screen.getByText("500").className).toContain("font-mono");
+    expect(screen.getByText("500").className).toContain("font-cs-mono");
     expect(screen.getByRole("tab", { name: /^Problems,\s?0$/ })).toBeDisabled();
   });
 

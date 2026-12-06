@@ -257,6 +257,10 @@ ${all.filter(([p]) => p.startsWith("radius.")).map(([p]) => `  --radius-${p.slic
 
   --font-sans: var(--cs-font-sans);
   --font-mono: var(--cs-font-mono);
+  /* Countersign's own font utilities (font-cs-sans, font-cs-mono). Components use these, not font-sans or
+     font-mono, so a host app's @theme can never swap in another font (or a broken one that falls back to serif). */
+  --font-cs-sans: var(--cs-font-sans);
+  --font-cs-mono: var(--cs-font-mono);
 
   --text-*: initial;
 ${typo.flatMap(([p]) => {

@@ -35,7 +35,7 @@ export function DecisionBadge({ state, size = "md", trade, qualifier, className,
   const label = state === "executed" && trade ? (trade === "buy" ? "Bought" : "Sold") : base;
   const glyph = state === "executed" && trade ? (trade === "buy" ? "executed-buy" : "executed-sell") : state;
   return (
-    <span data-decision-badge={state} data-state={state} className={cn("inline-flex max-w-full items-center gap-cs-1-5", className)} {...props}>
+    <span data-decision-badge={state} data-state={state} className={cn("font-cs-sans inline-flex max-w-full items-center gap-cs-1-5", className)} {...props}>
       <span className={cn("inline-flex min-w-0 items-center gap-cs-1-5 rounded-pill", size === "md" ? "py-cs-0-5 pr-cs-2 pl-cs-1-5 text-label-s" : "h-5 pr-cs-1-5 pl-cs-1 text-label-s", ROLE[role])}>
         <Glyph state={glyph} size={size === "md" ? 16 : 12} />
         <span className="truncate">{label}</span>

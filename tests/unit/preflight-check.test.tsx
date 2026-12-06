@@ -45,6 +45,6 @@ describe("PreflightCheck", () => {
   });
   it("maths numbers are Geist Mono", () => {
     const { container } = render(<PreflightCheck items={[WARN]} checkCount={4} />);
-    expect(Array.from(container.querySelectorAll(".font-mono")).map((e) => e.textContent)).toContain("$9,999");
+    expect(Array.from(container.querySelectorAll(".font-cs-mono")).map((e) => e.textContent)).toContain("$9,999");
   });
 });

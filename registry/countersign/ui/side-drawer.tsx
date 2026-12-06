@@ -43,7 +43,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
           onInteractOutside={modal ? undefined : (e) => e.preventDefault()}
           aria-describedby={undefined}
           className={cn(
-            "fixed top-0 right-0 z-40 flex h-dvh w-panel-drawer max-w-full flex-col bg-surface-overlay outline-none",
+            "font-cs-sans fixed top-0 right-0 z-40 flex h-dvh w-panel-drawer max-w-full flex-col bg-surface-overlay outline-none",
             "shadow-[inset_1px_0_0_var(--cs-border-default),var(--cs-elevation-overlay)]",
             // Drawers fade and slide 16 px; reduced motion keeps only the fade (Motion Spec).
             "data-[state=open]:animate-[cs-drawer-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)]",
@@ -58,7 +58,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
               <DialogPrimitive.Title ref={titleRef} tabIndex={-1} className="text-heading-3 text-text-primary outline-none">
                 {title}
               </DialogPrimitive.Title>
-              {subtitle ? <p className="text-data-xs font-mono text-text-tertiary">{subtitle}</p> : null}
+              {subtitle ? <p className="text-data-xs font-cs-mono text-text-tertiary">{subtitle}</p> : null}
             </div>
             <DialogPrimitive.Close asChild>
               <IconButton icon={X} aria-label={closeLabel} variant="ghost" size="md" />

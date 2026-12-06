@@ -46,14 +46,14 @@ export function CountersignStroke({ signedBy, signedAt, signerText, draw = false
   }
   const fade = draw ? "animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-standard)_var(--cs-motion-duration-countersign)_both] reduce-motion:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-standard)_both]" : "";
   return (
-    <div data-countersign="" className={cn("flex flex-col gap-cs-1", className)}>
+    <div data-countersign="" className={cn("font-cs-sans flex flex-col gap-cs-1", className)}>
       {showSigner ? (
         <p id={signerId} ref={signerRef} tabIndex={signerRef ? -1 : undefined} className={cn("text-label-m text-text-primary outline-none", fade)}>
           {signerText ?? <>Approved by {signedBy.name}</>}
         </p>
       ) : null}
       <StrokeMark draw={draw} />
-      <p className={cn("text-data-xs font-mono text-text-tertiary", fade)}>
+      <p className={cn("text-data-xs font-cs-mono text-text-tertiary", fade)}>
         <span className="sr-only">countersigned by {signedBy.name}, </span>
         <span aria-hidden="true">countersigned · </span>
         {signedAt}

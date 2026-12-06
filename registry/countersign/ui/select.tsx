@@ -40,7 +40,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
   const msgId = `${triggerId}-msg`;
   const message = error ?? hint;
   return (
-    <div className={cn("flex w-full flex-col gap-cs-1-5", className)} data-state={disabled ? "disabled" : error ? "error" : "default"}>
+    <div className={cn("font-cs-sans flex w-full flex-col gap-cs-1-5", className)} data-state={disabled ? "disabled" : error ? "error" : "default"}>
       <label htmlFor={triggerId} className={cn("text-label-m", disabled ? "text-text-disabled" : "text-text-primary", !showLabel && "sr-only")}>
         {label}
       </label>
@@ -75,7 +75,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
             position="popper"
             sideOffset={4}
             className={cn(
-              "z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-md bg-surface-overlay p-cs-1 inset-ring inset-ring-border-default shadow-floating",
+              "font-cs-sans z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-md bg-surface-overlay p-cs-1 inset-ring inset-ring-border-default shadow-floating",
               "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)] reduce-motion:animate-none",
             )}
           >
@@ -105,7 +105,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                         <>
                           {" "}
                           <span className="in-data-[slot=option]:hidden">·</span>
-                          <span className="font-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-sans in-data-[slot=trigger]:text-inherit">{o.detail}</span>
+                          <span className="font-cs-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-cs-sans in-data-[slot=trigger]:text-inherit">{o.detail}</span>
                         </>
                       ) : null}
                     </span>

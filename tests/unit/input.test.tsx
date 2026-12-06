@@ -28,7 +28,7 @@ describe("Input", () => {
 
   it("values are Mono by default", () => {
     render(<Input label="Timeout" defaultValue="10000" />);
-    expect(screen.getByRole("textbox").className).toContain("font-mono");
+    expect(screen.getByRole("textbox").className).toContain("font-cs-mono");
   });
 
   it("showLabel=false keeps the accessible name", () => {

@@ -32,7 +32,10 @@ export default function GettingStarted() {
         <Prose><p>The tokens arrive as <code>styles/countersign.css</code>. Import it after Tailwind in your global CSS. It defines the <code>--cs-*</code> variables for both themes and densities and maps them into Tailwind v4’s theme, so utilities like <code>bg-surface-raised</code> and <code>text-status-negative-fg</code> work.</p></Prose>
         <Code>{`@import "tailwindcss";
 @import "../styles/countersign.css";`}</Code>
-        <Prose><p>Fonts: Geist and Geist Mono (SIL OFL), for example from the <code>geist</code> npm package. The tokens fall back to system fonts without them.</p></Prose>
+        <Prose>
+          <p>Fonts: components set their own fonts from the tokens, so they never pick up your app’s body font. For the intended look, load Geist and Geist Mono (SIL OFL) with <code>next/font</code> (as variables <code>--font-geist-sans</code> and <code>--font-geist-mono</code>, which is what create-next-app does) or with the <code>geist</code> npm package. Without them, components use the system sans and mono.</p>
+          <p>Theme: Countersign is dark by default (with no <code>data-theme</code> it follows the OS). If your app is light, set <code>data-theme=&quot;light&quot;</code> on <code>&lt;html&gt;</code>.</p>
+        </Prose>
       </section>
       <section aria-labelledby="s4" className="flex flex-col gap-cs-3">
         <h2 id="s4" className="text-heading-2 text-text-primary">4. Use it</h2>

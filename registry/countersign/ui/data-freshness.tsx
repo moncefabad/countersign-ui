@@ -29,7 +29,7 @@ export type DataFreshnessProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chi
 export function DataFreshness({ status, time, age, detail, label = "Updated", className, ...props }: DataFreshnessProps) {
   const { attach: attachPulse, on: pulseOn, paused: pulsePaused } = useLivePulse<HTMLSpanElement>(status === "live");
   return (
-    <div role="status" aria-live="polite" data-freshness={status} className={cn("inline-flex flex-wrap items-center gap-cs-2", className)} {...props}>
+    <div role="status" aria-live="polite" data-freshness={status} className={cn("font-cs-sans inline-flex flex-wrap items-center gap-cs-2", className)} {...props}>
       {status === "live" ? (
         <>
           {/* The live pulse: a status indicator, the only accent mark here. Decorative; "Live" says it. */}
@@ -39,19 +39,19 @@ export function DataFreshness({ status, time, age, detail, label = "Updated", cl
               <circle cx="6" cy="6" r="3" style={{ fill: "var(--cs-accent-live)" }} />
             </svg>
           </span>
-          <span className="text-tag font-mono text-text-primary uppercase">Live</span>
-          <span className="text-data-xs font-mono text-text-tertiary">{[detail, time && `last ${time}`].filter(Boolean).join(" · ")}</span>
+          <span className="text-tag font-cs-mono text-text-primary uppercase">Live</span>
+          <span className="text-data-xs font-cs-mono text-text-tertiary">{[detail, time && `last ${time}`].filter(Boolean).join(" · ")}</span>
         </>
       ) : status === "updated" ? (
         <>
           <span className="text-label-s text-text-secondary">{label}</span>
-          <span className="text-data-xs font-mono text-text-primary">{time}</span>
-          {age ? <span className="text-data-xs font-mono text-text-tertiary"><span className="sr-only">, </span>{age}</span> : null}
+          <span className="text-data-xs font-cs-mono text-text-primary">{time}</span>
+          {age ? <span className="text-data-xs font-cs-mono text-text-tertiary"><span className="sr-only">, </span>{age}</span> : null}
         </>
       ) : status === "stale" ? (
         <>
           <QualifierTag qualifier="stale" text={age ? `Stale · ${age}` : "Stale"} />
-          {time ? <span className="text-data-xs font-mono text-text-tertiary">last update {time}</span> : null}
+          {time ? <span className="text-data-xs font-cs-mono text-text-tertiary">last update {time}</span> : null}
         </>
       ) : (
         <>

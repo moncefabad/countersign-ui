@@ -207,13 +207,13 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
       onFocus={() => { hadFocus.current = true; }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hadFocus.current = false; }}
       onKeyDown={(e) => { if (e.key === "Escape" && rejecting) { e.preventDefault(); setRejecting(false); } }}
-      className={cn("flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-5 inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-5 inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...rest}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
         <DecisionBadge state={badgeState} />
-        <span className="text-data-xs font-mono text-text-secondary">{actor} · {time}</span>
-        {state === "needs-review" || state === "approving" ? (expiry ? <span className="text-data-xs font-mono text-status-attention-fg">{expiry}</span> : null) : state === "expired" && expiredAt ? <span className="text-data-xs font-mono text-text-tertiary">{expiredAt}</span> : null}
+        <span className="text-data-xs font-cs-mono text-text-secondary">{actor} · {time}</span>
+        {state === "needs-review" || state === "approving" ? (expiry ? <span className="text-data-xs font-cs-mono text-status-attention-fg">{expiry}</span> : null) : state === "expired" && expiredAt ? <span className="text-data-xs font-cs-mono text-text-tertiary">{expiredAt}</span> : null}
       </div>
       <H id={titleId} className="text-heading-3 text-text-primary">{title}</H>
       <p className="text-body-m text-text-secondary">{explanation}</p>
@@ -223,7 +223,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
           {details.map((d) => (
             <div key={d.key} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-cs-3 py-cs-1-5 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
               <dt className="text-body-s text-text-tertiary">{d.key}</dt>
-              <dd className="min-w-0 text-data-s font-mono text-text-primary">{d.value}</dd>
+              <dd className="min-w-0 text-data-s font-cs-mono text-text-primary">{d.value}</dd>
             </div>
           ))}
         </dl>

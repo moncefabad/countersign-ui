@@ -14,8 +14,8 @@ export function Badge({ size = "md", label, className, ...props }: BadgeProps) {
     <span
       data-size={size}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-pill bg-surface-overlay text-text-secondary inset-ring inset-ring-border-default",
-        size === "md" ? "px-cs-2 py-cs-0-5 text-label-s" : "h-4 px-cs-1-5 text-data-2xs font-mono",
+        "font-cs-sans inline-flex shrink-0 items-center rounded-pill bg-surface-overlay text-text-secondary inset-ring inset-ring-border-default",
+        size === "md" ? "px-cs-2 py-cs-0-5 text-label-s" : "h-4 px-cs-1-5 text-data-2xs font-cs-mono",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function QualifierTag({ qualifier, text, className, ...props }: Qualifier
   return (
     <span
       data-qualifier={qualifier}
-      className={cn("inline-flex shrink-0 items-center rounded-pill px-cs-2 py-cs-0-5 text-tag font-mono text-text-secondary uppercase inset-ring inset-ring-border-strong", className)}
+      className={cn("inline-flex shrink-0 items-center rounded-pill px-cs-2 py-cs-0-5 text-tag font-cs-mono text-text-secondary uppercase inset-ring inset-ring-border-strong", className)}
       {...props}
     >
       {text ?? DEFAULT_TEXT[qualifier]}

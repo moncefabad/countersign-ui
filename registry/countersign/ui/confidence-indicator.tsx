@@ -31,9 +31,9 @@ export function ConfidenceIndicator({ value, band, thresholds, showLabel = true,
   const b = band ?? confidenceBand(value, thresholds);
   const v = (Math.round(value * 100) / 100).toFixed(2);
   return (
-    <span data-band={b} className={cn("inline-flex items-center gap-cs-2", className)} {...props}>
+    <span data-band={b} className={cn("font-cs-sans inline-flex items-center gap-cs-2", className)} {...props}>
       {showLabel ? <span className="text-label-s text-text-secondary">Confidence</span> : null}
-      <span className="text-data-s font-mono text-text-primary">{v}</span>
+      <span className="text-data-s font-cs-mono text-text-primary">{v}</span>
       <span aria-hidden="true" className="flex gap-cs-0-5">
         {[0, 1, 2].map((i) => (
           <span key={i} className={cn("h-1.5 w-3 rounded-sm", i < FILLED[b] ? "bg-text-primary" : "inset-ring inset-ring-border-strong")} />

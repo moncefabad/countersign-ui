@@ -32,7 +32,7 @@ Countersign is a [shadcn](https://ui.shadcn.com) registry: components are copied
 npx shadcn@latest add @countersign/review-panel @countersign/decision-timeline
 ```
 
-Registry dependencies (the glyphs, the decision model, the tokens) come automatically. Import `styles/countersign.css` after Tailwind in your global CSS. Every component page lists its props, named like the Figma properties.
+Registry dependencies (the glyphs, the decision model, the tokens) come automatically. Import `styles/countersign.css` after Tailwind in your global CSS. Components set their own fonts: load Geist and Geist Mono (`next/font` or the `geist` package) for the intended look, otherwise they use the system sans. Countersign is dark by default; if your app is light, set `data-theme="light"` on `<html>`. Every component page lists its props, named like the Figma properties.
 
 ## For coding agents
 
@@ -66,7 +66,7 @@ npm ci && npm run docs
 
 This regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at `/r/`; point `@countersign` at `http://localhost:3100/r/{name}.json` to install from your local copy). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
 
-`npm run check` runs everything: token parity with the Figma variables, contrast (194 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 138 unit and principle tests, the production build, and 175 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
+`npm run check` runs everything: token parity with the Figma variables, contrast (194 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 141 unit and principle tests, the production build, and 176 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
 
 ## Repository
 

@@ -66,7 +66,7 @@ function Cell({ kind, value, align }: { kind: CellKind; value: ReturnType<Column
       ) : k === "muted" ? (
         <span className="text-body-s text-text-tertiary">{missing ? "Not logged" : String(value)}</span>
       ) : (
-        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s font-mono tabular-nums" : "text-body-s")}>{String(value)}</span>
+        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s font-cs-mono tabular-nums" : "text-body-s")}>{String(value)}</span>
       )}
     </div>
   );
@@ -111,7 +111,7 @@ export function DataTable<Row>({
 
   const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
-    <div className={cn("overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
+    <div className={cn("font-cs-sans overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
       <div ref={scrollRef} {...scrollRegionProps(overflows, label)} className={cn("relative overflow-x-auto p-px", focusRing, "focus-visible:-outline-offset-2")}>
         <table
           role={selectable ? "grid" : undefined}
@@ -158,7 +158,7 @@ export function DataTable<Row>({
                   {/* Static placeholders: loading rows never shimmer. */}
                   <div className="flex h-row-height items-center gap-cs-3 px-cell-pad-x">
                     {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-sm bg-surface-inset" style={{ width: w }} />)}
-                    <span className="text-data-xs font-mono text-text-tertiary">Loading rows…</span>
+                    <span className="text-data-xs font-cs-mono text-text-tertiary">Loading rows…</span>
                   </div>
                 </td>
               </tr>
@@ -208,7 +208,7 @@ export function DataTable<Row>({
           </tbody>
         </table>
       </div>
-      {footer ? <div className="px-cell-pad-x py-cs-2 text-data-xs font-mono text-text-tertiary">{footer}</div> : null}
+      {footer ? <div className="px-cell-pad-x py-cs-2 text-data-xs font-cs-mono text-text-tertiary">{footer}</div> : null}
     </div>
   );
 }

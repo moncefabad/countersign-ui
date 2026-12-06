@@ -31,7 +31,7 @@ export function Checkbox({ label, checked, defaultChecked, onCheckedChange, disa
   const autoId = React.useId();
   const boxId = id ?? `cs-checkbox-${autoId}`;
   return (
-    <div className={cn("group inline-flex min-h-6 items-center gap-cs-2", disabled ? "cursor-not-allowed" : "cursor-pointer", className)}>
+    <div className={cn("font-cs-sans group inline-flex min-h-6 items-center gap-cs-2", disabled ? "cursor-not-allowed" : "cursor-pointer", className)}>
       <CheckboxPrimitive.Root
         id={boxId}
         checked={toRadix(checked)}
@@ -80,7 +80,7 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
   const [inner, setInner] = React.useState(defaultOn ?? false);
   const isOn = on ?? inner;
   return (
-    <div className={cn("group inline-flex min-h-6 items-center gap-cs-2", disabled ? "cursor-not-allowed" : "cursor-pointer", className)}>
+    <div className={cn("font-cs-sans group inline-flex min-h-6 items-center gap-cs-2", disabled ? "cursor-not-allowed" : "cursor-pointer", className)}>
       <SwitchPrimitive.Root
         id={switchId}
         checked={isOn}
@@ -112,7 +112,7 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
       <label htmlFor={switchId} className={cn("inline-flex items-center gap-cs-2 text-body-m", disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary")}>
         {label}
         {showStateText ? (
-          <span aria-hidden="true" className={cn("text-data-xs font-mono", disabled ? "text-text-disabled" : "text-text-secondary")}>
+          <span aria-hidden="true" className={cn("text-data-xs font-cs-mono", disabled ? "text-text-disabled" : "text-text-secondary")}>
             {isOn ? "On" : "Off"}
           </span>
         ) : null}

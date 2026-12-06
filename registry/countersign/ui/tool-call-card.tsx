@@ -22,7 +22,7 @@ export type ToolCallStatus = "proposed" | "running" | "executed" | "not-executed
 
 export function CodeBlock({ code, label, className }: { code: string; label?: string; className?: string }) {
   return (
-    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary inset-ring inset-ring-border-subtle", focusRing, className)}>
+    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-cs-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary inset-ring inset-ring-border-subtle", focusRing, className)}>
       <code>{code}</code>
     </pre>
   );
@@ -69,7 +69,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
   };
 
   return (
-    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
+    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
       <div className="flex min-h-6 items-center gap-cs-2">
         <button
           type="button"
@@ -79,7 +79,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
           className={cn("-ml-cs-1 flex min-h-6 min-w-0 flex-1 items-center gap-cs-2 rounded-sm px-cs-1 text-left", focusRing)}
         >
           {isOpen ? <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-text-secondary" strokeWidth={1.5} absoluteStrokeWidth /> : <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-text-secondary" strokeWidth={1.5} absoluteStrokeWidth />}
-          <span className="text-data-s font-mono text-text-primary">{tool}</span>
+          <span className="text-data-s font-cs-mono text-text-primary">{tool}</span>
           <span className="flex min-w-0 flex-1 items-center gap-cs-1">
             {status === "running" ? (
               <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-text-secondary reduce-motion:animate-none" strokeWidth={1.5} absoluteStrokeWidth />
@@ -88,7 +88,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
             )}
             <span className={cn("truncate text-label-s", status === "running" ? "text-text-secondary" : ROLE_TEXT[DECISION[status].role])}>{statusLabel}</span>
           </span>
-          {timing ? <span className="text-data-xs font-mono text-text-tertiary">{timing}</span> : null}
+          {timing ? <span className="text-data-xs font-cs-mono text-text-tertiary">{timing}</span> : null}
         </button>
         <IconButton size="sm" icon={copied ? Check : Copy} aria-label={copied ? "Copied raw JSON" : `Copy raw JSON of ${tool}`} onClick={copy} />
       </div>
@@ -128,7 +128,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
         )}
         {explanation ? <p className="text-body-s text-text-primary">{explanation}</p> : null}
         {actions ? <div className="flex flex-wrap gap-cs-2">{actions}</div> : null}
-        {meta ? <p className="text-data-2xs font-mono text-text-tertiary [overflow-wrap:anywhere]">{meta}</p> : null}
+        {meta ? <p className="text-data-2xs font-cs-mono text-text-tertiary [overflow-wrap:anywhere]">{meta}</p> : null}
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ describe("DataTable", () => {
     render(<DataTable label="q" columns={COLS} rows={ROWS} rowKey={(r) => r.id} />);
     expect(screen.getByText("Not logged")).toBeInTheDocument();
     const amount = screen.getByText("$240.00");
-    expect(amount.className).toContain("font-mono");
+    expect(amount.className).toContain("font-cs-mono");
     expect(amount.parentElement!.className).toContain("justify-end");
   });
 

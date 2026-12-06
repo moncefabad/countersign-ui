@@ -5,7 +5,7 @@ describe("Badge and QualifierTag", () => {
   it("badge sizes: md is Label/S, sm is Mono", () => {
     render(<><Badge label="12 tool calls" /><Badge size="sm" label="Seed 1234" /></>);
     expect(screen.getByText("12 tool calls")).toHaveAttribute("data-size", "md");
-    expect(screen.getByText("Seed 1234").className).toContain("font-mono");
+    expect(screen.getByText("Seed 1234").className).toContain("font-cs-mono");
   });
 
   it("qualifier defaults to its name and takes specifics", () => {

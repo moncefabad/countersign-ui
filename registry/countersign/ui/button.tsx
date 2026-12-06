@@ -11,7 +11,7 @@ import { cn, focusRing, stateTransition } from "@/registry/countersign/lib/utils
  */
 const buttonVariants = cva(
   cn(
-    "inline-flex shrink-0 items-center justify-center gap-inline-gap whitespace-nowrap rounded-pill select-none",
+    "font-cs-sans inline-flex shrink-0 items-center justify-center gap-inline-gap whitespace-nowrap rounded-pill select-none",
     "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
     focusRing,
     stateTransition,
@@ -93,7 +93,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
 });
 
 const iconButtonVariants = cva(
-  cn("inline-flex shrink-0 items-center justify-center rounded-pill disabled:cursor-not-allowed disabled:text-text-disabled", focusRing, stateTransition),
+  cn("font-cs-sans inline-flex shrink-0 items-center justify-center rounded-pill disabled:cursor-not-allowed disabled:text-text-disabled", focusRing, stateTransition),
   {
     variants: {
       variant: {

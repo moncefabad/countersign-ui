@@ -99,11 +99,11 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
   const runLabel = chosenFixes.length === 1 ? chosenFixes[0].runLabel : `Run with ${chosenFixes.length} fixes`;
 
   return (
-    <section aria-labelledby={titleId} data-result={result} className={cn("flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
+    <section aria-labelledby={titleId} data-result={result} className={cn("font-cs-sans flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
       <div className="flex items-center gap-cs-2 px-cs-4 pt-cs-3 pb-cs-2">
         <Glyph state="checking" size={16} />
         <H id={titleId} className="flex-1 text-label-m text-text-primary">{title}</H>
-        <span className="text-data-xs font-mono text-text-tertiary">{checkCount} checks</span>
+        <span className="text-data-xs font-cs-mono text-text-tertiary">{checkCount} checks</span>
       </div>
       <div className="px-cs-2">
         {items.length === 0 ? (
@@ -176,5 +176,5 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
 /** Numbers in Geist Mono inside plain-words maths. */
 export function MonoNumbers({ text }: { text: string }) {
   const parts = text.split(/([−+]?\$?\d(?:[\d,]*\d)?(?:\.\d+)?%?)/g);
-  return <>{parts.map((p, i) => (i % 2 ? <span key={i} className="font-mono text-data-s">{p}</span> : p))}</>;
+  return <>{parts.map((p, i) => (i % 2 ? <span key={i} className="font-cs-mono text-data-s">{p}</span> : p))}</>;
 }

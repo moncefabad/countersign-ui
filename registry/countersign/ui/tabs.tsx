@@ -13,7 +13,7 @@ export const Tabs = TabsPrimitive.Root;
 
 export function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
   // Scrolls sideways when the tabs don't fit (phones); the 4 px padding keeps focus rings inside the scroller.
-  return <TabsPrimitive.List className={cn("-mx-1 -mt-1 flex max-w-[calc(100%+0.5rem)] items-end overflow-x-auto px-1 pt-1 [scrollbar-width:thin] shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", className)} {...props} />;
+  return <TabsPrimitive.List className={cn("font-cs-sans -mx-1 -mt-1 flex max-w-[calc(100%+0.5rem)] items-end overflow-x-auto px-1 pt-1 [scrollbar-width:thin] shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", className)} {...props} />;
 }
 
 export type TabProps = Omit<React.ComponentProps<typeof TabsPrimitive.Trigger>, "children"> & {
@@ -32,7 +32,7 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
       // Read as "Rejected, 2": the count is part of the name, with a pause.
       aria-label={withCount ? `${label}, ${count}` : undefined}
       className={cn(
-        "group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m",
+        "font-cs-sans group inline-flex h-control-height-md items-center gap-cs-2 px-cs-3 text-label-m",
         "text-text-secondary shadow-[inset_0_-1px_0_var(--cs-border-subtle)] enabled:hover:text-text-primary enabled:hover:shadow-[inset_0_-2px_0_var(--cs-border-strong)]",
         "data-[state=active]:text-text-primary data-[state=active]:shadow-[inset_0_-2px_0_var(--cs-text-primary)]",
         "disabled:cursor-not-allowed disabled:text-text-disabled",
@@ -45,7 +45,7 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
       {label}
       {withCount ? " " : null}
       {withCount ? (
-        <span aria-hidden="true" className={cn("rounded-pill px-cs-1-5 text-data-xs font-mono", disabled ? "bg-surface-raised text-text-disabled" : "bg-surface-overlay text-text-secondary")}>
+        <span aria-hidden="true" className={cn("rounded-pill px-cs-1-5 text-data-xs font-cs-mono", disabled ? "bg-surface-raised text-text-disabled" : "bg-surface-overlay text-text-secondary")}>
           {count}
         </span>
       ) : null}
@@ -54,5 +54,5 @@ export function Tab({ label, count, showCount, className, disabled, ...props }: 
 }
 
 export function TabsPanel({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content className={cn("pt-stack-gap", focusRing, className)} {...props} />;
+  return <TabsPrimitive.Content className={cn("font-cs-sans pt-stack-gap", focusRing, className)} {...props} />;
 }

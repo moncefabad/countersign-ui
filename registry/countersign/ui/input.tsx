@@ -35,7 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   const message = error ?? hint;
   const state = disabled ? "disabled" : error ? "error" : readOnly ? "readonly" : "default";
   return (
-    <div className={cn("flex w-full flex-col gap-cs-1-5", className)} data-state={state}>
+    <div className={cn("font-cs-sans flex w-full flex-col gap-cs-1-5", className)} data-state={state}>
       <label htmlFor={inputId} className={cn("text-label-m", disabled ? "text-text-disabled" : "text-text-primary", !showLabel && "sr-only")}>
         {label}
         {unitLabel ? <span className="sr-only">, {unitLabel}</span> : null}
@@ -53,7 +53,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           !disabled && "has-[input:focus-visible]:inset-ring-[1.5px] has-[input:focus-visible]:inset-ring-accent-focus-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
         )}
       >
-        {prefix ? <span aria-hidden="true" className={cn("text-data-m font-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{prefix}</span> : null}
+        {prefix ? <span aria-hidden="true" className={cn("text-data-m font-cs-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{prefix}</span> : null}
         <input
           ref={ref}
           id={inputId}
@@ -63,12 +63,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           aria-describedby={message ? msgId : undefined}
           className={cn(
             "h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-tertiary",
-            mono ? "text-data-m font-mono tabular-nums" : "text-body-m",
+            mono ? "text-data-m font-cs-mono tabular-nums" : "text-body-m",
             disabled ? "cursor-not-allowed text-text-disabled" : "text-text-primary",
           )}
           {...props}
         />
-        {suffix ? <span aria-hidden="true" className={cn("text-data-xs font-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{suffix}</span> : null}
+        {suffix ? <span aria-hidden="true" className={cn("text-data-xs font-cs-mono", disabled ? "text-text-disabled" : "text-text-tertiary")}>{suffix}</span> : null}
       </div>
       {message ? (
         // The hint stays readable when the field is disabled: it explains why (WCAG exempts only the inactive control).
