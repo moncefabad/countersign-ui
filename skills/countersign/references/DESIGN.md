@@ -700,7 +700,7 @@ Every state after Proposed names its actor: an automated check, an agent, or a p
 
 ## Components
 
-Install from the registry after adding `"registries": { "@countersign": "https://countersign-ui.vercel.app/r/{name}.json" }` to `components.json` (or `http://localhost:3100/r/{name}.json` when running the docs site locally). Every item brings its registry dependencies (tokens, utils, glyph, button…) and npm dependencies. Props are named like the Figma properties.
+Install from the registry after adding `"registries": { "@countersign": "https://countersign-ui.vercel.app/r/{name}.json" }` to `components.json`. Every item brings its registry dependencies (tokens, utils, glyph, button…) and npm dependencies. Props are named like the Figma properties.
 
 ### Trust components
 
