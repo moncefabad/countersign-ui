@@ -1,0 +1,6 @@
+# Left out of Vercel CLI uploads: not needed to build or serve the site (documentation images, recordings,
+# agent-test data), and never any env file.
+design/screenshots
+design/Recording
+design/agent-test
+.env*

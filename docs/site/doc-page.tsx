@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
-import { COMPONENTS, figmaUrl, type getComponent } from "@/docs/site/content";
+import { COMPONENTS, figmaUrl, REGISTRY_URL, type getComponent } from "@/docs/site/content";
 import { CopyCommand } from "@/docs/site/copy-command";
 import { DocShell, PageHeader } from "@/docs/site/shell";
 import { ScrollX } from "@/docs/site/scroll-x";
@@ -50,7 +50,7 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
         <Section title="Install" id="install">
           <CopyCommand command={`npx shadcn@latest add @countersign/${entry.slug}`} />
           <p className="text-body-s text-text-secondary">
-            Add the registry to <code className="font-mono text-data-s text-text-primary">components.json</code> first: <code className="font-mono text-data-s text-text-primary">{`"registries": { "@countersign": "<registry url>/r/{name}.json" }`}</code>. The tokens come with every component.
+            Add the registry to <code className="font-mono text-data-s text-text-primary">components.json</code> first: <code className="font-mono text-data-s text-text-primary">{`"registries": { "@countersign": "${REGISTRY_URL}/{name}.json" }`}</code>. The tokens come with every component.
           </p>
         </Section>
 

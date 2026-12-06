@@ -8,12 +8,12 @@ Countersign was not the first name: an earlier working name was changed to avoid
 |---|---|---|
 | Product name | Countersign | |
 | Local folder | ~/countersign | Done |
-| GitHub repo | moncefabad/countersign-ui | Free (`gh repo view`: not found; re-checked 2026-12-03) |
+| GitHub repo | moncefabad/countersign-ui | Created 2026-12-04 (private for now) |
 | shadcn registry namespace | @countersign | Not in the shadcn registry directory (631 registries listed on 2026-12-01) |
-| Docs URL | countersign-ui.vercel.app | Free (`DEPLOYMENT_NOT_FOUND`; re-checked 2026-12-03). countersign.vercel.app is taken |
+| Docs URL | countersign-ui.vercel.app | Live 2026-12-06 (Vercel, MandM team). The shorter vercel.app name was taken |
 | npm (later) | countersign-ui | Unused (404; re-checked 2026-12-03). Bare `countersign` is taken (a password strength library) |
 
-Nothing has been created publicly.
+Created so far: the GitHub repo (private) and the Vercel project with the docs site and registry. npm comes later.
 
 A 404 means the name is unused today, not that npm will accept it: npm can refuse names that are too similar to existing ones. We'll only find out on first publish. A free vercel.app subdomain is claimed on the first deploy of a project with that name; someone else can take it before then.
 

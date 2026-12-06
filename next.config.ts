@@ -6,8 +6,8 @@ import type { NextConfig } from "next";
 const pageExtensions = ["tsx", "ts", "jsx", "js"];
 if (process.env.PARITY === "1") pageExtensions.unshift("parity.tsx");
 
-// Where this docs site lives, for the registry URL and copy-paste commands. Locally http://localhost:3100. On Vercel
-// (not set up yet): the production alias for production builds, the deployment's own URL for previews. Override with
+// Where this docs site lives, for the registry URL, /llms.txt and copy-paste commands. Locally http://localhost:3100.
+// On Vercel: the production alias for production builds, the deployment's own URL for previews. Override with
 // NEXT_PUBLIC_SITE_URL.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Security headers on every response. No script CSP: the theme script and Next's inline payloads would need
+      // nonces; this policy only blocks framing, plugins and base-URL and form-target changes.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
       { source: "/r/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
       { source: "/md/:path*", headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }] },
       { source: "/DESIGN.md", headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }] },

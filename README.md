@@ -4,7 +4,7 @@ An open-source design system for interfaces where automation makes decisions and
 
 ![The copilot review queue demo, built only from Countersign components: a decision table, a tool call, an edited proposal, the review panel and the decision timeline. All data is fictional.](design/screenshots/demos-code/CopilotDemoDark1440.png)
 
-Status: v0.1, not published yet. 24 React components (12 core, 12 trust), a Figma library, two live demos, a docs site, a DESIGN.md and a Claude skill for coding agents. MIT.
+Status: v0.1, not on npm. Docs, live demos and the registry: https://countersign-ui.vercel.app. 24 React components (12 core, 12 trust), a Figma library, two live demos, a docs site, a DESIGN.md and a Claude skill for coding agents. MIT.
 
 ## What it's for
 
@@ -18,12 +18,12 @@ Review queues, approval flows, audit trails, agent tool calls, run status, outag
 
 ## Install (shadcn registry)
 
-Countersign is a [shadcn](https://ui.shadcn.com) registry: components are copied into your project as source you own. You need React 19, Tailwind CSS v4 and a project set up for shadcn. Until the docs site is deployed, run it locally (below) and point the namespace at it:
+Countersign is a [shadcn](https://ui.shadcn.com) registry: components are copied into your project as source you own. You need React 19, Tailwind CSS v4 and a project set up for shadcn. Add the namespace to your `components.json`:
 
 ```json
 {
   "registries": {
-    "@countersign": "http://localhost:3100/r/{name}.json"
+    "@countersign": "https://countersign-ui.vercel.app/r/{name}.json"
   }
 }
 ```
@@ -64,7 +64,7 @@ Caveats, as written in the results: one manual reviewer (Claude, the same model 
 npm ci && npm run docs
 ```
 
-This regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at `/r/`). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
+This regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at `/r/`; point `@countersign` at `http://localhost:3100/r/{name}.json` to install from your local copy). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
 
 `npm run check` runs everything: token parity with the Figma variables, contrast (194 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 138 unit and principle tests, the production build, and 175 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
 

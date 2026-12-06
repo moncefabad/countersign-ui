@@ -35,7 +35,7 @@ Running log for Countersign. Each entry: done, decisions, open items, next.
 ## 2026-12-01 · Step 1 decisions and Step 2: foundations in Figma
 
 **Decisions from Moncef (Step 1 review)**
-- Renamed to **Countersign** (the working name clashed with an existing project). Identifiers: repo moncefabad/countersign-ui, registry `@countersign`, docs countersign-ui.vercel.app (countersign.vercel.app is taken), npm countersign-ui later. All re-checked free on 2026-12-01; re-check before Step 5.
+- Renamed to **Countersign** (the working name clashed with an existing project). Identifiers: repo moncefabad/countersign-ui, registry `@countersign`, docs countersign-ui.vercel.app (the shorter vercel.app name was taken), npm countersign-ui later. All re-checked free on 2026-12-01; re-check before Step 5.
 - The working name dropped everywhere: the badge is the **Decision badge**. The signature motion changed to the **countersign stroke**, drawn only for human sign-off.
 - Override of automated rejections: a policy option, off by default; written reason required; recorded with actor, time and reason; its own visible marker, with the original rejection kept visible.
 - Proposed appears only in the timeline and the tool-call card. Flagged is a qualifier.
