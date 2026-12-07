@@ -57,11 +57,13 @@ test("1440 × 900: the changed payment fits without scrolling, and picking an an
   await open(page, "/demos/payment");
   const top = async () => Math.round((await btn(page, "Approve payment").boundingBox())!.y);
   const before = await top();
+  const cheat = Math.round((await page.getByRole("heading", { name: "Try to cheat" }).boundingBox())!.y);
   for (const name of [/^Ending 2096/, /^Ending 4410/, /^I’m not sure/]) { await btn(page, name).click(); expect(await top()).toBe(before); }
   await btn(page, "Approve payment").click();
   await btn(page, "Change the bank account").click();
   await btn(page, "Switch to Dana").click();
   const box = (await panel(page).boundingBox())!;
+  expect(Math.round((await page.getByRole("heading", { name: "Try to cheat" }).boundingBox())!.y)).toBe(cheat); // nothing slid up on the way
   expect(box.y + box.height).toBeLessThanOrEqual(900);
 });
 

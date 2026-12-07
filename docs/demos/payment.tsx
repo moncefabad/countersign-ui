@@ -74,7 +74,8 @@ function Story({ initial, onReset }: { initial: Review; onReset: () => void }) {
         {guide.next ? <Button variant={guide.go ? "primary" : "secondary"} label={guide.next.label} onClick={guide.next.onClick} /> : null}
       </div>
 
-      <div className="grid items-start gap-cs-6 lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
+      {/* Room for the tallest step, so the buttons below never slide under the pointer. */}
+      <div className="grid items-start gap-cs-6 lg:min-h-[692px] lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
         <SignOffPanel
           key={me.id}
           titleAs="h2"
