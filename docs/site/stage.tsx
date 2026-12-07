@@ -2,6 +2,7 @@
 /* The home page stage: one live panel at a time, with room around it. Fictional data; nothing leaves the tab. */
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ITEMS, SAM } from "@/docs/demos/copilot-data";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
 import { Button } from "@/registry/countersign/ui/button";
@@ -12,6 +13,7 @@ import { Tab, Tabs, TabsList, TabsPanel } from "@/registry/countersign/ui/tabs";
 function Live({ id }: { id: string }) {
   const item = ITEMS.find((i) => i.id === id)!;
   const { panel } = item;
+  const router = useRouter();
   const [state, setState] = React.useState<ReviewState>(panel.initial);
   const [reason, setReason] = React.useState("");
   return (
@@ -21,7 +23,7 @@ function Live({ id }: { id: string }) {
       details={panel.details} consequence={panel.consequence || undefined} signedBy={SAM} signedAt="14:05:14" countdown={3} result="Ran once. Recorded in the timeline."
       rejectedBy="Sam Reyes" rejectedAt="14:05:14" rejectReason={reason || undefined} overrideReason={reason} allowOverride={panel.allowOverride}
       original="Original: Rejected by Refund policy, kept on the record"
-      onApprove={() => setState("approved")} onEdit={() => setState("approved-edited")} onReject={(r) => { setReason(r); setState("rejected"); }}
+      onApprove={() => setState("approved")} onEdit={() => router.push("/demos/copilot") /* editing needs the full demo; it never approves from here */} onReject={(r) => { setReason(r); setState("rejected"); }}
       onCancel={() => setState("needs-review")} onRun={() => setState("executed")} onOverride={(r) => { setReason(r); setState("overridden"); }}
     />
   );

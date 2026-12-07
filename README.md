@@ -66,7 +66,7 @@ npm ci && npm run docs
 
 This regenerates the tokens and the registry, builds the site and serves it at http://localhost:3100 (registry JSON at `/r/`; point `@countersign` at `http://localhost:3100/r/{name}.json` to install from your local copy). The live demos are at `/demos/copilot` and `/demos/trading`. For development: `npm run dev`.
 
-`npm run check` runs everything: token parity with the Figma variables, contrast (304 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 141 unit and principle tests, the production build, and 200 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
+`npm run check` runs everything: token parity with the Figma variables, contrast (304 pairs, both themes), the DESIGN.md drift check, typecheck, lint, 141 unit and principle tests, the production build, and 201 Playwright tests (keyboard, demo flows, reduced motion, axe on every page in both themes, no horizontal scroll at 390 px).
 
 ## Repository
 
