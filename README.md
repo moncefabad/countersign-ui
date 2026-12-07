@@ -1,4 +1,9 @@
-# Countersign
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/CountersignWhite.svg">
+    <img src="public/brand/CountersignBlack.svg" alt="Countersign" width="320">
+  </picture>
+</h1>
 
 An open-source design system for interfaces where automation makes decisions and AI agents propose them, and a person can read, check and override every one. A countersign is a second signature that confirms a decision: automation proposes, a person signs it off, on the record.
 

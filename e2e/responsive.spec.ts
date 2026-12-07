@@ -48,3 +48,16 @@ test("390 px: the copilot queue is a two-line list that selects an item and move
   await expect(page.getByRole("heading", { name: "Cancel order #4830 ($1,180.00)" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
 });
+
+test("header logo: the full logo beside the nav on desktop, the symbol alone on phones, always named Countersign", async ({ page }) => {
+  for (const [width, ratio] of [[1440, 1808 / 239], [390, 387 / 228], [360, 387 / 228]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const link = page.getByRole("banner").getByRole("link", { name: "Countersign", exact: true });
+    const logo = (await link.locator("svg:visible").boundingBox())!;
+    expect(logo.width / logo.height).toBeCloseTo(ratio, 1); // never stretched
+    const nav = (await page.getByRole("navigation", { name: "Site" }).boundingBox())!;
+    expect(nav.x - (logo.x + logo.width)).toBeGreaterThanOrEqual(24);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
