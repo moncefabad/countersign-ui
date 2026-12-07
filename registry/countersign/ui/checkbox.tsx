@@ -7,7 +7,7 @@ import { cn, stateTransition } from "@/registry/countersign/lib/utils";
 /*
  * Checkbox and switch. Figma: Core › Checkbox (26:280), Switch (26:323).
  * Checkbox props: checked (false | true | "mixed"), label. Switch props: on, label.
- * Checked is monochrome (text/primary fill): ion is reserved for focus, primary actions and live signals.
+ * Checked is monochrome (text/primary fill): ion is reserved for focus, selection, links and live signals.
  * The whole row (control + label) is at least 24 px tall, so it's the hit target.
  */
 const control = "outline-none group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-solid group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-accent-focus-ring";
@@ -65,7 +65,7 @@ export type SwitchProps = {
   on?: boolean;
   defaultOn?: boolean;
   onOnChange?: (on: boolean) => void;
-  /** Show the written state (On / Off in Mono). Default true: the state is never conveyed by position alone. */
+  /** Show the written state (On / Off). Default true: the state is never conveyed by position alone. */
   showStateText?: boolean;
   disabled?: boolean;
   name?: string;

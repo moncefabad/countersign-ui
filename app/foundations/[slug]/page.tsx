@@ -57,7 +57,7 @@ export default async function Foundation({ params }: { params: Promise<{ slug: s
       <PageHeader overline="Foundations" title={f.label} lede={LEDE[slug]} />
       {slug === "colour" ? (
         <>
-          <Prose><p>Every value is a Figma variable exported as a W3C design token and generated into a <code>--cs-*</code> custom property. Colours are defined in OKLCH; every text and status pair is checked for 4.5:1 (text) and 3:1 (graphics) in both themes: 194 pairs, 0 fail.</p></Prose>
+          <Prose><p>Every value is a Figma variable exported as a W3C design token and generated into a <code>--cs-*</code> custom property. Colours are defined in OKLCH; every text and status pair is checked for 4.5:1 (text) and 3:1 (graphics) in both themes: 304 pairs, 0 fail.</p></Prose>
           {(["surface", "text", "border", "action", "accent", "status"] as const).map((g) => (
             <section key={g} aria-labelledby={g} className="flex flex-col gap-cs-3"><H2 id={g}>{g[0].toUpperCase() + g.slice(1)}</H2><Swatches group={g} /></section>
           ))}
