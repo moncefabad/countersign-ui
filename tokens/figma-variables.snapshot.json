@@ -1224,7 +1224,7 @@
      "C",
      [
       "{gray/800}",
-      "{gray/75}"
+      "{gray/100}"
      ],
      "var(--cs-action-secondary)"
     ],

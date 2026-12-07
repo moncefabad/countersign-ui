@@ -36,3 +36,15 @@ test.describe("390 px: Display menu", () => {
     expect(height).toBeLessThan(60); // one row
   });
 });
+
+test("390 px: the copilot queue is a two-line list that selects an item and moves focus to its panel", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/demos/copilot", { waitUntil: "networkidle" });
+  await expect(page.getByRole("grid", { name: "Review queue" })).toHaveCount(0);
+  const row = page.getByRole("list", { name: "Review queue" }).getByRole("button", { name: /Cancel · order 4830/ });
+  await expect(row).toContainText("$1,180.00");
+  await row.click();
+  await expect(row).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("heading", { name: "Cancel order #4830 ($1,180.00)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
+});

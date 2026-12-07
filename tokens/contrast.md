@@ -184,7 +184,7 @@
 | Light | text | `action/on-primary` | `action/primary` | #FFFFFF | #171717 | 17.93 | 4.5 | ✓ |
 | Light | text | `action/on-primary` | `action/primary-hover` | #FFFFFF | #343434 | 12.45 | 4.5 | ✓ |
 | Light | text | `action/on-primary` | `action/primary-pressed` | #FFFFFF | #050505 | 20.38 | 4.5 | ✓ |
-| Light | text | `text/primary` | `action/secondary` | #0A0A0A | #F0F0F0 | 17.37 | 4.5 | ✓ |
+| Light | text | `text/primary` | `action/secondary` | #0A0A0A | #EBEBEB | 16.61 | 4.5 | ✓ |
 | Light | text | `text/primary` | `action/secondary-hover` | #0A0A0A | #E5E5E5 | 15.72 | 4.5 | ✓ |
 | Light | text | `text/primary` | `action/secondary-pressed` | #0A0A0A | #D6D6D6 | 13.62 | 4.5 | ✓ |
 | Light | graphic | `action/primary` | `surface/base` | #171717 | #FFFFFF | 17.93 | 3.0 | ✓ |
@@ -196,7 +196,7 @@
 | Light | text | `text/unselected` | `surface/track` | #676767 | #F0F0F0 | 4.96 | 4.5 | ✓ |
 | Light | text | `text/primary` | `surface/track-selected` | #0A0A0A | #FFFFFF | 19.80 | 4.5 | ✓ |
 | Light | state | `text/primary` | `text/unselected` | #0A0A0A | #676767 | 3.50 | 3.0 | ✓ |
-| Light | text | `text/secondary` | `action/secondary` | #4D4D4D | #F0F0F0 | 7.42 | 4.5 | ✓ |
+| Light | text | `text/secondary` | `action/secondary` | #4D4D4D | #EBEBEB | 7.09 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/base` | #4D4D4D | #FFFFFF | 8.45 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/raised` | #4D4D4D | #FFFFFF | 8.45 | 4.5 | ✓ |
 | Light | text | `status/neutral/fg` | `surface/overlay` | #4D4D4D | #FFFFFF | 8.45 | 4.5 | ✓ |
@@ -302,5 +302,5 @@
 | Light | decorative | `border/subtle` | `surface/base` | #EBEBEB | #FFFFFF | 1.19 | — | ✓ |
 | Light | decorative | `border/default` | `surface/base` | #D6D6D6 | #FFFFFF | 1.45 | — | ✓ |
 | Light | decorative | `accent/default` | `surface/base` | #03B4FE | #FFFFFF | 2.34 | — | ✓ |
-| Light | decorative | `action/secondary` | `surface/base` | #F0F0F0 | #FFFFFF | 1.14 | — | ✓ |
+| Light | decorative | `action/secondary` | `surface/base` | #EBEBEB | #FFFFFF | 1.19 | — | ✓ |
 | Light | exempt (disabled) | `text/disabled` | `surface/base` | #B9B9B9 | #FFFFFF | 1.96 | — | ✓ |

@@ -63,7 +63,7 @@ export function Toast({ kind = "info", title, body, action, open, defaultOpen = 
       )}
     >
       {kind === "info" ? (
-        <span className="pt-cs-0-5 text-overline text-text-tertiary uppercase">Info</span>
+        <span className="text-label-m text-text-tertiary">Info</span>
       ) : (
         <Glyph state={kind} size={16} className="mt-px" />
       )}

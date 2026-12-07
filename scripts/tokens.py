@@ -84,7 +84,7 @@ Lt.update({"text/primary": "gray/975", "text/secondary": "gray/700", "text/terti
 D.update({"action/primary": "gray/50", "action/primary-hover": "gray/0", "action/primary-pressed": "gray/200", "action/on-primary": "gray/1000",
           "action/secondary": "gray/800", "action/secondary-hover": "gray/750", "action/secondary-pressed": "gray/900"})
 Lt.update({"action/primary": "gray/925", "action/primary-hover": "gray/750", "action/primary-pressed": "gray/1000", "action/on-primary": "gray/0",
-           "action/secondary": "gray/75", "action/secondary-hover": "gray/150", "action/secondary-pressed": "gray/200"})
+           "action/secondary": "gray/100", "action/secondary-hover": "gray/150", "action/secondary-pressed": "gray/200"})
 # accent (ion)
 D.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/950",
           "accent/focus-ring": "ion/300", "accent/live": "ion/400", "accent/on-accent": "gray/1000", "accent/text": "ion/300"})

@@ -115,7 +115,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
               return (
                 <li key={item.id} data-severity={item.severity} data-fixed={fix ? "" : undefined} className="flex flex-col gap-cs-1-5 p-cs-3">
                   <div className="flex flex-wrap items-baseline gap-x-cs-2">
-                    <span className={cn("text-overline uppercase", fix ? "text-text-tertiary" : item.severity === "blocking" ? "text-status-fault-fg" : "text-status-attention-fg")}>
+                    <span className={cn("text-label-m", fix ? "text-text-tertiary" : item.severity === "blocking" ? "text-status-fault-fg" : "text-status-attention-fg")}>
                       {fix ? "Fixed" : item.severity === "blocking" ? "Blocks the run" : "Warning"}
                       <span className="sr-only">: </span>
                     </span>
@@ -159,7 +159,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
           </ul>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-cs-2 px-cs-5 py-cs-4 [&>[data-variant=ghost]:first-child]:-ml-cs-4">
+      <div className="flex flex-wrap items-center gap-cs-2 px-cs-5 pt-cs-1 pb-cs-4 [&>[data-variant=ghost]:first-child]:-ml-cs-4">
         {result === "clear" ? <Button variant="primary" label="Run" onClick={() => onRun?.(picks)} /> : null}
         {result === "fix-chosen" ? <Button variant="primary" label={runLabel} onClick={() => onRun?.(picks)} /> : null}
         {result === "warnings" || result === "fix-chosen" ? <Button variant="ghost" label="Run anyway" aria-describedby={reasonId} onClick={() => onRunAnyway?.()} /> : null}

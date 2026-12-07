@@ -79,7 +79,7 @@ colors:
     action-primary-hover: "#343434"
     action-primary-pressed: "#050505"
     action-on-primary: "#FFFFFF"
-    action-secondary: "#F0F0F0"
+    action-secondary: "#EBEBEB"
     action-secondary-hover: "#E5E5E5"
     action-secondary-pressed: "#D6D6D6"
     accent-default: "#03B4FE"
@@ -544,7 +544,7 @@ The rule: **the accent is never a status, and status is never colour alone.** Gr
 | `action/primary-hover` | `--cs-action-primary-hover` | #FFFFFF | #343434 | Primary hover |
 | `action/primary-pressed` | `--cs-action-primary-pressed` | #D6D6D6 | #050505 | Primary pressed |
 | `action/on-primary` | `--cs-action-on-primary` | #050505 | #FFFFFF | Text on the primary fill |
-| `action/secondary` | `--cs-action-secondary` | #262626 | #F0F0F0 | Secondary and destructive button fill, badges and tags |
+| `action/secondary` | `--cs-action-secondary` | #262626 | #EBEBEB | Secondary and destructive button fill, badges and tags |
 | `action/secondary-hover` | `--cs-action-secondary-hover` | #343434 | #E5E5E5 | Secondary hover |
 | `action/secondary-pressed` | `--cs-action-secondary-pressed` | #1C1C1C | #D6D6D6 | Secondary pressed |
 | `accent/default` | `--cs-accent-default` | #03B4FE | #03B4FE | Ion marks; never a button fill |
