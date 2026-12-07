@@ -20,6 +20,8 @@ for (const theme of ["dark", "light"]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   await ctx.addInitScript((t) => localStorage.setItem("cs-theme", t), theme);
   const page = await ctx.newPage();
+  // The sticky site header would cover the top of tall captures.
+  await ctx.addInitScript(() => addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = "body > header{display:none!important}"; document.head.append(s); }));
   for (const [slug, name] of TRUST) {
     await page.goto(`${BASE}/components/${slug}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);

@@ -20,7 +20,8 @@ export function Badge({ size = "md", label, className, ...props }: BadgeProps) {
       )}
       {...props}
     >
-      {size === "sm" ? mixed(label) : label}
+      {/* One span: the badge is a flex box, which would drop the spaces between Mono and Sans parts. */}
+      {size === "sm" ? <span>{mixed(label)}</span> : label}
     </span>
   );
 }

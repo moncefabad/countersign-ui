@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "design", "screenshots", "parity")
-COLORS = {"Dark": ((15, 17, 20), (242, 245, 249), (156, 159, 162)), "Light": ((247, 250, 254), (11, 13, 15), (103, 105, 108))}
+COLORS = {"Dark": ((5, 5, 5), (244, 244, 244), (158, 158, 158)), "Light": ((255, 255, 255), (10, 10, 10), (103, 103, 103))}
 NAMES = ["DecisionBadge", "DecisionTimeline", "ExplanationCard", "ReviewPanel", "ToolCallCard", "ConfidenceIndicator", "DataFreshness", "RunStatusBanner", "OutageState", "DiffView", "PreflightCheck", "MetricTile"]
 DEMOS = {"CopilotDemo": "CopilotReviewQueue", "TradingDemo": "TradingRunReview"}
 

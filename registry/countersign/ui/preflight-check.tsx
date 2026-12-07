@@ -159,7 +159,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
           </ul>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-cs-2 px-cs-5 pt-cs-1 pb-cs-4 [&>[data-variant=ghost]:first-child]:-ml-cs-4">
+      <div className={cn("flex flex-wrap items-center gap-cs-2 px-cs-5 pb-cs-4 [&>[data-variant=ghost]:first-child]:-ml-cs-4", items.length ? "pt-cs-1" : "pt-cs-4")}>
         {result === "clear" ? <Button variant="primary" label="Run" onClick={() => onRun?.(picks)} /> : null}
         {result === "fix-chosen" ? <Button variant="primary" label={runLabel} onClick={() => onRun?.(picks)} /> : null}
         {result === "warnings" || result === "fix-chosen" ? <Button variant="ghost" label="Run anyway" aria-describedby={reasonId} onClick={() => onRunAnyway?.()} /> : null}

@@ -8,10 +8,10 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 - [ ] Qualifiers (Simulated, Estimated, Stale · 14 min, Low confidence, Flagged, Not logged) are text tags beside the value, never a state colour.
 
 ## Colour
-- [ ] No state, badge or label uses the accent (ion blue / `accent-*`). Accent appears only on: the focus outline, the **one** primary button, links (`accent-text`), selection and arrival washes (`accent-subtle`), and the Running live pulse.
+- [ ] No state, badge or label uses the accent (ion blue / `accent-*`). Accent appears only on: the focus outline, links (`accent-text`), the short selection marker, the arrival wash (`accent-subtle`) and the Running live pulse. Never a button fill.
 - [ ] **Exactly one filled primary button per view.** Override and Run anyway are never primary.
 - [ ] No raw hex or arbitrary colour values (`text-[#…]`, `bg-[rgb…]`, inline `style={{ color }}`, hex in CSS), **including hex copied from DESIGN.md's front matter or colour tables**: write the token utility or `var(--cs-*)`. Search your files for `#` followed by hex digits before you finish.
-- [ ] No arbitrary layout values where a named utility exists: `max-w-content-max` / `max-w-content-prose`, `w-panel-review` / `w-panel-timeline` / `w-panel-detail` with `shrink-0` beside `min-w-0 flex-1`, hairlines as `inset-ring inset-ring-border-subtle` or `border-b border-border-subtle`.
+- [ ] No arbitrary layout values where a named utility exists: `max-w-content-max` / `max-w-content-prose`, `w-panel-review` / `w-panel-timeline` / `w-panel-detail` with `shrink-0` beside `min-w-0 flex-1`, card edges as `inset-ring inset-ring-border-card` or `border-b border-border-subtle`.
 - [ ] Destructive actions are neutral (secondary + trash icon + explicit verb + confirmation), never red.
 
 ## Failures
@@ -27,7 +27,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 ## Copy and numbers
 - [ ] Decisions read rule · limit · actual · margin, with the actor and the time ("Rejected by Risk check · max trade size. $10,469 against a $10,000 limit, over by $469.").
 - [ ] **Irreversible actions say so** before the button ("A sent email can't be recalled.", "This migration can't be rolled back automatically.").
-- [ ] Every number, ID, time and amount is `font-mono`, with signs (`+$469`, `−$1,210`) and units (`840 ms`).
+- [ ] Every number, ID, time and amount is `font-mono` (and the words beside it aren't), with signs (`+$469`, `−$1,210`) and units (`840 ms`).
 - [ ] Missing values say "Not logged", never 0, "—" or blank.
 
 ## Accessibility

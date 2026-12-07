@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { Check, ChevronsUpDown } from "lucide-react";
-import { cn, stateTransition, useInertOutside } from "@/registry/countersign/lib/utils";
+import { cn, stateTransition, useInertOutside, mixed } from "@/registry/countersign/lib/utils";
 
 /*
  * Select. Figma: Core › Select (26:225). Figma props: state, label, value.
@@ -105,7 +105,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                         <>
                           {" "}
                           <span className="in-data-[slot=option]:hidden">·</span>
-                          <span className="font-cs-mono text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:font-cs-sans in-data-[slot=trigger]:text-inherit">{o.detail}</span>
+                          <span className="text-text-tertiary in-data-[slot=option]:ml-auto in-data-[slot=option]:pl-cs-3 in-data-[slot=option]:text-data-xs in-data-[slot=trigger]:text-inherit">{mixed(o.detail)}</span>
                         </>
                       ) : null}
                     </span>

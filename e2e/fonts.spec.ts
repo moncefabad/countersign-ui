@@ -9,6 +9,7 @@ const EXAMPLES = "section[aria-labelledby=examples]";
 async function scan(page: Page, scope: string) {
   return page.evaluate((scope) => {
     const inherited: string[] = [];
+    const lostSpaces: string[] = [];
     let texts = 0;
     for (const root of document.querySelectorAll(scope)) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -19,7 +20,12 @@ async function scan(page: Page, scope: string) {
         if (getComputedStyle(walker.currentNode.parentElement!).fontFamily.includes("HostSerif")) inherited.push(text.slice(0, 60));
       }
     }
-    return { texts, inherited };
+    // A flex or grid box drops the spaces between Mono and Sans parts ("12tool calls").
+    for (const mono of document.querySelectorAll(`:is(${scope}) .font-cs-mono`)) {
+      const box = mono.parentElement!;
+      if (/flex|grid/.test(getComputedStyle(box).display) && [...box.childNodes].some((n) => n.nodeType === 3 && /^\s|\s$/.test(n.textContent!) && n.textContent!.trim())) lostSpaces.push(box.textContent!.slice(0, 60));
+    }
+    return { texts, inherited, lostSpaces };
   }, scope);
 }
 
@@ -29,7 +35,9 @@ for (const slug of SLUGS) {
     await page.addStyleTag({ content: "body { font-family: HostSerif, Times, serif !important; }" });
     const check = async (scope: string) => {
       await expect.poll(async () => (await scan(page, scope)).texts).toBeGreaterThan(0);
-      expect((await scan(page, scope)).inherited).toEqual([]);
+      const { inherited, lostSpaces } = await scan(page, scope);
+      expect(inherited).toEqual([]);
+      expect(lostSpaces).toEqual([]);
     };
     // The example frames (the headings and descriptions around them belong to the docs site).
     await check(`${EXAMPLES} h3 ~ div`);

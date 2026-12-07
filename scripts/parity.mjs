@@ -24,7 +24,7 @@ const SHEETS = [
   { slug: "card", name: "Card", figma: ["Card"] },
 ];
 const only = process.argv[2];
-const COLORS = { dark: { bg: "#0f1114", fg: "#f2f5f9", sub: "#9c9fa2", line: "#2e3033" }, light: { bg: "#f7fafe", fg: "#0b0d0f", sub: "#67696c", line: "#e8ebef" } };
+const COLORS = { dark: { bg: "#050505", fg: "#f4f4f4", sub: "#9e9e9e", line: "#262626" }, light: { bg: "#ffffff", fg: "#0a0a0a", sub: "#676767", line: "#ebebeb" } };
 
 async function forceStates(page) {
   const cdp = await page.context().newCDPSession(page);

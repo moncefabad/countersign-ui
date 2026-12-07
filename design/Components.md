@@ -98,7 +98,7 @@ Single-line text or number entry with label, hint, prefix/suffix units and an er
 **Anatomy**
 
 - label (Label/M)
-- field (radius/sm, surface/inset, border/strong)
+- field (radius/sm, border/strong outline; soft surface/hover fill when disabled or read-only)
 - prefix (Data/M, optional)
 - value (Data/M)
 - suffix (Data/XS, optional)
@@ -145,7 +145,7 @@ Pick one option from a short list.
 - label
 - trigger (value + chevrons-up-down icon)
 - listbox (surface/overlay, Floating/Overlay shadow)
-- option (check icon when selected, value, detail in Mono)
+- option (check icon when selected, value, detail)
 - error message
 
 **Properties and variants**
@@ -188,7 +188,7 @@ Checkbox: include or exclude an item. Switch: turn a setting on or off immediate
 - control (16 × 16 box / 32 × 20 track)
 - mark (Lucide check or minus) / thumb
 - label
-- state text (switch: On / Off in Mono)
+- state text (switch: On / Off)
 
 **Properties and variants**
 
@@ -227,9 +227,9 @@ Switch between views of the same subject (Timeline, Rejected, Problems, Raw mess
 
 **Anatomy**
 
-- tab list (bottom border/subtle)
-- tab: label + count slot (Data/XS pill)
-- selected underline (2 px text/primary)
+- tab list (pill track, surface/track)
+- tab: label + count (Data/XS)
+- selected pill (surface/track-selected)
 
 **Properties and variants**
 
@@ -260,7 +260,7 @@ Switch between views of the same subject (Timeline, Rejected, Problems, Raw mess
 - focus: focus ring on the tab
 - screen reader: "Rejected, 2, tab, 2 of 4"
 
-**Tokens:** text/primary, secondary, disabled; border/subtle, strong; surface/overlay (count); density/control-height-md; space/3, radius/pill
+**Tokens:** text/primary, unselected, disabled; surface/track, track-selected; density/control-height-sm; space/3, radius/pill
 
 ## 6. Data table
 
@@ -280,7 +280,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono. 
 - Row: kind data | empty | loading × state default | hover | selected | focus
 - Data table: width hug (fixed 720 px columns) | fill (fills its container; Time, Decision and Amount keep their widths, Action takes the rest)
 
-**States:** row hover, selected (wash + 2 px focus bar), focus; sorted column; empty; loading (static)
+**States:** row hover, selected (soft rounded fill + short ion marker), focus; sorted column; empty; loading (static)
 
 **Do**
 
@@ -304,7 +304,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono. 
 - focus: focus ring on the row; selection isn't colour-only (bar + aria-selected)
 - screen reader: decision cell reads its label; aria-busy while loading
 
-**Tokens:** surface/raised, overlay, inset; accent/subtle, focus-ring; border/default, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
+**Tokens:** surface/raised, overlay, inset; surface/selected, hover; accent/focus-ring (marker); border/card, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
 
 ## 7. Dialog
 
@@ -354,8 +354,8 @@ Shows detail beside the work (an explanation, a tool call, a diff) without leavi
 
 **Anatomy**
 
-- panel (width panel/drawer 480, left border)
-- header: title, ID + time in Mono, close
+- panel (width panel/drawer 480, radius/lg on the left)
+- header: title, ID + time, close
 - body (Compact content)
 - footer actions (optional)
 
@@ -553,7 +553,7 @@ Shows one decision's state with glyph, label and status role.
 
 **Anatomy**
 
-- pill (status bg + border, radius/pill)
+- pill (soft status bg, no outline, radius/pill)
 - state glyph (16 or 12 px, from the glyph sets)
 - label (Label/S, status fg)
 - qualifier tag (optional, beside, not inside)
@@ -587,7 +587,7 @@ Shows one decision's state with glyph, label and status role.
 - keyboard: not focusable
 - screen reader: glyph is aria-hidden; label read; qualifier appended ("Approved, simulated")
 
-**Tokens:** status/{role}/fg, bg, border; space/0-5, space/1-5, space/2; radius/pill
+**Tokens:** status/{role}/fg, bg; space/0-5, space/1-5, space/2; radius/pill
 
 ## 14. Decision timeline / audit trail
 
@@ -595,8 +595,8 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 **Anatomy**
 
-- rail (glyph + 1.5 px audit line, border/strong)
-- label (state fg) + summary + meta (actor · time in Mono)
+- rail (glyph + 1 px audit line, border/default)
+- label (state fg) + summary + meta (actor in Sans, time in Mono)
 - amount (Mono)
 - special rows: countersigned (stroke), override (ghost original + marker + reason + stroke), grouped (consecutive same-state entries in one row with a disclosure), show more
 - header count
@@ -632,7 +632,7 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 - focus: focus ring drawn inside the row; selected adds wash + bar + aria-current
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
-**Tokens:** status/*/fg; border/strong (line); accent/subtle, focus-ring; text/secondary, tertiary; density/panel-pad; space/1 to space/3
+**Tokens:** status/*/fg; border/default (line); surface/selected, accent/focus-ring (marker), accent/subtle (arrival); text/secondary, tertiary; density/panel-pad; space/1 to space/3
 
 ## 15. Explanation card
 
@@ -640,7 +640,7 @@ Why a decision came out the way it did: rule, limit, actual, margin; then each r
 
 **Anatomy**
 
-- header (Decision badge, subject in Mono, time)
+- header (Decision badge, subject, time)
 - title
 - cells: Rule · Limit · Actual · Margin (wrap 2 × 2 under 600 px)
 - rule checks: passed / failed / not checked
@@ -878,7 +878,7 @@ The one place that says what the run is doing.
 - keyboard: action is a button
 - screen reader: label + summary; progress as "step 143 of 500"
 
-**Tokens:** surface/raised; status/attention/fg, fault/fg, fault/border; accent/live (pulse); text/secondary; radius/md, space/3, space/4
+**Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; accent/live (pulse); text/secondary; radius/md, space/3, space/4
 
 ## 21. Outage state
 

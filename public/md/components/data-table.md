@@ -32,7 +32,7 @@ import { DataTable } from "@/components/ui/data-table";
 
 ## States
 
-row hover, selected (wash + 2 px focus bar), focus; sorted column; empty; loading (static)
+row hover, selected (soft rounded fill + short ion marker), focus; sorted column; empty; loading (static)
 
 ## Accessibility
 

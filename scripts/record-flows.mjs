@@ -17,7 +17,7 @@ async function record(name, flow) {
   await ctx.addInitScript(() => localStorage.setItem("cs-theme", "dark"));
   const page = await ctx.newPage();
   await page.goto(`${BASE}/demos/copilot`, { waitUntil: "networkidle" });
-  await page.evaluate(() => window.scrollTo(0, 230));
+  await page.evaluate(() => window.scrollTo(0, 276));
   await page.waitForTimeout(1200);
   await flow(page);
   await page.waitForTimeout(1500);

@@ -136,7 +136,7 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
               </span>
               <span className={cn("text-label-s", ROLE_TEXT.positive)}>{label}<Comma /></span>
             </span>
-            <span><Badge size="sm" label={`Overridden · ${entry.signedBy.name}`} /><Comma /></span>
+            <span><Badge size="sm" label={`Overridden · ${entry.signedBy.name}`} className={selected ? "bg-action-secondary-hover" : undefined} /><Comma /></span>
             <span className="text-body-s text-text-tertiary">Original: {entry.original}<Comma /></span>
             <span className="text-body-s text-text-secondary">Reason: {entry.reason}<Comma /></span>
             <StrokeMark draw={drawSignature} />

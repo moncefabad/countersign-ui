@@ -13,15 +13,16 @@ Countersign is a design system for trust UIs: every decision shows its working, 
 2. **Map the brief to states.** Name every decision state (vocabulary labels, verbatim), run state, actor and qualifier the screen needs. If something failed or timed out, it's Unavailable or Approved, not executed, never Rejected.
 3. **Pick a recipe** from `references/patterns.md` (review and approve, override with a reason, outage, explanation, streaming run, pre-flight, irreversible actions).
 4. **Install** what you use: `npx shadcn@latest add @countersign/<item>` (registry dependencies come automatically). Import `styles/countersign.css` after Tailwind in the global CSS.
-5. **Build** with the components and Tailwind utilities from the tokens (`bg-surface-raised`, `text-text-secondary`, `text-status-negative-fg`, `font-mono`). No raw hex and no arbitrary values where a named utility exists (`max-w-content-max`, `w-panel-review`, `inset-ring inset-ring-border-subtle`).
+5. **Build** with the components and Tailwind utilities from the tokens (`bg-surface-raised`, `text-text-secondary`, `text-status-negative-fg`, `font-mono`). No raw hex and no arbitrary values where a named utility exists (`max-w-content-max`, `w-panel-review`, `inset-ring inset-ring-border-card`).
 6. **Run `references/self-check.md`** before you finish, and fix anything that fails. Then build the app.
 
 ## Non-negotiables
 
 - Every state: glyph + vocabulary label (never colour alone).
 - Ion blue (accent) is never a status and never a button fill. One filled primary per view.
+- A surface gets a fill or a hairline, not both, and never more than two visible containers deep. Badges and tags have no outline.
 - An outage is never worded or coloured as a rejection.
 - The countersign stroke is for a person only (`signedBy` takes a `HumanActor`).
-- Numbers, IDs, times and money in Geist Mono (`font-mono`), with signs and units.
+- Numbers, IDs, times, money and code in Geist Mono (`font-mono`), with signs and units. Words beside them stay in Geist.
 - Irreversible actions say so before the button.
 - Approve runs exactly what's on screen: if that breaks a policy or runs something unchecked, Approve is unavailable with the reason (`approveUnavailable`) and Edit before running is the primary.

@@ -18,7 +18,7 @@ export function cn(...inputs: ClassValue[]) {
 
 /**
  * Mixed metadata ("order 4821 · proposed 14:05:10"): numbers, times, IDs and code in Mono, words in Sans.
- * Put it inside an element set in font-cs-sans. Anything that isn't a string is returned as is.
+ * Put it inside an element set in font-cs-sans that isn't a flex or grid box (those drop the spaces). Anything that isn't a string is returned as is.
  */
 export function mixed(content: React.ReactNode): React.ReactNode {
   if (typeof content !== "string") return content;

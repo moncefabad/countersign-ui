@@ -17,7 +17,7 @@ export default function DecisionTimelineExamples() {
   const [draw, setDraw] = React.useState<string>();
   return (
     <>
-      <Example title="Audit trail, selectable" description="Rows are one tab stop: ↑/↓ move, Home/End jump, Enter selects. Selection is a wash, a 2 px bar and aria-current. The override row keeps the original rejection, ghosted, with the reason and the countersign." className="block">
+      <Example title="Audit trail, selectable" description="Rows are one tab stop: ↑/↓ move, Home/End jump, Enter selects. Selection is a soft fill, a short marker and aria-current. The override row keeps the original rejection, ghosted, with the reason and the countersign." className="block">
         <DecisionTimeline className="max-w-[400px]" entries={TIMELINE} count="7 of 19" selectedId={selected} onSelect={(e) => setSelected(e.id)} showMore={{ label: "Show 12 more", meta: "older entries", onClick: () => {} }} />
       </Example>
       <Example title="Audit line drawing to a new entry" description="Signature motion 2: the connector draws down to the new entry (420 ms), then its glyph appears and its text fades in. A polite live region announces it. Reduced motion: it appears in place." className="flex-col flex-nowrap items-start">

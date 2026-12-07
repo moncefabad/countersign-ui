@@ -22,9 +22,9 @@ export function Card({ surface = "raised", title, titleAs: H = "h3", region = fa
       data-surface={surface}
       aria-labelledby={region && title ? titleId : undefined}
       className={cn(
-        "font-cs-sans flex flex-col gap-stack-gap rounded-md p-panel-pad inset-ring inset-ring-border-subtle",
+        "font-cs-sans flex flex-col gap-stack-gap rounded-md p-panel-pad",
         surface === "raised" && "bg-surface-raised inset-ring inset-ring-border-card",
-        surface === "base" && "bg-surface-base",
+        surface === "base" && "bg-surface-base inset-ring inset-ring-border-card",
         surface === "inset" && "bg-surface-inset",
         className,
       )}

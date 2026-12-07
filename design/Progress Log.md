@@ -543,4 +543,7 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - Tokens, components, docs and demos updated together; the Figma variables and text styles match the code (210 variables, 0 drift). 256 contrast pairs, 0 failing. The rule "one filled primary per view" replaces the earlier wording everywhere.
 - Fixed on the way: the run status banner didn't set its own sans font (missed in the font fix), now covered by the font test.
 - A check run failed with 45 s timeouts because the Mac slept mid-run (lid closed, on battery). Repeated with the lid open and `caffeinate`: 141 unit, 176 e2e, all green.
-- Second round: a surface gets a fill or a hairline, never both; words in Geist and data in Geist Mono; tab labels differ by 3:1. 218 variables, 304 contrast pairs. Not yet written to Figma.
+- Second round: a surface gets a fill or a hairline, never both; words in Geist and data in Geist Mono; tab labels differ by 3:1. 218 variables, 304 contrast pairs.
+- Third round: the home hero, a live stage with the decision timeline beside the panel, two-line queue rows on phones. Hero text is at least 7.5:1 over the brightest pixel behind it; all 130 secondary buttons checked stand out from their surface.
+- Figma synced: variables, text styles, all component sets, the demo frames, the Foundations board and the Component Docs rules. A checksum over 207 variables and 22 text styles matches the code. All 52 parity sheets, the demo and docs screenshots and both recordings are regenerated.
+- The sheets exposed a code bug: the small badge dropped the space between Mono and Sans parts ("12tool calls"). Fixed, and `e2e/fonts.spec.ts` now checks for it.

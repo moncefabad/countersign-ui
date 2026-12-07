@@ -5,7 +5,7 @@
       "source": {
         "file": "MVpDNiTesFds85zGJX91RN",
         "name": "Countersign",
-        "pulled": "2026-12-07 (Visual refinements; second round not yet written to Figma)",
+        "pulled": "2026-12-07 (Visual refinements)",
         "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
       },
       "modes": {

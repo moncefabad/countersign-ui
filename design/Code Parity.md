@@ -91,3 +91,28 @@ The core sheets were regenerated on 2026-12-03 from a fresh Figma export, so the
 |---|---|---|---|---|
 | Q | Run status banner, Data freshness, Decision timeline | The live pulse is a static frame | It loops while live, pauses in a hidden tab, stops on the static frame | Motion: Figma can't loop a status indicator. The sheets use reduced motion, so they compare the static frame |
 | S | Both demos | Static frames | Interactive: Reset demo, live timers, a live trading run from a seeded simulator | Demos are live pages by design |
+
+## Visual refinements (2026-12-07)
+
+All 52 sheets were regenerated from a fresh Figma export after the library was synced. Where an older row above describes an outline, underline or shadow, the rules in `design/Foundations.md` now apply in both.
+
+**Fixed in code, found on the sheets**
+
+| # | Component | Difference | Fix |
+|---|---|---|---|
+| V1 | Badge (sm) | "12tool calls": the flex box dropped the space between Mono and Sans parts | The parts sit in one span; a browser test checks for it |
+| V2 | Card | Inset cards had a fill and a hairline | Fill only; base cards use `border/card` |
+| V3 | Select | The option detail was all Mono | Numbers in Mono, words in Geist |
+| V4 | Pre-flight check (clear) | The Run button sat too close to the text | 16 px above it, in both |
+
+**Real differences that remain**
+
+| # | Where | Figma | Code | Why |
+|---|---|---|---|---|
+| V5 | Action rows that start with a ghost button | The label is inset by the button's padding | The label lines up with the text above | Auto layout has no negative margins |
+| V6 | Diff view | Changed and removed values are struck through; columns have fixed widths | No strikethrough; columns fit their content | Already different before; the symbol and the word carry the change |
+| V7 | Copilot demo | Shows an earlier override in the timeline, two toasts, sort icons and a check glyph on the edited approval | Starts without them; the edited approval uses the delta glyph | The frame shows a later moment of the same session |
+| V8 | Demo headers | No intro line or Reset button | Both present | Site chrome, not part of the design |
+| V9 | Pre-flight check, narrow | The note sits beside Run anyway | The note wraps below it | The code row wraps by available width |
+| V10 | Review panel and tool-call labels | "refunds.issue" in Geist inside label text | In Mono | Component text properties can't keep mixed styles when overridden |
+| V11 | Phone queue | Not drawn | Two-line rows below 480 px | Docs composition, not a component |

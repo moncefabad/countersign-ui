@@ -6,7 +6,7 @@ describe("Badge and QualifierTag", () => {
     render(<><Badge label="12 tool calls" /><Badge size="sm" label="Seed 1234" /></>);
     expect(screen.getByText("12 tool calls")).toHaveAttribute("data-size", "md");
     expect(screen.getByText("1234").className).toContain("font-cs-mono");
-    expect(screen.getByText("1234").parentElement).toHaveTextContent("Seed 1234");
+    expect(screen.getByText("1234").closest("[data-size=sm]")!.childElementCount).toBe(1); // one span, so the spaces survive the flex box
   });
 
   it("qualifier defaults to its name and takes specifics", () => {

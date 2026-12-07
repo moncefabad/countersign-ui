@@ -25,7 +25,7 @@ export default function DataTableExamples() {
   const [selected, setSelected] = React.useState<string | null>("4821");
   return (
     <>
-      <Example title="width=fill, selectable" description="Fills its container: Time, Decision and Amount keep their widths, Action takes the rest. ↑/↓ move the selection, Enter opens. Selection is a wash, a 2 px bar and aria-selected. The missing amount reads Not logged, never 0." className="block">
+      <Example title="width=fill, selectable" description="Fills its container: Time, Decision and Amount keep their widths, Action takes the rest. ↑/↓ move the selection, Enter opens. Selection is a soft fill, a short marker and aria-selected. The missing amount reads Not logged, never 0." className="block">
         <DataTable label="Review queue" columns={COLUMNS} rows={ROWS} rowKey={(r) => r.id} width="fill" defaultSort={{ key: "time", direction: "descending" }} selectedKey={selected} onSelect={setSelected} footer={`${ROWS.length} of 14 actions today · newest first`} />
       </Example>
       <Example title="width=hug" description="Fixed column widths (720 px), for narrow panels." className="block">
