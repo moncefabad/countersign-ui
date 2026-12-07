@@ -5,6 +5,10 @@ import { X } from "lucide-react";
 import { cn, useInertOutside } from "@/registry/countersign/lib/utils";
 import { IconButton } from "@/registry/countersign/ui/button";
 
+// Spread, not written as a prop: in projects with a Base UI style the shadcn CLI rewrites a literal asChild to Base UI's
+// render prop, which Radix doesn't have.
+const slot = { asChild: true } as const;
+
 /*
  * Dialog. Figma: Core › Dialog (29:461). Figma prop: kind default | destructive.
  * kind=destructive renders as role="alertdialog" (Radix AlertDialog). In both kinds, focus starts
@@ -59,18 +63,18 @@ export function Dialog({ kind = "default", open, defaultOpen, onOpenChange, trig
   const Close = kind === "destructive" ? AlertPrimitive.Cancel : DialogPrimitive.Close;
   return (
     <P.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger ? <P.Trigger asChild>{trigger}</P.Trigger> : null}
+      {trigger ? <P.Trigger {...slot}>{trigger}</P.Trigger> : null}
       <P.Portal>
         <P.Overlay className={overlay} />
         <P.Content className={cn(panel, className)} data-kind={kind} onOpenAutoFocus={focusLeastDestructive}>
           <InertOutside />
           <div className="flex items-start gap-cs-4">
             <P.Title className="min-w-0 flex-1 pt-cs-0-5 text-heading-3 text-text-primary">{title}</P.Title>
-            <Close asChild>
+            <Close {...slot}>
               <IconButton icon={X} aria-label={closeLabel} variant="ghost" size="md" className="-mt-cs-0-5 -mr-cs-2" />
             </Close>
           </div>
-          <P.Description asChild>
+          <P.Description {...slot}>
             <div className="text-body-m text-text-secondary">{body}</div>
           </P.Description>
           <div data-dialog-actions="" className="flex flex-wrap items-center justify-end gap-cs-2">{actions}</div>

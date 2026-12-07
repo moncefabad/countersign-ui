@@ -46,3 +46,10 @@ describe("Countersign components own their fonts", () => {
     expect(screen.getByRole("button", { name: "Mono button" }).className).not.toContain("font-cs-sans");
   });
 });
+
+// In a project with a Base UI style (the shadcn default since 2026) the CLI rewrites a literal asChild to a render prop,
+// and Radix components stop compiling. `{...slot}` survives.
+it("no component writes asChild as a JSX prop", () => {
+  const offenders = readdirSync(UI).filter((f) => f.endsWith(".tsx")).filter((f) => readFileSync(path.join(UI, f), "utf8").split("\n").some((l) => !/^\s*(\/\*\*|\*|\/\/)/.test(l) && /<[\w.]+[^>]*\sasChild[\s>/=]/.test(l)));
+  expect(offenders).toEqual([]);
+});

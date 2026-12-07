@@ -5,6 +5,10 @@ import { X } from "lucide-react";
 import { cn, useInertOutside, mixed } from "@/registry/countersign/lib/utils";
 import { IconButton } from "@/registry/countersign/ui/button";
 
+// Spread, not written as a prop: in projects with a Base UI style the shadcn CLI rewrites a literal asChild to Base UI's
+// render prop, which Radix doesn't have.
+const slot = { asChild: true } as const;
+
 /*
  * Side drawer. Figma: Core › Side drawer (29:463). Figma props: title, showFooter.
  * Shows detail beside the work. Non-modal by default so the timeline stays usable;
@@ -36,7 +40,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
   const titleRef = React.useRef<HTMLHeadingElement>(null);
   return (
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} modal={modal}>
-      {trigger ? <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger> : null}
+      {trigger ? <DialogPrimitive.Trigger {...slot}>{trigger}</DialogPrimitive.Trigger> : null}
       <DialogPrimitive.Portal>
         <DialogPrimitive.Content
           onOpenAutoFocus={(e) => { e.preventDefault(); titleRef.current?.focus(); }}
@@ -60,7 +64,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
               </DialogPrimitive.Title>
               {subtitle ? <p className="text-data-xs text-text-tertiary">{mixed(subtitle)}</p> : null}
             </div>
-            <DialogPrimitive.Close asChild>
+            <DialogPrimitive.Close {...slot}>
               <IconButton icon={X} aria-label={closeLabel} variant="ghost" size="md" />
             </DialogPrimitive.Close>
           </div>

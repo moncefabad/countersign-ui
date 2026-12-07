@@ -6,6 +6,10 @@ import { cn } from "@/registry/countersign/lib/utils";
 import { Button, IconButton } from "@/registry/countersign/ui/button";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 
+// Spread, not written as a prop: in projects with a Base UI style the shadcn CLI rewrites a literal asChild to Base UI's
+// render prop, which Radix doesn't have.
+const slot = { asChild: true } as const;
+
 /*
  * Toast. Figma: Core › Toast (27:282). Figma prop: kind info | executed | not-executed | needs-review.
  * A transient notice that mirrors an audit-trail entry; never the only record of anything.
@@ -71,12 +75,12 @@ export function Toast({ kind = "info", title, body, action, open, defaultOpen = 
         <ToastPrimitive.Title className="text-label-m text-text-primary">{title}</ToastPrimitive.Title>
         {body ? <ToastPrimitive.Description className="text-body-s text-text-secondary">{body}</ToastPrimitive.Description> : null}
         {action ? (
-          <ToastPrimitive.Action altText={action.altText ?? action.label} asChild>
+          <ToastPrimitive.Action altText={action.altText ?? action.label} {...slot}>
             <Button variant="ghost" size="sm" label={action.label} onClick={action.onClick} className="-ml-cs-3" />
           </ToastPrimitive.Action>
         ) : null}
       </div>
-      <ToastPrimitive.Close asChild>
+      <ToastPrimitive.Close {...slot}>
         <IconButton icon={X} aria-label={closeLabel} variant="ghost" size="sm" />
       </ToastPrimitive.Close>
     </ToastPrimitive.Root>

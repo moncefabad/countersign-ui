@@ -12,6 +12,7 @@
 // 4. Checks, per case: the fonts Chromium actually used (DevTools CSS.getPlatformFontsForNode) are sans for the
 //    panel text and never a serif, mono text is mono, the theme applied, Approve works, no console errors.
 //    Screenshots go to <work>/shots/InstallTest<Geist|NoGeist><Dark|Light>.png.
+// 5. Every registry item added to the same app, then a build.
 // Exits 1 if any check fails. Needs network access (npm and the registry) and the repo's Playwright Chromium.
 import { execSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -199,6 +200,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 `,
 );
 await check("NoGeist");
+
+// Every registry item in the same app: the shadcn CLI rewrites some code for the project's style, so build them all.
+const all = (await (await fetch(`${REGISTRY}/registry.json`)).json()).items.map((i) => `@countersign/${i.name}`);
+try {
+  sh(`npx --yes shadcn@latest add ${all.join(" ")} --yes --overwrite`);
+  sh("npm run build");
+  pass(`every registry item (${all.length}) installs and builds`);
+} catch (e) {
+  fail(`installing every registry item: ${String(e.stdout ?? e).slice(-600)}`);
+}
 
 console.log(`\nInstall test · registry ${REGISTRY} · create-next-app ${NEXT_VERSION} · shadcn ${shadcnVersion} · app ${APP}`);
 console.log(added.split("\n").filter((l) => /Created|Updated|^\s+- /.test(l)).join("\n"));

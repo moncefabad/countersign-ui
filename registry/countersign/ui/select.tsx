@@ -4,6 +4,10 @@ import { Select as SelectPrimitive } from "radix-ui";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn, stateTransition, useInertOutside, mixed } from "@/registry/countersign/lib/utils";
 
+// Spread, not written as a prop: in projects with a Base UI style the shadcn CLI rewrites a literal asChild to Base UI's
+// render prop, which Radix doesn't have.
+const slot = { asChild: true } as const;
+
 /*
  * Select. Figma: Core › Select (26:225). Figma props: state, label, value.
  * Built on Radix Select: Enter/Space/↓ open, ↑/↓ move, Enter selects, Esc closes, type-ahead.
@@ -66,7 +70,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
           <span className="min-w-0 flex-1 truncate data-placeholder:text-text-tertiary">
             <SelectPrimitive.Value placeholder={placeholder} />
           </span>
-          <SelectPrimitive.Icon asChild>
+          <SelectPrimitive.Icon {...slot}>
             <ChevronsUpDown aria-hidden="true" className={cn("size-4", disabled ? "text-text-disabled" : "text-text-secondary")} strokeWidth={1.5} absoluteStrokeWidth />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
@@ -98,7 +102,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                   <span aria-hidden="true" className="size-4 shrink-0 in-data-[state=checked]:hidden" />
                   {/* The detail is part of the option's name (WCAG 2.5.3) and of the value shown in the
                       trigger ("Default · $10,000 cap"); in the list it sits right-aligned without the dot. */}
-                  <SelectPrimitive.ItemText asChild>
+                  <SelectPrimitive.ItemText {...slot}>
                     <span className="flex min-w-0 flex-1 items-center gap-cs-1">
                       {o.label}
                       {o.detail ? (

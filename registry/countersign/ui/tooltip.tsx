@@ -3,6 +3,10 @@ import * as React from "react";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "@/registry/countersign/lib/utils";
 
+// Spread, not written as a prop: in projects with a Base UI style the shadcn CLI rewrites a literal asChild to Base UI's
+// render prop, which Radix doesn't have.
+const slot = { asChild: true } as const;
+
 /*
  * Tooltip. Figma: Core › Tooltip (27:219). Figma props: placement top | bottom, text.
  * Shows after 500 ms on hover and immediately on focus; Esc dismisses; referenced by aria-describedby.
@@ -20,7 +24,7 @@ export function Tooltip({ text, placement = "top", children, delayDuration = 500
   return (
     <TooltipPrimitive.Provider delayDuration={delayDuration}>
       <TooltipPrimitive.Root>
-        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+        <TooltipPrimitive.Trigger {...slot}>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             side={placement}
