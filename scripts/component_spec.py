@@ -274,8 +274,8 @@ dict(n="Labelled metric tile", page="Trust", sets={"Metric tile": ["30:267", 9]}
 
 def md():
     total = sum(v[1] for c in C for v in c["sets"].values())
-    L = ["# Components", "", f"Countersign v0.1 components in Figma (file \"Countersign\", pages Core and Trust; docs on page Component Docs). 24 components, {sum(len(c['sets']) for c in C)} component sets or components, {total} variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.", "",
-         "v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.", "",
+    L = ["# Components", "", f"Countersign v0.1 components in Figma (file \"Countersign\", pages Core and Trust; docs on page Component Docs). 24 components, {sum(len(c['sets']) for c in C)} component sets or components, {total} variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.", "",
+         "v0.1 has 24 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.", "",
          "## Inventory", "", "| # | Component | Page | Figma sets (variants) | Properties |", "|---|---|---|---|---|"]
     for i, c in enumerate(C, 1):
         sets = "; ".join(f"{k} ({v[1]})" for k, v in c["sets"].items())

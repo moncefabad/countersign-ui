@@ -38,7 +38,7 @@ const ROWS: Row[] = [
   { id: "4", time: "14:03:10", decision: { state: "held", label: "Held · no action" }, action: "refunds.issue · order 4822", amount: "$0.00" },
   { id: "5", time: "14:02:11", decision: { state: "needs-review", label: "Needs review" }, action: "refunds.issue · order 4821", amount: "$240.00" },
 ];
-// Figma's width=fill example has a sixth row since Step 6 (the copilot demo needed six rows).
+// Figma's width=fill example has a sixth row (the copilot demo needs six).
 const ROWS_FILL: Row[] = [...ROWS, { id: "6", time: "14:01:52", decision: { state: "unavailable", label: "Unavailable · no decision" }, action: "email.send · reply couldn’t be read", amount: null }];
 const COLS: Column<Row>[] = [
   { key: "time", header: "Time", kind: "mono", width: 110, sortable: true, value: (r) => r.time },

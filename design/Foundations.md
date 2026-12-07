@@ -104,7 +104,7 @@ The rule is absolute: in Countersign, a colour other than the neutral greys mean
 
 ## Elevation
 
-Three effect styles, and all three follow the colour mode. Figma effect styles aren't mode-aware on their own, so every value that differs between Dark and Light (shadow colours, and for Floating and Overlay the y offsets and blurs) is bound to an `effect/*` variable in the Color collection. A Dialog in a Light frame gets the Light shadow without an override. (Changed in Step 5b: before, Dialog, Side drawer, Toast and the Select listbox used `Elevation/Dark/Overlay` in both modes, so Light showed a heavy black shadow.)
+Three effect styles, and all three follow the colour mode. Figma effect styles aren't mode-aware on their own, so every value that differs between Dark and Light (shadow colours, and for Floating and Overlay the y offsets and blurs) is bound to an `effect/*` variable in the Color collection. A Dialog in a Light frame gets the Light shadow without an override.
 
 | Style | Dark | Light | Used by |
 |---|---|---|---|
@@ -120,7 +120,7 @@ In code these are `--cs-elevation-raised`, `--cs-elevation-floating` and `--cs-e
 
 **Why an outline and not a shadow:** in Windows high-contrast mode (CSS `forced-colors: active`), browsers remove every `box-shadow` but keep outlines, recolouring them to the system highlight. A box-shadow ring disappears exactly for the people who rely on it most. An outline also draws outside the layout box, so focus never shifts anything.
 
-**In Figma:** focus variants carry a `Focus ring` layer (a rectangle with a 2 px inside stroke bound to `accent/focus-ring`, positioned 4 px outside the control, corner radius = the control's radius + 4, constraints stretch), so the gap shows whatever surface is behind, exactly like the outline. Focus variants keep their resting fill. (Changed in Step 5b: the old `Focus/Ring` effect style drew the gap in `surface/base`, which looked wrong on raised surfaces, and needed `clipsContent` plus a fill to render. It's been removed.)
+**In Figma:** focus variants carry a `Focus ring` layer (a rectangle with a 2 px inside stroke bound to `accent/focus-ring`, positioned 4 px outside the control, corner radius = the control's radius + 4, constraints stretch), so the gap shows whatever surface is behind, exactly like the outline. Focus variants keep their resting fill.
 
 ## Spacing
 
@@ -155,9 +155,9 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 | Style | Family · weight | Size / line | Tracking | Purpose |
 |---|---|---|---|---|
 | Display/XL | Geist Medium | 56 / 60 | −3% | Editorial display. One per page at most |
-| Display/L | Geist Medium | 38 / 44 | −3.4% | Large editorial headline; Direction B page titles |
+| Display/L | Geist Medium | 38 / 44 | −3.4% | Large editorial headline |
 | Heading/1 | Geist Medium | 30 / 36 | −3% | Page title |
-| Heading/2 | Geist Medium | 24 / 30 | −2.4% | Section title; Direction A page titles |
+| Heading/2 | Geist Medium | 24 / 30 | −2.4% | Section title |
 | Heading/3 | Geist Medium | 18 / 24 | −1.2% | Panel or card title |
 | Heading/4 | Geist Medium | 15 / 20 | −0.6% | Sub-section title |
 | Body/L | Geist Regular | 16 / 24 | 0 | Long-form text, docs prose |
@@ -192,7 +192,7 @@ Rules:
 | 1280 | 12 | 32 | 24 | `Grid/1280` |
 | 1440 | 12 | 40 | 24 | `Grid/1440` |
 
-Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/nav` 240, `panel/timeline` 360, `panel/review` 480 (raised from 400 in Step 3 to fit the tool-call input), `panel/detail` 440, `panel/drawer` 480. Fixed panels keep their width; the chart or table between them takes the rest. At 390 the panels stack and the timeline and detail become tabs.
+Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/nav` 240, `panel/timeline` 360, `panel/review` 480 (fits the tool-call input), `panel/detail` 440, `panel/drawer` 480. Fixed panels keep their width; the chart or table between them takes the rest. At 390 the panels stack and the timeline and detail become tabs.
 
 ## Glyphs
 
@@ -208,10 +208,10 @@ Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/na
 - **Library:** Lucide (`lucide-static` 0.460.0), permissively licensed (ISC), at 16 px with a 1.5 px stroke in `text/secondary`.
 - **Never framed:** an icon is "framed" when an outer circle, square or diamond encloses another mark. Framed icons are banned because they read as state glyphs: `circle-check` looks like Approved, `circle-x` like Rejected, `square-x` like the Stopped run state, and `info` is framed too.
 - **Info banners:** use a short text label ("Info", Label/M) instead of an icon.
-- **Licence:** permissively licensed (Lucide, ISC). Accepted by Moncef on 2026-12-01. Licence text in `THIRD PARTY NOTICES.md`.
+- **Licence text:** in `THIRD PARTY NOTICES.md`.
 
 ## Countersign stroke
 
 The `Countersign stroke` component (Motion page): a 120 × 16 single-stroke flourish, 1.5 px, round caps, colour `text/primary` ("ink"). It's drawn only under a decision a person approved, edited and approved, or overrode. See `Motion Spec.md`.
 
-Since Step 4 the stroke is a component set with `progress=0 | 100`, so prototypes can draw it with Smart Animate (640 ms, easing/pen). In code it's a stroke-dashoffset animation.
+In Figma the stroke is a component set with `progress=0 | 100`, so prototypes can draw it with Smart Animate (640 ms, easing/pen). In code it's a stroke-dashoffset animation.

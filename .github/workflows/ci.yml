@@ -1,4 +1,4 @@
-# Countersign CI. Written in Step 5a; the GitHub repository doesn't exist yet.
+# Countersign CI
 name: CI
 
 on:

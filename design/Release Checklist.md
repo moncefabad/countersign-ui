@@ -31,4 +31,4 @@ Run in order for every release of the docs site and registry. A failing or unexp
 
 11. Push the deployed commit; CI must be green.
 12. Remove deployments that are no longer needed (old previews, superseded production builds once the new one is verified).
-13. Progress Log entry: what was deployed (commit), the checks and anything that went wrong.
+13. Record what was deployed (commit), the check results and anything that went wrong.

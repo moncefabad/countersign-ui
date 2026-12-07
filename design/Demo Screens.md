@@ -1,6 +1,8 @@
 # Demo Screens
 
-Step 4. Two product screens built only from Countersign component instances plus plain layout frames, in Direction B (page-level spacing generous, every panel in Compact density). All data is fictional and the trading screens are simulations ("Simulated" and "Seed 1234" stay visible; no real tickers, no profit or returns headlines).
+Two product screens built only from Countersign component instances plus plain layout frames. Page-level spacing is generous; every panel uses Compact density. All data is fictional and the trading screens are simulations ("Simulated" and "Seed 1234" stay visible; no real tickers, no profit or returns headlines).
+
+The Figma file is private, so the Figma links below open only for people with access.
 
 - Figma page **Demo Screens**: https://www.figma.com/design/MVpDNiTesFds85zGJX91RN?node-id=48-24
 - Figma page **Prototype**: https://www.figma.com/design/MVpDNiTesFds85zGJX91RN?node-id=48-25
@@ -55,30 +57,13 @@ Step 4. Two product screens built only from Countersign component instances plus
 
 **390:** Page header (sm), Run status banner, Data freshness indicator, Review panel.
 
-## Step 4 review fixes (2026-12-02)
+## Rules the screens follow
 
-Before/after at 2x in `design/screenshots/fixes/`: `CopilotReviewQueue{Dark,Light}{Before,After}.png`, `TradingRunReview{Dark,Light}{Before,After}.png`.
-
-**Copilot**
-- One selection per screen: the table and the timeline both highlight order 4821.
-- One filled primary per view: banner "Review now" is secondary while the panel is open.
-- One fact, one time, everywhere. Order 4815 was edited at 14:05:02 and ran 14:05:05 → 14:05:06 (840 ms) in the table, tool call, diff, timeline and toast; order 4821 was proposed at 14:05:10 and expires in 28 min in the table, panel and timeline. Amounts were checked: $240.00 / $180.00 / $620.00 / $95.00 / $1,180.00, 312 emails, 3 need review, 5 of 14 actions, 7 of 19 timeline entries. The second toast moved to order 4834, which isn't used elsewhere.
-- Tool-call header: the empty spacer is gone; the status takes the free space, so the header sits on the Compact rhythm.
-- The queue table uses `width=fill`.
-
-**Trading**
-- "Simulated" appears once at page level, plus on the Portfolio tile.
-- The headline "9 steps had no risk review" (27 characters) fits on one line at 1440.
-- Steps 88–96 are one grouped Timeline row.
-- Pre-flight: no primary until a fix is chosen; then it names the fix ("Run with quantity 66"). "Run anyway" is a neutral ghost button. The maths is in plain words with the numbers in Mono.
-
-**Library additions (approved):**
-- Review panel `state=executed`;
-- Data table `width=hug | fill`;
-- Timeline row · special `kind=grouped`;
-- Pre-flight `result=fix-chosen`;
-- destructive Button label driven by the `label` property;
-- ghost Button label set to `text/primary` (neutral in every state).
+- **One selection per screen:** the table and the timeline highlight the same item.
+- **One filled primary per view:** the banner's "Review now" is secondary while the review panel is open.
+- **One fact, one time, everywhere:** order 4815 was edited at 14:05:02 and ran 14:05:05 → 14:05:06 (840 ms) in the table, tool call, diff, timeline and toast.
+- **"Simulated" appears once at page level,** plus on the Portfolio tile.
+- **Pre-flight has no primary until a fix is chosen;** then it names the fix ("Run with quantity 66"). "Run anyway" is a neutral ghost button.
 
 ## Layer counts
 
@@ -88,7 +73,7 @@ Counted by a read-only script that walks each frame and stops at instances.
 |---|---|---|---|---|
 | 8 demo frames | 65 | 23 | **0** | **0** |
 | 20 prototype frames | 168 | 65 | **0** | **0** |
-| 4 rebuilt specimens (Step 3) | 30 | 8 | **0** | **0** |
+| 4 specimens | 30 | 8 | **0** | **0** |
 
 The canvas frame of each screen (its `surface/base` background) isn't counted.
 
@@ -127,17 +112,8 @@ Link: https://www.figma.com/proto/MVpDNiTesFds85zGJX91RN/Countersign?node-id=60-
 
 **Prototype limitation:** Figma can't animate a line's length inside an instance, so the audit-line draw is approximated by a 420 ms fade-in of the new entry's connector. Code does the real draw (see `Motion Spec.md`).
 
-## Gaps found while building
+## Known limits
 
-| # | Gap | Handled now? | Recommendation |
-|---|---|---|---|
-| 1 | Page header had no phone size; a 56 px title at 390 overflowed | Yes: new `size=sm` variant (Heading/1, tags below) | Keep. It's a helper, still not counted in the 24 |
-| 2 | Review panel had no entry state for the override flow | Yes: new `state=rejected-check` with an "Override…" secondary | Keep in v0.1 |
-| 3 | Streaming timeline plus Running banner gave two pulses and two Cancels | Yes: new `showRunControls` boolean on Decision timeline | Keep. It enforces "one pulse per run" |
-| 4 | Pre-flight footer text didn't wrap in a narrow panel | Yes: footer wraps | Fixed in the component |
-| 5 | The countersign stroke couldn't draw in a prototype | Yes: Countersign stroke has `progress=0/100` | Keep. In code, use stroke-dashoffset |
-| 6 | No Review panel state after execution; the prototype hides the panel and the result lives in the timeline and a toast | Yes (Step 4 review) | `state=executed` added in v0.1; the copilot flow ends there |
-| 7 | No toast region; toasts sit in a plain layout frame aligned bottom-right | Partly (layout frame) | **v0.2:** a `Toast region` component (fixed position, max 3, newest on top, F6 landmark) |
-| 8 | Data table has fixed 720 px columns, so it can't fill wider panels or work at 390 (the 390 screens avoid it) | Yes, fill (Step 4 review) | `width=fill` added in v0.1. **v0.2:** a stacked-list layout below 480 px |
-| 9 | No section heading component; the screens rely on each component's own title | No | Leave out of v0.1. Page header sm covers phone titles. Section header is a v0.2 candidate if docs need it |
-| 10 | Audit-line draw can't be shown in Figma prototypes (see limitation above) | Approximated | No component change. Show the real draw in the Step 5 build and the case study video |
+- **Toasts:** the Figma library has no toast region component; toasts sit in a plain layout frame aligned bottom-right.
+- **Data table:** there is no stacked-list layout for narrow screens; the 390 screens avoid the table.
+- **Section headings:** there is no section heading component; the screens rely on each component's own title.

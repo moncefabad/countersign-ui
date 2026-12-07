@@ -1,8 +1,8 @@
 # Code Parity
 
-Each component in the browser next to its Figma set, in both themes. Core components since Step 5a, trust components and demos since Step 5b.
+Each component in the browser next to its Figma set, in both themes.
 
-**Rule (Moncef, 2026-12-02):** when Figma and code disagree, whichever matches `Foundations.md` wins and the other gets fixed. Every case is logged in the "Resolved by the rule" table below.
+**Rule:** when Figma and code disagree, whichever matches `Foundations.md` wins and the other gets fixed. Every case is logged in the "Resolved by the rule" table below.
 
 - Sheets: `design/screenshots/parity/<Component>Parity<Dark|Light>.png` (24 sheets for the 12 components; Button includes Icon button, CheckboxSwitch includes both, Tabs includes Tab and Tabs, Badge includes Qualifier tag).
 - **Left:** the Figma component set exported at 1x in that mode (Compact). The crops are in `screenshots/parity/figma/`.
@@ -23,14 +23,14 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | 8 | Input | Read-only used the inset well; Figma uses `surface/raised` with a `border/subtle` outline | Matches Figma; the focus ring stays, because a read-only field is focusable |
 | 9 | Dialog | With no `data-autofocus` marker, focus went to the close button | Focus starts on the first action (actions are listed least destructive first) |
 
-## Resolved by the rule (Step 5b review, 2026-12-02)
+## Resolved by the rule
 
 | # | Component | Was | Matches Foundations | Fixed in |
 |---|---|---|---|---|
 | R1 (was A) | All focus states | Figma: `Focus/Ring` effect, gap in `surface/base`. Code: 2 px outline, 2 px offset, transparent gap | Code (outline survives forced-colors mode) | **Figma**: `Focus ring` layer on 30 focus variants; `Focus/Ring` style removed; focus variants keep their resting fill. Foundations.md gained a Focus ring section |
 | R2 (was B) | Dialog, Side drawer, Toast, Select listbox, Tooltip | Figma: `Elevation/Dark/Overlay` in both modes (tooltip: Light/Floating in both) | Code (Light overlays use the Light shadows) | **Figma**: Elevation styles made mode-aware through 11 `effect/*` variables; Select listbox moved to `Elevation/Floating`. Same fix applied to `Elevation/Raised` (transparent in Dark, as Foundations says). Code output unchanged |
 | R3 (was C) | Input (disabled) | Figma hint in `text/disabled` | Code (only the control is exempt from contrast) | **Figma**: disabled hint is `text/tertiary` |
-| R4 (was E) | Data table loading rows | Placeholders `surface/overlay` on `surface/raised`, invisible in Light (both white) | Neither; Moncef chose `surface/inset` | **Both**: placeholders are `surface/inset` |
+| R4 (was E) | Data table loading rows | Placeholders `surface/overlay` on `surface/raised`, invisible in Light (both white) | Neither; `surface/inset` shows in both themes | **Both**: placeholders are `surface/inset` |
 | R5 (was D) | Data table `width=fill` example | "Not logged" in a numeric cell | Code (muted cell for missing values) | **Figma**: the example uses the muted cell, right-aligned in the Amount column |
 
 ## Differences kept on purpose (core)
@@ -44,7 +44,7 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | J | All | Figma font rendering | Chromium rendering of Geist 1.9.2 from `next/font` | Sub-pixel antialiasing and ±1 px text widths differ. The close and X icons look lighter in Chromium at 1x with the same token and stroke |
 | K | Parity specimens | — | Data differs where it doesn't affect layout (tab counts 14 / 1 instead of 500 / 9; qualifier "Flagged" instead of "Flagged · new payee") | Specimen data only |
 
-## Trust components and demos (Step 5b)
+## Trust components and demos
 
 - **Sheets:** `design/screenshots/parity/<Component>Parity<Dark|Light>.png` for the 12 trust components, plus `CopilotDemoParity*` and `TradingDemoParity*` (28 sheets).
 - **Left:** the Figma component set(s) exported at **2x** (Compact), cropped from one export per theme (`screenshots/parity/figma-trust/`); for the demos, the Figma demo frames at 2x (`screenshots/demos/`).
@@ -70,7 +70,7 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | F3 | Decision badge | The set still had `state=proposed` (md, sm), but the vocabulary says Proposed is never a standalone badge | Removed both variants (no instances used them). The set is 18 variants; Figma total 271 |
 | F4 | Labelled metric tile (loading) | Placeholder `surface/overlay` on `surface/raised`: invisible in Light, the same issue as R4 | `surface/inset`, as the table loading rows |
 
-### Resolved after the Step 5b review (decisions 1–5, 2026-12-03)
+### Added to both sides later
 
 | # | Was | Now |
 |---|---|---|
@@ -78,12 +78,9 @@ Each component in the browser next to its Figma set, in both themes. Core compon
 | M | No tool-call Unavailable in Figma | **Figma**: `state=unavailable` (email.send, malformed reply, "This isn't a rejection", Retry) |
 | N | Inline reject reason was code-only | **Figma**: Review panel `state=rejecting`. **Code**: `state="rejecting"` accepted too, so the names map 1:1 |
 | O | Edited-and-approved was code-only | **Figma**: Review panel `state=approved-edited` (Edited badge, Diff view, "Edited and approved by"). **Code**: `state="approved-edited"`. Making the diff fit the 480 px panel needed the Diff row's field / before / after columns to share the row width (FILL) instead of fixed 120 / 140 px; the column header now lines up with the rows |
-| P | Phone metric tile size was code-only | **Figma**: Metric tile `size=lg-narrow` (lg below 480 px). **Code**: the step-down moved from 768 px to 480 px, as decided |
-| R | Copilot demo had 5 rows in Figma | **Figma**: order 4790 (Rejected by Refund policy, $620.00) added to both demo frames and the 12 prototype frames; "6 of 14". The fill table's main component gained a sixth row (14:01:52 · Unavailable · email.send, Not logged), mirrored in the code parity specimen. Found and fixed on the way: since the Step 5b R5 swap, the demo's order 4815 showed "Not logged" instead of $180.00 |
-
+| P | Phone metric tile size was code-only | **Figma**: Metric tile `size=lg-narrow` (lg below 480 px). **Code**: the step-down moved from 768 px to 480 px |
+| R | Copilot demo had 5 rows in Figma | **Figma**: order 4790 (Rejected by Refund policy, $620.00) added to both demo frames and the 12 prototype frames; "6 of 14". The fill table's main component gained a sixth row (14:01:52 · Unavailable · email.send, Not logged), mirrored in the code parity specimen. |
 | S | (new, agent test) Review panel couldn't say Approve isn't allowed | Added to both at once, so no disagreement to resolve: **Code** `approveUnavailable` (the reason); **Figma** `state=approve-unavailable` (Approve secondary + disabled, Edit before running primary, the reason line). The Review panel sheets were regenerated (13 states each side) |
-
-The core sheets were regenerated on 2026-12-03 from a fresh Figma export, so they show the outline-style focus ring and the Light shadows. All 52 sheets are current.
 
 ### Differences kept on purpose (trust)
 
@@ -92,7 +89,7 @@ The core sheets were regenerated on 2026-12-03 from a fresh Figma export, so the
 | Q | Run status banner, Data freshness, Decision timeline | The live pulse is a static frame | It loops while live, pauses in a hidden tab, stops on the static frame | Motion: Figma can't loop a status indicator. The sheets use reduced motion, so they compare the static frame |
 | S | Both demos | Static frames | Interactive: Reset demo, live timers, a live trading run from a seeded simulator | Demos are live pages by design |
 
-## Visual refinements (2026-12-07)
+## Visual refinements
 
 All 52 sheets were regenerated from a fresh Figma export after the library was synced. Where an older row above describes an outline, underline or shadow, the rules in `design/Foundations.md` now apply in both.
 

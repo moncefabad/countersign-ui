@@ -2,7 +2,7 @@
 
 One set of words, shapes and colour roles for every decision Countersign shows, in any domain. Figma variants, component props, tests, copy and DESIGN.md all use these names. If a screen needs a state that isn't here, we add it here first.
 
-Adapted from the trading console's Decision State Model (10 day states, 8 run states), generalised so the same states work for an AI copilot. The console's rules carry over: every decision ends in exactly one state, an outage is never drawn as a decision, and meaning never relies on colour alone.
+Adapted from an earlier trading console's decision states, generalised so the same states work for an AI copilot. The console's rules carry over: every decision ends in exactly one state, an outage is never drawn as a decision, and meaning never relies on colour alone.
 
 ## The three layers
 
@@ -23,7 +23,7 @@ Each frame shape means one thing.
 
 Rules:
 - A framed glyph means its state and nothing else. Interface icons never use a circle, diamond or square frame, so a dialog's close ✕ can't be mistaken for Rejected, and a checkbox tick can't be mistaken for Approved.
-- Glyphs are drawn as 16 px SVG on one grid in Step 3. The Unicode characters below are references for plain text, logs and DESIGN.md only. In the interface we never rely on a font having these characters.
+- Glyphs are drawn as 16 px SVG on one grid. The Unicode characters below are references for plain text, logs and DESIGN.md only. In the interface we never rely on a font having these characters.
 - Next to a visible label, the glyph is `aria-hidden`. Without a visible label (chart markers, dense table cells), the element gets the screen-reader label.
 - Glyphs never show direction of price or value change. Stat tiles use the sign alone (`−$1,183`).
 
@@ -241,7 +241,6 @@ Each role needs 4.5:1 as text and 3:1 as a graphic on every surface, in both the
 
 ## Decisions
 
-Resolved 2026-12-01:
 - **Proposed** appears only in the timeline and the tool-call card, never as a standalone badge.
 - **Override** of an automated rejection is in v0.1, as a policy option that's off by default (see Override marker).
 - **Flagged** is a qualifier tag, not a state.

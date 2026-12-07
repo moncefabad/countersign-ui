@@ -2,7 +2,7 @@
 
 Countersign is for interfaces where automation makes decisions and AI copilots propose them. Every decision it shows can be read, checked and overridden.
 
-These five principles come from what worked in the trading console (its Define principles, Decision State Model and Microcopy, 2026-12-01), generalised beyond trading. When two options both look right, the principle decides. Examples are fictional: a simulated strategy agent trading a synthetic ticker (ORBT), and an operations copilot for a fictional online shop.
+These five principles come from what worked in an earlier trading console, generalised beyond trading. When two options both look right, the principle decides. Examples are fictional: a simulated strategy agent trading a synthetic ticker (ORBT), and an operations copilot for a fictional online shop.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Countersign sounds like a careful colleague reading out the log: plain, specific, calm. It says what happened, why, and what to do next, in that order, and stops.
 
-Built on the trading console's Microcopy rules (2026-12-01), extended for copilots.
+Built on the copy rules of an earlier trading console, extended for copilots.
 
 ## Rules
 

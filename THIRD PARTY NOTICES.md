@@ -19,8 +19,6 @@ Countersign is MIT-licensed. It uses the third-party software and assets below, 
 
 ## Licence rule
 
-Set by Moncef on 2026-12-02:
-
 1. **What ships must be permissive:** MIT, ISC, Apache-2.0, BSD, 0BSD or OFL. "What ships" means the registry items (and the npm dependencies they install) and the docs site's client bundle.
 2. **Dev-only tools may use any OSI-approved licence**, used unmodified. They never ship in a registry item or the client bundle.
 3. **Named exceptions:** `sentry` (FSL, not OSI-approved) is allowed inside Lighthouse only while Lighthouse error reporting stays off; `caniuse-lite` (CC-BY-4.0, a data licence) is allowed with the attribution below.

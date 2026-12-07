@@ -77,7 +77,7 @@ The signature set stays at three: the countersign stroke, the audit line and the
 
 **What it does:** the ring scales from 1 to 1.6 and fades from 45% to 0 over 1,600 ms, on `easing/standard`, then repeats.
 
-**Rules (Moncef, 2026-12-01):**
+**Rules:**
 1. It loops only while a run is live, and stops the moment the state changes (to Waiting for review, Completed, Cancelled or any fault). It stops on the frame where the ring is static at 45%, so there's no jump.
 2. It's slow and low-contrast: one cycle per 1.6 s (0.625 Hz, far below 3 flashes per second), a 16 px area, and the ring at 45% opacity or less. There's no flashing and no change in the square or the label.
 3. It's static under reduced motion: the ring stays at 45% and doesn't move.

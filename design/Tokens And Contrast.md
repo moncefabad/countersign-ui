@@ -1,6 +1,6 @@
 # Tokens And Contrast
 
-Every text and status pair, in both modes, measured on the final sRGB hex values in Figma. Since Step 3, every **component state** is checked as well.
+Every text and status pair, in both modes, measured on the final sRGB hex values in Figma. Every **component state** is checked as well.
 
 ## Summary
 
@@ -21,7 +21,7 @@ Every text and status pair, in both modes, measured on the final sRGB hex values
 
 `npm run tokens:contrast` (part of `npm run check`) measures the same pairs on the generated CSS.
 
-### Component states (re-extracted 2026-12-07)
+### Component states (extracted 2026-12-07)
 
 - **What was checked:** 280 component variants on the Core and Trust pages (the 278 in `Components.md` plus the 2 of the Page header helper): 1,507 text and glyph/icon nodes. That's 113 unique foreground/background pairs, or 214 required checks across both modes.
 - **Result: 0 fail.** 12 disabled-state checks are exempt and listed.
@@ -63,16 +63,16 @@ Run both: `python3 scripts/tokens.py && python3 scripts/component_contrast.py`.
 
 ## Changes the check forced
 
-| Step | Change | Why |
-|---|---|---|
-| 2 | Light primary fill from ion/600 with white text to ion/400 with dark text | White on ion/600 was 4.40:1 |
-| 2 | Light status borders from step 500 to 600 | positive/border on light base was 2.92:1 |
-| 2 | Light status/neutral/border from gray/400 to gray/500 | 2.54:1 on base |
-| 2 | Dark status/neutral/border from gray/600 to gray/500 | 2.79:1 on overlay, found when the check was widened to all four surfaces |
-| 3 | Light accent hover/pressed from ion/500 and ion/600 to ion/300 and ion/500 (same as Dark) | Dark text on pressed ion/600 was 4.53:1. It passed, but with no headroom. Lowest on-accent pair is now 6.29:1 |
-| Visual refinements | New `text/unselected` for unselected tab labels, instead of text/secondary | The selected and unselected label tones have to differ by 3:1, so the selected tab doesn't rely on its soft fill |
+| Change | Why |
+|---|---|
+| Light primary fill from ion/600 with white text to ion/400 with dark text | White on ion/600 was 4.40:1 |
+| Light status borders from step 500 to 600 | positive/border on light base was 2.92:1 |
+| Light status/neutral/border from gray/400 to gray/500 | 2.54:1 on base |
+| Dark status/neutral/border from gray/600 to gray/500 | 2.79:1 on overlay, found when the check was widened to all four surfaces |
+| Light accent hover/pressed from ion/500 and ion/600 to ion/300 and ion/500 (same as Dark) | Dark text on pressed ion/600 was 4.53:1. It passed, but with no headroom. Lowest on-accent pair is now 6.29:1 |
+| New `text/unselected` for unselected tab labels, instead of text/secondary | The selected and unselected label tones have to differ by 3:1, so the selected tab doesn't rely on its soft fill |
 
-This table is a record. The primary button is now ink (`action/primary`), so the two rows about ion button fills (the first Step 2 row and the Step 3 row) no longer describe a button.
+The primary button is now ink (`action/primary`), so the two rows about ion fills (the light primary fill and the light accent hover/pressed) no longer describe a button.
 
 ## All token pairs
 

@@ -49,7 +49,7 @@ Gzipped size of each \`@countersign\` registry item, measured on ${new Date().to
 
 The CSS (\`tokens\`) is the full token file; Tailwind adds the utility classes your components use on top.
 
-**About 9 kB of every "with npm deps" figure is \`tailwind-merge\`** (inside \`utils\`). It stays (decision 2026-12-03): almost every shadcn project already has it for its own \`cn()\`, so for most users the real extra cost is close to zero, and swapping it for plain \`clsx\` would make class overrides from consumers unreliable.
+**About 9 kB of every "with npm deps" figure is \`tailwind-merge\`** (inside \`utils\`). It stays: almost every shadcn project already has it for its own \`cn()\`, so for most users the real extra cost is close to zero, and swapping it for plain \`clsx\` would make class overrides from consumers unreliable.
 
 | Item | Source (gz) | Own (min + gz) | With npm deps (min + gz) |
 |---|---|---|---|
