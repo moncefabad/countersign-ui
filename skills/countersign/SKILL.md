@@ -25,4 +25,5 @@ Countersign is a design system for trust UIs: every decision shows its working, 
 - The countersign stroke is for a person only (`signedBy` takes a `HumanActor`).
 - Numbers, IDs, times, money and code in Geist Mono (`font-mono`), with signs and units. Words beside them stay in Geist.
 - Irreversible actions say so before the button.
+- Permanent or large actions, or ones that need two people: `@countersign/sign-off-panel`, with `authorize()` from `@countersign/review` on the server just before the action. With the AI SDK, wrap the tool in `guarded()` from `@countersign/review-ai-sdk`.
 - Approve runs exactly what's on screen: if that breaks a policy or runs something unchecked, Approve is unavailable with the reason (`approveUnavailable`) and Edit before running is the primary.

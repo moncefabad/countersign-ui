@@ -1,4 +1,4 @@
-// node scripts/parity-trust.mjs: Figma ↔ code parity sheets for the 12 trust components and the two demos.
+// node scripts/parity-trust.mjs: Figma ↔ code parity sheets for the 13 trust components and the two demos.
 // Left: the Figma export at 2x (component sets cropped from design/screenshots/parity/figma-trust/, demo frames
 // from design/screenshots/demos/). Right: the same thing in Chromium at 2x (device scale factor 2) from the
 // production docs site on :3100: the component page's "Variants and states" section, or the demo page at 1440.
@@ -10,7 +10,7 @@ const BASE = "http://localhost:3100";
 const OUT = "design/screenshots/parity/code-trust";
 export const TRUST = [
   ["decision-badge", "DecisionBadge"], ["decision-timeline", "DecisionTimeline"], ["explanation-card", "ExplanationCard"], ["review-panel", "ReviewPanel"],
-  ["tool-call-card", "ToolCallCard"], ["confidence-indicator", "ConfidenceIndicator"], ["data-freshness", "DataFreshness"], ["run-status-banner", "RunStatusBanner"],
+  ["sign-off-panel", "SignOffPanel"], ["tool-call-card", "ToolCallCard"], ["confidence-indicator", "ConfidenceIndicator"], ["data-freshness", "DataFreshness"], ["run-status-banner", "RunStatusBanner"],
   ["outage-state", "OutageState"], ["diff-view", "DiffView"], ["preflight-check", "PreflightCheck"], ["metric-tile", "MetricTile"],
 ];
 mkdirSync(OUT, { recursive: true });

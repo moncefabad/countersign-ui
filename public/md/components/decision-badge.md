@@ -49,4 +49,4 @@ nine decision states × two sizes (Proposed appears only in the timeline and the
 
 - Labels from Decision State Vocabulary.md, verbatim.
 
-Figma: Decision badge (30:175, 18 variants).
+Figma: Decision badge (30:175, 20 variants).

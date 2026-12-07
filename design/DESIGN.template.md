@@ -139,6 +139,10 @@ Run status banner (`waiting`, one action) → the queue (Data table, newest firs
 
 Review panel `rejected-check` keeps the original rejection (rule, limit, actual) and offers "Override…" (secondary). The reason field is required: "Override and approve" stays unavailable (`aria-disabled`, explained by `aria-describedby`) until the trimmed reason has text, and it has the same weight as "Keep rejected"; overriding is never nudged. After: the "Overridden · {person}" marker, the original rejection ghosted and kept, the reason, and the countersign stroke.
 
+### Two-person sign-off (permanent or large actions)
+
+A signature says who signed, what they were shown, and what it covers. Sign-off panel, with `@countersign/review` on the server. An approval covers one exact version: when anything on screen changes, older signatures stop counting, and the panel keeps the old version still until the person asks for the new one. The second signer is a different person, isn't the one who asked for it, and sees "1 of 2 signed" without a name until they've decided. Ask for the key fact before showing it ("Which account should this pay?"), with choices from real data and "I'm not sure". When that fact is new or changed, show the change at once and ask how it was confirmed; "Not confirmed" leads to Send back. Send back isn't a rejection: the agent's answer returns as a new version. Say "signed", never "checked". Run `authorize()` on the server just before the action: without it nothing is enforced.
+
 ### Outage (a system failed)
 
 Outage state for a whole view: the dashed Unavailable diamond, "Unavailable · no decision", what failed and since when, "nothing ran", "This isn't a rejection" where it could be confused, then Retry and the service status. In timelines, consecutive Unavailable entries collapse into one grouped row with the step range and count. The run ends "Completed with errors" with the count; tiles show "Rejected 0 · Unavailable 9" apart.

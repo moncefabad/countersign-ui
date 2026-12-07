@@ -86,6 +86,11 @@ export const LLMS_ENTRIES: { title: string; path: string; summary: string }[] = 
     "summary": "Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow."
   },
   {
+    "title": "Sign-off panel",
+    "path": "/components/sign-off-panel.md",
+    "summary": "One person's view of a request that needs one or two signatures. Asks for the key fact before showing it."
+  },
+  {
     "title": "Tool-call card",
     "path": "/components/tool-call-card.md",
     "summary": "One tool call: input, output, timing, status and the raw JSON one click away."

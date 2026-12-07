@@ -43,6 +43,7 @@ Fictional examples throughout. Trading: a simulated strategy agent proposes orde
 | Expired | Expired | Circle with hourglass `⧖` | `status.neutral` | Request review again |
 | Approved, not executed | Approved, not executed | Solid diamond with `!` | `status.fault` | **Retry**; open the raw call |
 | Unavailable | Unavailable · no decision | Dashed hollow diamond `◇` | `status.unavailable` | **Retry**; check the system |
+| Sent back | Sent back | Circle with a return arrow `↩` | `status.neutral` | Wait for the new version |
 
 ### Definitions and examples
 
@@ -105,6 +106,23 @@ Fictional examples throughout. Trading: a simulated strategy agent proposes orde
 - Copilot: the model returned malformed JSON for the tool call. Nothing ran.
 - Screen reader: "Unavailable, no decision: Risk check didn't respond, day 97."
 - Default copy: "No decision. {system} didn't respond, so nothing ran. This isn't a rejection."
+
+**Sent back.** A person asked a question or for a change. Nothing ran, and it isn't a rejection: the agent's answer comes back as a new version.
+- Copilot: the reviewer asks who confirmed a supplier's new bank account.
+- Screen reader: "Sent back by Dana Okafor, version 2: Who confirmed the new account?"
+- Default copy: "You'll see the answer as a new version. Nothing can run until then."
+
+### Sign-off words
+
+A signature says who signed, what they were shown, and what it covers. Say "signed", never "checked": we know who signed, not who looked.
+
+| Word | Meaning |
+|---|---|
+| Version | One exact form of a request. Any change makes a new one |
+| 1 of 2 signed | One signature counts. The state is still Needs review, because nothing can run |
+| No longer counts | The request changed after the signature, even if it later changed back |
+| Withdrawn | The signer took it back before the last signature |
+| Key fact | The one fact the person answers before a permanent or large action |
 
 ### Who acted
 

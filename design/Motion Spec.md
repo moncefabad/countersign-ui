@@ -33,6 +33,8 @@ In Figma these are TIMING and EASING variables in the Motion collection. In code
 | 640 ms | Stroke complete |
 | 640–760 ms | Signer line fades in (`duration/fast`, `easing/standard`) |
 
+**Two signatures:** the second person's stroke has its own shape, with the same pen, weight and timing. A signature that no longer counts has no stroke.
+
 **Reduced motion:** the stroke and signer line appear complete in one 120 ms fade.
 
 **Accessibility:** the stroke is decorative (`aria-hidden`). The meaning is in the text "countersigned by Sam Reyes" and in the audit trail entry.

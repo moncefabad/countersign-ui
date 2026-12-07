@@ -46,7 +46,7 @@ Each component in the browser next to its Figma set, in both themes.
 
 ## Trust components and demos
 
-- **Sheets:** `design/screenshots/parity/<Component>Parity<Dark|Light>.png` for the 12 trust components, plus `CopilotDemoParity*` and `TradingDemoParity*` (28 sheets).
+- **Sheets:** `design/screenshots/parity/<Component>Parity<Dark|Light>.png` for the 13 trust components, plus `CopilotDemoParity*` and `TradingDemoParity*` (30 sheets).
 - **Left:** the Figma component set(s) exported at **2x** (Compact), cropped from one export per theme (`screenshots/parity/figma-trust/`); for the demos, the Figma demo frames at 2x (`screenshots/demos/`).
 - **Right:** Chromium at **2x** (device scale factor 2, reduced motion, so pulses and draws show their static frame): the component page's "Variants and states" section, or the demo page at 1440 in its initial state.
 - **Command:** with the production site on :3100, `node scripts/parity-trust.mjs && python3 -I scripts/parity_compose.py`.
@@ -113,3 +113,11 @@ All 52 sheets were regenerated from a fresh Figma export after the library was s
 | V9 | Pre-flight check, narrow | The note sits beside Run anyway | The note wraps below it | The code row wraps by available width |
 | V10 | Review panel and tool-call labels | "refunds.issue" in Geist inside label text | In Mono | Component text properties can't keep mixed styles when overridden |
 | V11 | Phone queue | Not drawn | Two-line rows below 480 px | Docs composition, not a component |
+
+## Sign-off panel (v0.2)
+
+| # | Figma | Code | Why |
+|---|---|---|---|
+| S1 | 640 px wide | Up to 680 px (`content/prose`) | The panel fills its column |
+| S2 | No approved, rejected, expired or not-executed variant | All four | They reuse the Decision badge and one line of text |
+| S3 | The supplier payment demo isn't drawn as a full page | Live page | The panel states are drawn; the guide bar and "Try to cheat" are site content |

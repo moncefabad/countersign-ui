@@ -752,7 +752,7 @@
       {
         "set": "Decision badge",
         "node": "30:175",
-        "variants": 18
+        "variants": 20
       }
     ],
     "summary": "One decision's state: glyph, vocabulary label and status role in a pill.",
@@ -1053,6 +1053,86 @@
         "type": "callbacks",
         "default": "—",
         "figma": "— (code only)"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "sign-off-panel",
+    "name": "Sign-off panel",
+    "docs": "Sign-off panel",
+    "exports": [
+      "SignOffPanel",
+      "SignOffHistory"
+    ],
+    "figma": [
+      {
+        "set": "Sign-off panel",
+        "node": "125:1798",
+        "variants": 9
+      }
+    ],
+    "summary": "One person's view of a request that needs one or two signatures. Asks for the key fact before showing it.",
+    "props": [
+      {
+        "name": "view",
+        "type": "ReviewView",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "approveLabel",
+        "type": "string",
+        "default": "Approve",
+        "figma": "actions"
+      },
+      {
+        "name": "expiry",
+        "type": "string",
+        "default": "—",
+        "figma": "meta"
+      },
+      {
+        "name": "refusal",
+        "type": "string",
+        "default": "—",
+        "figma": "— (the server's reason)"
+      },
+      {
+        "name": "unavailable",
+        "type": "string",
+        "default": "—",
+        "figma": "— (offline, or a check is down)"
+      },
+      {
+        "name": "pending",
+        "type": "boolean",
+        "default": "false",
+        "figma": "Button state=loading"
+      },
+      {
+        "name": "defaultAnswer",
+        "type": "Answer",
+        "default": "—",
+        "figma": "same, different, not-confirmed"
+      },
+      {
+        "name": "formatTime",
+        "type": "(iso) => string",
+        "default": "UTC hh:mm",
+        "figma": "—"
+      },
+      {
+        "name": "onSign, onWithdraw, onReject, onSendBack",
+        "type": "functions",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "titleAs",
+        "type": "h2 | h3",
+        "default": "h3",
+        "figma": "—"
       }
     ],
     "group": "trust"

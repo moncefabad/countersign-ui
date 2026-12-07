@@ -713,6 +713,7 @@ Three layers: **decision states** (what happened to one proposed action, exactly
 | `expired` | **Expired** | circle with an hourglass | ⧖ | `status/neutral` | It needed review and nobody acted in time. Nothing ran. | Request review again. |
 | `not-executed` | **Approved, not executed** | solid diamond with ! | ◆! | `status/fault` | Approved, but the action failed when it tried to run. A system fault, not a decision. | Retry; open the raw call. |
 | `unavailable` | **Unavailable · no decision** | dashed hollow diamond | ◇ | `status/unavailable` | A system that had to decide didn't respond or returned something unusable, so no decision was made. Never shown as Rejected. | Retry; check the system. |
+| `sent-back` | **Sent back** | circle with a return arrow | ↩ | `status/neutral` | A person asked a question or for a change. Nothing ran, and it isn't a rejection: the agent's answer comes back as a new version. | Wait for the new version. |
 
 ### Run states
 
@@ -757,6 +758,7 @@ Install from the registry after adding `"registries": { "@countersign": "https:/
 | **Decision timeline** (`DecisionTimeline`) | Every step in order with its state, actor and time, including countersigned, override and grouped rows. | `entries`, `streaming`, `showRunControls`, `run`, `selectedId` | `npx shadcn@latest add @countersign/decision-timeline` |
 | **Explanation card** (`ExplanationCard`) | Why a decision came out the way it did: rule, limit, actual, margin, then each rule in order. | `outcome`, `title`, `cells`, `checks`, `explanation` | `npx shadcn@latest add @countersign/explanation-card` |
 | **Review panel** (`ReviewPanel`) | Approve, Edit before running or Reject before anything runs, with the countdown, the countersign and the override flow. | `state`, `actor / time / expiry`, `title / explanation`, `details`, `toolCall` | `npx shadcn@latest add @countersign/review-panel` |
+| **Sign-off panel** (`SignOffPanel`) | One person's view of a request that needs one or two signatures. Asks for the key fact before showing it. | `view`, `approveLabel`, `expiry`, `refusal`, `unavailable` | `npx shadcn@latest add @countersign/sign-off-panel` |
 | **Tool-call card** (`ToolCallCard`) | One tool call: input, output, timing, status and the raw JSON one click away. | `tool`, `status`, `expanded / defaultExpanded`, `input / output / error`, `timing / meta` | `npx shadcn@latest add @countersign/tool-call-card` |
 | **Confidence indicator** (`ConfidenceIndicator`) | Model confidence as a number, a 3-step meter and a band word. | `value`, `band`, `thresholds`, `showLabel` | `npx shadcn@latest add @countersign/confidence-indicator` |
 | **Data freshness indicator** (`DataFreshness`) | How old the data behind a view is: live, updated, stale or unknown. | `status`, `time`, `age`, `detail`, `label` | `npx shadcn@latest add @countersign/data-freshness` |
@@ -783,7 +785,7 @@ Install from the registry after adding `"registries": { "@countersign": "https:/
 | **Badge and qualifier tag** (`Badge`) | Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged. | `Badge.size`, `Badge.label`, `QualifierTag.qualifier`, `QualifierTag.text` | `npx shadcn@latest add @countersign/badge` |
 | **Card** (`Card`) | Groups related content on a surface step. | `surface`, `title`, `titleAs`, `region` | `npx shadcn@latest add @countersign/card` |
 
-Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).
+Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures and `authorize()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).
 
 ## Layout Patterns
 
@@ -796,6 +798,10 @@ Run status banner (`waiting`, one action) → the queue (Data table, newest firs
 ### Override with a reason (policy option, off by default)
 
 Review panel `rejected-check` keeps the original rejection (rule, limit, actual) and offers "Override…" (secondary). The reason field is required: "Override and approve" stays unavailable (`aria-disabled`, explained by `aria-describedby`) until the trimmed reason has text, and it has the same weight as "Keep rejected"; overriding is never nudged. After: the "Overridden · {person}" marker, the original rejection ghosted and kept, the reason, and the countersign stroke.
+
+### Two-person sign-off (permanent or large actions)
+
+A signature says who signed, what they were shown, and what it covers. Sign-off panel, with `@countersign/review` on the server. An approval covers one exact version: when anything on screen changes, older signatures stop counting, and the panel keeps the old version still until the person asks for the new one. The second signer is a different person, isn't the one who asked for it, and sees "1 of 2 signed" without a name until they've decided. Ask for the key fact before showing it ("Which account should this pay?"), with choices from real data and "I'm not sure". When that fact is new or changed, show the change at once and ask how it was confirmed; "Not confirmed" leads to Send back. Send back isn't a rejection: the agent's answer returns as a new version. Say "signed", never "checked". Run `authorize()` on the server just before the action: without it nothing is enforced.
 
 ### Outage (a system failed)
 

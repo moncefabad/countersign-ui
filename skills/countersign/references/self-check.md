@@ -22,6 +22,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 - [ ] The countersign stroke appears only for a person's approval, edit or override, with `signedBy={person("…")}`. Never for a policy, check or agent.
 - [ ] Reviews offer Approve, Edit before running, Reject in that order; the consequence and expiry come before the buttons.
 - [ ] **Approve runs exactly what's on screen.** If that would break a policy or run an item with no check result, Approve isn't the primary: pass `approveUnavailable` with the reason (Edit before running becomes the primary), or narrow the approval to the checked items and name them. No invented "approve anyway" path.
+- [ ] Two-person sign-off: the second signer is someone else and doesn't see who signed first; the key fact isn't in the title or the queue; the server calls `authorize()` just before the action and runs only what it returns.
 - [ ] Overrides require a written reason (confirm unavailable until the trimmed reason has text) and keep the original rejection visible.
 
 ## Copy and numbers

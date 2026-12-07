@@ -1,8 +1,8 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 278 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
+Countersign v0.2 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 39 component sets or components, 289 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
 
-v0.1 has 24 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.
+v0.2 has 25 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.
 
 ## Inventory
 
@@ -20,18 +20,19 @@ v0.1 has 24 components. Streaming progress is part of Decision timeline (`stream
 | 10 | Toast | Core | Toast (4) | kind |
 | 11 | Badge and qualifier tag | Core | Badge (2); Qualifier tag (6) | Badge size · Qualifier |
 | 12 | Card | Core | Card (3) | surface · title · showTitle |
-| 13 | Decision badge | Trust | Decision badge (18) | state · size · showQualifier · qualifier |
+| 13 | Decision badge | Trust | Decision badge (20) | state · size · showQualifier · qualifier |
 | 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
 | 16 | Review panel | Trust | Review panel (13) | state · width |
-| 17 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
-| 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
-| 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
-| 20 | Run status banner | Trust | Run status banner (9) | state · showAction |
-| 21 | Outage state | Trust | Outage state (1) | scope |
-| 22 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
-| 23 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
-| 24 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
+| 17 | Sign-off panel | Trust | Sign-off panel (9) | state · width |
+| 18 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
+| 19 | Confidence indicator | Trust | Confidence indicator (3) | band |
+| 20 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
+| 21 | Run status banner | Trust | Run status banner (9) | state · showAction |
+| 22 | Outage state | Trust | Outage state (1) | scope |
+| 23 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
+| 24 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
+| 25 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
 
 Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
@@ -724,7 +725,57 @@ Where a person approves, edits or rejects before anything runs.
 
 **Tokens:** surface/raised, inset; status/*; action/primary, secondary; border/card; panel/review; space/5, space/3; Countersign stroke
 
-## 17. Tool-call card
+## 17. Sign-off panel
+
+One person's view of a request that needs one or two signatures. A signature says who signed, what they were shown, and what it covers.
+
+**Anatomy**
+
+- header (badge, agent, version, how many have signed)
+- title + consequence, or the agent's answer
+- change block (only when the key fact is new or changed)
+- facts; the key fact says "Shown after you answer"
+- key fact question with real choices
+- signatures, one line each; voided ones in grey
+- actions: Approve, Reject, Send back
+
+**Properties and variants**
+
+- state: asked | same | different | signed | new-version | confirm | not-confirmed | sent-back | executed
+- width: content/prose (680) at most
+
+**States:** asked, same, different, signed (one of two), new-version (the request changed while open), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code
+
+**Do**
+
+- Ask about the one fact that would do the most harm if it were wrong.
+- Take the choices from your own data: the supplier's accounts, your databases.
+- Put "Not confirmed" first, so the honest answer is the easy one.
+- Call authorize() on your server just before the action.
+
+**Don't**
+
+- Don't put the key fact in the title, the queue or an ordinary fact. The core refuses it.
+- Don't invent wrong answers as decoys.
+- Don't use it for small actions that can be undone; use the Review panel.
+- Don't show who signed first until this person has decided.
+
+**Copy**
+
+- "1 of 2 signed", never "half approved".
+- "Sam Reyes signed version 1 · no longer counts".
+- Say "signed", not "checked": we know who signed, not who looked.
+
+**Accessibility**
+
+- role: region labelled by the title; the question is a group
+- keyboard: the answers are buttons, so moving through them doesn't pick one; Enter or Space picks
+- focus: never moves when the request changes; Show version 2 moves it to the title
+- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable
+
+**Tokens:** surface/raised, inset, selected; border/card, strong; status/attention/fg; action/primary, secondary; content/prose; Countersign stroke, first and second
+
+## 18. Tool-call card
 
 One tool call: input, output, timing, status and the raw JSON.
 
@@ -765,7 +816,7 @@ One tool call: input, output, timing, status and the raw JSON.
 
 **Tokens:** surface/raised, inset, track; border/card; status/positive/fg, fault/fg; text/*; radius/md, sm
 
-## 18. Confidence indicator
+## 19. Confidence indicator
 
 Model confidence as a number, a 3-step meter and a band word.
 
@@ -803,7 +854,7 @@ Model confidence as a number, a 3-step meter and a band word.
 
 **Tokens:** text/primary, secondary; border/strong; radius/xs, space/2
 
-## 19. Data freshness indicator
+## 20. Data freshness indicator
 
 How old the data behind a view is.
 
@@ -840,7 +891,7 @@ How old the data behind a view is.
 
 **Tokens:** accent/live; text/*; Qualifier tag
 
-## 20. Run status banner
+## 21. Run status banner
 
 The one place that says what the run is doing.
 
@@ -880,7 +931,7 @@ The one place that says what the run is doing.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; accent/live (pulse); text/secondary; radius/md, space/3, space/4
 
-## 21. Outage state
+## 22. Outage state
 
 A whole view has no decisions because a system failed. Full-panel case only: one decision's outage uses Explanation card (unavailable); an approved action that failed uses Tool-call card (error).
 
@@ -918,7 +969,7 @@ A whole view has no decisions because a system failed. Full-panel case only: one
 
 **Tokens:** status/unavailable/fg, border; radius/md; space/3 to space/8
 
-## 22. Before/after diff view
+## 23. Before/after diff view
 
 What a person changed before approving (Edited before running).
 
@@ -956,7 +1007,7 @@ What a person changed before approving (Edited before running).
 
 **Tokens:** surface/raised; text/*; border/card, subtle; radius/md, sm
 
-## 23. Pre-flight check
+## 24. Pre-flight check
 
 Catches settings that will make a run fail or reject, with one-click fixes.
 
@@ -997,7 +1048,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; radius/md
 
-## 24. Labelled metric tile
+## 25. Labelled metric tile
 
 One number with its label, delta and qualifier.
 
@@ -1056,10 +1107,11 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Toast | Toast (27:282, 4) | `Toast`, `ToastProvider` | `@countersign/toast` | `registry/countersign/ui/toast.tsx` |
 | Badge and qualifier tag | Badge (27:188, 2)<br>Qualifier tag (27:202, 6) | `Badge`, `QualifierTag` | `@countersign/badge` | `registry/countersign/ui/badge.tsx` |
 | Card | Card (27:213, 3) | `Card` | `@countersign/card` | `registry/countersign/ui/card.tsx` |
-| Decision badge | Decision badge (30:175, 18) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
+| Decision badge | Decision badge (30:175, 20) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
 | Decision timeline | Decision timeline (46:1182, 2)<br>Timeline row (31:295, 20)<br>Timeline row · special (31:335, 4) | `DecisionTimeline`, `TimelineRow`, `entryAnnouncement` | `@countersign/decision-timeline` | `registry/countersign/ui/decision-timeline.tsx` |
 | Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
 | Review panel | Review panel (34:717, 13) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
+| Sign-off panel | Sign-off panel (125:1798, 9) | `SignOffPanel`, `SignOffHistory` | `@countersign/sign-off-panel` | `registry/countersign/ui/sign-off-panel.tsx` |
 | Tool-call card | Tool-call card (33:390, 6)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
 | Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
 | Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
@@ -1262,6 +1314,21 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `overrideReason / original` | `string` | — | overridden |
 | `result` | `string` | — | executed |
 | `onApprove, onEdit, onReject(reason), onCancel, onRun, onOverride(reason), onKeepRejected, onRequestReview, onViewTimeline, onOpenRaw` | `callbacks` | — | — (code only) |
+
+### Sign-off panel
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `view` | `ReviewView` | required | state |
+| `approveLabel` | `string` | Approve | actions |
+| `expiry` | `string` | — | meta |
+| `refusal` | `string` | — | — (the server's reason) |
+| `unavailable` | `string` | — | — (offline, or a check is down) |
+| `pending` | `boolean` | false | Button state=loading |
+| `defaultAnswer` | `Answer` | — | same, different, not-confirmed |
+| `formatTime` | `(iso) => string` | UTC hh:mm | — |
+| `onSign, onWithdraw, onReject, onSendBack` | `functions` | — | — |
+| `titleAs` | `h2 &#124; h3` | h3 | — |
 
 ### Tool-call card
 

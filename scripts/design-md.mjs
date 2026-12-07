@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(path.join(ROOT, p), "utf8");
 const json = (p) => JSON.parse(read(p));
-const { DECISION, DECISION_STATES, RUN, RUN_STATES, QUALIFIERS } = await import(path.join(ROOT, "registry/countersign/lib/decision.ts"));
+const { DECISION, ALL_DECISION_STATES, RUN, RUN_STATES, QUALIFIERS } = await import(path.join(ROOT, "registry/countersign/lib/decision.ts"));
 const T = json("tokens/countersign.tokens.json");
 const COMPONENTS = json("content/components.json");
 const DOCS = json("tokens/component-docs.json");
@@ -151,7 +151,7 @@ const elevation = () => {
 };
 const radius = () => table(["Token", "Value", "Use"], dims("radius").map(({ name, leaf }) => [`\`rounded-${name}\``, `${px(leaf)} px`, { none: "Table cells, full-bleed rows", xs: "Checkboxes, meter segments", sm: "Inputs, code and nested blocks, tooltips", md: "Cards, panels, toasts", lg: "Dialogs, drawers, outer frames", pill: "Buttons, badges, tags, tabs" }[name] ?? ""]));
 const motion = () => table(["Motion token", "Duration", "Easing"], Object.entries(MOTION).map(([k, v]) => [`\`${k}\``, v.duration, `\`${v.timingFunction}\``]));
-const decisions = () => table(["State (code)", "UI label", "Glyph", "Ref", "Colour role", "Meaning", "Can the person act?"], DECISION_STATES.map((s) => [`\`${s}\``, `**${DECISION[s].label}**`, DECISION[s].glyph, DECISION[s].ref, `\`status/${DECISION[s].role}\``, DECISION[s].meaning, DECISION[s].act]));
+const decisions = () => table(["State (code)", "UI label", "Glyph", "Ref", "Colour role", "Meaning", "Can the person act?"], ALL_DECISION_STATES.map((s) => [`\`${s}\``, `**${DECISION[s].label}**`, DECISION[s].glyph, DECISION[s].ref, `\`status/${DECISION[s].role}\``, DECISION[s].meaning, DECISION[s].act]));
 const runs = () => table(["State (code)", "UI label", "Glyph", "Ref", "Colour role", "Meaning"], RUN_STATES.map((s) => [`\`${s}\``, `**${RUN[s].label}**`, RUN[s].glyph, RUN[s].ref || "—", s === "running" ? "`status/neutral` frame + `accent/live` pulse" : RUN[s].role === "none" ? "`text/secondary`" : `\`status/${RUN[s].role}\``, RUN[s].meaning]));
 const qualifiers = () => table(["Qualifier", "Tag text", "Applies to"], QUALIFIERS.map((q) => [`\`${q.qualifier}\``, `\`${q.text}\``, q.appliesTo]));
 const docOf = (c) => DOCS.find((d) => d.n === c.docs);
@@ -159,7 +159,7 @@ const keyProps = (c) => c.props.filter((p) => !p.name.startsWith("(") && !/^on[A
 const components = () => ["trust", "core"].map((g) => [
   `### ${g === "trust" ? "Trust components" : "Core components"}`, "",
   table(["Component", "Use it for", "Key props", "Install"], COMPONENTS.filter((c) => c.group === g).map((c) => [`**${c.name}** (\`${c.exports[0]}\`)`, c.summary, keyProps(c), `\`npx shadcn@latest add @countersign/${c.slug}\``])),
-].join("\n")).join("\n\n") + "\n\nBuilding blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).";
+].join("\n")).join("\n\n") + "\n\nBuilding blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures and `authorize()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).";
 
 const out = read("design/DESIGN.template.md")
   .replace("{{frontmatter}}", frontmatter())

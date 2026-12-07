@@ -138,7 +138,7 @@ dict(n="Card", page="Core", sets={"Card": ["27:213", 3]},
  tokens=["surface/base, raised, inset", "border/card (base and raised)", "density/panel-pad, stack-gap", "radius/md"],
  show=[V("27:213", "surface=raised"), V("27:213", "surface=inset")]),
 # ---------------- TRUST ----------------
-dict(n="Decision badge", page="Trust", sets={"Decision badge": ["30:175", 18]},
+dict(n="Decision badge", page="Trust", sets={"Decision badge": ["30:175", 20]},
  purpose="Shows one decision's state with glyph, label and status role.",
  anatomy=["pill (soft status bg, no outline, radius/pill)", "state glyph (16 or 12 px, from the glyph sets)", "label (Label/S, status fg)", "qualifier tag (optional, beside, not inside)"],
  props=["state: needs-review | approved | edited | rejected | held | executed | expired | not-executed | unavailable (no proposed: never a standalone badge)", "size: md | sm", "showQualifier: boolean", "qualifier: instance swap (Qualifier tag)"],
@@ -182,6 +182,17 @@ dict(n="Review panel", page="Trust", sets={"Review panel": ["34:717", 13]},
  a11y=["role: region labelled by the title", "keyboard: Tab order header → details → actions; Esc never approves", "focus order: Approve, Edit before running, Reject; override reason field before its buttons", "screen reader: \"Override and approve\" has aria-describedby pointing at \"Write a reason to enable Override and approve.\" (and aria-disabled while empty); countersign read as \"countersigned by Sam Reyes\""],
  tokens=["surface/raised, inset", "status/*", "action/primary, secondary", "border/card", "panel/review", "space/5, space/3", "Countersign stroke"],
  show=[V("34:717", "state=needs-review"), V("34:717", "state=approved"), V("34:717", "state=rejected-check"), V("34:717", "state=override"), V("34:717", "state=executed")]),
+dict(n="Sign-off panel", page="Trust", sets={"Sign-off panel": ["125:1798", 9]},
+ purpose="One person's view of a request that needs one or two signatures. A signature says who signed, what they were shown, and what it covers.",
+ anatomy=["header (badge, agent, version, how many have signed)", "title + consequence, or the agent's answer", "change block (only when the key fact is new or changed)", "facts; the key fact says \"Shown after you answer\"", "key fact question with real choices", "signatures, one line each; voided ones in grey", "actions: Approve, Reject, Send back"],
+ props=["state: asked | same | different | signed | new-version | confirm | not-confirmed | sent-back | executed", "width: content/prose (680) at most"],
+ states="asked, same, different, signed (one of two), new-version (the request changed while open), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code",
+ do=["Ask about the one fact that would do the most harm if it were wrong.", "Take the choices from your own data: the supplier's accounts, your databases.", "Put \"Not confirmed\" first, so the honest answer is the easy one.", "Call authorize() on your server just before the action."],
+ dont=["Don't put the key fact in the title, the queue or an ordinary fact. The core refuses it.", "Don't invent wrong answers as decoys.", "Don't use it for small actions that can be undone; use the Review panel.", "Don't show who signed first until this person has decided."],
+ copy=["\"1 of 2 signed\", never \"half approved\".", "\"Sam Reyes signed version 1 · no longer counts\".", "Say \"signed\", not \"checked\": we know who signed, not who looked."],
+ a11y=["role: region labelled by the title; the question is a group", "keyboard: the answers are buttons, so moving through them doesn't pick one; Enter or Space picks", "focus: never moves when the request changes; Show version 2 moves it to the title", "screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable"],
+ tokens=["surface/raised, inset, selected", "border/card, strong", "status/attention/fg", "action/primary, secondary", "content/prose", "Countersign stroke, first and second"],
+ show=[V("125:1798", "state=asked"), V("125:1798", "state=different"), V("125:1798", "state=confirm"), V("125:1798", "state=executed")]),
 dict(n="Tool-call card", page="Trust", sets={"Tool-call card": ["33:390", 6], "Code block": ["33:261", 1]},
  purpose="One tool call: input, output, timing, status and the raw JSON.",
  anatomy=["header (disclosure, tool name in Mono, status glyph + word, timing, copy)", "input / output Code blocks", "start/finish timestamps", "raw tab", "error explanation + actions"],
@@ -274,8 +285,8 @@ dict(n="Labelled metric tile", page="Trust", sets={"Metric tile": ["30:267", 9]}
 
 def md():
     total = sum(v[1] for c in C for v in c["sets"].values())
-    L = ["# Components", "", f"Countersign v0.1 components in Figma (file \"Countersign\", pages Core and Trust; docs on page Component Docs). 24 components, {sum(len(c['sets']) for c in C)} component sets or components, {total} variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.", "",
-         "v0.1 has 24 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.", "",
+    L = ["# Components", "", f"Countersign v0.2 components in Figma (file \"Countersign\", pages Core and Trust; docs on page Component Docs). 25 components, {sum(len(c['sets']) for c in C)} component sets or components, {total} variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.", "",
+         "v0.2 has 25 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.", "",
          "## Inventory", "", "| # | Component | Page | Figma sets (variants) | Properties |", "|---|---|---|---|---|"]
     for i, c in enumerate(C, 1):
         sets = "; ".join(f"{k} ({v[1]})" for k, v in c["sets"].items())

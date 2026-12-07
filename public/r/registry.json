@@ -399,6 +399,62 @@
       ]
     },
     {
+      "name": "review",
+      "type": "registry:lib",
+      "title": "Review core",
+      "description": "Two-person sign-off with no framework: versions, fingerprints, who may sign, send back, and authorize(), the check to run on your server just before the action.",
+      "registryDependencies": [
+        "@countersign/decision"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "review-ai-sdk",
+      "type": "registry:lib",
+      "title": "Review core for the AI SDK",
+      "description": "guarded() wraps a tool so it runs only with real signatures from your store. Maps every tool part status to a decision state. Tested with ai 7.1.1.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/review"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-ai-sdk.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sign-off-panel",
+      "type": "registry:ui",
+      "title": "Sign-off panel",
+      "description": "One person's view of a request that needs one or two signatures: asks for the key fact before showing it, and stops counting signatures when the request changes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/countersign-stroke",
+        "@countersign/decision-badge",
+        "@countersign/glyph",
+        "@countersign/input",
+        "@countersign/review",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/sign-off-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tool-call-card",
       "type": "registry:ui",
       "title": "Tool-call card",
