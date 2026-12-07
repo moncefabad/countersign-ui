@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn, focusRing, scrollRegionProps, useOverflowX } from "@/registry/countersign/lib/utils";
+import { cn, focusRing, mixed, scrollRegionProps, useOverflowX } from "@/registry/countersign/lib/utils";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 
 /*
@@ -44,15 +44,15 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
   const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
     <div
-      className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-3", surface === "raised" && "rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-3", surface === "raised" && "rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-card", className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
         {showBadge ? <DecisionBadge state="edited" /> : null}
-        <span className="flex-1 text-data-xs font-cs-mono text-text-secondary">by {editedBy} · {editedAt}</span>
-        <span id={captionId} className="text-data-xs font-cs-mono text-text-tertiary">{changed} of {fields.length} fields changed</span>
+        <span className="flex-1 text-data-xs text-text-secondary">{mixed(`by ${editedBy} · ${editedAt}`)}</span>
+        <span id={captionId} className="text-data-xs text-text-tertiary">{mixed(`${changed} of ${fields.length} fields changed`)}</span>
       </div>
-      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm p-px inset-ring inset-ring-border-subtle", focusRing)}>
+      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm", focusRing)}>
         <table aria-describedby={captionId} className="w-full min-w-[360px] border-collapse text-left">
           <caption className="sr-only">What changed before running: {changed} of {fields.length} fields</caption>
           <thead>
@@ -69,13 +69,13 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
             {fields.map((f) => {
               const c = diffChange(f);
               return (
-                <tr key={f.field} data-change={c} className={cn("shadow-[inset_0_1px_0_var(--cs-border-subtle)]", c !== "unchanged" && "bg-surface-inset")}>
+                <tr key={f.field} data-change={c} className={cn("shadow-[inset_0_1px_0_var(--cs-border-subtle)]")}>
                   <td aria-hidden="true" className={cn("px-cs-3 py-cs-2 text-data-m font-cs-mono", c === "unchanged" ? "text-text-tertiary" : "text-text-primary")}>{SYMBOL[c]}</td>
                   <th scope="row" className="px-cs-3 py-cs-2 text-data-s font-cs-mono font-normal text-text-secondary">{f.field}</th>
-                  <td className={cn("px-cs-3 py-cs-2 text-data-s font-cs-mono", f.before === undefined ? "text-text-tertiary" : "text-text-secondary")}>{f.before ?? "not set"}</td>
+                  <td className={cn("px-cs-3 py-cs-2 text-data-s font-cs-mono", f.before === undefined ? "text-text-tertiary" : "text-text-secondary", f.before === undefined && "font-cs-sans")}>{f.before ?? "not set"}</td>
                   <td aria-hidden="true" className="px-0 py-cs-2 text-data-s font-cs-mono text-text-tertiary">→</td>
-                  <td className={cn("px-cs-3 py-cs-2 text-data-s font-cs-mono", f.after === undefined ? "text-text-tertiary" : "text-text-primary")}>{f.after ?? "removed"}</td>
-                  <td className={cn("px-cs-3 py-cs-2 text-right text-tag font-cs-mono uppercase", c === "unchanged" ? "text-text-tertiary" : "text-text-primary")}>{WORD[c]}</td>
+                  <td className={cn("px-cs-3 py-cs-2 text-data-s font-cs-mono", f.after === undefined ? "text-text-tertiary" : "text-text-primary", f.after === undefined && "font-cs-sans")}>{f.after ?? "removed"}</td>
+                  <td className={cn("px-cs-3 py-cs-2 text-right text-label-s", c === "unchanged" ? "text-text-tertiary" : "text-text-primary")}>{WORD[c]}</td>
                 </tr>
               );
             })}

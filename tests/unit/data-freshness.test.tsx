@@ -7,7 +7,7 @@ describe("DataFreshness", () => {
     expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
     expect(container.querySelectorAll("[data-live-pulse]")).toHaveLength(1);
     expect(container.querySelector("[data-live-pulse]")).toHaveAttribute("data-pulse", "on");
-    expect(screen.getByText("prices stream · last 14:05:12")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("prices stream · last 14:05:12");
   });
   it("updated: absolute time first, then relative age", () => {
     const { container } = render(<DataFreshness status="updated" time="14:05:12" age="2 min ago" />);

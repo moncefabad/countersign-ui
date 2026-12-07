@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ChevronRight } from "lucide-react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 import type { HumanActor } from "@/registry/countersign/lib/decision";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 import { Glyph } from "@/registry/countersign/ui/glyph";
@@ -207,23 +207,23 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
       onFocus={() => { hadFocus.current = true; }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hadFocus.current = false; }}
       onKeyDown={(e) => { if (e.key === "Escape" && rejecting) { e.preventDefault(); setRejecting(false); } }}
-      className={cn("font-cs-sans flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-4 rounded-md bg-surface-raised p-cs-6 max-md:p-cs-5 inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex w-full max-w-[var(--cs-panel-review)] min-w-0 flex-col gap-cs-4 rounded-md bg-surface-raised p-cs-6 max-md:p-cs-5 inset-ring inset-ring-border-card", className)}
       {...rest}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
         <DecisionBadge state={badgeState} />
-        <span className="text-data-xs font-cs-mono text-text-secondary">{actor} · {time}</span>
-        {state === "needs-review" || state === "approving" ? (expiry ? <span className="text-data-xs font-cs-mono text-status-attention-fg">{expiry}</span> : null) : state === "expired" && expiredAt ? <span className="text-data-xs font-cs-mono text-text-tertiary">{expiredAt}</span> : null}
+        <span className="text-data-xs text-text-secondary">{mixed(`${actor} · ${time}`)}</span>
+        {state === "needs-review" || state === "approving" ? (expiry ? <span className="text-data-xs text-status-attention-fg">{mixed(expiry)}</span> : null) : state === "expired" && expiredAt ? <span className="text-data-xs text-text-tertiary">{mixed(expiredAt)}</span> : null}
       </div>
-      <H id={titleId} className="text-heading-3 text-text-primary">{title}</H>
-      <p className="text-body-m text-text-secondary">{explanation}</p>
+      <H id={titleId} className="text-heading-3 text-balance text-text-primary">{title}</H>
+      <p className="text-body-m text-pretty text-text-secondary">{explanation}</p>
 
       {details?.length ? (
         <dl className="flex flex-col">
           {details.map((d) => (
-            <div key={d.key} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-cs-3 py-cs-1-5 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
+            <div key={d.key} className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-cs-3 py-cs-1">
               <dt className="text-body-s text-text-tertiary">{d.key}</dt>
-              <dd className="min-w-0 text-data-s font-cs-mono text-text-primary">{d.value}</dd>
+              <dd className="min-w-0 text-data-s text-text-primary">{mixed(d.value)}</dd>
             </div>
           ))}
         </dl>
@@ -231,7 +231,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
 
       {toolCall && !showOverride && state !== "overridden" ? (
         <div className="flex flex-col gap-cs-1-5">
-          <span className="text-label-s text-text-secondary">Tool call · {toolCall.name} · input</span>
+          <span className="text-label-s text-text-secondary">{mixed(`Tool call · ${toolCall.name} · input`)}</span>
           <CodeBlock code={typeof toolCall.input === "string" ? toolCall.input : JSON.stringify(toolCall.input, null, 2)} label={`${toolCall.name} input`} />
         </div>
       ) : null}
@@ -239,9 +239,9 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
       {/* ---- needs review / approving ---- */}
       {state === "needs-review" || state === "approving" ? (
         <>
-          {consequence ? <p className="text-caption text-text-tertiary">{consequence}</p> : null}
+          {consequence ? <p className="text-caption text-pretty text-text-tertiary">{consequence}</p> : null}
           {rejecting ? (
-            <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-4 inset-ring inset-ring-border-subtle">
+            <div className="flex flex-col gap-cs-2 border-t border-border-subtle pt-cs-4">
               <p className="text-label-m text-text-primary">Reject this proposal</p>
               <Input ref={rejectReasonRef} id={reasonFieldId} label="Reason (optional)" mono={false} hint="Saved in the audit trail and sent back to the copilot." value={rejectText} onChange={(e) => setRejectText(e.target.value)} />
               <div className="flex flex-wrap gap-cs-2">
@@ -281,7 +281,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
           ) : null}
           {state === "approved" ? (
             <>
-              <p className="text-caption text-text-tertiary">{countdown ? (left > 0 ? `Runs in ${left} s. You can cancel until it runs.` : "Running now.") : consequence}</p>
+              <p className="text-caption text-pretty text-text-tertiary">{countdown ? (left > 0 ? `Runs in ${left} s. You can cancel until it runs.` : "Running now.") : consequence}</p>
               <div className="flex flex-wrap gap-cs-2">
                 <Button ref={cancelRef} variant="secondary" label="Cancel before it runs" disabled={!!countdown && left <= 0} onClick={act(onCancel)} />
               </div>
@@ -305,7 +305,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
         <>
           <p ref={decidedRef} tabIndex={-1} className="text-label-m text-text-primary outline-none">Rejected by {rejectedBy}{rejectedAt ? ` · ${rejectedAt}` : ""}</p>
           {rejectReason ? <p className="text-body-s text-text-secondary">Reason: {rejectReason}</p> : null}
-          <p className="text-caption text-text-tertiary">{consequence ?? "Nothing ran. The copilot was told why."}</p>
+          <p className="text-caption text-pretty text-text-tertiary">{consequence ?? "Nothing ran. The copilot was told why."}</p>
         </>
       ) : null}
 
@@ -321,11 +321,11 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
 
       {/* ---- override (policy option, off by default) ---- */}
       {showOverride ? (
-        <div className="flex flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-4 inset-ring inset-ring-border-subtle">
+        <div className="flex flex-col gap-cs-2 border-t border-border-subtle pt-cs-4">
           {!overrideOpen ? (
             <>
               <p className="text-label-m text-text-primary">Policy allows an override</p>
-              <p className="text-caption text-text-tertiary">You can approve this anyway with a written reason. The rejection stays on the record.</p>
+              <p className="text-caption text-pretty text-text-tertiary">You can approve this anyway with a written reason. The rejection stays on the record.</p>
               <div>
                 <Button ref={overrideEntryRef} variant="secondary" label="Override…" onClick={() => { pendingFocus.current = reasonRef; setOverrideOpen(true); }} />
               </div>
@@ -333,7 +333,7 @@ export function ReviewPanel({ state: figmaState, edited: editedProp, ...props }:
           ) : (
             <>
               <p className="text-label-m text-text-primary">Override this rejection</p>
-              <p className="text-caption text-text-tertiary">Policy allows overrides for this rule. Your reason is saved with your name and the time; the rejection stays visible.</p>
+              <p className="text-caption text-pretty text-text-tertiary">Policy allows overrides for this rule. Your reason is saved with your name and the time; the rejection stays visible.</p>
               <Input ref={reasonRef} label="Reason (required)" mono={false} required placeholder="Why is this safe to run?" value={reason} onChange={(e) => setReason(e.target.value)} aria-describedby={!reasonReady ? hintId : undefined} />
               <div className="flex flex-wrap gap-cs-2">
                 <Button

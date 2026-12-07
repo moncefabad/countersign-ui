@@ -20,10 +20,10 @@ const RUN_WHEN: Record<string, string> = {
 
 function Table({ head, children, caption }: { head: string[]; children: React.ReactNode; caption: string }) {
   return (
-    <ScrollX label={caption} className="rounded-md inset-ring inset-ring-border-subtle">
+    <ScrollX label={caption} className="rounded-sm">
       <table className="w-full min-w-[720px] border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
-        <thead><tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">{head.map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>
+        <thead><tr className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">{head.map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}</tr></thead>
         <tbody>{children}</tbody>
       </table>
     </ScrollX>
@@ -38,7 +38,7 @@ export default function Vocabulary() {
         <SectionHeading id="frames" title="Three frames, three meanings" sub="The shape says what kind of thing happened." />
         <div className="grid gap-cs-3 sm:grid-cols-3">
           {([["Circle", "A decision was made, or is being made", "approved"], ["Diamond", "The system failed: no decision, or it didn’t run", "unavailable"], ["Square", "The run, not a single decision", "completed"]] as const).map(([t, d, g]) => (
-            <div key={t} className="flex flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised">
+            <div key={t} className="flex flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-card">
               <Glyph state={g} size={20} />
               <h3 className="text-heading-4 text-text-primary">{t}</h3>
               <p className="text-body-s text-text-secondary">{d}</p>

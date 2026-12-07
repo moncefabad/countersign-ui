@@ -295,7 +295,7 @@ default, hover, selected, focus, disabled (zero count)
 
 ### Don't
 
-- Don't use ion for the selected tab; the soft fill, its outline and the label colour carry it.
+- Don't use ion for the selected tab; the two label tones (3:1 apart) and the soft fill carry it.
 - Don't hide a tab when its count is zero.
 
 ### Copy

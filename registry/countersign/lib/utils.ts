@@ -7,10 +7,25 @@ import { extendTailwindMerge } from "tailwind-merge";
 // conflicting colour classes.
 const TYPE = ["display-xl", "display-l", "heading-1", "heading-2", "heading-3", "heading-4", "body-l", "body-m", "body-s", "label-m", "label-s", "caption", "overline", "metric-xl", "metric-l", "data-l", "data-m", "data-s", "data-xs", "data-2xs", "code-m", "tag"];
 
-const twMerge = extendTailwindMerge({ extend: { theme: { text: TYPE } } });
+// The spacing names too (p-panel-pad, h-control-height-md, gap-cs-3), so a consumer's className can override them.
+const SPACING = (v: string) => /^(cs-\d+(-5)?|(control-height|control-pad|cell-pad|row|panel|stack|section|inline)-[a-z]+)$/.test(v);
+
+const twMerge = extendTailwindMerge({ extend: { theme: { text: TYPE, spacing: [SPACING] } } });
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/**
+ * Mixed metadata ("order 4821 · proposed 14:05:10"): numbers, times, IDs and code in Mono, words in Sans.
+ * Put it inside an element set in font-cs-sans. Anything that isn't a string is returned as is.
+ */
+export function mixed(content: React.ReactNode): React.ReactNode {
+  if (typeof content !== "string") return content;
+  const parts = content.split(/(\S+)/);
+  const isData = (w: string) => /\d/.test(w) || /^[a-z]+([._][a-z_]+)+$/i.test(w);
+  if (!parts.some(isData)) return content;
+  return parts.map((w, i) => (isData(w) ? React.createElement("span", { key: i, className: "font-cs-mono" }, w) : w));
 }
 
 /**

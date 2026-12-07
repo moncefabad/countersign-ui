@@ -21,12 +21,45 @@
   }
 }
 
-/* The one decorative light on the site: a still ion glow rising behind the product frame on the home page. */
+/* Site-only surfaces: the app window and the feature cards on the home page. */
+@theme inline {
+  --color-surface-app: var(--site-app);
+  --color-border-app: var(--site-app-edge);
+  --color-surface-sidebar: var(--site-sidebar);
+  --color-surface-feature: var(--site-feature);
+  --color-surface-feature-hover: var(--site-feature-hover);
+}
+:root, [data-theme="dark"] { --site-app: oklch(0.212 0 0); --site-sidebar: oklch(0.235 0 0); --site-well: oklch(0.182 0 0); --site-app-edge: oklch(0.29 0 0); --site-feature: var(--cs-surface-raised); --site-feature-hover: oklch(0.22 0 0); --site-glow: 1; }
+[data-theme="light"] { --site-app: var(--cs-surface-base); --site-sidebar: var(--cs-surface-inset); --site-well: var(--cs-surface-inset); --site-app-edge: var(--cs-border-card); --site-feature: var(--cs-surface-inset); --site-feature-hover: var(--cs-surface-selected); --site-glow: 0.07; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { --site-app: var(--cs-surface-base); --site-sidebar: var(--cs-surface-inset); --site-well: var(--cs-surface-inset); --site-app-edge: var(--cs-border-card); --site-feature: var(--cs-surface-inset); --site-feature-hover: var(--cs-surface-selected); --site-glow: 0.07; }
+}
+
+/* The one decorative light on the site: a wide, still, deep-blue field from the upper right of the home page, gone
+   by the product window. The second layer is fine static grain, which keeps the long gradient from banding. */
 .site-glow {
   position: absolute;
   z-index: -1;
-  inset: -120px -16px auto;
-  height: 340px;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--cs-accent-default) 42%, transparent), color-mix(in oklab, var(--cs-accent-default) 15%, transparent) 45%, transparent);
+  inset: -57px 0 auto;
+  height: 640px;
+  overflow: hidden;
+  opacity: var(--site-glow);
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, black 32%, black 50%, transparent 88%);
+  background:
+    radial-gradient(44% 52% at 86% 50%, oklch(0.36 0.1 256 / 0.8), oklch(0.26 0.085 260 / 0.5) 46%, transparent 100%),
+    radial-gradient(52% 34% at 58% 66%, oklch(0.25 0.085 264 / 0.75), transparent 100%),
+    radial-gradient(30% 40% at 30% 78%, oklch(0.18 0.05 262 / 0.7), transparent 100%);
 }
+.site-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background: oklch(0.5 0.11 256);
+  /* The grain is a mask, not a background image, so it never counts as the page's largest image (LCP). */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"), radial-gradient(52% 50% at 84% 52%, black, transparent);
+  mask-composite: intersect;
+}
+/* Code wells inside the app window sit one quiet step below its lighter sheet. */
+.site-window { --cs-surface-inset: var(--site-well); }

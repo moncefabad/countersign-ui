@@ -50,11 +50,12 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "A" })).toBeInTheDocument();
   });
 
-  it("selected tab is carried by a soft fill and a 3:1 outline, not ion", () => {
+  it("selected and unselected labels use the two tones that differ by 3:1, not an outline or ion", () => {
     render(<Demo />);
     const cls = screen.getByRole("tab", { name: /^Timeline,\s?500$/ }).className;
-    expect(cls).toContain("data-[state=active]:bg-action-secondary");
-    expect(cls).toContain("data-[state=active]:inset-ring-border-strong");
+    expect(cls).toContain("text-text-unselected");
+    expect(cls).toContain("data-[state=active]:text-text-primary");
+    expect(cls).not.toContain("inset-ring");
     expect(cls).not.toContain("accent-default");
   });
 });

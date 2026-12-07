@@ -50,7 +50,8 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
       data-run-state={state}
       className={cn(
         "font-cs-sans flex flex-col gap-cs-3 rounded-md bg-surface-raised px-cs-5 py-cs-4",
-        fault ? "inset-ring inset-ring-status-fault-border shadow-raised" : "inset-ring inset-ring-border-subtle shadow-raised",
+        // Neutral in every state: only the glyph and the label carry colour.
+        "inset-ring inset-ring-border-card",
         className,
       )}
       {...props}

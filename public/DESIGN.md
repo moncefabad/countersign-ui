@@ -3,28 +3,33 @@ version: alpha
 name: Countersign
 description: "Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, selection, links and live signals."
 colors:
-  primary: "#F4F4F6"
+  primary: "#F4F4F4"
   dark:
-    surface-base: "#0A0A0A"
+    surface-base: "#050505"
     surface-raised: "#171717"
-    surface-overlay: "#1B1B1B"
+    surface-overlay: "#1C1C1C"
     surface-inset: "#0F0F0F"
     surface-hover: "#1F1F1F"
-    border-subtle: "#2B2B2B"
+    surface-selected: "#242424"
+    surface-track: "#1F1F1F"
+    surface-track-selected: "#343434"
+    border-subtle: "#1F1F1F"
     border-default: "#343434"
-    border-strong: "#6C6C6D"
-    text-primary: "#EAEAEC"
-    text-secondary: "#B9B9BA"
-    text-tertiary: "#9E9E9F"
-    text-disabled: "#505050"
-    text-inverse: "#0A0A0A"
-    action-primary: "#F4F4F6"
+    border-strong: "#747474"
+    border-card: "#171717"
+    text-primary: "#F4F4F4"
+    text-secondary: "#B9B9B9"
+    text-tertiary: "#9E9E9E"
+    text-disabled: "#4D4D4D"
+    text-inverse: "#050505"
+    text-unselected: "#8B8B8B"
+    action-primary: "#F4F4F4"
     action-primary-hover: "#FFFFFF"
-    action-primary-pressed: "#D6D6D7"
+    action-primary-pressed: "#D6D6D6"
     action-on-primary: "#050505"
-    action-secondary: "#252525"
+    action-secondary: "#262626"
     action-secondary-hover: "#343434"
-    action-secondary-pressed: "#1B1B1B"
+    action-secondary-pressed: "#1C1C1C"
     accent-default: "#03B4FE"
     accent-hover: "#78CCFF"
     accent-pressed: "#0A9AD9"
@@ -33,9 +38,9 @@ colors:
     accent-live: "#03B4FE"
     accent-on-accent: "#050505"
     accent-text: "#78CCFF"
-    status-neutral-fg: "#B9B9BA"
-    status-neutral-bg: "#2B2B2B"
-    status-neutral-border: "#848486"
+    status-neutral-fg: "#B9B9B9"
+    status-neutral-bg: "#262626"
+    status-neutral-border: "#848484"
     status-attention-fg: "#ECB758"
     status-attention-bg: "#2F2107"
     status-attention-border: "#9B6E01"
@@ -53,25 +58,30 @@ colors:
     status-unavailable-border: "#747491"
   light:
     surface-base: "#FFFFFF"
-    surface-raised: "#F9FAFB"
+    surface-raised: "#FFFFFF"
     surface-overlay: "#FFFFFF"
-    surface-inset: "#FFFFFF"
-    surface-hover: "#F4F4F6"
-    border-subtle: "#E3E3E4"
-    border-default: "#D6D6D7"
-    border-strong: "#848486"
-    text-primary: "#0F0F0F"
-    text-secondary: "#505050"
-    text-tertiary: "#6C6C6D"
-    text-disabled: "#B9B9BA"
+    surface-inset: "#F4F4F4"
+    surface-hover: "#F4F4F4"
+    surface-selected: "#F0F0F0"
+    surface-track: "#F0F0F0"
+    surface-track-selected: "#FFFFFF"
+    border-subtle: "#EBEBEB"
+    border-default: "#D6D6D6"
+    border-strong: "#848484"
+    border-card: "#E5E5E5"
+    text-primary: "#0A0A0A"
+    text-secondary: "#4D4D4D"
+    text-tertiary: "#676767"
+    text-disabled: "#B9B9B9"
     text-inverse: "#FFFFFF"
+    text-unselected: "#676767"
     action-primary: "#171717"
     action-primary-hover: "#343434"
     action-primary-pressed: "#050505"
     action-on-primary: "#FFFFFF"
-    action-secondary: "#EAEAEC"
-    action-secondary-hover: "#D6D6D7"
-    action-secondary-pressed: "#E3E3E4"
+    action-secondary: "#F0F0F0"
+    action-secondary-hover: "#E5E5E5"
+    action-secondary-pressed: "#D6D6D6"
     accent-default: "#03B4FE"
     accent-hover: "#78CCFF"
     accent-pressed: "#0A9AD9"
@@ -80,23 +90,23 @@ colors:
     accent-live: "#0880B6"
     accent-on-accent: "#050505"
     accent-text: "#026895"
-    status-neutral-fg: "#505050"
-    status-neutral-bg: "#F4F4F6"
-    status-neutral-border: "#848486"
+    status-neutral-fg: "#4D4D4D"
+    status-neutral-bg: "#F0F0F0"
+    status-neutral-border: "#848484"
     status-attention-fg: "#7E5902"
-    status-attention-bg: "#FFF4E1"
+    status-attention-bg: "#FFE6BD"
     status-attention-border: "#9B6E01"
     status-positive-fg: "#127248"
-    status-positive-bg: "#E2FDEC"
+    status-positive-bg: "#CDF5DC"
     status-positive-border: "#278C5C"
     status-negative-fg: "#A5360B"
-    status-negative-bg: "#FEF2EE"
+    status-negative-bg: "#FEE3DA"
     status-negative-border: "#C5491E"
     status-fault-fg: "#9E3065"
-    status-fault-bg: "#FFF1F6"
+    status-fault-bg: "#FFE0EB"
     status-fault-border: "#BE437C"
     status-unavailable-fg: "#5E5D77"
-    status-unavailable-bg: "#F4F4FE"
+    status-unavailable-bg: "#E8E8F7"
     status-unavailable-border: "#747491"
 typography:
   display-xl:
@@ -107,22 +117,22 @@ typography:
     letterSpacing: -0.03em
   display-l:
     fontFamily: Geist
-    fontSize: 40px
+    fontSize: 38px
     fontWeight: 500
-    lineHeight: 46px
-    letterSpacing: -0.025em
+    lineHeight: 44px
+    letterSpacing: -0.034em
   heading-1:
     fontFamily: Geist
-    fontSize: 32px
+    fontSize: 30px
     fontWeight: 500
-    lineHeight: 38px
-    letterSpacing: -0.022em
+    lineHeight: 36px
+    letterSpacing: -0.03em
   heading-2:
     fontFamily: Geist
     fontSize: 24px
     fontWeight: 500
     lineHeight: 30px
-    letterSpacing: -0.018em
+    letterSpacing: -0.024em
   heading-3:
     fontFamily: Geist
     fontSize: 18px
@@ -357,7 +367,7 @@ components:
   link-dark:
     textColor: "{colors.dark.accent-text}"
   row-selected-dark:
-    backgroundColor: "{colors.dark.accent-subtle}"
+    backgroundColor: "{colors.dark.surface-selected}"
   tooltip-dark:
     backgroundColor: "{colors.dark.surface-overlay}"
     textColor: "{colors.dark.text-primary}"
@@ -445,7 +455,7 @@ components:
   link-light:
     textColor: "{colors.light.accent-text}"
   row-selected-light:
-    backgroundColor: "{colors.light.accent-subtle}"
+    backgroundColor: "{colors.light.surface-selected}"
   tooltip-light:
     backgroundColor: "{colors.light.surface-overlay}"
     textColor: "{colors.light.text-primary}"
@@ -512,30 +522,35 @@ The rule: **the accent is never a status, and status is never colour alone.** Gr
 
 | Token | CSS variable | Dark | Light | Use |
 |---|---|---|---|---|
-| `surface/base` | `--cs-surface-base` | #0A0A0A | #FFFFFF | Page background |
-| `surface/raised` | `--cs-surface-raised` | #171717 | #F9FAFB | Cards, panels, table body |
-| `surface/overlay` | `--cs-surface-overlay` | #1B1B1B | #FFFFFF | Dialogs, drawers, popovers, toasts |
-| `surface/inset` | `--cs-surface-inset` | #0F0F0F | #FFFFFF | Code blocks, raw JSON, input wells, tab tracks |
-| `surface/hover` | `--cs-surface-hover` | #1F1F1F | #F4F4F6 | Row, menu and ghost hover; disabled fills; loading placeholders |
-| `border/subtle` | `--cs-border-subtle` | #2B2B2B | #E3E3E4 | Row dividers, hairlines (decorative) |
-| `border/default` | `--cs-border-default` | #343434 | #D6D6D7 | Panel outlines (decorative) |
-| `border/strong` | `--cs-border-strong` | #6C6C6D | #848486 | Input and checkbox boundaries, the selected tab's outline (3:1) |
-| `text/primary` | `--cs-text-primary` | #EAEAEC | #0F0F0F | Body text, headings, primary values |
-| `text/secondary` | `--cs-text-secondary` | #B9B9BA | #505050 | Supporting text, explanations |
-| `text/tertiary` | `--cs-text-tertiary` | #9E9E9F | #6C6C6D | Metadata, timestamps, captions (still 4.5:1) |
-| `text/disabled` | `--cs-text-disabled` | #505050 | #B9B9BA | Disabled controls only (exempt) |
-| `text/inverse` | `--cs-text-inverse` | #0A0A0A | #FFFFFF | Text on an inverted chip |
-| `action/primary` | `--cs-action-primary` | #F4F4F6 | #171717 | The one filled primary per view (ink) |
+| `surface/base` | `--cs-surface-base` | #050505 | #FFFFFF | Page background |
+| `surface/raised` | `--cs-surface-raised` | #171717 | #FFFFFF | Cards, panels, table body |
+| `surface/overlay` | `--cs-surface-overlay` | #1C1C1C | #FFFFFF | Dialogs, drawers, popovers, toasts |
+| `surface/inset` | `--cs-surface-inset` | #0F0F0F | #F4F4F4 | Code blocks, raw JSON, input wells |
+| `surface/hover` | `--cs-surface-hover` | #1F1F1F | #F4F4F4 | Row, menu and ghost hover; disabled fills; loading placeholders |
+| `surface/selected` | `--cs-surface-selected` | #242424 | #F0F0F0 | Selected row |
+| `surface/track` | `--cs-surface-track` | #1F1F1F | #F0F0F0 | Tab and switcher track |
+| `surface/track-selected` | `--cs-surface-track-selected` | #343434 | #FFFFFF | Selected tab |
+| `border/subtle` | `--cs-border-subtle` | #1F1F1F | #EBEBEB | Row dividers, hairlines (decorative) |
+| `border/default` | `--cs-border-default` | #343434 | #D6D6D6 | Panel outlines (decorative) |
+| `border/strong` | `--cs-border-strong` | #747474 | #848484 | Input and checkbox boundaries (3:1) |
+| `border/card` | `--cs-border-card` | #171717 | #E5E5E5 | Card edge: invisible on dark fills, a hairline on white |
+| `text/primary` | `--cs-text-primary` | #F4F4F4 | #0A0A0A | Body text, headings, primary values |
+| `text/secondary` | `--cs-text-secondary` | #B9B9B9 | #4D4D4D | Supporting text, explanations |
+| `text/tertiary` | `--cs-text-tertiary` | #9E9E9E | #676767 | Metadata, timestamps, captions (still 4.5:1) |
+| `text/disabled` | `--cs-text-disabled` | #4D4D4D | #B9B9B9 | Disabled controls only (exempt) |
+| `text/inverse` | `--cs-text-inverse` | #050505 | #FFFFFF | Text on an inverted chip |
+| `text/unselected` | `--cs-text-unselected` | #8B8B8B | #676767 | Unselected tab label: 3:1 against text-primary |
+| `action/primary` | `--cs-action-primary` | #F4F4F4 | #171717 | The one filled primary per view (ink) |
 | `action/primary-hover` | `--cs-action-primary-hover` | #FFFFFF | #343434 | Primary hover |
-| `action/primary-pressed` | `--cs-action-primary-pressed` | #D6D6D7 | #050505 | Primary pressed |
+| `action/primary-pressed` | `--cs-action-primary-pressed` | #D6D6D6 | #050505 | Primary pressed |
 | `action/on-primary` | `--cs-action-on-primary` | #050505 | #FFFFFF | Text on the primary fill |
-| `action/secondary` | `--cs-action-secondary` | #252525 | #EAEAEC | Secondary and destructive button fill, badges, the selected tab |
-| `action/secondary-hover` | `--cs-action-secondary-hover` | #343434 | #D6D6D7 | Secondary hover |
-| `action/secondary-pressed` | `--cs-action-secondary-pressed` | #1B1B1B | #E3E3E4 | Secondary pressed |
+| `action/secondary` | `--cs-action-secondary` | #262626 | #F0F0F0 | Secondary and destructive button fill, badges and tags |
+| `action/secondary-hover` | `--cs-action-secondary-hover` | #343434 | #E5E5E5 | Secondary hover |
+| `action/secondary-pressed` | `--cs-action-secondary-pressed` | #1C1C1C | #D6D6D6 | Secondary pressed |
 | `accent/default` | `--cs-accent-default` | #03B4FE | #03B4FE | Ion marks; never a button fill |
 | `accent/hover` | `--cs-accent-hover` | #78CCFF | #78CCFF | Lighter ion step |
 | `accent/pressed` | `--cs-accent-pressed` | #0A9AD9 | #0A9AD9 | Darker ion step |
-| `accent/subtle` | `--cs-accent-subtle` | #0E232F | #ECF7FE | Selected row wash; streaming arrival wash |
+| `accent/subtle` | `--cs-accent-subtle` | #0E232F | #ECF7FE | Streaming arrival wash |
 | `accent/focus-ring` | `--cs-accent-focus-ring` | #78CCFF | #0880B6 | Keyboard focus outline |
 | `accent/live` | `--cs-accent-live` | #03B4FE | #0880B6 | The live pulse only |
 | `accent/on-accent` | `--cs-accent-on-accent` | #050505 | #050505 | Text on an ion mark |
@@ -545,25 +560,25 @@ The rule: **the accent is never a status, and status is never colour alone.** Gr
 
 | Role | fg (Dark / Light) | bg (Dark / Light) | border | Means |
 |---|---|---|---|---|
-| `status/neutral` | #B9B9BA / #505050 | #2B2B2B / #F4F4F6 | #848486 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen |
-| `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFF4E1 | #9B6E01 | Needs review; run Waiting for review. Asks for a person |
-| `status/positive` | #8BD4A9 / #127248 | #15291E / #E2FDEC | #278C5C | Approved, Edited before running, Executed. Muted, never celebratory |
-| `status/negative` | #FEA88D / #A5360B | #371B12 / #FEF2EE | #C5491E | Rejected. A rule worked; not an error colour |
-| `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFF1F6 | #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. Something broke |
-| `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #F4F4FE | #747491 | Unavailable · no decision. Slate, drawn dashed; distinct from neutral and fault |
+| `status/neutral` | #B9B9B9 / #4D4D4D | #262626 / #F0F0F0 | #848484 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen |
+| `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFE6BD | #9B6E01 | Needs review; run Waiting for review. Asks for a person |
+| `status/positive` | #8BD4A9 / #127248 | #15291E / #CDF5DC | #278C5C | Approved, Edited before running, Executed. Muted, never celebratory |
+| `status/negative` | #FEA88D / #A5360B | #371B12 / #FEE3DA | #C5491E | Rejected. A rule worked; not an error colour |
+| `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFE0EB | #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. Something broke |
+| `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #E8E8F7 | #747491 | Unavailable · no decision. Slate, drawn dashed; distinct from neutral and fault |
 
-Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 256 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
+Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (soft badge fill, no outline) and `border` (3:1: the dashed outage edge, an input error). Contrast is checked for 304 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
 
 ## Typography
 
-Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
+Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code, and for nothing else: words beside them ("Ops copilot · `14:05:10`") stay in Geist. `mixed()` from `@countersign/utils` splits a metadata string that way. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
 
 | Style | Family · weight | Size / line | Tracking | Tailwind |
 |---|---|---|---|---|
 | Display/XL | Geist 500 | 56 / 60 | -3.0% | `text-display-xl` |
-| Display/L | Geist 500 | 40 / 46 | -2.5% | `text-display-l` |
-| Heading/1 | Geist 500 | 32 / 38 | -2.2% | `text-heading-1` |
-| Heading/2 | Geist 500 | 24 / 30 | -1.8% | `text-heading-2` |
+| Display/L | Geist 500 | 38 / 44 | -3.4% | `text-display-l` |
+| Heading/1 | Geist 500 | 30 / 36 | -3.0% | `text-heading-1` |
+| Heading/2 | Geist 500 | 24 / 30 | -2.4% | `text-heading-2` |
 | Heading/3 | Geist 500 | 18 / 24 | -1.2% | `text-heading-3` |
 | Heading/4 | Geist 500 | 15 / 20 | -0.6% | `text-heading-4` |
 | Body/L | Geist 400 | 16 / 24 | 0 | `text-body-l` |
@@ -605,11 +620,11 @@ Space: `0` 0 · `0-5` 2 · `1` 4 · `1-5` 6 · `2` 8 · `3` 12 · `4` 16 · `5` 
 
 Breakpoints: 390 (4 columns, 16 px margin), 768 (8 columns, 24), 1280 and 1440 (12 columns, 32–40). Fixed panels keep their width (timeline 360, review 480, detail 440, drawer 480); the table or chart between them takes the rest. Below 1024 the panels stack, with the review panel first after the run status banner. No horizontal page scroll at 390: wide tables scroll inside their own box, which becomes focusable when it scrolls.
 
-Use the named utilities, not arbitrary values: page width `max-w-content-max` (1280) or `max-w-content-prose` (680); fixed panels `w-panel-review`, `w-panel-timeline`, `w-panel-detail` with `shrink-0` beside a `min-w-0 flex-1` column (a flex row that wraps below `lg`, rather than `grid-cols-[…]`); hairline borders `inset-ring inset-ring-border-subtle` (or `-default`, `-strong`) and single edges `border-b border-border-subtle`, rather than `shadow-[inset_…]`.
+Use the named utilities, not arbitrary values: page width `max-w-content-max` (1280) or `max-w-content-prose` (680); fixed panels `w-panel-review`, `w-panel-timeline`, `w-panel-detail` with `shrink-0` beside a `min-w-0 flex-1` column (a flex row that wraps below `lg`, rather than `grid-cols-[…]`); card edges `inset-ring inset-ring-border-card` and single edges `border-b border-border-subtle`, rather than `shadow-[inset_…]`.
 
 ## Elevation & Depth
 
-Cards are flat: a surface step and a 1 px `border-subtle`, no shadow. In Dark, cards sit above a near-black page and nested blocks are cut back into them. In Light, cards are a breath darker than the white page and nested blocks are white. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
+**A surface gets a fill or a hairline, not both, and never more than two visible containers deep.** Cards have no shadow. In Dark, filled cards sit on a near-black page with no edge. In Light, white cards on white have a fine hairline, and nested blocks are light grey. `inset-ring inset-ring-border-card` does both. Separate details with space; keep very faint lines (`border-subtle`) for tables. A selected row is a soft rounded fill with a short 2 px ion marker. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
 
 | Elevation | Dark | Light | Use |
 |---|---|---|---|
@@ -715,7 +730,7 @@ Three layers: **decision states** (what happened to one proposed action, exactly
 
 ### Qualifiers (not states)
 
-Outline text tags, no glyph, no status colour.
+Soft neutral text tags: no glyph, no outline, no status colour.
 
 | Qualifier | Tag text | Applies to |
 |---|---|---|

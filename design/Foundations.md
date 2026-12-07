@@ -23,11 +23,11 @@ Every variable has explicit scopes (text colours also allow strokes and shapes, 
 
 ### Primitives
 
-Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in gamut. Grey: pure neutral in the dark steps (700 and down), hue 286 and chroma 0.0018 in the light ones. Ion: hue 237, the only accent. Five hue ramps exist only for status roles.
+Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in gamut. Grey: pure neutral. Ion: hue 237, the only accent. Five hue ramps exist only for status roles.
 
 | Ramp | Steps |
 |---|---|
-| gray | 0 `#FFFFFF` · 25 `#F9FAFB` · 50 `#F4F4F6` · 100 `#EAEAEC` · 150 `#E3E3E4` · 200 `#D6D6D7` · 300 `#B9B9BA` · 400 `#9E9E9F` · 500 `#848486` · 600 `#6C6C6D` · 700 `#505050` · 750 `#343434` · 800 `#2B2B2B` · 850 `#252525` · 875 `#1F1F1F` · 900 `#1B1B1B` · 925 `#171717` · 950 `#0F0F0F` · 975 `#0A0A0A` · 1000 `#050505` |
+| gray | 0 `#FFFFFF` · 25 `#FAFAFA` · 50 `#F4F4F4` · 75 `#F0F0F0` · 100 `#EBEBEB` · 150 `#E5E5E5` · 200 `#D6D6D6` · 300 `#B9B9B9` · 400 `#9E9E9E` · 450 `#8B8B8B` · 500 `#848484` · 550 `#747474` · 600 `#676767` · 700 `#4D4D4D` · 750 `#343434` · 800 `#262626` · 850 `#242424` · 875 `#1F1F1F` · 900 `#1C1C1C` · 925 `#171717` · 950 `#0F0F0F` · 975 `#0A0A0A` · 1000 `#050505` |
 | ion | 50 `#ECF7FE` · 100 `#D5EEFE` · 200 `#AFDFFE` · 300 `#78CCFF` · 400 `#03B4FE` · 500 `#0A9AD9` · 600 `#0880B6` · 700 `#026895` · 800 `#015074` · 900 `#013A55` · 950 `#0E232F` |
 | amber | 50 `#FFF4E1` · 100 `#FFE6BD` · 200 `#FAD18B` · 300 `#ECB758` · 400 `#D89B0D` · 500 `#B98407` · 600 `#9B6E01` · 700 `#7E5902` · 800 `#624402` · 900 `#473101` · 950 `#2F2107` |
 | green | 50 `#E2FDEC` · 100 `#CDF5DC` · 200 `#AFE7C5` · 300 `#8BD4A9` · 400 `#65BD8D` · 500 `#43A573` · 600 `#278C5C` · 700 `#127248` · 800 `#0D5937` · 900 `#133F29` · 950 `#15291E` |
@@ -39,30 +39,35 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 
 | Token | Dark | Light | Purpose |
 |---|---|---|---|
-| `surface/base` | `gray/975` #0A0A0A | `gray/0` #FFFFFF | Page background. |
-| `surface/raised` | `gray/925` #171717 | `gray/25` #F9FAFB | Cards, panels, table body. Flat, with a `border/subtle` hairline. |
-| `surface/overlay` | `gray/900` #1B1B1B | `gray/0` #FFFFFF | Dialogs, drawers, popovers. Always with the floating shadow. |
-| `surface/inset` | `gray/950` #0F0F0F | `gray/0` #FFFFFF | Code blocks, raw JSON, input wells, tab tracks. |
-| `border/subtle` | `gray/800` #2B2B2B | `gray/150` #E3E3E4 | Row dividers, hairlines. Decorative; exempt from 3:1. |
-| `border/default` | `gray/750` #343434 | `gray/200` #D6D6D7 | Panel outlines (Direction A). Decorative; exempt from 3:1. |
-| `border/strong` | `gray/600` #6C6C6D | `gray/500` #848486 | Inputs, checkboxes, the selected tab: any boundary needed to identify a control or its state. Must reach 3:1. |
-| `text/primary` | `gray/100` #EAEAEC | `gray/950` #0F0F0F | Body text, headings, primary values. |
-| `text/secondary` | `gray/300` #B9B9BA | `gray/700` #505050 | Supporting text, explanations, secondary values. |
-| `text/tertiary` | `gray/400` #9E9E9F | `gray/600` #6C6C6D | Metadata, timestamps, captions. Still 4.5:1 on every surface. |
-| `text/disabled` | `gray/700` #505050 | `gray/300` #B9B9BA | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
-| `text/inverse` | `gray/975` #0A0A0A | `gray/0` #FFFFFF | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
-| `surface/hover` | `gray/875` #1F1F1F | `gray/50` #F4F4F6 | Row, menu and ghost-button hover; disabled fills; loading placeholders. |
-| `action/primary` | `gray/50` #F4F4F6 | `gray/925` #171717 | The one filled primary per view: ink. |
+| `surface/base` | `gray/1000` #050505 | `gray/0` #FFFFFF | Page background. |
+| `surface/raised` | `gray/925` #171717 | `gray/0` #FFFFFF | Cards, panels, table body. |
+| `surface/overlay` | `gray/900` #1C1C1C | `gray/0` #FFFFFF | Dialogs, drawers, popovers. Always with the floating shadow. |
+| `surface/inset` | `gray/950` #0F0F0F | `gray/50` #F4F4F4 | Code blocks, raw JSON, input wells. |
+| `border/subtle` | `gray/875` #1F1F1F | `gray/100` #EBEBEB | Very faint table dividers. Decorative; exempt from 3:1. |
+| `border/default` | `gray/750` #343434 | `gray/200` #D6D6D6 | Panel outlines (Direction A). Decorative; exempt from 3:1. |
+| `border/strong` | `gray/550` #747474 | `gray/500` #848484 | Inputs, checkboxes: any boundary needed to identify a control. Must reach 3:1. |
+| `text/primary` | `gray/50` #F4F4F4 | `gray/975` #0A0A0A | Body text, headings, primary values. |
+| `text/secondary` | `gray/300` #B9B9B9 | `gray/700` #4D4D4D | Supporting text, explanations, secondary values. |
+| `text/tertiary` | `gray/400` #9E9E9E | `gray/600` #676767 | Metadata, timestamps, captions. Still 4.5:1 on every surface. |
+| `text/disabled` | `gray/700` #4D4D4D | `gray/300` #B9B9B9 | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
+| `text/inverse` | `gray/1000` #050505 | `gray/0` #FFFFFF | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
+| `surface/hover` | `gray/875` #1F1F1F | `gray/50` #F4F4F4 | Row, menu and ghost-button hover; disabled fills; loading placeholders. |
+| `surface/selected` | `gray/850` #242424 | `gray/75` #F0F0F0 | Selected row. |
+| `surface/track` | `gray/875` #1F1F1F | `gray/75` #F0F0F0 | Tab and switcher track. |
+| `surface/track-selected` | `gray/750` #343434 | `gray/0` #FFFFFF | Selected tab. |
+| `border/card` | `gray/925` #171717 | `gray/150` #E5E5E5 | Card edge: invisible on dark fills, a hairline on white. |
+| `text/unselected` | `gray/450` #8B8B8B | `gray/600` #676767 | Unselected tab label: 3:1 against text/primary. |
+| `action/primary` | `gray/50` #F4F4F4 | `gray/925` #171717 | The one filled primary per view: ink. |
 | `action/primary-hover` | `gray/0` #FFFFFF | `gray/750` #343434 | Primary hover. |
-| `action/primary-pressed` | `gray/200` #D6D6D7 | `gray/1000` #050505 | Primary pressed. |
+| `action/primary-pressed` | `gray/200` #D6D6D6 | `gray/1000` #050505 | Primary pressed. |
 | `action/on-primary` | `gray/1000` #050505 | `gray/0` #FFFFFF | Text on the primary fill. |
-| `action/secondary` | `gray/850` #252525 | `gray/100` #EAEAEC | Secondary and destructive button fill; badges; the selected tab. |
-| `action/secondary-hover` | `gray/750` #343434 | `gray/200` #D6D6D7 | Secondary hover. |
-| `action/secondary-pressed` | `gray/900` #1B1B1B | `gray/150` #E3E3E4 | Secondary pressed. |
+| `action/secondary` | `gray/800` #262626 | `gray/75` #F0F0F0 | Secondary and destructive button fill; badges and tags. |
+| `action/secondary-hover` | `gray/750` #343434 | `gray/150` #E5E5E5 | Secondary hover. |
+| `action/secondary-pressed` | `gray/900` #1C1C1C | `gray/200` #D6D6D6 | Secondary pressed. |
 | `accent/default` | `ion/400` #03B4FE | `ion/400` #03B4FE | Ion marks. Never a button fill. |
 | `accent/hover` | `ion/300` #78CCFF | `ion/300` #78CCFF | Lighter ion step. |
 | `accent/pressed` | `ion/500` #0A9AD9 | `ion/500` #0A9AD9 | Darker ion step. |
-| `accent/subtle` | `ion/950` #0E232F | `ion/50` #ECF7FE | Selected or focused row wash; streaming row arrival wash. |
+| `accent/subtle` | `ion/950` #0E232F | `ion/50` #ECF7FE | Streaming row arrival wash. |
 | `accent/focus-ring` | `ion/300` #78CCFF | `ion/600` #0880B6 | Keyboard focus ring (2 px outline, see Focus ring). Must reach 3:1. |
 | `accent/live` | `ion/400` #03B4FE | `ion/600` #0880B6 | The pulse inside the Running square. The only ion-blue mark in any glyph. |
 | `accent/on-accent` | `gray/1000` #050505 | `gray/1000` #050505 | Text on an ion mark. |
@@ -103,7 +108,7 @@ Three effect styles, and all three follow the colour mode. Figma effect styles a
 
 | Style | Dark | Light | Used by |
 |---|---|---|---|
-| `Elevation/Raised` | none | none | Cards and panels: a surface step and a `border/subtle` hairline |
+| `Elevation/Raised` | none | none | Cards and panels: a fill in Dark, a hairline in Light |
 | `Elevation/Floating` | 0 16 56, 60% black | 0 16 56, 12% ink | Select listbox, menus, popovers, tooltips |
 | `Elevation/Overlay` | 0 16 56, 60% black | 0 16 56, 12% ink | Dialogs, side drawers, toasts |
 
@@ -150,9 +155,9 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 | Style | Family · weight | Size / line | Tracking | Purpose |
 |---|---|---|---|---|
 | Display/XL | Geist Medium | 56 / 60 | −3% | Editorial display. One per page at most |
-| Display/L | Geist Medium | 40 / 46 | −2.5% | Large editorial headline; Direction B page titles |
-| Heading/1 | Geist Medium | 32 / 38 | −2.2% | Page title |
-| Heading/2 | Geist Medium | 24 / 30 | −1.8% | Section title; Direction A page titles |
+| Display/L | Geist Medium | 38 / 44 | −3.4% | Large editorial headline; Direction B page titles |
+| Heading/1 | Geist Medium | 30 / 36 | −3% | Page title |
+| Heading/2 | Geist Medium | 24 / 30 | −2.4% | Section title; Direction A page titles |
 | Heading/3 | Geist Medium | 18 / 24 | −1.2% | Panel or card title |
 | Heading/4 | Geist Medium | 15 / 20 | −0.6% | Sub-section title |
 | Body/L | Geist Regular | 16 / 24 | 0 | Long-form text, docs prose |

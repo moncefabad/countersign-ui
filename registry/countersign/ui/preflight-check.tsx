@@ -99,11 +99,11 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
   const runLabel = chosenFixes.length === 1 ? chosenFixes[0].runLabel : `Run with ${chosenFixes.length} fixes`;
 
   return (
-    <section aria-labelledby={titleId} data-result={result} className={cn("font-cs-sans flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
+    <section aria-labelledby={titleId} data-result={result} className={cn("font-cs-sans flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-card", className)} {...props}>
       <div className="flex items-center gap-cs-2 px-cs-5 pt-cs-4 pb-cs-2">
         <Glyph state="checking" size={16} />
         <H id={titleId} className="flex-1 text-label-m text-text-primary">{title}</H>
-        <span className="text-data-xs font-cs-mono text-text-tertiary">{checkCount} checks</span>
+        <span className="text-data-xs text-text-tertiary"><span className="font-cs-mono">{checkCount}</span> checks</span>
       </div>
       <div className="px-cs-2">
         {items.length === 0 ? (
@@ -113,7 +113,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
             {items.map((item) => {
               const fix = item.fixes.find((f) => f.id === picks[item.id]);
               return (
-                <li key={item.id} data-severity={item.severity} data-fixed={fix ? "" : undefined} className="flex flex-col gap-cs-1-5 p-cs-3 shadow-[inset_0_-1px_0_var(--cs-border-subtle)] last:shadow-none">
+                <li key={item.id} data-severity={item.severity} data-fixed={fix ? "" : undefined} className="flex flex-col gap-cs-1-5 p-cs-3">
                   <div className="flex flex-wrap items-baseline gap-x-cs-2">
                     <span className={cn("text-overline uppercase", fix ? "text-text-tertiary" : item.severity === "blocking" ? "text-status-fault-fg" : "text-status-attention-fg")}>
                       {fix ? "Fixed" : item.severity === "blocking" ? "Blocks the run" : "Warning"}
@@ -123,7 +123,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
                   </div>
                   {fix ? (
                     <>
-                      <p className="text-body-s text-text-secondary"><MonoNumbers text={fix.appliedDetail} /></p>
+                      <p className="text-body-s text-pretty text-text-secondary"><MonoNumbers text={fix.appliedDetail} /></p>
                       <div>
                         <Button
                           ref={(el) => { undoRefs.current[item.id] = el; }}
@@ -137,7 +137,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
                     </>
                   ) : (
                     <>
-                      <p className="text-body-s text-text-secondary"><MonoNumbers text={item.detail} /></p>
+                      <p className="text-body-s text-pretty text-text-secondary"><MonoNumbers text={item.detail} /></p>
                       <div className="flex flex-wrap gap-cs-2">
                         {item.fixes.map((f, i) => (
                           <Button
@@ -150,7 +150,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
                           />
                         ))}
                       </div>
-                      {item.fixes.some((f) => f.math) ? <p className="text-body-s text-text-secondary">{item.fixes.filter((f) => f.math).map((f) => <React.Fragment key={f.id}>{f.label}: <MonoNumbers text={f.math!} />{" "}</React.Fragment>)}</p> : null}
+                      {item.fixes.some((f) => f.math) ? <p className="text-body-s text-pretty text-text-secondary">{item.fixes.filter((f) => f.math).map((f) => <React.Fragment key={f.id}>{f.label}: <MonoNumbers text={f.math!} />{" "}</React.Fragment>)}</p> : null}
                     </>
                   )}
                 </li>
@@ -164,7 +164,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
         {result === "fix-chosen" ? <Button variant="primary" label={runLabel} onClick={() => onRun?.(picks)} /> : null}
         {result === "warnings" || result === "fix-chosen" ? <Button variant="ghost" label="Run anyway" aria-describedby={reasonId} onClick={() => onRunAnyway?.()} /> : null}
         {result !== "clear" ? (
-          <p id={reasonId} className={cn("text-caption", result === "blocking" ? "text-text-secondary" : "text-text-tertiary")}>
+          <p id={reasonId} className={cn("text-caption text-pretty", result === "blocking" ? "text-text-secondary" : "text-text-tertiary")}>
             {result === "blocking" ? "Choose a fix above to run. These settings can’t run." : result === "warnings" ? "Choose a fix above to run with it, or run with your current settings." : runAnywayNote ?? "Run anyway keeps your original settings."}
           </p>
         ) : null}

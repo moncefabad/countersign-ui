@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 import { QualifierTag, type QualifierTagProps } from "@/registry/countersign/ui/badge";
 
 /*
@@ -32,7 +32,7 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       aria-labelledby={labelId}
       aria-busy={state === "loading" || undefined}
       data-state={state}
-      className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-1 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-1 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-card", className)}
       {...props}
     >
       <div className="flex min-h-5 items-center gap-cs-2">
@@ -42,7 +42,7 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       {state === "loading" ? (
         <>
           <span aria-hidden="true" className={cn("w-[140px] rounded-sm bg-surface-hover", size === "lg" ? "h-10" : "h-7")} />
-          <span className="text-data-xs font-cs-mono text-text-tertiary">Loading…</span>
+          <span className="text-data-xs text-text-tertiary">Loading…</span>
         </>
       ) : state === "not-logged" ? (
         <>
@@ -52,7 +52,7 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       ) : (
         <>
           <span className={cn("font-cs-mono text-text-primary", size === "lg" ? "text-metric-l min-[480px]:text-metric-xl" : "text-metric-l")}>{value}</span>
-          {delta ? <span className="text-data-xs font-cs-mono text-text-tertiary">{delta}</span> : null}
+          {delta ? <span className="text-data-xs text-text-tertiary">{mixed(delta)}</span> : null}
         </>
       )}
     </div>

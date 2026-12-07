@@ -18,7 +18,8 @@ describe("SideDrawer", () => {
     await userEvent.click(screen.getByRole("button", { name: "Explain step 177" }));
     const d = await screen.findByRole("dialog", { name: "Step 177 · Rejected" });
     expect(screen.getByText("Step 177 · Rejected")).toHaveFocus();
-    expect(screen.getByText("run_7f2e · 14:05:12").className).toContain("font-cs-mono");
+    expect(d).toHaveTextContent("run_7f2e · 14:05:12");
+    expect(screen.getByText("run_7f2e").className).toContain("font-cs-mono");
     expect(d).toContainElement(screen.getByRole("button", { name: "Open raw call" }));
   });
 

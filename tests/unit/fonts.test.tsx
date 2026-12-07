@@ -39,10 +39,10 @@ describe("Countersign components own their fonts", () => {
     expect(screen.getByText("12 tool calls").className).toContain("font-cs-sans");
   });
 
-  it("a mono root keeps mono, and a consumer class can still override the family", () => {
+  it("numbers are Mono inside Sans metadata, and a consumer class can still override the family", () => {
     render(<><Badge size="sm" label="Seed 1234" /><Button label="Mono button" className="font-cs-mono" /></>);
-    expect(screen.getByText("Seed 1234").className).toContain("font-cs-mono");
-    expect(screen.getByText("Seed 1234").className).not.toContain("font-cs-sans");
+    expect(screen.getByText("1234").className).toBe("font-cs-mono");
+    expect(screen.getByText("1234").parentElement!.className).toContain("font-cs-sans");
     expect(screen.getByRole("button", { name: "Mono button" }).className).not.toContain("font-cs-sans");
   });
 });

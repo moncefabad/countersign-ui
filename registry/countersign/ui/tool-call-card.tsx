@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, ChevronDown, ChevronRight, Copy, LoaderCircle } from "lucide-react";
-import { cn, focusRing } from "@/registry/countersign/lib/utils";
+import { cn, focusRing, mixed } from "@/registry/countersign/lib/utils";
 import { DECISION, ROLE_TEXT } from "@/registry/countersign/lib/decision";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import { IconButton } from "@/registry/countersign/ui/button";
@@ -22,7 +22,7 @@ export type ToolCallStatus = "proposed" | "running" | "executed" | "not-executed
 
 export function CodeBlock({ code, label, className }: { code: string; label?: string; className?: string }) {
   return (
-    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-cs-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary inset-ring inset-ring-border-subtle", focusRing, className)}>
+    <pre tabIndex={0} aria-label={label} className={cn("max-h-80 min-w-0 overflow-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-cs-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-text-primary", focusRing, className)}>
       <code>{code}</code>
     </pre>
   );
@@ -69,7 +69,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
   };
 
   return (
-    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
+    <div role="group" aria-label={`Tool call ${tool}, ${statusLabel}`} data-status={status} className={cn("font-cs-sans flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-card", className)} {...props}>
       <div className="flex min-h-6 items-center gap-cs-2">
         <button
           type="button"
@@ -88,7 +88,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
             )}
             <span className={cn("truncate text-label-s", status === "running" ? "text-text-secondary" : ROLE_TEXT[DECISION[status].role])}>{statusLabel}</span>
           </span>
-          {timing ? <span className="text-data-xs font-cs-mono text-text-tertiary">{timing}</span> : null}
+          {timing ? <span className="text-data-xs text-text-tertiary">{mixed(timing)}</span> : null}
         </button>
         <IconButton size="sm" icon={copied ? Check : Copy} aria-label={copied ? "Copied raw JSON" : `Copy raw JSON of ${tool}`} onClick={copy} />
       </div>
@@ -128,7 +128,7 @@ export function ToolCallCard({ tool, status, timing, input, output, error, expla
         )}
         {explanation ? <p className="text-body-s text-text-primary">{explanation}</p> : null}
         {actions ? <div className="flex flex-wrap gap-cs-2">{actions}</div> : null}
-        {meta ? <p className="text-data-2xs font-cs-mono text-text-tertiary [overflow-wrap:anywhere]">{meta}</p> : null}
+        {meta ? <p className="text-data-2xs text-text-tertiary [overflow-wrap:anywhere]">{mixed(meta)}</p> : null}
       </div>
     </div>
   );

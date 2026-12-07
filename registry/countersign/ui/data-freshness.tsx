@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 import { QualifierTag } from "@/registry/countersign/ui/badge";
 import { useLivePulse } from "@/registry/countersign/ui/glyph";
 
@@ -39,19 +39,19 @@ export function DataFreshness({ status, time, age, detail, label = "Updated", cl
               <circle cx="6" cy="6" r="3" style={{ fill: "var(--cs-accent-live)" }} />
             </svg>
           </span>
-          <span className="text-tag font-cs-mono text-text-primary uppercase">Live</span>
-          <span className="text-data-xs font-cs-mono text-text-tertiary">{[detail, time && `last ${time}`].filter(Boolean).join(" · ")}</span>
+          <span className="text-label-s text-text-primary">Live</span>
+          <span className="text-data-xs text-text-tertiary">{mixed([detail, time && `last ${time}`].filter(Boolean).join(" · "))}</span>
         </>
       ) : status === "updated" ? (
         <>
           <span className="text-label-s text-text-secondary">{label}</span>
           <span className="text-data-xs font-cs-mono text-text-primary">{time}</span>
-          {age ? <span className="text-data-xs font-cs-mono text-text-tertiary"><span className="sr-only">, </span>{age}</span> : null}
+          {age ? <span className="text-data-xs text-text-tertiary"><span className="sr-only">, </span>{mixed(age)}</span> : null}
         </>
       ) : status === "stale" ? (
         <>
           <QualifierTag qualifier="stale" text={age ? `Stale · ${age}` : "Stale"} />
-          {time ? <span className="text-data-xs font-cs-mono text-text-tertiary">last update {time}</span> : null}
+          {time ? <span className="text-data-xs text-text-tertiary">{mixed(`last update ${time}`)}</span> : null}
         </>
       ) : (
         <>

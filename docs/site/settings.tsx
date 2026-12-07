@@ -6,18 +6,18 @@ import { cn, focusRing } from "@/registry/countersign/lib/utils";
 
 type Option = { value: string; label: string };
 
-function Segmented({ legend, name, options, value, onChange, stacked = false }: { legend: string; name: string; options: Option[]; value: string; onChange: (v: string) => void; stacked?: boolean }) {
+function Segmented({ legend, name, options, value, onChange}: { legend: string; name: string; options: Option[]; value: string; onChange: (v: string) => void }) {
   return (
-    <fieldset className={cn("flex items-center gap-cs-2", stacked && "justify-between")}>
+    <fieldset className={"flex items-center justify-between gap-cs-2"}>
       <legend className="sr-only">{legend}</legend>
-      <span aria-hidden="true" className={cn("text-label-s text-text-tertiary", stacked ? "inline" : "hidden lg:inline")}>{legend}</span>
-      <div className="flex rounded-pill bg-surface-inset p-[3px] inset-ring inset-ring-border-subtle">
+      <span aria-hidden="true" className={"text-label-m text-text-secondary"}>{legend}</span>
+      <div className="flex rounded-pill bg-surface-track p-[3px]">
         {options.map((o) => (
           <label
             key={o.value}
             className={cn(
               "relative flex h-control-height-sm cursor-pointer items-center rounded-pill px-cs-2 text-label-s has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-focus-ring",
-              value === o.value ? "bg-action-secondary text-text-primary inset-ring inset-ring-border-strong" : "text-text-secondary hover:text-text-primary",
+              value === o.value ? "bg-surface-track-selected text-text-primary" : "text-text-unselected hover:text-text-primary",
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
@@ -53,22 +53,20 @@ export function SiteSettings() {
   const [theme, setTheme] = useSetting("cs-theme", "data-theme", "system", (v) => (v === "system" ? null : v));
   const [density, setDensity] = useSetting("cs-density", "data-density", "compact", (v) => (v === "comfortable" ? "comfortable" : null));
   const [motion, setMotion] = useSetting("cs-motion", "data-motion", "system", (v) => (v === "reduce" ? "reduce" : null));
-  const groups = (suffix: string, stacked: boolean) => (
+  const groups = (
     <>
-      <Segmented stacked={stacked} legend="Theme" name={`theme${suffix}`} value={theme} onChange={setTheme} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }, { value: "system", label: "System" }]} />
-      <Segmented stacked={stacked} legend="Density" name={`density${suffix}`} value={density} onChange={setDensity} options={[{ value: "compact", label: "Compact" }, { value: "comfortable", label: "Comfortable" }]} />
-      <Segmented stacked={stacked} legend="Motion" name={`motion${suffix}`} value={motion} onChange={setMotion} options={[{ value: "system", label: "System" }, { value: "reduce", label: "Reduce" }]} />
+      <Segmented legend="Theme" name="theme" value={theme} onChange={setTheme} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }, { value: "system", label: "System" }]} />
+      <Segmented legend="Density" name="density" value={density} onChange={setDensity} options={[{ value: "compact", label: "Compact" }, { value: "comfortable", label: "Comfortable" }]} />
+      <Segmented legend="Motion" name="motion" value={motion} onChange={setMotion} options={[{ value: "system", label: "System" }, { value: "reduce", label: "Reduce" }]} />
     </>
   );
   return (
     <>
-      {/* 768 px and up: the three settings inline. */}
-      <div className="hidden flex-wrap items-center gap-cs-3 md:flex">{groups("", false)}</div>
-      {/* Below 768 px: one Display button with the settings in a popover (keyboard: Enter opens, Tab moves, Esc closes and returns focus). */}
+      {/* One Display button at every width (keyboard: Enter opens, Tab moves, Esc closes and returns focus). Icon only on phones. */}
       <PopoverPrimitive.Root>
-        <PopoverPrimitive.Trigger className={cn("inline-flex h-control-height-sm items-center gap-cs-1-5 rounded-pill bg-action-secondary px-cs-3 text-label-s text-text-primary hover:bg-action-secondary-hover md:hidden", focusRing)}>
+        <PopoverPrimitive.Trigger aria-label="Display" className={cn("inline-flex h-control-height-md items-center gap-cs-1-5 rounded-pill px-cs-3 text-label-m text-text-secondary hover:bg-surface-hover hover:text-text-primary max-md:px-cs-2", focusRing)}>
           <SlidersHorizontal aria-hidden="true" className="size-4" strokeWidth={1.5} absoluteStrokeWidth />
-          Display
+          <span className="max-md:hidden">Display</span>
         </PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
@@ -77,8 +75,7 @@ export function SiteSettings() {
             aria-label="Display settings"
             className="z-50 flex w-[min(320px,calc(100vw-32px))] flex-col gap-cs-3 rounded-md bg-surface-overlay p-cs-4 inset-ring inset-ring-border-default shadow-floating outline-none data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)] reduce-motion:animate-none"
           >
-            <p className="text-overline text-text-tertiary uppercase">Display</p>
-            {groups("-menu", true)}
+            {groups}
           </PopoverPrimitive.Content>
         </PopoverPrimitive.Portal>
       </PopoverPrimitive.Root>

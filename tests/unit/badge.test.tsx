@@ -2,10 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { Badge, QualifierTag } from "@/registry/countersign/ui/badge";
 
 describe("Badge and QualifierTag", () => {
-  it("badge sizes: md is Label/S, sm is Mono", () => {
+  it("badge sizes: md and sm are Sans, with numbers in Mono in sm", () => {
     render(<><Badge label="12 tool calls" /><Badge size="sm" label="Seed 1234" /></>);
     expect(screen.getByText("12 tool calls")).toHaveAttribute("data-size", "md");
-    expect(screen.getByText("Seed 1234").className).toContain("font-cs-mono");
+    expect(screen.getByText("1234").className).toContain("font-cs-mono");
+    expect(screen.getByText("1234").parentElement).toHaveTextContent("Seed 1234");
   });
 
   it("qualifier defaults to its name and takes specifics", () => {

@@ -46,10 +46,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           "flex h-control-height-md items-center gap-cs-2 rounded-sm px-control-pad-x",
           stateTransition,
           disabled || readOnly
-            ? "bg-surface-raised inset-ring inset-ring-border-subtle"
+            ? "bg-surface-hover"
             : error
-              ? "bg-surface-inset inset-ring-[1.5px] inset-ring-status-fault-border"
-              : "bg-surface-inset inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+              ? "inset-ring-[1.5px] inset-ring-status-fault-border"
+              : "inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
           !disabled && "has-[input:focus-visible]:inset-ring-[1.5px] has-[input:focus-visible]:inset-ring-accent-focus-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-focus-ring",
         )}
       >

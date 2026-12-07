@@ -27,11 +27,11 @@ The rule: **the accent is never a status, and status is never colour alone.** Gr
 
 {{colors}}
 
-Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 256 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
+Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (soft badge fill, no outline) and `border` (3:1: the dashed outage edge, an input error). Contrast is checked for 304 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
 
 ## Typography
 
-Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
+Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code, and for nothing else: words beside them ("Ops copilot · `14:05:10`") stay in Geist. `mixed()` from `@countersign/utils` splits a metadata string that way. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
 
 {{typography}}
 
@@ -43,11 +43,11 @@ A 4 px spacing scale. **Page level is generous; panels are compact.** Page secti
 
 Breakpoints: 390 (4 columns, 16 px margin), 768 (8 columns, 24), 1280 and 1440 (12 columns, 32–40). Fixed panels keep their width (timeline 360, review 480, detail 440, drawer 480); the table or chart between them takes the rest. Below 1024 the panels stack, with the review panel first after the run status banner. No horizontal page scroll at 390: wide tables scroll inside their own box, which becomes focusable when it scrolls.
 
-Use the named utilities, not arbitrary values: page width `max-w-content-max` (1280) or `max-w-content-prose` (680); fixed panels `w-panel-review`, `w-panel-timeline`, `w-panel-detail` with `shrink-0` beside a `min-w-0 flex-1` column (a flex row that wraps below `lg`, rather than `grid-cols-[…]`); hairline borders `inset-ring inset-ring-border-subtle` (or `-default`, `-strong`) and single edges `border-b border-border-subtle`, rather than `shadow-[inset_…]`.
+Use the named utilities, not arbitrary values: page width `max-w-content-max` (1280) or `max-w-content-prose` (680); fixed panels `w-panel-review`, `w-panel-timeline`, `w-panel-detail` with `shrink-0` beside a `min-w-0 flex-1` column (a flex row that wraps below `lg`, rather than `grid-cols-[…]`); card edges `inset-ring inset-ring-border-card` and single edges `border-b border-border-subtle`, rather than `shadow-[inset_…]`.
 
 ## Elevation & Depth
 
-Cards are flat: a surface step and a 1 px `border-subtle`, no shadow. In Dark, cards sit above a near-black page and nested blocks are cut back into them. In Light, cards are a breath darker than the white page and nested blocks are white. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
+**A surface gets a fill or a hairline, not both, and never more than two visible containers deep.** Cards have no shadow. In Dark, filled cards sit on a near-black page with no edge. In Light, white cards on white have a fine hairline, and nested blocks are light grey. `inset-ring inset-ring-border-card` does both. Separate details with space; keep very faint lines (`border-subtle`) for tables. A selected row is a soft rounded fill with a short 2 px ion marker. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
 
 {{elevation}}
 
@@ -113,7 +113,7 @@ Three layers: **decision states** (what happened to one proposed action, exactly
 
 ### Qualifiers (not states)
 
-Outline text tags, no glyph, no status colour.
+Soft neutral text tags: no glyph, no outline, no status colour.
 
 {{qualifiers}}
 

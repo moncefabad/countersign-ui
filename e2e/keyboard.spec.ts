@@ -13,16 +13,18 @@ test.describe("keyboard", () => {
       await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name })).toBeFocused();
     }
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("radio", { name: "Dark" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Display" })).toBeFocused();
   });
 
   test("theme and density toggles set the attributes and persist", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Display" }).click();
     await page.getByRole("radio", { name: "Light" }).focus();
     await page.keyboard.press("Space");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator("label", { hasText: "Comfortable" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-density", "comfortable");
+    await page.keyboard.press("Escape");
     const h = await page.getByRole("button", { name: "Copy install command" }).evaluate((el) => getComputedStyle(el).height);
     expect(h).toBe("32px"); // control-height-sm, Comfortable
     await page.reload();
@@ -192,6 +194,7 @@ test.describe("keyboard", () => {
     const anim = await page.locator(".animate-spin").first().evaluate((el) => getComputedStyle(el).animationName);
     expect(anim).toBe("none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.getByRole("button", { name: "Display" }).click();
     await page.locator("label", { hasText: "Reduce" }).click();
     expect(await page.locator(".animate-spin").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   });

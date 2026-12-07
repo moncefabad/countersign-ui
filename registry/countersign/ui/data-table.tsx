@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { cn, focusRing, scrollRegionProps, stateTransition, useOverflowX } from "@/registry/countersign/lib/utils";
+import { cn, focusRing, mixed, scrollRegionProps, stateTransition, useOverflowX } from "@/registry/countersign/lib/utils";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import type { GlyphState } from "@/registry/countersign/lib/glyphs";
 
@@ -61,12 +61,12 @@ function Cell({ kind, value, align }: { kind: CellKind; value: ReturnType<Column
       {k === "decision" && isDecision(value) ? (
         <>
           <Glyph state={value.state} size={12} />
-          <span className="text-label-s text-text-primary">{value.label}</span>
+          <span className="truncate text-label-s text-text-primary">{value.label}</span>
         </>
       ) : k === "muted" ? (
         <span className="text-body-s text-text-tertiary">{missing ? "Not logged" : String(value)}</span>
       ) : (
-        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s font-cs-mono tabular-nums" : "text-body-s")}>{String(value)}</span>
+        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s tabular-nums" : "text-body-s")}>{k === "text" ? String(value) : mixed(String(value))}</span>
       )}
     </div>
   );
@@ -111,8 +111,8 @@ export function DataTable<Row>({
 
   const [scrollRef, overflows] = useOverflowX<HTMLDivElement>();
   return (
-    <div className={cn("font-cs-sans overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
-      <div ref={scrollRef} {...scrollRegionProps(overflows, label)} className={cn("relative overflow-x-auto p-px", focusRing, "focus-visible:-outline-offset-2")}>
+    <div className={cn("font-cs-sans overflow-hidden rounded-md bg-surface-raised p-cs-1-5 inset-ring inset-ring-border-card", width === "fill" ? "w-full" : "w-fit max-w-full", className)} data-width={width}>
+      <div ref={scrollRef} {...scrollRegionProps(overflows, label)} className={cn("relative overflow-x-auto rounded-sm", focusRing, "focus-visible:-outline-offset-2")}>
         <table
           role={selectable ? "grid" : undefined}
           aria-label={label}
@@ -132,7 +132,7 @@ export function DataTable<Row>({
                     key={c.key}
                     scope="col"
                     aria-sort={c.sortable ? (active ? sort!.direction : "none") : undefined}
-                    className={cn("h-row-height bg-surface-raised p-0 font-normal shadow-[inset_0_-1px_0_var(--cs-border-default)]", align === "end" ? "text-right" : "text-left")}
+                    className={cn("h-row-height p-0 font-normal shadow-[inset_0_-1px_0_var(--cs-border-subtle)]", align === "end" ? "text-right" : "text-left")}
                   >
                     {c.sortable ? (
                       <button
@@ -158,7 +158,7 @@ export function DataTable<Row>({
                   {/* Static placeholders: loading rows never shimmer. */}
                   <div className="flex h-row-height items-center gap-cs-3 px-cell-pad-x">
                     {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-xs bg-surface-hover" style={{ width: w }} />)}
-                    <span className="text-data-xs font-cs-mono text-text-tertiary">Loading rows…</span>
+                    <span className="text-data-xs text-text-tertiary">Loading rows…</span>
                   </div>
                 </td>
               </tr>
@@ -189,15 +189,15 @@ export function DataTable<Row>({
                     } : undefined}
                     className={cn(
                       "shadow-[inset_0_-1px_0_var(--cs-border-subtle)]",
-                      selectable && "cursor-default hover:bg-surface-hover",
-                      // Selected: wash + 2 px bar + aria-selected, so it's never colour alone.
-                      selected && "bg-accent-subtle shadow-[inset_2px_0_0_var(--cs-accent-focus-ring),inset_0_-1px_0_var(--cs-border-subtle)] hover:bg-accent-subtle",
+                      selectable && "cursor-default [&:hover>td]:bg-surface-hover",
+                      // Selected: a soft rounded fill, a short ion marker and aria-selected, so it's never colour alone.
+                      selected && "[&>td]:bg-surface-selected [&:hover>td]:bg-surface-selected",
                       selectable && cn(focusRing, "focus-visible:-outline-offset-2"),
                       stateTransition,
                     )}
                   >
-                    {columns.map((c) => (
-                      <td key={c.key} role={selectable ? "gridcell" : undefined} className="p-0">
+                    {columns.map((c, i) => (
+                      <td key={c.key} role={selectable ? "gridcell" : undefined} className={cn("relative p-0", selectable && "first:rounded-l-sm last:rounded-r-sm", selected && i === 0 && "before:absolute before:top-1/2 before:left-0 before:h-3.5 before:w-0.5 before:-translate-y-1/2 before:rounded-pill before:bg-accent-focus-ring")}>
                         <Cell kind={c.kind ?? "text"} value={c.value(row)} align={c.align ?? (c.kind === "numeric" ? "end" : "start")} />
                       </td>
                     ))}
@@ -208,7 +208,7 @@ export function DataTable<Row>({
           </tbody>
         </table>
       </div>
-      {footer ? <div className="px-cell-pad-x py-cs-2 text-data-xs font-cs-mono text-text-tertiary">{footer}</div> : null}
+      {footer ? <div className="px-cell-pad-x pt-cs-2 pb-cs-1 text-data-xs text-text-tertiary">{mixed(footer)}</div> : null}
     </div>
   );
 }

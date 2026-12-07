@@ -86,7 +86,7 @@ function Gallery() {
 }
 
 describe("Principle: the accent never means status", () => {
-  it("accent tokens appear only for focus, primary actions, links, selection/arrival washes and the live pulse", () => {
+  it("accent tokens appear only for focus, links, the selection marker, the arrival wash and the live pulse", () => {
     const { container } = render(<Gallery />);
     const offenders: string[] = [];
     for (const el of Array.from(container.querySelectorAll("*"))) {
@@ -96,9 +96,8 @@ describe("Principle: the accent never means status", () => {
         const ok =
           /outline-accent-focus-ring/.test(t) ||
           (/accent-focus-ring/.test(t) && /focus-visible|data-\[state=open\]/.test(t)) ||
-          (/accent-(default|hover|pressed|on-accent)/.test(t) && el.closest('[data-variant="primary"]')) ||
           (/accent-text/.test(t) && el.closest("button, a")) ||
-          ((/bg-accent-subtle|--cs-accent-focus-ring\)\]/.test(t)) && el.closest("[data-selected], [aria-current]")) ||
+          (/^before:bg-accent-focus-ring$/.test(t) && el.closest("[data-selected], [aria-current], [aria-selected=true]")) ||
           (/cs-wash-out/.test(t)) ||
           (/accent-live/.test(t) && el.closest("[data-live-pulse]"));
         if (!ok) offenders.push(`${el.tagName.toLowerCase()} ${t}`);

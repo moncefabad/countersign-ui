@@ -22,7 +22,7 @@ describe("DataTable", () => {
     const table = screen.getByRole("table", { name: "Review queue" });
     expect(within(table).getAllByRole("columnheader")).toHaveLength(4);
     expect(within(table).getAllByRole("row")).toHaveLength(4);
-    expect(screen.getByText("3 of 14 actions today")).toBeInTheDocument();
+    expect(table.parentElement!.parentElement).toHaveTextContent("3 of 14 actions today");
   });
 
   it("missing values read Not logged, never 0; numbers are Mono and right-aligned", () => {
@@ -30,7 +30,7 @@ describe("DataTable", () => {
     expect(screen.getByText("Not logged")).toBeInTheDocument();
     const amount = screen.getByText("$240.00");
     expect(amount.className).toContain("font-cs-mono");
-    expect(amount.parentElement!.className).toContain("justify-end");
+    expect(amount.parentElement!.parentElement!.className).toContain("justify-end");
   });
 
   it("decision cells show the glyph (hidden) and the state word", () => {

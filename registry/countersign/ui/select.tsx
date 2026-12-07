@@ -54,10 +54,10 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
             "group flex h-control-height-md w-full items-center gap-cs-2 rounded-sm pr-cs-2 pl-control-pad-x text-left text-body-m outline-none",
             stateTransition,
             disabled
-              ? "cursor-not-allowed bg-surface-raised text-text-disabled inset-ring inset-ring-border-subtle"
+              ? "cursor-not-allowed bg-surface-hover text-text-disabled"
               : error
-                ? "bg-surface-inset text-text-primary inset-ring-[1.5px] inset-ring-status-fault-border"
-                : "bg-surface-inset text-text-primary inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+                ? "text-text-primary inset-ring-[1.5px] inset-ring-status-fault-border"
+                : "text-text-primary inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
             "focus-visible:inset-ring-[1.5px] focus-visible:inset-ring-accent-focus-ring focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-accent-focus-ring",
             // Open keeps the focus treatment on the trigger while focus is in the list (as in Figma state=open).
             "data-[state=open]:inset-ring-[1.5px] data-[state=open]:inset-ring-accent-focus-ring data-[state=open]:outline-2 data-[state=open]:outline-solid data-[state=open]:outline-offset-2 data-[state=open]:outline-accent-focus-ring",

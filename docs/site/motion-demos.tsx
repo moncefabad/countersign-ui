@@ -44,7 +44,7 @@ export function MotionDemos() {
 
 function Demo({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-cs-3 rounded-md bg-surface-base p-cs-5 inset-ring inset-ring-border-subtle">
+    <div className="flex flex-col items-start gap-cs-3 py-cs-2">
       <h3 className="text-heading-4 text-text-primary">{title}</h3>
       <p className="text-body-s text-text-secondary">{note}</p>
       {children}

@@ -40,7 +40,7 @@ export default function Principles() {
               <p className="text-label-m text-text-secondary">This means we…</p>
               <ul className="flex list-disc flex-col gap-cs-1 pl-cs-5 text-body-m text-text-secondary">{p.means.map((m) => <li key={m}>{m}</li>)}</ul>
               <ul className="flex flex-col gap-cs-1 text-body-s text-text-secondary">{p.ex.map((m) => <li key={m}>{m}</li>)}</ul>
-              <p className="rounded-sm bg-surface-inset px-cs-3 py-cs-2 text-body-s text-text-secondary inset-ring inset-ring-border-subtle"><span className="text-label-s text-text-primary">In code · </span>{p.code}</p>
+              <p className="rounded-sm bg-surface-inset px-cs-3 py-cs-2 text-body-s text-text-secondary"><span className="text-label-s text-text-primary">In code · </span>{p.code}</p>
             </div>
           </li>
         ))}

@@ -11,6 +11,7 @@ export type ComponentDoc = { n: string; purpose: string; anatomy: string[]; prop
 
 export const COMPONENTS = components as ComponentEntry[];
 export const FIGMA_FILE = "MVpDNiTesFds85zGJX91RN";
+export const GITHUB_URL = "https://github.com/moncefabad/countersign-ui";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100";
 export const IS_LOCAL = SITE_URL.startsWith("http://localhost");
 export const REGISTRY_URL = process.env.NEXT_PUBLIC_REGISTRY_URL ?? `${SITE_URL}/r`;

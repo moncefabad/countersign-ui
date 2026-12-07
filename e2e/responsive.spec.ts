@@ -18,7 +18,7 @@ test.describe("390 px: Display menu", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test("theme, density and motion live in one keyboard-operable Display popover", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByRole("radio", { name: "Light" })).toHaveCount(0); // inline settings are hidden below 768
+    await expect(page.getByRole("radio", { name: "Light" })).toHaveCount(0); // settings live in the menu, not inline
     const trigger = page.getByRole("button", { name: "Display" });
     await trigger.focus();
     await page.keyboard.press("Enter");
@@ -33,6 +33,6 @@ test.describe("390 px: Display menu", () => {
     await expect(menu).toHaveCount(0);
     await expect(trigger).toBeFocused();
     const height = await page.locator("header").evaluate((el) => el.getBoundingClientRect().height);
-    expect(height).toBeLessThan(120); // the header no longer takes three rows of settings
+    expect(height).toBeLessThan(60); // one row
   });
 });

@@ -45,7 +45,7 @@ export function DocShell({ current, children }: { current: string; children: Rea
 export function PageHeader({ overline, title, lede, children }: { overline: string; title: string; lede?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="flex flex-col gap-cs-4">
-      <p className="text-data-xs font-mono text-text-tertiary">{overline}</p>
+      <p className="text-body-s text-text-tertiary">{overline}</p>
       <h1 className="text-display-l text-text-primary max-md:text-heading-1">{title}</h1>
       {lede ? <p className="max-w-[680px] text-body-l text-text-secondary">{lede}</p> : null}
       {children}
@@ -60,7 +60,7 @@ export function Prose({ children, className }: { children: React.ReactNode; clas
 /** A two-tone section heading: the heading in primary, then one quieter line at the same size. */
 export function SectionHeading({ id, title, sub, className }: { id: string; title: string; sub?: string; className?: string }) {
   return (
-    <hgroup className={cn("flex max-w-[680px] flex-col text-heading-2", className)}>
+    <hgroup className={cn("flex max-w-[680px] flex-col text-balance text-heading-2", className)}>
       <h2 id={id} className="text-heading-2 text-text-primary">{title}</h2>
       {sub ? <p className="text-heading-2 text-text-tertiary">{sub}</p> : null}
     </hgroup>

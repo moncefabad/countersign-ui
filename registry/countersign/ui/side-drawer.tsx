@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { X } from "lucide-react";
-import { cn, useInertOutside } from "@/registry/countersign/lib/utils";
+import { cn, useInertOutside, mixed } from "@/registry/countersign/lib/utils";
 import { IconButton } from "@/registry/countersign/ui/button";
 
 /*
@@ -58,7 +58,7 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
               <DialogPrimitive.Title ref={titleRef} tabIndex={-1} className="text-heading-3 text-text-primary outline-none">
                 {title}
               </DialogPrimitive.Title>
-              {subtitle ? <p className="text-data-xs font-cs-mono text-text-tertiary">{subtitle}</p> : null}
+              {subtitle ? <p className="text-data-xs text-text-tertiary">{mixed(subtitle)}</p> : null}
             </div>
             <DialogPrimitive.Close asChild>
               <IconButton icon={X} aria-label={closeLabel} variant="ghost" size="md" />

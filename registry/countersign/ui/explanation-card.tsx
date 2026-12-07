@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 
 /*
@@ -43,11 +43,11 @@ export type ExplanationCardProps =
 
 export function RuleCell({ label, value, sub, tone = "neutral", mono = true }: { label: string; value: string; sub?: string; tone?: "neutral" | "over" | "under"; mono?: boolean }) {
   return (
-    <div data-tone={tone} className="font-cs-sans flex min-w-0 flex-col gap-cs-1 p-cs-3 shadow-[inset_-1px_0_0_var(--cs-border-subtle),inset_0_-1px_0_var(--cs-border-subtle)]">
+    <div data-tone={tone} className="font-cs-sans flex min-w-0 flex-col gap-cs-1 px-cs-4 py-cs-3">
       <dt className="text-label-s text-text-tertiary">{label}</dt>
       <dd className="contents">
         <span className={cn("break-words", mono ? "text-metric-l font-cs-mono" : "text-data-m font-cs-mono", tone === "over" ? "text-status-negative-fg" : "text-text-primary")}>{value}</span>
-        {sub ? <span className="text-data-xs font-cs-mono text-text-tertiary"><span className="sr-only">, </span>{sub}</span> : null}
+        {sub ? <span className="text-data-xs text-text-tertiary"><span className="sr-only">, </span>{mixed(sub)}</span> : null}
       </dd>
     </div>
   );
@@ -62,10 +62,10 @@ const RESULT: Record<RuleCheck["result"], { word: string; cls: string }> = {
 export function RuleCheckRow({ name, detail, result }: RuleCheck) {
   const r = RESULT[result];
   return (
-    <li data-result={result} className="font-cs-sans grid grid-cols-[1fr_auto] items-center gap-x-cs-3 gap-y-cs-1 py-cs-2 shadow-[inset_0_-1px_0_var(--cs-border-subtle)] @[480px]:grid-cols-[120px_1fr_auto]">
+    <li data-result={result} className="font-cs-sans grid grid-cols-[1fr_auto] items-center gap-x-cs-3 gap-y-cs-1 py-cs-1-5 @[480px]:grid-cols-[120px_1fr_auto]">
       <span className="text-label-s text-text-primary">{name}</span>
-      <span className="col-span-2 row-start-2 text-data-xs font-cs-mono text-text-secondary @[480px]:col-span-1 @[480px]:row-start-1 @[480px]:col-start-2"><span className="sr-only">, </span>{detail}</span>
-      <span className={cn("col-start-2 row-start-1 text-tag font-cs-mono uppercase @[480px]:col-start-3", r.cls)}><span className="sr-only">, </span>{r.word}</span>
+      <span className="col-span-2 row-start-2 text-data-xs text-text-secondary @[480px]:col-span-1 @[480px]:row-start-1 @[480px]:col-start-2"><span className="sr-only">, </span>{mixed(detail)}</span>
+      <span className={cn("col-start-2 row-start-1 text-label-s @[480px]:col-start-3", r.cls)}><span className="sr-only">, </span>{r.word}</span>
     </li>
   );
 }
@@ -79,20 +79,20 @@ export function ExplanationCard(props: ExplanationCardProps) {
     <section
       aria-labelledby={titleId}
       data-outcome={outcome}
-      className={cn("font-cs-sans @container flex min-w-0 flex-col gap-cs-4 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans @container flex min-w-0 flex-col gap-cs-4 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-card", className)}
       {...(domProps as React.HTMLAttributes<HTMLElement>)}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
         <DecisionBadge state={outcome} qualifier={qualifier} />
-        <span className="min-w-0 flex-1 text-data-s font-cs-mono text-text-secondary">{subject}</span>
-        <span className="text-data-xs font-cs-mono text-text-tertiary">{time}</span>
+        <span className="min-w-0 flex-1 text-data-s text-text-secondary">{mixed(subject)}</span>
+        <span className="text-data-xs text-text-tertiary">{mixed(time)}</span>
       </div>
       {props.outcome === "unavailable" ? (
         <p id={titleId} className="text-body-l text-text-primary">{props.explanation}</p>
       ) : (
         <>
           <H id={titleId} className="text-heading-3 text-text-primary">{props.title}</H>
-          <dl className="grid grid-cols-2 overflow-hidden rounded-sm bg-surface-inset inset-ring inset-ring-border-subtle @[600px]:grid-cols-4">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-sm bg-surface-inset @[600px]:grid-cols-4">
             <RuleCell label="Rule" value={props.cells.rule.value} sub={props.cells.rule.sub} mono={false} />
             <RuleCell label="Limit" {...props.cells.limit} />
             <RuleCell label="Actual" {...props.cells.actual} />

@@ -12,7 +12,7 @@ describe("DiffView", () => {
   it("derives the change and keeps the count equal to the rows", () => {
     expect(FIELDS.map(diffChange)).toEqual(["changed", "removed", "added", "unchanged"]);
     render(<DiffView fields={FIELDS} editedBy="Sam Reyes" editedAt="14:05:02" />);
-    expect(screen.getByText("3 of 4 fields changed")).toBeInTheDocument();
+    expect(screen.getByRole("table")).toHaveAccessibleDescription("3 of 4 fields changed");
     expect(screen.getAllByRole("row")).toHaveLength(5);
   });
   it("every change has a word, not just a colour", () => {

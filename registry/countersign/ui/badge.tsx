@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 
 /*
  * Badge and qualifier tag. Figma: Core › Badge (27:188), Qualifier tag (27:202).
@@ -15,12 +15,12 @@ export function Badge({ size = "md", label, className, ...props }: BadgeProps) {
       data-size={size}
       className={cn(
         "font-cs-sans inline-flex shrink-0 items-center rounded-pill bg-action-secondary text-text-secondary",
-        size === "md" ? "px-cs-2 py-cs-0-5 text-label-s" : "h-4 px-cs-1-5 text-data-2xs font-cs-mono",
+        size === "md" ? "px-cs-2 py-cs-0-5 text-label-s" : "h-5 px-cs-2 text-data-2xs",
         className,
       )}
       {...props}
     >
-      {label}
+      {size === "sm" ? mixed(label) : label}
     </span>
   );
 }
@@ -45,7 +45,7 @@ export function QualifierTag({ qualifier, text, className, ...props }: Qualifier
   return (
     <span
       data-qualifier={qualifier}
-      className={cn("inline-flex shrink-0 items-center rounded-pill px-cs-2 py-cs-0-5 text-tag font-cs-mono text-text-secondary uppercase inset-ring inset-ring-border-strong", className)}
+      className={cn("font-cs-sans inline-flex shrink-0 items-center rounded-pill bg-action-secondary px-cs-2 py-cs-0-5 text-label-s text-text-secondary", className)}
       {...props}
     >
       {text ?? DEFAULT_TEXT[qualifier]}

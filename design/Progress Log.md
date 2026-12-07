@@ -543,3 +543,4 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - Tokens, components, docs and demos updated together; the Figma variables and text styles match the code (210 variables, 0 drift). 256 contrast pairs, 0 failing. The rule "one filled primary per view" replaces the earlier wording everywhere.
 - Fixed on the way: the run status banner didn't set its own sans font (missed in the font fix), now covered by the font test.
 - A check run failed with 45 s timeouts because the Mac slept mid-run (lid closed, on battery). Repeated with the lid open and `caffeinate`: 141 unit, 176 e2e, all green.
+- Second round: a surface gets a fill or a hairline, never both; words in Geist and data in Geist Mono; tab labels differ by 3:1. 218 variables, 304 contrast pairs. Not yet written to Figma.

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/registry/countersign/lib/utils";
+import { cn, mixed } from "@/registry/countersign/lib/utils";
 import { isHuman, type HumanActor } from "@/registry/countersign/lib/decision";
 
 /*
@@ -53,10 +53,10 @@ export function CountersignStroke({ signedBy, signedAt, signerText, draw = false
         </p>
       ) : null}
       <StrokeMark draw={draw} />
-      <p className={cn("text-data-xs font-cs-mono text-text-tertiary", fade)}>
+      <p className={cn("text-data-xs text-text-tertiary", fade)}>
         <span className="sr-only">countersigned by {signedBy.name}, </span>
         <span aria-hidden="true">countersigned · </span>
-        {signedAt}
+        {mixed(signedAt)}
       </p>
     </div>
   );

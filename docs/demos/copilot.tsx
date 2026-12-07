@@ -130,14 +130,14 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
 
   return (
     <ToastProvider>
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-12 md:px-cs-10">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-cs-6 px-cs-4 py-cs-12 max-md:py-cs-8 md:px-cs-8">
         <header className="flex flex-col gap-cs-3">
           <div className="flex flex-wrap items-center justify-between gap-cs-3">
-            <p className="text-overline text-text-tertiary uppercase">Ops copilot · fictional online shop · session s_41c9</p>
-            <Button variant="ghost" size="sm" icon={RotateCcw} showIcon label="Reset demo" onClick={onReset} />
+            <p className="text-body-s text-text-tertiary">Ops copilot · fictional online shop · session s_41c9</p>
+            <Button variant="ghost" size="sm" icon={RotateCcw} showIcon label="Reset demo" className="-mr-cs-3 max-md:mr-0 max-md:-ml-cs-3" onClick={onReset} />
           </div>
-          <h1 className="text-heading-1 text-text-primary max-md:text-heading-2">{waiting === 1 ? "One action needs" : waiting === 0 ? "Nothing needs" : `${["Zero", "One", "Two", "Three", "Four"][waiting]} actions need`} your signature</h1>
-          <p className="max-w-[680px] text-body-s text-text-tertiary">A live demo built only from Countersign registry components. Everything is fictional and stays in this browser tab: nothing is sent or saved.</p>
+          <h1 className="text-heading-1 text-balance text-text-primary max-md:text-heading-2">{waiting === 1 ? "One action needs" : waiting === 0 ? "Nothing needs" : `${["Zero", "One", "Two", "Three", "Four"][waiting]} actions need`} your signature</h1>
+          <p className="max-w-[680px] text-body-s text-pretty text-text-tertiary">A live demo built only from Countersign registry components. Everything is fictional and stays in this browser tab: nothing is sent or saved.</p>
         </header>
 
         <RunStatusBanner
@@ -146,7 +146,7 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
           action={waiting > 0 ? { label: "Review now", variant: "secondary", onClick: () => { const next = ITEMS.find((i) => decisions[i.id] === "needs-review"); if (next) setSelected(next.id); panelRef.current?.querySelector<HTMLElement>("button")?.focus(); } } : undefined}
         />
 
-        <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[minmax(0,1fr)_480px]">
+        <div className="grid grid-cols-1 items-start gap-cs-6 lg:grid-cols-[minmax(0,1fr)_448px]">
           <div className="flex min-w-0 flex-col gap-cs-6">
             <DataFreshness status="updated" label="Customer data updated" time="14:05:12" age="2 min ago" />
             <DataTable label="Review queue" width="fill" columns={COLUMNS} rows={rows} rowKey={(r) => r.id} selectedKey={selected} onSelect={setSelected} onActivate={(k) => { setSelected(k); setFocusPanel((n) => n + 1); }} footer={`${ITEMS.length} of 14 actions today · newest first`} />

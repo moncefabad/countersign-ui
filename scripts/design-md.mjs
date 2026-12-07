@@ -44,11 +44,11 @@ const colorRows = SEMANTIC.flatMap((g) => leaves(T[g], [g])).map(([p, leaf]) => 
   return { name: p.join("-"), figma: p.join("/"), dark: hex(resolve(m.Dark, "Dark")), light: hex(resolve(m.Light, "Light")) };
 });
 const PURPOSE = {
-  "surface-base": "Page background", "surface-raised": "Cards, panels, table body", "surface-overlay": "Dialogs, drawers, popovers, toasts", "surface-inset": "Code blocks, raw JSON, input wells, tab tracks", "surface-hover": "Row, menu and ghost hover; disabled fills; loading placeholders",
-  "border-subtle": "Row dividers, hairlines (decorative)", "border-default": "Panel outlines (decorative)", "border-strong": "Input and checkbox boundaries, the selected tab's outline (3:1)",
+  "surface-base": "Page background", "surface-raised": "Cards, panels, table body", "surface-overlay": "Dialogs, drawers, popovers, toasts", "surface-inset": "Code blocks, raw JSON, input wells", "surface-hover": "Row, menu and ghost hover; disabled fills; loading placeholders", "surface-selected": "Selected row", "surface-track": "Tab and switcher track", "surface-track-selected": "Selected tab", "text-unselected": "Unselected tab label: 3:1 against text-primary",
+  "border-subtle": "Row dividers, hairlines (decorative)", "border-default": "Panel outlines (decorative)", "border-card": "Card edge: invisible on dark fills, a hairline on white", "border-strong": "Input and checkbox boundaries (3:1)",
   "text-primary": "Body text, headings, primary values", "text-secondary": "Supporting text, explanations", "text-tertiary": "Metadata, timestamps, captions (still 4.5:1)", "text-disabled": "Disabled controls only (exempt)", "text-inverse": "Text on an inverted chip",
-  "action-primary": "The one filled primary per view (ink)", "action-primary-hover": "Primary hover", "action-primary-pressed": "Primary pressed", "action-on-primary": "Text on the primary fill", "action-secondary": "Secondary and destructive button fill, badges, the selected tab", "action-secondary-hover": "Secondary hover", "action-secondary-pressed": "Secondary pressed",
-  "accent-default": "Ion marks; never a button fill", "accent-hover": "Lighter ion step", "accent-pressed": "Darker ion step", "accent-subtle": "Selected row wash; streaming arrival wash", "accent-focus-ring": "Keyboard focus outline", "accent-live": "The live pulse only", "accent-on-accent": "Text on an ion mark", "accent-text": "Links and text buttons (never a status)",
+  "action-primary": "The one filled primary per view (ink)", "action-primary-hover": "Primary hover", "action-primary-pressed": "Primary pressed", "action-on-primary": "Text on the primary fill", "action-secondary": "Secondary and destructive button fill, badges and tags", "action-secondary-hover": "Secondary hover", "action-secondary-pressed": "Secondary pressed",
+  "accent-default": "Ion marks; never a button fill", "accent-hover": "Lighter ion step", "accent-pressed": "Darker ion step", "accent-subtle": "Streaming arrival wash", "accent-focus-ring": "Keyboard focus outline", "accent-live": "The live pulse only", "accent-on-accent": "Text on an ion mark", "accent-text": "Links and text buttons (never a status)",
 };
 const ROLE_MEANING = {
   neutral: "Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen",
@@ -116,7 +116,7 @@ function frontmatter() {
     "text-secondary": { textColor: c("text-secondary"), typography: '"{typography.body-s}"' },
     "caption": { textColor: c("text-tertiary"), typography: '"{typography.caption}"' },
     "link": { textColor: c("accent-text") },
-    "row-selected": { backgroundColor: c("accent-subtle") },
+    "row-selected": { backgroundColor: c("surface-selected") },
     "tooltip": { backgroundColor: c("surface-overlay"), textColor: c("text-primary"), typography: '"{typography.body-s}"', rounded: '"{rounded.sm}"' },
     ...Object.fromEntries(["neutral", "attention", "positive", "negative", "fault", "unavailable"].map((r) => [`decision-badge-${r}`, { backgroundColor: c(`status-${r}-bg`), textColor: c(`status-${r}-fg`), typography: '"{typography.label-s}"', rounded: '"{rounded.pill}"' }])),
   }; };

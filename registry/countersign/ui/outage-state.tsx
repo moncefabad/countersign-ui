@@ -27,14 +27,14 @@ export function OutageState({ body, actions, scope = "panel", titleAs: H = "h3",
       role="alert"
       data-scope={scope}
       data-state="unavailable"
-      className={cn("font-cs-sans flex flex-col items-center gap-cs-2 rounded-md border border-dashed border-status-unavailable-border bg-status-unavailable-bg p-cs-8", className)}
+      className={cn("font-cs-sans flex flex-col items-center gap-cs-2 rounded-md border border-dashed border-status-unavailable-border p-cs-8", className)}
       {...props}
     >
-      <div className="flex items-center gap-cs-2">
+      <div className="flex flex-col items-center gap-cs-3">
         <Glyph state="unavailable" size={20} />
-        <H className="text-heading-3 text-status-unavailable-fg">Unavailable · no decision</H>
+        <H className="text-center text-heading-3 text-balance text-status-unavailable-fg">Unavailable · no decision</H>
       </div>
-      <p className="max-w-[560px] text-center text-body-m text-text-primary">{body}</p>
+      <p className="max-w-[560px] text-center text-body-m text-pretty text-text-secondary">{body}</p>
       {actions ? <div className="flex flex-wrap justify-center gap-cs-2 pt-cs-1">{actions}</div> : null}
     </div>
   );

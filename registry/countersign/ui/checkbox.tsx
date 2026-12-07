@@ -41,9 +41,9 @@ export function Checkbox({ label, checked, defaultChecked, onCheckedChange, disa
         className={cn(
           "peer flex size-4 shrink-0 items-center justify-center rounded-xs",
           stateTransition,
-          "bg-surface-inset inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
+          "inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
           "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0 data-[state=indeterminate]:bg-text-primary data-[state=indeterminate]:inset-ring-0",
-          "disabled:bg-border-subtle disabled:inset-ring-0 disabled:data-[state=checked]:bg-border-subtle",
+          "disabled:bg-border-default disabled:inset-ring-0 disabled:data-[state=checked]:bg-border-default",
           control,
         )}
         {...props}
@@ -92,9 +92,9 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
         className={cn(
           "flex h-5 w-8 shrink-0 items-center rounded-pill px-cs-0-5",
           stateTransition,
-          "bg-surface-inset inset-ring inset-ring-border-strong",
+          "inset-ring inset-ring-border-strong",
           "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0",
-          "disabled:bg-border-subtle disabled:inset-ring-0",
+          "disabled:bg-border-default disabled:inset-ring-0",
           control,
         )}
         {...props}
@@ -112,7 +112,7 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
       <label htmlFor={switchId} className={cn("inline-flex items-center gap-cs-2 text-body-m", disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary")}>
         {label}
         {showStateText ? (
-          <span aria-hidden="true" className={cn("text-data-xs font-cs-mono", disabled ? "text-text-disabled" : "text-text-secondary")}>
+          <span aria-hidden="true" className={cn("text-label-s", disabled ? "text-text-disabled" : "text-text-secondary")}>
             {isOn ? "On" : "Off"}
           </span>
         ) : null}

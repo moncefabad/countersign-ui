@@ -21,7 +21,7 @@ export function Example({ title, description, children, className }: { title: st
     <div className="flex flex-col gap-cs-2">
       <h3 className="text-heading-4 text-text-primary">{title}</h3>
       {description ? <p className="max-w-[680px] text-body-s text-text-secondary">{description}</p> : null}
-      <div className={cn("flex flex-wrap items-center gap-cs-3 rounded-md bg-surface-base p-cs-6 inset-ring inset-ring-border-subtle", className)}>{children}</div>
+      <div className={cn("flex flex-wrap items-center gap-cs-3 pt-cs-2", className)}>{children}</div>
     </div>
   );
 }
@@ -59,11 +59,11 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
         </Section>
 
         <Section title="Props" sub="Named like the Figma properties." id="props">
-          <ScrollX label={`${entry.name} props`} className="rounded-md inset-ring inset-ring-border-subtle">
+          <ScrollX label={`${entry.name} props`} className="rounded-sm">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <caption className="sr-only">{entry.name} props and the Figma property each one maps to</caption>
               <thead>
-                <tr className="bg-surface-raised shadow-[inset_0_-1px_0_var(--cs-border-default)]">
+                <tr className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
                   {["Prop", "Type", "Default", "Figma property"].map((h) => <th key={h} scope="col" className="px-cs-3 py-cs-2 text-label-s font-normal text-text-secondary">{h}</th>)}
                 </tr>
               </thead>
@@ -90,11 +90,11 @@ export function DocPage({ entry, examples }: { entry: Entry; examples: React.Rea
 
         <Section title="Do and don't" sub="What keeps it clear." id="guidance">
           <div className="grid gap-cs-4 md:grid-cols-2">
-            <div className="flex flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-subtle">
+            <div className="flex flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card">
               <h3 className="text-heading-4 text-text-primary">Do</h3>
               <ul className="flex list-disc flex-col gap-cs-2 pl-cs-5 text-body-s text-text-secondary">{doc.do.map((d) => <li key={d}>{d}</li>)}</ul>
             </div>
-            <div className="flex flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-subtle">
+            <div className="flex flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card">
               <h3 className="text-heading-4 text-text-primary">Don&apos;t</h3>
               <ul className="flex list-disc flex-col gap-cs-2 pl-cs-5 text-body-s text-text-secondary">{doc.dont.map((d) => <li key={d}>{d}</li>)}</ul>
             </div>

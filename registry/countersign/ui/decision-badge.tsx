@@ -12,12 +12,12 @@ import { QualifierTag, type QualifierTagProps } from "@/registry/countersign/ui/
  */
 
 const ROLE: Record<string, string> = {
-  neutral: "bg-status-neutral-bg text-status-neutral-fg inset-ring inset-ring-status-neutral-border",
-  attention: "bg-status-attention-bg text-status-attention-fg inset-ring inset-ring-status-attention-border",
-  positive: "bg-status-positive-bg text-status-positive-fg inset-ring inset-ring-status-positive-border",
-  negative: "bg-status-negative-bg text-status-negative-fg inset-ring inset-ring-status-negative-border",
-  fault: "bg-status-fault-bg text-status-fault-fg inset-ring inset-ring-status-fault-border",
-  unavailable: "bg-status-unavailable-bg text-status-unavailable-fg inset-ring inset-ring-status-unavailable-border",
+  neutral: "bg-status-neutral-bg text-status-neutral-fg",
+  attention: "bg-status-attention-bg text-status-attention-fg",
+  positive: "bg-status-positive-bg text-status-positive-fg",
+  negative: "bg-status-negative-bg text-status-negative-fg",
+  fault: "bg-status-fault-bg text-status-fault-fg",
+  unavailable: "bg-status-unavailable-bg text-status-unavailable-fg",
 };
 
 export type DecisionBadgeProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {

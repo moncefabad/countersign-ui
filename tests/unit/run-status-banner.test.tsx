@@ -22,11 +22,11 @@ describe("RunStatusBanner", () => {
     rerender(<RunStatusBanner state="waiting" summary="1 action needs you. The run continues after." />);
     expect(polite).toHaveTextContent("Waiting for review. 1 action needs you. The run continues after.");
   });
-  it("a fault is announced once as an alert and outlined in the fault border; Completed is never coloured", () => {
+  it("a fault is announced once as an alert; the card stays neutral in every state; Completed is never coloured", () => {
     const { container, rerender } = render(<RunStatusBanner state="running" summary="s" />);
     rerender(<RunStatusBanner state="completed-errors" summary="9 steps had no risk review because Risk check was unavailable." />);
     expect(screen.getByRole("alert")).toHaveTextContent("Completed with errors. 9 steps had no risk review");
-    expect(container.firstElementChild!.className).toContain("status-fault-border");
+    expect(container.firstElementChild!.className).not.toContain("status-");
     rerender(<RunStatusBanner state="completed" summary="500 steps" />);
     expect(screen.getByText("Completed").className).toContain("text-text-primary");
   });
