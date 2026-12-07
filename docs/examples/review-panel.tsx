@@ -6,7 +6,7 @@ import { ConfidenceIndicator } from "@/registry/countersign/ui/confidence-indica
 import { Button } from "@/registry/countersign/ui/button";
 import { DiffView } from "@/registry/countersign/ui/diff-view";
 import { Example } from "@/docs/site/doc-page";
-import { REFUND_PANEL, SAM, TRADE_PANEL } from "@/docs/fixtures";
+import { REFUND_PANEL, reviewExplanation, SAM, TRADE_PANEL } from "@/docs/fixtures";
 
 const DETAILS = [...REFUND_PANEL.details, { key: "Confidence", value: <ConfidenceIndicator value={0.82} showLabel={false} /> }];
 
@@ -15,7 +15,7 @@ function Live() {
   const [reason, setReason] = React.useState("");
   return (
     <div className="flex w-full flex-col gap-cs-3">
-      <ReviewPanel {...REFUND_PANEL} details={DETAILS} state={state} signedBy={SAM} signedAt="14:05:12" countdown={3} rejectedBy="Sam Reyes" rejectedAt="14:05:40" rejectReason={reason}
+      <ReviewPanel {...REFUND_PANEL} explanation={reviewExplanation(REFUND_PANEL.explanation, state)} details={DETAILS} state={state} signedBy={SAM} signedAt="14:05:12" countdown={3} rejectedBy="Sam Reyes" rejectedAt="14:05:40" rejectReason={reason}
         result="Ran at 14:05:15. refunds.issue returned succeeded in 840 ms · refund rf_3K9Q. Recorded in the timeline."
         onApprove={() => setState("approved")} onCancel={() => setState("needs-review")} onRun={() => setState("executed")} onReject={(r) => { setReason(r); setState("rejected"); }} onEdit={() => {}} onViewTimeline={() => {}} onOpenRaw={() => {}} />
       <div><Button variant="ghost" size="sm" label="Reset this example" onClick={() => setState("needs-review")} /></div>
@@ -45,7 +45,7 @@ export default function ReviewPanelExamples() {
       </Example>
       <Example title="States" description="All thirteen Figma states, as static examples. approve-unavailable is needs-review with the approveUnavailable reason: Approve keeps its place but is unavailable and explained, and Edit before running becomes the primary." className="grid items-start gap-cs-6 lg:grid-cols-2">
         <ReviewPanel {...REFUND_PANEL} title="Send refund of $240 to order #4831" details={DETAILS} state="approving" />
-        <ReviewPanel {...REFUND_PANEL} title="Send refund of $240 to order #4832" details={DETAILS} state="approved" signedBy={SAM} signedAt="14:05:12" consequence="Runs in 3 s. You can cancel until it runs." />
+        <ReviewPanel {...REFUND_PANEL} explanation={reviewExplanation(REFUND_PANEL.explanation, "approved")} title="Send refund of $240 to order #4832" details={DETAILS} state="approved" signedBy={SAM} signedAt="14:05:12" consequence="Runs in 3 s. You can cancel until it runs." />
         <ReviewPanel {...REFUND_PANEL} title="Send refund of $240 to order #4833" details={DETAILS} state="rejected" rejectedBy="Sam Reyes" rejectedAt="14:05:40" rejectReason="duplicate of refund rf_2P1A, sent on 28 Nov." explanation="Reviewed under the refund policy: $240.00 against a $100.00 auto-approve limit." />
         <ReviewPanel {...REFUND_PANEL} title="Send refund of $240 to order #4834" details={DETAILS} state="expired" expiredAt="expired 14:32:11" explanation="Needed review under the refund policy: $240.00 against a $100.00 auto-approve limit." consequence="Expired after 30 min with no review. Nothing ran." />
         <ReviewPanel {...TRADE_PANEL} title="Buy 100 ORBT at $104.69 (step 177)" state="override" allowOverride />

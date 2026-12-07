@@ -79,7 +79,7 @@ export default function Home() {
           <ul className="grid list-none gap-cs-3 p-0 md:grid-cols-2 lg:grid-cols-4">
             {FEATURED.map(([slug, line]) => (
               <li key={slug} className="relative flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-feature inset-ring inset-ring-border-card hover:bg-surface-feature-hover hover:inset-ring-border-feature-hover">
-                <div inert aria-hidden="true" className={cn("m-px h-[320px] overflow-hidden p-cs-6 [mask-image:linear-gradient(to_bottom,black_84%,transparent)]", { "review-panel": "max-md:h-[280px]", "explanation-card": "max-md:h-[268px]" }[slug] ?? "max-md:h-[216px]")}><Preview slug={slug} /></div>
+                <div inert aria-hidden="true" className={cn("m-px h-[320px] overflow-hidden p-cs-6", slug !== "review-panel" && "[mask-image:linear-gradient(to_bottom,black_84%,transparent)]", { "review-panel": "max-md:h-[280px]", "explanation-card": "max-md:h-[268px]" }[slug] ?? "max-md:h-[216px]")}><Preview slug={slug} /></div>
                 <div className="flex flex-col gap-cs-1 px-cs-6 pt-cs-2 pb-cs-8 max-md:pb-cs-6">
                   <h3 className="text-heading-4 text-text-primary"><Link href={`/components/${slug}`} className={cn("rounded-sm after:absolute after:inset-0 after:rounded-md", focusRing)}>{name(slug)}</Link></h3>
                   <p className="text-body-m text-balance text-text-secondary lg:min-h-10">{line}</p>

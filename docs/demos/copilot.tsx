@@ -18,7 +18,7 @@ import { SideDrawer } from "@/registry/countersign/ui/side-drawer";
 import { Input } from "@/registry/countersign/ui/input";
 import { Button } from "@/registry/countersign/ui/button";
 import { Toast, ToastProvider } from "@/registry/countersign/ui/toast";
-import { json } from "@/docs/fixtures";
+import { json, reviewExplanation } from "@/docs/fixtures";
 import { mixed } from "@/registry/countersign/lib/utils";
 import { QueueList } from "@/docs/demos/queue-list";
 import { COLUMNS, INITIAL_TIMELINE, ITEMS, SAM } from "@/docs/demos/copilot-data";
@@ -172,7 +172,7 @@ function CopilotDemoInner({ onReset }: { onReset: () => void }) {
                 expiry={item.panel.expiry}
                 expiredAt={item.panel.expiredAt}
                 title={item.panel.title}
-                explanation={rt.state === "overridden" ? `Approved by Sam Reyes, overriding Refund policy · refund over $500. $620.00 against a $500.00 limit, over by $120.00.` : item.panel.explanation}
+                explanation={rt.state === "overridden" ? `Approved by Sam Reyes, overriding Refund policy · refund over $500. $620.00 against a $500.00 limit, over by $120.00.` : reviewExplanation(item.panel.explanation, rt.state)}
                 details={item.panel.details}
                 toolCall={{ name: item.tool, input: json(item.panel.input) }}
                 consequence={item.panel.consequence || undefined}

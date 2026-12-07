@@ -90,3 +90,9 @@ export const PREFLIGHT_BLOCKING: PreflightItem = {
     { id: "cash15k", label: "Raise cash to $15,000", math: "100 × $120.00 = $12,000, within $15,000.", appliedDetail: "Cash raised to $15,000. 100 × $120.00 = $12,000.", runLabel: "Run with $15,000 cash" },
   ],
 };
+
+/** The explanation's tense follows the state: "Needs review" only while a person still has to decide. */
+export function reviewExplanation(text: string, state: string) {
+  const waiting = state === "needs-review" || state === "approving" || state === "rejecting";
+  return text.replace(/^Need(s|ed) review/, waiting ? "Needs review" : "Needed review");
+}

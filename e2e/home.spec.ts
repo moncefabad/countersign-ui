@@ -6,7 +6,12 @@ test("home stage: approve can be cancelled; edit opens the demo and never approv
   await panel.getByRole("button", { name: "Approve" }).click();
   await expect(panel.getByRole("button", { name: "Cancel before it runs" })).toBeVisible();
   await expect(panel.getByRole("list", { name: "Decision timeline" })).toContainText("Approved by Sam Reyes");
+  await expect(panel.getByText("Needed review · refund policy")).toBeVisible();
+  await expect(panel.getByText("Needs review · refund policy")).toHaveCount(0);
+  // The timeline keeps its history: the order did need review.
+  await expect(panel.getByRole("list", { name: "Decision timeline" }).getByText("Needs review")).toBeVisible();
   await panel.getByRole("button", { name: "Cancel before it runs" }).click();
+  await expect(panel.getByText("Needs review · refund policy")).toBeVisible();
   await expect(panel.getByRole("list", { name: "Decision timeline" })).not.toContainText("Approved by Sam Reyes");
   await expect(panel.getByRole("button", { name: "Approve" })).toBeVisible();
 

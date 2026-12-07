@@ -49,6 +49,7 @@ for (const reduce of [false, true]) {
       await expect(line).toHaveCount(1);
       expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe(reduce ? "none" : "cs-line-grow");
       await expect(page.getByRole("row", { name: /order 4821/ })).toContainText("Executed");
+      await expect(page.getByText("Needed review · refund policy")).toBeVisible();
       await axeWhileFrozen(page, "executed");
     });
 

@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { INITIAL_TIMELINE, ITEMS, SAM } from "@/docs/demos/copilot-data";
+import { reviewExplanation } from "@/docs/fixtures";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
 import { Button } from "@/registry/countersign/ui/button";
 import { DecisionTimeline, type TimelineEntry } from "@/registry/countersign/ui/decision-timeline";
@@ -33,7 +34,7 @@ function Live({ id, older }: { id: string; older: TimelineEntry[] }) {
       panel={
         <ReviewPanel
           className="max-w-none" state={state} actor={panel.actor} time={item.time} expiry={panel.expiry} title={panel.title}
-          explanation={state === "overridden" ? "Approved by Sam Reyes, overriding Refund policy. $620.00 against a $500.00 limit." : panel.explanation}
+          explanation={state === "overridden" ? "Approved by Sam Reyes, overriding Refund policy. $620.00 against a $500.00 limit." : reviewExplanation(panel.explanation, state)}
           details={panel.details} consequence={panel.consequence || undefined} signedBy={SAM} signedAt={AT} countdown={3} result="Ran once. Recorded in the timeline."
           rejectedBy={SAM.name} rejectedAt={AT} rejectReason={reason || undefined} overrideReason={reason} allowOverride={panel.allowOverride}
           original="Original: Rejected by Refund policy, kept on the record"

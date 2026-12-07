@@ -43,7 +43,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
   "decision-timeline": (
     <DecisionTimeline className={`${FLAT} -mx-cs-4 -mt-cs-4`} title="Order 4815" entries={[
       { id: "1", state: "executed", summary: "Refund sent", meta: "14:05:06" },
-      { id: "2", kind: "countersigned", state: "edited", signedBy: SAM, label: "Approved by Sam Reyes", time: "14:05:02" },
+      { id: "2", kind: "countersigned", state: "edited", signedBy: SAM, label: "Edited and approved by Sam Reyes", time: "14:05:02" },
       { id: "3", state: "needs-review", summary: "Over the limit", meta: "14:04:40" },
     ]} />
   ),
