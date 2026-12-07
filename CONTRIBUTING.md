@@ -22,7 +22,7 @@ It runs:
 - token parity with the Figma variables, and contrast for 304 colour pairs in both themes;
 - the DESIGN.md drift check, typecheck and lint;
 - 141 unit and principle tests;
-- the production build, then 206 browser tests: keyboard, demo flows, reduced motion, axe on every page in both themes, and no sideways scroll at 390 px.
+- the production build, then 208 browser tests: keyboard, demo flows, reduced motion, axe on every page in both themes, and no sideways scroll at 390 px.
 
 Investigate a failing test; don't rerun it until it passes. Notes on the browser tests are in [e2e/README.md](e2e/README.md).
 

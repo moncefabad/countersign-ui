@@ -74,7 +74,7 @@ export function StrokeMark({ draw = false, className }: { draw?: boolean; classN
         strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeDasharray="1"
+        strokeDasharray="1 2" // the gap is longer than the path, so the next dash never shows at its end
         strokeDashoffset="0"
         className={draw ? "animate-[cs-draw_var(--cs-motion-duration-countersign)_var(--cs-motion-easing-pen)_both] reduce-motion:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-standard)_both]" : undefined}
       />

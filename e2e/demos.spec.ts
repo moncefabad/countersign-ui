@@ -18,6 +18,34 @@ async function axeWhileFrozen(page: Page, label: string) {
 const focused = (page: Page) => page.locator(":focus");
 const panel = (page: Page) => page.getByRole("region", { name: /order #/ });
 
+// A repeating dash pattern with round caps can put a dot at the end of the path before the line gets there.
+// Measured at 2x: at 1x Chromium doesn't paint it.
+test.describe("countersign stroke at 2x", () => {
+  test.use({ deviceScaleFactor: 2 });
+  for (const theme of ["dark", "light"] as const) {
+    test(`countersign stroke: nothing shows at the far end until the line gets there · ${theme}`, async ({ page }) => {
+      await open(page, "/demos/copilot", theme);
+      await freezeClock(page);
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
+      await page.clock.runFor(700);
+      const path = panel(page).locator('[data-countersign-stroke="draw"] path');
+      const box = (await panel(page).locator("[data-countersign-stroke]").boundingBox())!;
+      const farEnd = () => page.screenshot({ clip: { x: box.x + 106, y: box.y - 4, width: 16, height: 14 } }); // the path ends at x 114, y 2
+      const at = (ms: number) => path.evaluate((el, t) => { const [a] = el.getAnimations(); a.pause(); a.currentTime = t; }, ms);
+      await at(0);
+      await path.evaluate((el) => { el.style.visibility = "hidden"; });
+      const empty = await farEnd();
+      await path.evaluate((el) => { el.style.visibility = ""; });
+      for (const ms of [0, 20, 40, 60, 80, 100]) {
+        await at(ms);
+        expect((await farEnd()).equals(empty), `far end empty at ${ms} ms`).toBe(true);
+      }
+      await at(640);
+      expect((await farEnd()).equals(empty), "far end drawn at 640 ms").toBe(false);
+    });
+  }
+});
+
 for (const reduce of [false, true]) {
   const suffix = reduce ? " · reduced motion" : "";
 
