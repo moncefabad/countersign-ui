@@ -21,6 +21,9 @@ import { isHuman, type HumanActor } from "@/registry/countersign/lib/decision";
  */
 
 const PATH = "M0 9.996C5 1.996 12-2.004 15 .996c3 3-5 10-6 6s10-5 18-2c14 5 46 4 87-3";
+// The second signature on a two-person sign-off. The first opens with a loop, this one closes with one. The order
+// decides which is drawn, never the person, so it doesn't pretend to be handwriting.
+const SECOND = "M2 12.5C24 7.5 62 3.5 90 6.2c8.5.8 15.5 4 12.5 6.6-3 2.5-8.5-1.3-4-6.3C102 2.6 108 1 116 2.5";
 
 export type CountersignStrokeProps = {
   /** The person who signed. Only a human actor type is accepted. */
@@ -63,11 +66,11 @@ export function CountersignStroke({ signedBy, signedAt, signerText, draw = false
 }
 
 /** The stroke on its own (decorative). Use inside a component that already says who signed. */
-export function StrokeMark({ draw = false, className }: { draw?: boolean; className?: string }) {
+export function StrokeMark({ draw = false, second = false, className }: { draw?: boolean; /** The second of two signatures. */ second?: boolean; className?: string }) {
   return (
     <svg aria-hidden="true" focusable="false" width="120" height="16" viewBox="0 0 120 16" overflow="visible" data-countersign-stroke={draw ? "draw" : "static"} className={cn("shrink-0 text-text-primary", className)}>
       <path
-        d={PATH}
+        d={second ? SECOND : PATH}
         pathLength={1}
         fill="none"
         stroke="currentColor"
