@@ -9,7 +9,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 
 ## Colour
 - [ ] No state, badge or label uses the accent (ion blue / `accent-*`). Accent appears only on: the focus outline, the **one** primary button, links (`accent-text`), selection and arrival washes (`accent-subtle`), and the Running live pulse.
-- [ ] **Exactly one ion primary button per view.** Override and Run anyway are never primary.
+- [ ] **Exactly one filled primary button per view.** Override and Run anyway are never primary.
 - [ ] No raw hex or arbitrary colour values (`text-[#…]`, `bg-[rgb…]`, inline `style={{ color }}`, hex in CSS), **including hex copied from DESIGN.md's front matter or colour tables**: write the token utility or `var(--cs-*)`. Search your files for `#` followed by hex digits before you finish.
 - [ ] No arbitrary layout values where a named utility exists: `max-w-content-max` / `max-w-content-prose`, `w-panel-review` / `w-panel-timeline` / `w-panel-detail` with `shrink-0` beside `min-w-0 flex-1`, hairlines as `inset-ring inset-ring-border-subtle` or `border-b border-border-subtle`.
 - [ ] Destructive actions are neutral (secondary + trash icon + explicit verb + confirmation), never red.

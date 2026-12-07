@@ -75,7 +75,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
             position="popper"
             sideOffset={4}
             className={cn(
-              "font-cs-sans z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-md bg-surface-overlay p-cs-1 inset-ring inset-ring-border-default shadow-floating",
+              "font-cs-sans z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-[calc(var(--cs-radius-sm)+var(--cs-space-1))] bg-surface-overlay p-cs-1 inset-ring inset-ring-border-default shadow-floating",
               "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-fast)_var(--cs-motion-easing-enter)] reduce-motion:animate-none",
             )}
           >
@@ -89,7 +89,7 @@ export function Select({ label, showLabel = true, options, value, defaultValue, 
                   disabled={o.disabled}
                   className={cn(
                     "flex h-row-height cursor-default items-center gap-cs-2 rounded-sm px-cs-2 text-body-m text-text-primary outline-none select-none",
-                    "data-highlighted:bg-surface-raised data-disabled:text-text-disabled",
+                    "data-highlighted:bg-surface-hover data-disabled:text-text-disabled",
                   )}
                 >
                   <SelectPrimitive.ItemIndicator className="contents">

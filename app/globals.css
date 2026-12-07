@@ -20,3 +20,13 @@
     background: var(--cs-accent-subtle);
   }
 }
+
+/* The one decorative light on the site: a still ion glow rising behind the product frame on the home page. */
+.site-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -120px -16px auto;
+  height: 340px;
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--cs-accent-default) 42%, transparent), color-mix(in oklab, var(--cs-accent-default) 15%, transparent) 45%, transparent);
+  pointer-events: none;
+}

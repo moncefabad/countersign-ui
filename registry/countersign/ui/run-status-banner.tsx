@@ -49,7 +49,7 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
     <div
       data-run-state={state}
       className={cn(
-        "flex flex-col gap-cs-2 rounded-md bg-surface-raised px-cs-4 py-cs-3",
+        "font-cs-sans flex flex-col gap-cs-3 rounded-md bg-surface-raised px-cs-5 py-cs-4",
         fault ? "inset-ring inset-ring-status-fault-border shadow-raised" : "inset-ring inset-ring-border-subtle shadow-raised",
         className,
       )}
@@ -71,7 +71,7 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
           aria-valuemax={progress.total}
           aria-valuenow={progress.current}
           aria-valuetext={`step ${progress.current} of ${progress.total}`}
-          className="h-1 overflow-hidden rounded-pill bg-surface-inset"
+          className="h-1 overflow-hidden rounded-pill bg-border-default"
         >
           <div className="h-full rounded-pill bg-text-secondary" style={{ width: `${Math.min(100, (progress.current / progress.total) * 100)}%` }} />
         </div>

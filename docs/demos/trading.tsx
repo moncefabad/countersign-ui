@@ -65,7 +65,7 @@ function Header({ eyebrow, title, onReset }: { eyebrow: string; title: string; o
         <Button variant="ghost" size="sm" icon={RotateCcw} showIcon label="Reset demo" onClick={onReset} />
       </div>
       <div className="flex flex-wrap items-end justify-between gap-cs-3">
-        <h1 className="text-display-l text-text-primary max-md:text-heading-1">{title}</h1>
+        <h1 className="text-heading-1 text-text-primary max-md:text-heading-2">{title}</h1>
         <div className="flex items-center gap-cs-2"><QualifierTag qualifier="simulated" /><Badge label="Seed 1234" /></div>
       </div>
       <p className="max-w-[680px] text-body-s text-text-tertiary">A live demo built only from Countersign registry components. Synthetic prices from a seeded simulator: no market data, no network calls, nothing saved.</p>
@@ -100,7 +100,7 @@ function Review({ onReset, onRun }: { onReset: () => void; onRun: (s: { quantity
   ];
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-10 md:px-cs-10">
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-12 md:px-cs-10">
       <Header eyebrow="Strategy run 7f2e · ORBT (synthetic) · finished 14:06" title="9 steps had no risk review" onReset={onReset} />
       <RunStatusBanner state="completed-errors" summary="500 steps · 6 executed, 2 rejected · 9 steps had no risk review because Risk check was unavailable." action={{ label: "View problems", onClick: viewProblems }} />
       <div className="grid grid-cols-2 gap-cs-3 md:gap-cs-4 xl:grid-cols-4">
@@ -177,7 +177,7 @@ function Live({ settings, label, onBack, onReset }: { settings: { quantity: numb
   const sel = events.find((e) => e.id === selected) ?? lastRejected;
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-10 md:px-cs-10">
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-cs-6 px-cs-4 py-cs-12 md:px-cs-10">
       <Header eyebrow={`Strategy run 7f2f · ORBT (synthetic) · ${label} · quantity ${settings.quantity}, cap ${money(settings.cap, { cents: false })}`} title={title} onReset={onReset} />
       <RunStatusBanner state={state} summary={summary} announcement={state === "running" ? "Run started, 500 steps." : undefined} progress={{ current: at, total: 500 }}
         action={state === "running" ? { label: "Cancel", onClick: () => setCancelled(true) } : { label: "Back to run 7f2e", onClick: onBack }} />

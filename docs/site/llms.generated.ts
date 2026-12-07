@@ -8,7 +8,7 @@ export const LLMS_ENTRIES: { title: string; path: string; summary: string }[] = 
   {
     "title": "Button and icon button",
     "path": "/components/button.md",
-    "summary": "Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral."
+    "summary": "Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral."
   },
   {
     "title": "Input",

@@ -38,16 +38,17 @@ function leaves(obj, prefix = []) {
   }
   return out;
 }
-const SEMANTIC = ["surface", "border", "text", "accent", "status"];
+const SEMANTIC = ["surface", "border", "text", "action", "accent", "status"];
 const colorRows = SEMANTIC.flatMap((g) => leaves(T[g], [g])).map(([p, leaf]) => {
   const m = leaf.$extensions["com.countersign"].modes;
   return { name: p.join("-"), figma: p.join("/"), dark: hex(resolve(m.Dark, "Dark")), light: hex(resolve(m.Light, "Light")) };
 });
 const PURPOSE = {
-  "surface-base": "Page background", "surface-raised": "Cards, panels, table body", "surface-overlay": "Dialogs, drawers, popovers, toasts", "surface-inset": "Code blocks, raw JSON, input wells, loading placeholders",
-  "border-subtle": "Row dividers, hairlines (decorative)", "border-default": "Panel outlines (decorative)", "border-strong": "Input, checkbox and secondary button boundaries (3:1)",
+  "surface-base": "Page background", "surface-raised": "Cards, panels, table body", "surface-overlay": "Dialogs, drawers, popovers, toasts", "surface-inset": "Code blocks, raw JSON, input wells, tab tracks", "surface-hover": "Row, menu and ghost hover; disabled fills; loading placeholders",
+  "border-subtle": "Row dividers, hairlines (decorative)", "border-default": "Panel outlines (decorative)", "border-strong": "Input and checkbox boundaries, the selected tab's outline (3:1)",
   "text-primary": "Body text, headings, primary values", "text-secondary": "Supporting text, explanations", "text-tertiary": "Metadata, timestamps, captions (still 4.5:1)", "text-disabled": "Disabled controls only (exempt)", "text-inverse": "Text on an inverted chip",
-  "accent-default": "The one primary button fill (ion)", "accent-hover": "Primary hover", "accent-pressed": "Primary pressed", "accent-subtle": "Selected row wash; streaming arrival wash", "accent-focus-ring": "Keyboard focus outline", "accent-live": "The live pulse only", "accent-on-accent": "Text on the primary fill", "accent-text": "Links and text buttons (never a status)",
+  "action-primary": "The one filled primary per view (ink)", "action-primary-hover": "Primary hover", "action-primary-pressed": "Primary pressed", "action-on-primary": "Text on the primary fill", "action-secondary": "Secondary and destructive button fill, badges, the selected tab", "action-secondary-hover": "Secondary hover", "action-secondary-pressed": "Secondary pressed",
+  "accent-default": "Ion marks; never a button fill", "accent-hover": "Lighter ion step", "accent-pressed": "Darker ion step", "accent-subtle": "Selected row wash; streaming arrival wash", "accent-focus-ring": "Keyboard focus outline", "accent-live": "The live pulse only", "accent-on-accent": "Text on an ion mark", "accent-text": "Links and text buttons (never a status)",
 };
 const ROLE_MEANING = {
   neutral: "Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen",
@@ -78,8 +79,8 @@ const MOTION = {
 };
 const y = (s) => (/^[\w-]+$/.test(String(s)) ? s : JSON.stringify(s));
 function frontmatter() {
-  const L = ["---", "version: alpha", "name: Countersign", `description: ${y("Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, the primary action and the live pulse.")}`, "colors:"];
-  const accent = colorRows.find((r) => r.name === "accent-default");
+  const L = ["---", "version: alpha", "name: Countersign", `description: ${y("Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, selection, links and live signals.")}`, "colors:"];
+  const accent = colorRows.find((r) => r.name === "action-primary");
   L.push(`  primary: ${y(accent.dark)}`);
   for (const mode of ["dark", "light"]) {
     L.push(`  ${mode}:`);
@@ -98,21 +99,20 @@ function frontmatter() {
   L.push("motion:");
   for (const [k, v] of Object.entries(MOTION)) L.push(`  ${k}:`, `    duration: ${v.duration}`, `    timingFunction: ${y(v.timingFunction)}`);
   // Component tokens, generated for both themes (the format has no theme concept, so each entry ends in -dark or -light).
-  // button-secondary has no backgroundColor: it is transparent over whatever surface holds it (the linter reads "transparent" as black).
   // Borders, outlines and the live pulse have no component property in the format; they stay in the colour map and the prose.
   const C = (t) => (k) => `"{colors.${t}.${k}}"`;
   const comp = (t) => { const c = C(t); return {
     "page": { backgroundColor: c("surface-base"), textColor: c("text-primary"), typography: '"{typography.body-m}"' },
-    "panel": { backgroundColor: c("surface-raised"), textColor: c("text-primary"), rounded: '"{rounded.md}"', padding: "12px" },
-    "panel-overlay": { backgroundColor: c("surface-overlay"), textColor: c("text-primary"), rounded: '"{rounded.md}"', padding: "16px" },
+    "panel": { backgroundColor: c("surface-raised"), textColor: c("text-primary"), rounded: '"{rounded.md}"', padding: "16px" },
+    "panel-overlay": { backgroundColor: c("surface-overlay"), textColor: c("text-primary"), rounded: '"{rounded.lg}"', padding: "24px" },
     "code-block": { backgroundColor: c("surface-inset"), textColor: c("text-primary"), typography: '"{typography.code-m}"', rounded: '"{rounded.sm}"', padding: "12px" },
-    "button-primary": { backgroundColor: c("accent-default"), textColor: c("accent-on-accent"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "32px" },
-    "button-primary-hover": { backgroundColor: c("accent-hover") },
-    "button-primary-pressed": { backgroundColor: c("accent-pressed") },
-    "button-primary-disabled": { backgroundColor: c("surface-overlay"), textColor: c("text-disabled") },
-    "button-secondary": { textColor: c("text-primary"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "32px" },
-    "button-secondary-hover": { backgroundColor: c("surface-overlay") },
-    "button-secondary-pressed": { backgroundColor: c("surface-inset") },
+    "button-primary": { backgroundColor: c("action-primary"), textColor: c("action-on-primary"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "34px" },
+    "button-primary-hover": { backgroundColor: c("action-primary-hover") },
+    "button-primary-pressed": { backgroundColor: c("action-primary-pressed") },
+    "button-primary-disabled": { backgroundColor: c("surface-hover"), textColor: c("text-disabled") },
+    "button-secondary": { backgroundColor: c("action-secondary"), textColor: c("text-primary"), typography: '"{typography.label-m}"', rounded: '"{rounded.pill}"', height: "34px" },
+    "button-secondary-hover": { backgroundColor: c("action-secondary-hover") },
+    "button-secondary-pressed": { backgroundColor: c("action-secondary-pressed") },
     "text-secondary": { textColor: c("text-secondary"), typography: '"{typography.body-s}"' },
     "caption": { textColor: c("text-tertiary"), typography: '"{typography.caption}"' },
     "link": { textColor: c("accent-text") },
@@ -149,7 +149,7 @@ const elevation = () => {
   const dark = block('[data-theme="dark"]'), light = block('[data-theme="light"]');
   return table(["Elevation", "Dark", "Light", "Use"], [["raised", "raised", "Cards, panels"], ["floating", "floating", "Menus, listboxes, popovers, tooltips"], ["overlay", "overlay", "Dialogs, drawers, toasts"]].map(([k, , use]) => [`\`--cs-elevation-${k}\``, `\`${val(dark, k)}\``, `\`${val(light, k)}\``, use]));
 };
-const radius = () => table(["Token", "Value", "Use"], dims("radius").map(({ name, leaf }) => [`\`rounded-${name}\``, `${px(leaf)} px`, { none: "Table cells, full-bleed rows", sm: "Inputs, code blocks, swatches", md: "Cards, panels, dialogs", pill: "Buttons, badges, tags" }[name] ?? ""]));
+const radius = () => table(["Token", "Value", "Use"], dims("radius").map(({ name, leaf }) => [`\`rounded-${name}\``, `${px(leaf)} px`, { none: "Table cells, full-bleed rows", xs: "Checkboxes, meter segments", sm: "Inputs, code and nested blocks, tooltips", md: "Cards, panels, toasts", lg: "Dialogs, drawers, outer frames", pill: "Buttons, badges, tags, tabs" }[name] ?? ""]));
 const motion = () => table(["Motion token", "Duration", "Easing"], Object.entries(MOTION).map(([k, v]) => [`\`${k}\``, v.duration, `\`${v.timingFunction}\``]));
 const decisions = () => table(["State (code)", "UI label", "Glyph", "Ref", "Colour role", "Meaning", "Can the person act?"], DECISION_STATES.map((s) => [`\`${s}\``, `**${DECISION[s].label}**`, DECISION[s].glyph, DECISION[s].ref, `\`status/${DECISION[s].role}\``, DECISION[s].meaning, DECISION[s].act]));
 const runs = () => table(["State (code)", "UI label", "Glyph", "Ref", "Colour role", "Meaning"], RUN_STATES.map((s) => [`\`${s}\``, `**${RUN[s].label}**`, RUN[s].glyph, RUN[s].ref || "—", s === "running" ? "`status/neutral` frame + `accent/live` pulse" : RUN[s].role === "none" ? "`text/secondary`" : `\`status/${RUN[s].role}\``, RUN[s].meaning]));

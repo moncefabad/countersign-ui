@@ -24,10 +24,11 @@ describe("Button", () => {
       }
   });
 
-  it("uses ion only on primary", () => {
+  it("only primary has the ink fill, and no button uses ion", () => {
     render(<><Button label="p" /><Button variant="secondary" label="s" /><Button variant="ghost" label="g" /><Button variant="destructive" label="d" /></>);
-    expect(screen.getByRole("button", { name: "p" }).className).toContain("bg-accent-default");
-    for (const n of ["s", "g", "d"]) expect(screen.getByRole("button", { name: n }).className).not.toMatch(/accent-(default|hover|pressed)/);
+    expect(screen.getByRole("button", { name: "p" }).className).toContain("bg-action-primary");
+    for (const n of ["s", "g", "d"]) expect(screen.getByRole("button", { name: n }).className).not.toContain("bg-action-primary");
+    for (const n of ["p", "s", "g", "d"]) expect(screen.getByRole("button", { name: n }).className).not.toMatch(/accent-(default|hover|pressed|on-accent)/);
   });
 
   it("shows the trash icon on destructive by default and not elsewhere", () => {

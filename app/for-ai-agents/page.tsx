@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import { DocShell, PageHeader, Prose } from "@/docs/site/shell";
+import { DocShell, PageHeader, Prose, SectionHeading } from "@/docs/site/shell";
 import { COMPONENTS, SITE_URL } from "@/docs/site/content";
 import { CopyCommand } from "@/docs/site/copy-command";
 
@@ -24,7 +24,7 @@ export default function ForAgents() {
     <DocShell current="/for-ai-agents">
       <PageHeader overline="Start" title="For AI agents" lede="Countersign describes itself in DESIGN.md, the open format coding agents read to build matching UI. The token and vocabulary sections are generated from the Figma tokens and the decision model, so they can't drift." />
       <section aria-labelledby="files" className="flex flex-col gap-cs-3">
-        <h2 id="files" className="text-heading-2 text-text-primary">Files</h2>
+        <SectionHeading id="files" title="Files" sub="What to point an agent at." />
         <Prose>
           <ul className="list-disc pl-cs-5">
             <li><a className="underline" href="/DESIGN.md">/DESIGN.md</a>: the whole system (YAML tokens, then rules, vocabulary, components, patterns and anti-patterns).</li>
@@ -36,13 +36,13 @@ export default function ForAgents() {
         <CopyCommand command={`curl -O ${SITE_URL}/DESIGN.md`} />
       </section>
       <section aria-labelledby="mdpages" className="flex flex-col gap-cs-3">
-        <h2 id="mdpages" className="text-heading-2 text-text-primary">Component pages as Markdown</h2>
+        <SectionHeading id="mdpages" title="Component pages as Markdown" sub="One plain file for each." />
         <ul className="grid list-none gap-cs-1 p-0 text-body-s sm:grid-cols-2 lg:grid-cols-3">
           {COMPONENTS.map((c) => <li key={c.slug}><a className="inline-flex min-h-6 items-center font-mono text-data-s text-accent-text underline" href={`/components/${c.slug}.md`}>{c.slug}.md</a></li>)}
         </ul>
       </section>
       <section aria-labelledby="design-md" className="flex flex-col gap-cs-3">
-        <h2 id="design-md" className="text-heading-2 text-text-primary">DESIGN.md</h2>
+        <SectionHeading id="design-md" title="DESIGN.md" sub="The whole system in one file." />
         <div
           className="design-md flex max-w-[960px] flex-col gap-cs-3 text-body-m text-text-secondary [&_code]:font-mono [&_code]:text-data-s [&_code]:text-text-primary [&_h3]:mt-cs-8 [&_h3]:text-heading-3 [&_h3]:text-text-primary [&_h4]:mt-cs-4 [&_h4]:text-heading-4 [&_h4]:text-text-primary [&_h5]:text-label-m [&_h5]:text-text-primary [&_.table-scroll]:max-w-full [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:rounded-sm [&_.table-scroll:focus-visible]:outline-2 [&_.table-scroll:focus-visible]:outline-solid [&_.table-scroll:focus-visible]:outline-accent-focus-ring [&_li]:ml-cs-5 [&_ol]:list-decimal [&_strong]:font-medium [&_strong]:text-text-primary [&_table]:min-w-[640px] [&_table]:border-collapse [&_table]:text-body-s [&_td]:border-t [&_td]:border-border-subtle [&_td]:px-cs-2 [&_td]:py-cs-1 [&_td]:align-top [&_th]:px-cs-2 [&_th]:py-cs-1 [&_th]:text-left [&_th]:text-label-s [&_th]:font-normal [&_th]:text-text-tertiary [&_ul]:list-disc"
           dangerouslySetInnerHTML={{ __html: html }}

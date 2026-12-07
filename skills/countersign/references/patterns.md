@@ -39,7 +39,7 @@ export function Review() {
   return (
     <main className="mx-auto flex max-w-content-max flex-col gap-cs-6 p-cs-8">
       <h1 className="text-heading-1">One action needs your signature</h1>
-      {/* One ion primary per view: the banner's action is secondary while the panel is open. */}
+      {/* One filled primary per view: the banner's action is secondary while the panel is open. */}
       <RunStatusBanner state="waiting" summary="1 action needs you. The session continues after." action={{ label: "Review now", variant: "secondary" }} />
       <div className="flex flex-col gap-cs-6 lg:flex-row lg:items-start">
         <ReviewPanel

@@ -6,13 +6,13 @@ import { Example } from "@/docs/site/doc-page";
 export default function ButtonExamples() {
   return (
     <>
-      <Example title="Variants" description="One ion primary per view. Secondary and ghost are neutral. Destructive is neutral too, with the trash icon and an explicit verb; it always opens a destructive Dialog.">
+      <Example title="Variants" description="One filled primary per view. Secondary and ghost are neutral. Destructive is neutral too, with the trash icon and an explicit verb; it always opens a destructive Dialog.">
         <Button variant="primary" label="Approve refund" />
         <Button variant="secondary" label="Edit before running" />
         <Button variant="ghost" label="Open raw call" />
         <Button variant="destructive" label="Delete strategy" />
       </Example>
-      <Example title="Sizes" description="md is 32 px in Compact and 36 px in Comfortable; sm is 24 / 28 px.">
+      <Example title="Sizes" description="md is 34 px in Compact and 40 px in Comfortable; sm is 28 / 32 px.">
         <Button size="md" label="Run" />
         <Button size="sm" label="Run" />
         <Button size="sm" variant="secondary" label="Retry step 97" icon={RotateCcw} showIcon />

@@ -1,8 +1,8 @@
 # Button and icon button
 
-Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.
+Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral.
 
-Starts an action. Pill shaped. One primary (ion) action per view. Destructive actions are neutral: colour only ever means a state.
+Starts an action. Pill shaped. One filled primary (ink: near-white in Dark, near-black in Light) per view. Destructive actions are neutral: colour only ever means a state.
 
 ## Install
 
@@ -51,10 +51,10 @@ default, hover, focus-visible (focus ring), pressed, disabled (exempt), loading 
 
 ## Don't
 
-- Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
+- Don't use ion as a button fill: ion is for focus, selection, links and live signals.
 - Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
 - Don't colour destructive buttons: fault (pink) means the system broke, and no status colour is ever borrowed for an action.
-- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/overlay, pressed is surface/inset.
+- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/hover, pressed is action/secondary.
 
 ## Copy
 

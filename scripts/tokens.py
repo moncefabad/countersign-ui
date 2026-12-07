@@ -38,9 +38,10 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 # ---------- primitives (OKLCH) ----------
-GRAY_H, GRAY_C = 255, 0.006
-gray_L = {0: 1.0, 25: .985, 50: .97, 100: .94, 150: .91, 200: .87, 300: .80, 400: .70, 500: .60,
-          600: .52, 700: .43, 750: .37, 800: .31, 850: .265, 900: .225, 925: .2, 950: .178, 975: .158, 1000: .14}
+# Dark steps (700 and down) are pure neutral; the light steps carry a trace of cool so white pages don't look yellow.
+GRAY_H, GRAY_C = 286, 0.0018
+gray_L = {0: 1.0, 25: .984, 50: .968, 100: .938, 150: .915, 200: .875, 300: .785, 400: .70, 500: .615,
+          600: .53, 700: .43, 750: .325, 800: .288, 850: .266, 875: .24, 900: .222, 925: .204, 950: .168, 975: .146, 1000: .115}
 ramp_L = {50: .97, 100: .935, 200: .88, 300: .81, 400: .73, 500: .65, 600: .57, 700: .49, 800: .41, 900: .33, 950: .26}
 # chroma envelope: lower at extremes
 def env(L, peak):
@@ -54,11 +55,12 @@ HUES = {  # name: (hue, peak chroma)
     "magenta": (355, 0.17),     # status.fault
     "slate": (285, 0.045),      # status.unavailable
 }
-prim = {f"gray/{k}": to_hex(L, GRAY_C if k not in (0,) else 0, GRAY_H) for k, L in gray_L.items()}
+prim = {f"gray/{k}": to_hex(L, GRAY_C if 0 < k < 700 else 0, GRAY_H) for k, L in gray_L.items()}
 for name, (h, pk) in HUES.items():
     for k, L in ramp_L.items():
         C = env(L, pk)
         if k == 950: C = pk * 0.28
+        if (name, k) == ("ion", 950): L, C = .245, .036  # the selection wash: quiet on near-black
         prim[f"{name}/{k}"] = to_hex(L, C, h)
 
 # ---------- semantic (alias -> primitive), per mode ----------
@@ -66,21 +68,26 @@ STATUS = {"neutral": "gray", "attention": "amber", "positive": "green",
           "negative": "vermilion", "fault": "magenta", "unavailable": "slate"}
 sem = {"Dark": {}, "Light": {}}
 D, Lt = sem["Dark"], sem["Light"]
-# surfaces
-D.update({"surface/base": "gray/950", "surface/raised": "gray/900", "surface/overlay": "gray/850", "surface/inset": "gray/1000"})
-Lt.update({"surface/base": "gray/25", "surface/raised": "gray/0", "surface/overlay": "gray/0", "surface/inset": "gray/50"})
+# surfaces. Dark: cards sit above a near-black page, nested blocks are cut back into them. Light: a white page,
+# cards a breath darker than it, and white nested blocks and fields, so depth reads without shadows.
+D.update({"surface/base": "gray/975", "surface/raised": "gray/925", "surface/overlay": "gray/900", "surface/inset": "gray/950", "surface/hover": "gray/875"})
+Lt.update({"surface/base": "gray/0", "surface/raised": "gray/25", "surface/overlay": "gray/0", "surface/inset": "gray/0", "surface/hover": "gray/50"})
 # borders
-D.update({"border/subtle": "gray/800", "border/default": "gray/750", "border/strong": "gray/500"})
-Lt.update({"border/subtle": "gray/100", "border/default": "gray/200", "border/strong": "gray/500"})
+D.update({"border/subtle": "gray/800", "border/default": "gray/750", "border/strong": "gray/600"})
+Lt.update({"border/subtle": "gray/150", "border/default": "gray/200", "border/strong": "gray/500"})
 # text
-D.update({"text/primary": "gray/50", "text/secondary": "gray/300", "text/tertiary": "gray/400", "text/disabled": "gray/700", "text/inverse": "gray/950"})
-Lt.update({"text/primary": "gray/975", "text/secondary": "gray/700", "text/tertiary": "gray/600", "text/disabled": "gray/300", "text/inverse": "gray/25"})
+D.update({"text/primary": "gray/100", "text/secondary": "gray/300", "text/tertiary": "gray/400", "text/disabled": "gray/700", "text/inverse": "gray/975"})
+Lt.update({"text/primary": "gray/950", "text/secondary": "gray/700", "text/tertiary": "gray/600", "text/disabled": "gray/300", "text/inverse": "gray/0"})
+# actions: the filled primary is ink (near-white on dark, near-black on light); the secondary is a soft neutral fill
+D.update({"action/primary": "gray/50", "action/primary-hover": "gray/0", "action/primary-pressed": "gray/200", "action/on-primary": "gray/1000",
+          "action/secondary": "gray/850", "action/secondary-hover": "gray/750", "action/secondary-pressed": "gray/900"})
+Lt.update({"action/primary": "gray/925", "action/primary-hover": "gray/750", "action/primary-pressed": "gray/1000", "action/on-primary": "gray/0",
+           "action/secondary": "gray/100", "action/secondary-hover": "gray/200", "action/secondary-pressed": "gray/150"})
 # accent (ion)
 D.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/950",
           "accent/focus-ring": "ion/300", "accent/live": "ion/400", "accent/on-accent": "gray/1000", "accent/text": "ion/300"})
-# Light keeps the vivid ion fill for primary actions, with dark text on it. Hover lightens and
-# pressed darkens, the same steps as Dark, so dark text stays above 6:1 in every state. Focus ring, live
-# signal and accent text use deeper steps so they reach 3:1 / 4.5:1 on light surfaces.
+# Ion marks focus, selection, links and live signals; it is never a button fill. Light uses deeper steps for the
+# focus ring, live signal and accent text so they reach 3:1 / 4.5:1 on white.
 Lt.update({"accent/default": "ion/400", "accent/hover": "ion/300", "accent/pressed": "ion/500", "accent/subtle": "ion/50",
            "accent/focus-ring": "ion/600", "accent/live": "ion/600", "accent/on-accent": "gray/1000", "accent/text": "ion/700"})
 # status roles
@@ -95,7 +102,7 @@ for role, hue in STATUS.items():
 def hx(mode, tok): return prim[sem[mode][tok]]
 
 # ---------- pairs ----------
-SURF = ["surface/base", "surface/raised", "surface/overlay", "surface/inset"]
+SURF = ["surface/base", "surface/raised", "surface/overlay", "surface/inset", "surface/hover"]
 checks = []  # (mode, kind, fg, bg, min)
 for m in sem:
     for t in ["text/primary", "text/secondary", "text/tertiary", "accent/text"]:
@@ -104,17 +111,22 @@ for m in sem:
         checks.append((m, "text", t, "accent/subtle", 4.5))
     for a in ["accent/default", "accent/hover", "accent/pressed"]:
         checks.append((m, "text", "accent/on-accent", a, 4.5))
+    for a in ["action/primary", "action/primary-hover", "action/primary-pressed"]:
+        checks.append((m, "text", "action/on-primary", a, 4.5))
+    for a in ["action/secondary", "action/secondary-hover", "action/secondary-pressed"]:
+        checks.append((m, "text", "text/primary", a, 4.5))
+    for s in SURF: checks.append((m, "graphic", "action/primary", s, 3.0))
     for role in STATUS:
         for s in SURF: checks.append((m, "text", f"status/{role}/fg", s, 4.5))
         checks.append((m, "text", f"status/{role}/fg", f"status/{role}/bg", 4.5))
         checks.append((m, "text", "text/primary", f"status/{role}/bg", 4.5))
         for s in SURF:
             checks.append((m, "graphic", f"status/{role}/border", s, 3.0))
-    # accent/default is a filled button identified by its label, so its fill isn't a
-    # required boundary (WCAG 1.4.11). It's reported as decorative below.
+    # accent/default and action/secondary aren't required boundaries (WCAG 1.4.11): a label always identifies the
+    # control. They're reported as decorative below.
     for g in ["border/strong", "accent/focus-ring", "accent/live"]:
         for s in SURF: checks.append((m, "graphic", g, s, 3.0))
-    for b in ["border/subtle", "border/default", "accent/default"]:
+    for b in ["border/subtle", "border/default", "accent/default", "action/secondary"]:
         checks.append((m, "decorative", b, "surface/base", 0))
     checks.append((m, "exempt (disabled)", "text/disabled", "surface/base", 0))
 

@@ -44,7 +44,7 @@ Step 4. Two product screens built only from Countersign component instances plus
 
 **Components used:**
 - Page header (lg, no tags);
-- Run status banner (waiting: "3 actions need you…"). "Review now" is secondary while the review panel is open, so Approve is the only ion button; it is primary only in C1, where the panel is closed;
+- Run status banner (waiting: "3 actions need you…"). "Review now" is secondary while the review panel is open, so Approve is the only filled primary; it is primary only in C1, where the panel is closed;
 - Data freshness indicator (updated: "Customer data updated 14:05:12 · 2 min ago");
 - Data table (`width=fill`, so its right edge lines up with the cards below) as the queue, newest first. Decision cells show 3 × Needs review, Edited before running and Expired (order 4799, "no review in 30 min"). The selected row is order 4821, and the timeline highlights the same item (its Needs review entry); the footer says "5 of 14 actions today · newest first".
 - Review panel (needs-review, order 4821: expiry, consequence line, Approve · Edit before running · Reject);
@@ -61,7 +61,7 @@ Before/after at 2x in `design/screenshots/fixes/`: `CopilotReviewQueue{Dark,Ligh
 
 **Copilot**
 - One selection per screen: the table and the timeline both highlight order 4821.
-- One ion primary per view: banner "Review now" is secondary while the panel is open.
+- One filled primary per view: banner "Review now" is secondary while the panel is open.
 - One fact, one time, everywhere. Order 4815 was edited at 14:05:02 and ran 14:05:05 → 14:05:06 (840 ms) in the table, tool call, diff, timeline and toast; order 4821 was proposed at 14:05:10 and expires in 28 min in the table, panel and timeline. Amounts were checked: $240.00 / $180.00 / $620.00 / $95.00 / $1,180.00, 312 emails, 3 need review, 5 of 14 actions, 7 of 19 timeline entries. The second toast moved to order 4834, which isn't used elsewhere.
 - Tool-call header: the empty spacer is gone; the status takes the free space, so the header sits on the Compact rhythm.
 - The queue table uses `width=fill`.

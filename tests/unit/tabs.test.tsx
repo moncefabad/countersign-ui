@@ -50,10 +50,11 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "A" })).toBeInTheDocument();
   });
 
-  it("selected tab is carried by underline, not ion", () => {
+  it("selected tab is carried by a soft fill and a 3:1 outline, not ion", () => {
     render(<Demo />);
     const cls = screen.getByRole("tab", { name: /^Timeline,\s?500$/ }).className;
-    expect(cls).toContain("data-[state=active]:shadow-[inset_0_-2px_0_var(--cs-text-primary)]");
+    expect(cls).toContain("data-[state=active]:bg-action-secondary");
+    expect(cls).toContain("data-[state=active]:inset-ring-border-strong");
     expect(cls).not.toContain("accent-default");
   });
 });

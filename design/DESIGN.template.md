@@ -16,18 +16,18 @@ Countersign is a design system for interfaces where automation makes decisions a
 2. **A failure is never a decision.** When a system fails, say so with the diamond family (Unavailable, Approved, not executed), its own label and colour. Never draw a timeout, error or outage as a rejection, even when the system fails closed. A run with any fault ends "Completed with errors", never "Completed". Count faults and rejections apart.
 3. **Nothing happens off the record.** Every step has a state, an actor and a time, including Held ("no action, already in a position"). Label what isn't plain observed fact: Simulated, Estimated, Stale · 14 min, Not logged. A value that was never recorded is never shown as 0, a dash or a blank.
 4. **The person has the last word.** Always offer Approve, Edit before running, Reject, in that order, before anything runs. Keep anything still cancellable visibly cancellable until it runs. Record overrides with the person, the time, the reason and the decision overridden; the original rejection stays visible. The countersign stroke is for people only.
-5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label, never the only one. Ion blue is kept for focus, the one primary action per view and the live pulse, never for a status. Motion is kept for three moments: the countersign stroke, an audit line drawing to a new entry, a streaming row arriving.
+5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label, never the only one. Ion blue is kept for focus, selection, links and live signals, never for a status or a button fill. Motion is kept for three moments: the countersign stroke, an audit line drawing to a new entry, a streaming row arriving.
 
 ## Colors
 
-The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. Ion blue (`primary`) means focus, the primary action or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
+The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. The one filled primary per view is ink (`action-primary`): near-white on dark, near-black on light. Ion blue means focus, selection, a link or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
 
 
 **In code, never the hex.** Use the utility (`bg-status-attention-bg`, `text-text-secondary`) or `var(--cs-status-attention-bg)`. The hex values below are for reference and for tools that read this file.
 
 {{colors}}
 
-Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 194 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
+Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 256 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
 
 ## Typography
 
@@ -37,7 +37,7 @@ Geist for words, Geist Mono (tabular by construction) for every number, ID, time
 
 ## Layout
 
-A 4 px spacing scale. **Page level is generous; panels are compact.** Page sections, headings and the gaps between panels use the larger steps (24–64 px). Inside every panel, table, timeline, card and log, use Compact density (28 px rows, 12 px panel padding), so a review screen shows the whole decision without scrolling. Comfortable density (`data-density="comfortable"`) is for review panels on touch devices and docs.
+A 4 px spacing scale. **Page level is generous; panels are compact.** Page sections, headings and the gaps between panels use the larger steps (24–64 px). Inside every panel, table, timeline, card and log, use Compact density (28 px rows, 16 px panel padding), so a review screen shows the whole decision without scrolling. Comfortable density (`data-density="comfortable"`) is for review panels on touch devices and docs.
 
 {{spacing}}
 
@@ -47,7 +47,7 @@ Use the named utilities, not arbitrary values: page width `max-w-content-max` (1
 
 ## Elevation & Depth
 
-Dark builds depth from the surface step (inset → base → raised → overlay) plus a 1 px `border-subtle`; Light adds three small shadows. The three elevation styles follow the theme.
+Cards are flat: a surface step and a 1 px `border-subtle`, no shadow. In Dark, cards sit above a near-black page and nested blocks are cut back into them. In Light, cards are a breath darker than the white page and nested blocks are white. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
 
 {{elevation}}
 
@@ -57,7 +57,7 @@ Dark builds depth from the surface step (inset → base → raised → overlay) 
 
 {{radius}}
 
-Buttons, badges and tags are pills. Cards, panels and dialogs use `md`. Inputs, code blocks and swatches use `sm`. Nothing bigger than `md` except pills.
+Buttons, badges, tags, tabs and segmented controls are pills. Cards and panels use `md`; dialogs, drawers and outer frames use `lg`; inputs and nested blocks use `sm`; checkboxes use `xs`. An inner corner is the outer radius minus the padding between them, or smaller.
 
 ## Motion & Micro-interaction
 
@@ -131,7 +131,7 @@ Install from the registry after adding `"registries": { "@countersign": "https:/
 
 ### Review and approve (a person decides before it runs)
 
-Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One ion primary per view: when the panel is open, the banner's action is secondary.
+Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One filled primary per view: when the panel is open, the banner's action is secondary.
 
 **Approve runs exactly what's on screen.** Before making Approve the primary, check what it would run. If running the proposal as it stands would break a policy (outside a change window, over a limit with no override) or would run something that has no check result (an order whose check is Unavailable), Approve isn't the primary: pass `approveUnavailable` with the reason ("policy allows production migrations only 22:00–06:00 UTC. Use Edit before running to schedule it."). Approve keeps its place but is unavailable (`aria-disabled`, focusable, explained), and Edit before running becomes the primary. When only part of a proposal is checked, either make the approval cover only that part and say so in the title and the consequence ("Sell 300 NOVA (orders 1 and 2). Order 3 has no risk check result and isn't sent."), or make Approve unavailable until the missing check has a result. Never offer an exception path ("approve anyway, with a reason") unless the policy has one; that's the override pattern, off by default.
 
@@ -171,7 +171,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 
 - Write every decision as rule · limit · actual · margin, with the actor and the time.
 - Give every state its glyph and its vocabulary label, and keep qualifiers as text tags beside it.
-- Keep one ion primary per view: the action the screen exists for.
+- Keep one filled primary per view: the action the screen exists for.
 - Put numbers, IDs, times and money in Geist Mono, with signs and units.
 - Say before the button when an action can't be undone.
 - Keep the original proposal and the original rejection on the record.
@@ -182,7 +182,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 - **Colour-only state:** never a coloured dot, row or bar without a glyph and a label.
 - **An outage worded or coloured as a decision:** never "rejected", "denied", "blocked", the rejection cross or the negative colour for a timeout, error or unavailable system.
 - **A countersign on an automated action:** the stroke is for a person's approval, edit or override only; never for a check, a policy or an agent.
-- **More than one ion primary per view,** or a primary for "Override and approve" or "Run anyway".
+- **More than one filled primary per view,** or a primary for "Override and approve" or "Run anyway".
 - **An Approve that breaks policy or runs unchecked items:** Approve as the primary when running the proposal as it stands is outside policy, or includes an item with no check result. Make Approve unavailable with the reason and Edit before running the primary, or narrow the approval to the checked items and name them.
 - **Shimmer or decorative motion:** no skeleton shimmer, bounce, parallax, counting numbers or confetti.
 - **Destructive buttons in a status colour:** destructive actions are neutral, with a trash icon, an explicit verb and a confirmation that names the object.

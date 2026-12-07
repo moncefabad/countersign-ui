@@ -50,11 +50,12 @@ needs-review, approving (loading), approved (countersigned), rejected (reason), 
 
 - Keep the three actions in the same order every time.
 - Show the expiry and the consequence before the buttons.
+- Approve runs exactly what's on screen: when that breaks a policy or runs an unchecked item, use approve-unavailable with the reason, so Edit before running is the primary.
 
 ## Don't
 
 - Don't allow Override without a written reason.
-- Don't make "Override and approve" the ion primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
+- Don't make "Override and approve" the filled primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
 - Don't hide the original rejection after an override.
 
 ## Copy

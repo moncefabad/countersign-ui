@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocShell, PageHeader, Prose } from "@/docs/site/shell";
+import { DocShell, PageHeader, Prose, SectionHeading } from "@/docs/site/shell";
 
 export const metadata: Metadata = { title: "Voice and copy", description: "How Countersign writes: plain, specific, calm." };
 
@@ -38,7 +38,7 @@ export default function VoiceAndCopy() {
     <DocShell current="/voice-and-copy">
       <PageHeader overline="Start" title="Voice and copy" lede="Countersign sounds like a careful colleague reading out the log: plain, specific, calm. It says what happened, why, and what to do next, in that order, and stops." />
       <section aria-labelledby="rules" className="flex flex-col gap-cs-4">
-        <h2 id="rules" className="text-heading-2 text-text-primary">Ten rules</h2>
+        <SectionHeading id="rules" title="Ten rules" sub="The same voice on every screen." />
         <ol className="flex max-w-[760px] list-none flex-col gap-cs-3 p-0">
           {RULES.map(([r, e], i) => (
             <li key={r} className="grid grid-cols-[32px_minmax(0,1fr)] gap-cs-2">
@@ -50,7 +50,7 @@ export default function VoiceAndCopy() {
         <Prose><p><strong>Buttons are verbs that say what happens:</strong> “Approve”, “Edit before running”, “Reject”, “Retry”, “Run anyway”, “Set quantity to 66”. Never “OK”, “Submit” or “Continue”.</p></Prose>
       </section>
       <section aria-labelledby="ba" className="flex flex-col gap-cs-4">
-        <h2 id="ba" className="text-heading-2 text-text-primary">Before and after</h2>
+        <SectionHeading id="ba" title="Before and after" sub="The usual wording, then ours." />
         <div className="grid gap-cs-3">
           {BEFORE_AFTER.map(([b, a]) => (
             <div key={b} className="grid gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle md:grid-cols-2">
@@ -61,7 +61,7 @@ export default function VoiceAndCopy() {
         </div>
       </section>
       <section aria-labelledby="templates" className="flex flex-col gap-cs-4">
-        <h2 id="templates" className="text-heading-2 text-text-primary">Templates</h2>
+        <SectionHeading id="templates" title="Templates" sub="Fill in the facts." />
         <dl className="grid max-w-[900px] grid-cols-[140px_minmax(0,1fr)] gap-x-cs-4 gap-y-cs-2">
           {TEMPLATES.map(([k, v]) => <div key={k} className="contents"><dt className="text-label-s text-text-secondary">{k}</dt><dd className="text-data-s font-mono text-text-primary">{v}</dd></div>)}
         </dl>

@@ -46,7 +46,7 @@ warnings (no fix chosen: only a neutral ghost Run anyway), fix-chosen (primary n
 ## Don't
 
 - Don't block on warnings.
-- Don't make Run anyway an ion button: it's a neutral ghost.
+- Don't make Run anyway a filled button: it's a ghost.
 - Don't fix silently; show the new value and Undo.
 
 ## Copy

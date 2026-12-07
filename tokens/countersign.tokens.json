@@ -5,7 +5,7 @@
       "source": {
         "file": "MVpDNiTesFds85zGJX91RN",
         "name": "Countersign",
-        "pulled": "2026-12-02 (Step 5b: mode-aware elevation, Focus/Ring removed)",
+        "pulled": "2026-12-07 (Visual refinements)",
         "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
       },
       "modes": {
@@ -50,11 +50,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9686,
+            0.9765,
             0.9804,
-            0.9961
+            0.9843
           ],
-          "hex": "#f7fafe"
+          "hex": "#f9fafb"
         },
         "$extensions": {
           "com.countersign": {
@@ -69,11 +69,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.949,
-            0.9608,
-            0.9765
+            0.9569,
+            0.9569,
+            0.9647
           ],
-          "hex": "#f2f5f9"
+          "hex": "#f4f4f6"
         },
         "$extensions": {
           "com.countersign": {
@@ -88,11 +88,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9098,
-            0.9216,
-            0.9373
+            0.9176,
+            0.9176,
+            0.9255
           ],
-          "hex": "#e8ebef"
+          "hex": "#eaeaec"
         },
         "$extensions": {
           "com.countersign": {
@@ -107,11 +107,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8745,
-            0.8824,
-            0.898
+            0.8902,
+            0.8902,
+            0.8941
           ],
-          "hex": "#dfe1e5"
+          "hex": "#e3e3e4"
         },
         "$extensions": {
           "com.countersign": {
@@ -126,11 +126,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8235,
-            0.8314,
-            0.8471
+            0.8392,
+            0.8392,
+            0.8431
           ],
-          "hex": "#d2d4d8"
+          "hex": "#d6d6d7"
         },
         "$extensions": {
           "com.countersign": {
@@ -145,11 +145,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7333,
-            0.7451,
-            0.7608
+            0.7255,
+            0.7255,
+            0.7294
           ],
-          "hex": "#bbbec2"
+          "hex": "#b9b9ba"
         },
         "$extensions": {
           "com.countersign": {
@@ -164,11 +164,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6118,
-            0.6235,
-            0.6353
+            0.6196,
+            0.6196,
+            0.6235
           ],
-          "hex": "#9c9fa2"
+          "hex": "#9e9e9f"
         },
         "$extensions": {
           "com.countersign": {
@@ -183,11 +183,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4941,
-            0.502,
-            0.5176
+            0.5176,
+            0.5176,
+            0.5255
           ],
-          "hex": "#7e8084"
+          "hex": "#848486"
         },
         "$extensions": {
           "com.countersign": {
@@ -202,11 +202,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4039,
-            0.4118,
-            0.4235
+            0.4235,
+            0.4235,
+            0.4275
           ],
-          "hex": "#67696c"
+          "hex": "#6c6c6d"
         },
         "$extensions": {
           "com.countersign": {
@@ -221,11 +221,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3059,
             0.3137,
-            0.3255
+            0.3137,
+            0.3137
           ],
-          "hex": "#4e5053"
+          "hex": "#505050"
         },
         "$extensions": {
           "com.countersign": {
@@ -240,11 +240,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2431,
-            0.251,
-            0.2627
+            0.2039,
+            0.2039,
+            0.2039
           ],
-          "hex": "#3e4043"
+          "hex": "#343434"
         },
         "$extensions": {
           "com.countersign": {
@@ -259,11 +259,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1804,
-            0.1882,
-            0.2
+            0.1686,
+            0.1686,
+            0.1686
           ],
-          "hex": "#2e3033"
+          "hex": "#2b2b2b"
         },
         "$extensions": {
           "com.countersign": {
@@ -278,11 +278,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1373,
             0.1451,
-            0.1569
+            0.1451,
+            0.1451
           ],
-          "hex": "#232528"
+          "hex": "#252525"
         },
         "$extensions": {
           "com.countersign": {
@@ -292,16 +292,35 @@
           }
         }
       },
+      "875": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1216,
+            0.1216
+          ],
+          "hex": "#1f1f1f"
+        },
+        "$extensions": {
+          "com.countersign": {
+            "collection": "Primitives",
+            "figma": "gray/875",
+            "codeSyntax": "var(--cs-color-gray-875)"
+          }
+        }
+      },
       "900": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.102,
-            0.1098,
-            0.1216
+            0.1059,
+            0.1059,
+            0.1059
           ],
-          "hex": "#1a1c1f"
+          "hex": "#1b1b1b"
         },
         "$extensions": {
           "com.countersign": {
@@ -316,11 +335,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0784,
-            0.0863,
-            0.098
+            0.0902,
+            0.0902,
+            0.0902
           ],
-          "hex": "#141619"
+          "hex": "#171717"
         },
         "$extensions": {
           "com.countersign": {
@@ -336,10 +355,10 @@
           "colorSpace": "srgb",
           "components": [
             0.0588,
-            0.0667,
-            0.0784
+            0.0588,
+            0.0588
           ],
-          "hex": "#0f1114"
+          "hex": "#0f0f0f"
         },
         "$extensions": {
           "com.countersign": {
@@ -354,11 +373,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0431,
-            0.051,
-            0.0588
+            0.0392,
+            0.0392,
+            0.0392
           ],
-          "hex": "#0b0d0f"
+          "hex": "#0a0a0a"
         },
         "$extensions": {
           "com.countersign": {
@@ -373,11 +392,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0314,
-            0.0353,
-            0.0471
+            0.0196,
+            0.0196,
+            0.0196
           ],
-          "hex": "#08090c"
+          "hex": "#050505"
         },
         "$extensions": {
           "com.countersign": {
@@ -584,11 +603,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0275,
-            0.1529,
-            0.2235
+            0.0549,
+            0.1373,
+            0.1843
           ],
-          "hex": "#072739"
+          "hex": "#0e232f"
         },
         "$extensions": {
           "com.countersign": {
@@ -1658,13 +1677,13 @@
   "surface": {
     "base": {
       "$type": "color",
-      "$value": "{color.gray.950}",
+      "$value": "{color.gray.975}",
       "$extensions": {
         "com.countersign": {
           "collection": "Color",
           "modes": {
-            "Dark": "{color.gray.950}",
-            "Light": "{color.gray.25}"
+            "Dark": "{color.gray.975}",
+            "Light": "{color.gray.0}"
           },
           "figma": "surface/base",
           "codeSyntax": "var(--cs-surface-base)"
@@ -1672,6 +1691,21 @@
       }
     },
     "raised": {
+      "$type": "color",
+      "$value": "{color.gray.925}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.925}",
+            "Light": "{color.gray.25}"
+          },
+          "figma": "surface/raised",
+          "codeSyntax": "var(--cs-surface-raised)"
+        }
+      }
+    },
+    "overlay": {
       "$type": "color",
       "$value": "{color.gray.900}",
       "$extensions": {
@@ -1681,21 +1715,6 @@
             "Dark": "{color.gray.900}",
             "Light": "{color.gray.0}"
           },
-          "figma": "surface/raised",
-          "codeSyntax": "var(--cs-surface-raised)"
-        }
-      }
-    },
-    "overlay": {
-      "$type": "color",
-      "$value": "{color.gray.850}",
-      "$extensions": {
-        "com.countersign": {
-          "collection": "Color",
-          "modes": {
-            "Dark": "{color.gray.850}",
-            "Light": "{color.gray.0}"
-          },
           "figma": "surface/overlay",
           "codeSyntax": "var(--cs-surface-overlay)"
         }
@@ -1703,16 +1722,31 @@
     },
     "inset": {
       "$type": "color",
-      "$value": "{color.gray.1000}",
+      "$value": "{color.gray.950}",
       "$extensions": {
         "com.countersign": {
           "collection": "Color",
           "modes": {
-            "Dark": "{color.gray.1000}",
-            "Light": "{color.gray.50}"
+            "Dark": "{color.gray.950}",
+            "Light": "{color.gray.0}"
           },
           "figma": "surface/inset",
           "codeSyntax": "var(--cs-surface-inset)"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.gray.875}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.875}",
+            "Light": "{color.gray.50}"
+          },
+          "figma": "surface/hover",
+          "codeSyntax": "var(--cs-surface-hover)"
         }
       }
     }
@@ -1726,7 +1760,7 @@
           "collection": "Color",
           "modes": {
             "Dark": "{color.gray.800}",
-            "Light": "{color.gray.100}"
+            "Light": "{color.gray.150}"
           },
           "figma": "border/subtle",
           "codeSyntax": "var(--cs-border-subtle)"
@@ -1750,12 +1784,12 @@
     },
     "strong": {
       "$type": "color",
-      "$value": "{color.gray.500}",
+      "$value": "{color.gray.600}",
       "$extensions": {
         "com.countersign": {
           "collection": "Color",
           "modes": {
-            "Dark": "{color.gray.500}",
+            "Dark": "{color.gray.600}",
             "Light": "{color.gray.500}"
           },
           "figma": "border/strong",
@@ -1767,13 +1801,13 @@
   "text": {
     "primary": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray.100}",
       "$extensions": {
         "com.countersign": {
           "collection": "Color",
           "modes": {
-            "Dark": "{color.gray.50}",
-            "Light": "{color.gray.975}"
+            "Dark": "{color.gray.100}",
+            "Light": "{color.gray.950}"
           },
           "figma": "text/primary",
           "codeSyntax": "var(--cs-text-primary)"
@@ -1827,13 +1861,13 @@
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.gray.950}",
+      "$value": "{color.gray.975}",
       "$extensions": {
         "com.countersign": {
           "collection": "Color",
           "modes": {
-            "Dark": "{color.gray.950}",
-            "Light": "{color.gray.25}"
+            "Dark": "{color.gray.975}",
+            "Light": "{color.gray.0}"
           },
           "figma": "text/inverse",
           "codeSyntax": "var(--cs-text-inverse)"
@@ -2277,12 +2311,12 @@
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0,
+                0,
+                0
               ],
-              "hex": "#08090c",
-              "alpha": 0.0588
+              "hex": "#000000",
+              "alpha": 0
             }
           },
           "figma": "effect/raised-key-color",
@@ -2319,12 +2353,12 @@
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0,
+                0,
+                0
               ],
-              "hex": "#08090c",
-              "alpha": 0.0392
+              "hex": "#000000",
+              "alpha": 0
             }
           },
           "figma": "effect/raised-ambient-color",
@@ -2342,7 +2376,7 @@
           0
         ],
         "hex": "#000000",
-        "alpha": 0.549
+        "alpha": 0.6
       },
       "$extensions": {
         "com.countersign": {
@@ -2356,17 +2390,17 @@
                 0
               ],
               "hex": "#000000",
-              "alpha": 0.549
+              "alpha": 0.6
             },
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0.0588,
+                0.0588,
+                0.0588
               ],
-              "hex": "#08090c",
-              "alpha": 0.0784
+              "hex": "#0f0f0f",
+              "alpha": 0.1216
             }
           },
           "figma": "effect/floating-key-color",
@@ -2389,7 +2423,7 @@
               "unit": "px"
             },
             "Light": {
-              "value": 4,
+              "value": 16,
               "unit": "px"
             }
           },
@@ -2401,7 +2435,7 @@
     "floating-key-blur": {
       "$type": "dimension",
       "$value": {
-        "value": 48,
+        "value": 56,
         "unit": "px"
       },
       "$extensions": {
@@ -2409,11 +2443,11 @@
           "collection": "Color",
           "modes": {
             "Dark": {
-              "value": 48,
+              "value": 56,
               "unit": "px"
             },
             "Light": {
-              "value": 12,
+              "value": 56,
               "unit": "px"
             }
           },
@@ -2432,7 +2466,7 @@
           0
         ],
         "hex": "#000000",
-        "alpha": 0.4
+        "alpha": 0
       },
       "$extensions": {
         "com.countersign": {
@@ -2446,17 +2480,17 @@
                 0
               ],
               "hex": "#000000",
-              "alpha": 0.4
+              "alpha": 0
             },
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0,
+                0,
+                0
               ],
-              "hex": "#08090c",
-              "alpha": 0.0588
+              "hex": "#000000",
+              "alpha": 0
             }
           },
           "figma": "effect/floating-ambient-color",
@@ -2467,7 +2501,7 @@
     "floating-ambient-y": {
       "$type": "dimension",
       "$value": {
-        "value": 2,
+        "value": 0,
         "unit": "px"
       },
       "$extensions": {
@@ -2475,11 +2509,11 @@
           "collection": "Color",
           "modes": {
             "Dark": {
-              "value": 2,
+              "value": 0,
               "unit": "px"
             },
             "Light": {
-              "value": 1,
+              "value": 0,
               "unit": "px"
             }
           },
@@ -2491,7 +2525,7 @@
     "floating-ambient-blur": {
       "$type": "dimension",
       "$value": {
-        "value": 8,
+        "value": 0,
         "unit": "px"
       },
       "$extensions": {
@@ -2499,11 +2533,11 @@
           "collection": "Color",
           "modes": {
             "Dark": {
-              "value": 8,
+              "value": 0,
               "unit": "px"
             },
             "Light": {
-              "value": 3,
+              "value": 0,
               "unit": "px"
             }
           },
@@ -2522,7 +2556,7 @@
           0
         ],
         "hex": "#000000",
-        "alpha": 0.549
+        "alpha": 0.6
       },
       "$extensions": {
         "com.countersign": {
@@ -2536,17 +2570,17 @@
                 0
               ],
               "hex": "#000000",
-              "alpha": 0.549
+              "alpha": 0.6
             },
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0.0588,
+                0.0588,
+                0.0588
               ],
-              "hex": "#08090c",
-              "alpha": 0.1412
+              "hex": "#0f0f0f",
+              "alpha": 0.1216
             }
           },
           "figma": "effect/overlay-key-color",
@@ -2557,7 +2591,7 @@
     "overlay-key-blur": {
       "$type": "dimension",
       "$value": {
-        "value": 48,
+        "value": 56,
         "unit": "px"
       },
       "$extensions": {
@@ -2565,11 +2599,11 @@
           "collection": "Color",
           "modes": {
             "Dark": {
-              "value": 48,
+              "value": 56,
               "unit": "px"
             },
             "Light": {
-              "value": 40,
+              "value": 56,
               "unit": "px"
             }
           },
@@ -2588,7 +2622,7 @@
           0
         ],
         "hex": "#000000",
-        "alpha": 0.4
+        "alpha": 0
       },
       "$extensions": {
         "com.countersign": {
@@ -2602,21 +2636,128 @@
                 0
               ],
               "hex": "#000000",
-              "alpha": 0.4
+              "alpha": 0
             },
             "Light": {
               "colorSpace": "srgb",
               "components": [
-                0.0314,
-                0.0353,
-                0.0471
+                0,
+                0,
+                0
               ],
-              "hex": "#08090c",
-              "alpha": 0.0588
+              "hex": "#000000",
+              "alpha": 0
             }
           },
           "figma": "effect/overlay-ambient-color",
           "codeSyntax": "var(--cs-effect-overlay-ambient-color)"
+        }
+      }
+    }
+  },
+  "action": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.50}",
+            "Light": "{color.gray.925}"
+          },
+          "figma": "action/primary",
+          "codeSyntax": "var(--cs-action-primary)"
+        }
+      }
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.gray.0}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.0}",
+            "Light": "{color.gray.750}"
+          },
+          "figma": "action/primary-hover",
+          "codeSyntax": "var(--cs-action-primary-hover)"
+        }
+      }
+    },
+    "primary-pressed": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.200}",
+            "Light": "{color.gray.1000}"
+          },
+          "figma": "action/primary-pressed",
+          "codeSyntax": "var(--cs-action-primary-pressed)"
+        }
+      }
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.gray.1000}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.1000}",
+            "Light": "{color.gray.0}"
+          },
+          "figma": "action/on-primary",
+          "codeSyntax": "var(--cs-action-on-primary)"
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.gray.850}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.850}",
+            "Light": "{color.gray.100}"
+          },
+          "figma": "action/secondary",
+          "codeSyntax": "var(--cs-action-secondary)"
+        }
+      }
+    },
+    "secondary-hover": {
+      "$type": "color",
+      "$value": "{color.gray.750}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.750}",
+            "Light": "{color.gray.200}"
+          },
+          "figma": "action/secondary-hover",
+          "codeSyntax": "var(--cs-action-secondary-hover)"
+        }
+      }
+    },
+    "secondary-pressed": {
+      "$type": "color",
+      "$value": "{color.gray.900}",
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Color",
+          "modes": {
+            "Dark": "{color.gray.900}",
+            "Light": "{color.gray.150}"
+          },
+          "figma": "action/secondary-pressed",
+          "codeSyntax": "var(--cs-action-secondary-pressed)"
         }
       }
     }
@@ -2776,6 +2917,20 @@
         }
       }
     },
+    "11": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/11",
+          "codeSyntax": "var(--cs-space-11)"
+        }
+      }
+    },
     "12": {
       "$type": "dimension",
       "$value": {
@@ -2859,18 +3014,32 @@
           "codeSyntax": "var(--cs-space-1-5)"
         }
       }
+    },
+    "8-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Space",
+          "figma": "space/8-5",
+          "codeSyntax": "var(--cs-space-8-5)"
+        }
+      }
     }
   },
   "density": {
     "control-height-sm": {
       "$type": "dimension",
-      "$value": "{space.6}",
+      "$value": "{space.7}",
       "$extensions": {
         "com.countersign": {
           "collection": "Density",
           "modes": {
-            "Compact": "{space.6}",
-            "Comfortable": "{space.7}"
+            "Compact": "{space.7}",
+            "Comfortable": "{space.8}"
           },
           "figma": "density/control-height-sm",
           "codeSyntax": "var(--cs-density-control-height-sm)"
@@ -2879,13 +3048,13 @@
     },
     "control-height-md": {
       "$type": "dimension",
-      "$value": "{space.8}",
+      "$value": "{space.8-5}",
       "$extensions": {
         "com.countersign": {
           "collection": "Density",
           "modes": {
-            "Compact": "{space.8}",
-            "Comfortable": "{space.9}"
+            "Compact": "{space.8-5}",
+            "Comfortable": "{space.10}"
           },
           "figma": "density/control-height-md",
           "codeSyntax": "var(--cs-density-control-height-md)"
@@ -2894,13 +3063,13 @@
     },
     "control-height-lg": {
       "$type": "dimension",
-      "$value": "{space.9}",
+      "$value": "{space.11}",
       "$extensions": {
         "com.countersign": {
           "collection": "Density",
           "modes": {
-            "Compact": "{space.9}",
-            "Comfortable": "{space.10}"
+            "Compact": "{space.11}",
+            "Comfortable": "{space.11}"
           },
           "figma": "density/control-height-lg",
           "codeSyntax": "var(--cs-density-control-height-lg)"
@@ -2969,13 +3138,13 @@
     },
     "panel-pad": {
       "$type": "dimension",
-      "$value": "{space.3}",
+      "$value": "{space.4}",
       "$extensions": {
         "com.countersign": {
           "collection": "Density",
           "modes": {
-            "Compact": "{space.3}",
-            "Comfortable": "{space.5}"
+            "Compact": "{space.4}",
+            "Comfortable": "{space.6}"
           },
           "figma": "density/panel-pad",
           "codeSyntax": "var(--cs-density-panel-pad)"
@@ -2984,13 +3153,13 @@
     },
     "stack-gap": {
       "$type": "dimension",
-      "$value": "{space.2}",
+      "$value": "{space.3}",
       "$extensions": {
         "com.countersign": {
           "collection": "Density",
           "modes": {
-            "Compact": "{space.2}",
-            "Comfortable": "{space.3}"
+            "Compact": "{space.3}",
+            "Comfortable": "{space.4}"
           },
           "figma": "density/stack-gap",
           "codeSyntax": "var(--cs-density-stack-gap)"
@@ -3046,7 +3215,7 @@
     "sm": {
       "$type": "dimension",
       "$value": {
-        "value": 4,
+        "value": 8,
         "unit": "px"
       },
       "$extensions": {
@@ -3060,7 +3229,7 @@
     "md": {
       "$type": "dimension",
       "$value": {
-        "value": 6,
+        "value": 14,
         "unit": "px"
       },
       "$extensions": {
@@ -3082,6 +3251,34 @@
           "collection": "Radius",
           "figma": "radius/pill",
           "codeSyntax": "var(--cs-radius-pill)"
+        }
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/xs",
+          "codeSyntax": "var(--cs-radius-xs)"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.countersign": {
+          "collection": "Radius",
+          "figma": "radius/lg",
+          "codeSyntax": "var(--cs-radius-lg)"
         }
       }
     }
@@ -3543,30 +3740,7 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontWeight": 600,
-        "fontSize": {
-          "value": 72,
-          "unit": "px"
-        },
-        "lineHeight": 1.0556,
-        "letterSpacing": {
-          "value": -2.52,
-          "unit": "px"
-        }
-      },
-      "$extensions": {
-        "com.countersign": {
-          "figma": "Display/XL",
-          "lineHeightPx": 76,
-          "letterSpacingEm": -0.035
-        }
-      }
-    },
-    "display-l": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.sans}",
-        "fontWeight": 600,
+        "fontWeight": 500,
         "fontSize": {
           "value": 56,
           "unit": "px"
@@ -3579,22 +3753,22 @@
       },
       "$extensions": {
         "com.countersign": {
-          "figma": "Display/L",
+          "figma": "Display/XL",
           "lineHeightPx": 60,
           "letterSpacingEm": -0.03
         }
       }
     },
-    "heading-1": {
+    "display-l": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontWeight": 600,
+        "fontWeight": 500,
         "fontSize": {
           "value": 40,
           "unit": "px"
         },
-        "lineHeight": 1.1,
+        "lineHeight": 1.15,
         "letterSpacing": {
           "value": -1,
           "unit": "px"
@@ -3602,9 +3776,32 @@
       },
       "$extensions": {
         "com.countersign": {
-          "figma": "Heading/1",
-          "lineHeightPx": 44,
+          "figma": "Display/L",
+          "lineHeightPx": 46,
           "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "heading-1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "lineHeight": 1.1875,
+        "letterSpacing": {
+          "value": -0.704,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "com.countersign": {
+          "figma": "Heading/1",
+          "lineHeightPx": 38,
+          "letterSpacingEm": -0.022
         }
       }
     },
@@ -3612,22 +3809,22 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontWeight": 600,
+        "fontWeight": 500,
         "fontSize": {
-          "value": 28,
+          "value": 24,
           "unit": "px"
         },
-        "lineHeight": 1.2143,
+        "lineHeight": 1.25,
         "letterSpacing": {
-          "value": -0.42,
+          "value": -0.432,
           "unit": "px"
         }
       },
       "$extensions": {
         "com.countersign": {
           "figma": "Heading/2",
-          "lineHeightPx": 34,
-          "letterSpacingEm": -0.015
+          "lineHeightPx": 30,
+          "letterSpacingEm": -0.018
         }
       }
     },
@@ -3635,22 +3832,22 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontWeight": 600,
+        "fontWeight": 500,
         "fontSize": {
-          "value": 20,
+          "value": 18,
           "unit": "px"
         },
-        "lineHeight": 1.3,
+        "lineHeight": 1.3333,
         "letterSpacing": {
-          "value": -0.2,
+          "value": -0.216,
           "unit": "px"
         }
       },
       "$extensions": {
         "com.countersign": {
           "figma": "Heading/3",
-          "lineHeightPx": 26,
-          "letterSpacingEm": -0.01
+          "lineHeightPx": 24,
+          "letterSpacingEm": -0.012
         }
       }
     },
@@ -3658,22 +3855,22 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontWeight": 600,
+        "fontWeight": 500,
         "fontSize": {
-          "value": 16,
+          "value": 15,
           "unit": "px"
         },
-        "lineHeight": 1.375,
+        "lineHeight": 1.3333,
         "letterSpacing": {
-          "value": -0.08,
+          "value": -0.09,
           "unit": "px"
         }
       },
       "$extensions": {
         "com.countersign": {
           "figma": "Heading/4",
-          "lineHeightPx": 22,
-          "letterSpacingEm": -0.005
+          "lineHeightPx": 20,
+          "letterSpacingEm": -0.006
         }
       }
     },
@@ -3844,19 +4041,19 @@
         "fontFamily": "{font.mono}",
         "fontWeight": 500,
         "fontSize": {
-          "value": 40,
+          "value": 32,
           "unit": "px"
         },
-        "lineHeight": 1.1,
+        "lineHeight": 1.1875,
         "letterSpacing": {
-          "value": -1.2,
+          "value": -0.96,
           "unit": "px"
         }
       },
       "$extensions": {
         "com.countersign": {
           "figma": "Metric/XL",
-          "lineHeightPx": 44,
+          "lineHeightPx": 38,
           "letterSpacingEm": -0.03
         }
       }
@@ -3867,19 +4064,19 @@
         "fontFamily": "{font.mono}",
         "fontWeight": 500,
         "fontSize": {
-          "value": 28,
+          "value": 22,
           "unit": "px"
         },
-        "lineHeight": 1.1429,
+        "lineHeight": 1.2727,
         "letterSpacing": {
-          "value": -0.56,
+          "value": -0.44,
           "unit": "px"
         }
       },
       "$extensions": {
         "com.countersign": {
           "figma": "Metric/L",
-          "lineHeightPx": 32,
+          "lineHeightPx": 28,
           "letterSpacingEm": -0.02
         }
       }

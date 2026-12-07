@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const LEDE: Record<string, string> = {
-  colour: "Monochrome by default. A colour other than the greys means a state, and nothing else. Ion blue is for focus, the primary action and the live pulse.",
+  colour: "Monochrome by default. A colour other than the greys means a state, and nothing else. Ion blue is for focus, selection, links and live signals.",
   type: "Geist for words, Geist Mono for every number, ID, timestamp and money value, so columns of figures always align.",
   spacing: "A 4 px scale. Two densities: Compact (the terminal default for tables, timelines and logs) and Comfortable (review panels, docs, touch).",
-  radius: "Four radii. Nothing bigger.",
-  elevation: "Dark mode builds depth from the surface step; Light adds three small shadows. The three Elevation styles follow the colour mode. Focus is a 2 px outline.",
+  radius: "Cards 14, nested blocks and inputs 8, controls as pills. Inner corners sit inside outer ones.",
+  elevation: "Cards are flat: a surface step and a hairline. Floating layers share one large soft shadow. Focus is a 2 px outline.",
   motion: "Three signature motions and one status indicator. Everything else stays still, and reduced motion swaps them for a fade or an instant change.",
 };
 
@@ -58,7 +58,7 @@ export default async function Foundation({ params }: { params: Promise<{ slug: s
       {slug === "colour" ? (
         <>
           <Prose><p>Every value is a Figma variable exported as a W3C design token and generated into a <code>--cs-*</code> custom property. Colours are defined in OKLCH; every text and status pair is checked for 4.5:1 (text) and 3:1 (graphics) in both themes: 194 pairs, 0 fail.</p></Prose>
-          {(["surface", "text", "border", "accent", "status"] as const).map((g) => (
+          {(["surface", "text", "border", "action", "accent", "status"] as const).map((g) => (
             <section key={g} aria-labelledby={g} className="flex flex-col gap-cs-3"><H2 id={g}>{g[0].toUpperCase() + g.slice(1)}</H2><Swatches group={g} /></section>
           ))}
         </>
@@ -92,7 +92,7 @@ export default async function Foundation({ params }: { params: Promise<{ slug: s
       {slug === "radius" ? (
         <div className="flex flex-wrap gap-cs-4">
           {scale("radius").map((r) => <div key={r.name} className="flex flex-col items-center gap-cs-2"><span aria-hidden="true" className="block h-16 w-24 bg-surface-raised inset-ring inset-ring-border-strong" style={{ borderRadius: `var(${r.cssVar})` }} /><span className="text-data-xs font-mono text-text-secondary">{r.name} · {r.value}</span></div>)}
-          <Prose><p><code>none</code> table cells and full-bleed rows · <code>sm</code> inputs and code blocks · <code>md</code> cards, panels, dialogs · <code>pill</code> buttons, badges, tags.</p></Prose>
+          <Prose><p><code>none</code> table cells and full-bleed rows · <code>xs</code> checkboxes · <code>sm</code> inputs and nested blocks · <code>md</code> cards and panels · <code>lg</code> dialogs, drawers, outer frames · <code>pill</code> buttons, badges, tags, tabs.</p></Prose>
         </div>
       ) : null}
       {slug === "elevation" ? (
@@ -100,7 +100,7 @@ export default async function Foundation({ params }: { params: Promise<{ slug: s
           <div className="grid gap-cs-4 sm:grid-cols-3">
             {(["raised", "floating", "overlay"] as const).map((e) => <div key={e} className="flex h-28 flex-col justify-end rounded-md bg-surface-raised p-cs-3 inset-ring inset-ring-border-subtle" style={{ boxShadow: `inset 0 0 0 1px var(--cs-border-subtle), var(--cs-elevation-${e})` }}><span className="text-label-m text-text-primary">Elevation/{e[0].toUpperCase() + e.slice(1)}</span><span className="text-data-2xs font-mono text-text-tertiary">var(--cs-elevation-{e})</span></div>)}
           </div>
-          <Prose><p>Dark: Raised is transparent (depth is the surface step); Floating and Overlay cast a dark shadow. Light: three small shadows. The Figma styles are mode-aware through <code>effect/*</code> variables, so a dialog in a Light frame gets the Light shadow.</p></Prose>
+          <Prose><p>Raised has no shadow in either theme; Floating and Overlay cast one large soft shadow. The Figma styles are mode-aware through <code>effect/*</code> variables, so a dialog in a Light frame gets the Light shadow.</p></Prose>
           <section aria-labelledby="focus" className="flex flex-col gap-cs-3">
             <H2 id="focus">Focus ring</H2>
             <Prose><p>A 2 px outline in <code>accent/focus-ring</code>, 2 px outside the control, with a transparent gap. Table cells and rows draw it 2 px inside. It’s an outline, not a box-shadow, because Windows high-contrast mode (<code>forced-colors: active</code>) removes box-shadows but keeps outlines. Tab to the button to see it.</p></Prose>

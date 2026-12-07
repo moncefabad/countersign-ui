@@ -4,9 +4,9 @@ Every component, its install command, import and props (named like the Figma pro
 
 ## Button and icon button
 
-Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.
+Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral.
 
-Starts an action. Pill shaped. One primary (ion) action per view. Destructive actions are neutral: colour only ever means a state.
+Starts an action. Pill shaped. One filled primary (ink: near-white in Dark, near-black in Light) per view. Destructive actions are neutral: colour only ever means a state.
 
 ### Install
 
@@ -55,10 +55,10 @@ default, hover, focus-visible (focus ring), pressed, disabled (exempt), loading 
 
 ### Don't
 
-- Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
+- Don't use ion as a button fill: ion is for focus, selection, links and live signals.
 - Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
 - Don't colour destructive buttons: fault (pink) means the system broke, and no status colour is ever borrowed for an action.
-- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/overlay, pressed is surface/inset.
+- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/hover, pressed is action/secondary.
 
 ### Copy
 
@@ -295,7 +295,7 @@ default, hover, selected, focus, disabled (zero count)
 
 ### Don't
 
-- Don't use ion for the selected tab; the underline and label weight carry it.
+- Don't use ion for the selected tab; the soft fill, its outline and the label colour carry it.
 - Don't hide a tab when its count is zero.
 
 ### Copy
@@ -912,11 +912,12 @@ needs-review, approving (loading), approved (countersigned), rejected (reason), 
 
 - Keep the three actions in the same order every time.
 - Show the expiry and the consequence before the buttons.
+- Approve runs exactly what's on screen: when that breaks a policy or runs an unchecked item, use approve-unavailable with the reason, so Edit before running is the primary.
 
 ### Don't
 
 - Don't allow Override without a written reason.
-- Don't make "Override and approve" the ion primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
+- Don't make "Override and approve" the filled primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
 - Don't hide the original rejection after an override.
 
 ### Copy
@@ -1295,7 +1296,7 @@ warnings (no fix chosen: only a neutral ghost Run anyway), fix-chosen (primary n
 ### Don't
 
 - Don't block on warnings.
-- Don't make Run anyway an ion button: it's a neutral ghost.
+- Don't make Run anyway a filled button: it's a ghost.
 - Don't fix silently; show the new value and Undo.
 
 ### Copy

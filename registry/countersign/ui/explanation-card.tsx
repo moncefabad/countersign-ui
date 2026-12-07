@@ -79,7 +79,7 @@ export function ExplanationCard(props: ExplanationCardProps) {
     <section
       aria-labelledby={titleId}
       data-outcome={outcome}
-      className={cn("font-cs-sans @container flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans @container flex min-w-0 flex-col gap-cs-4 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...(domProps as React.HTMLAttributes<HTMLElement>)}
     >
       <div className="flex flex-wrap items-center gap-cs-2">
@@ -104,7 +104,7 @@ export function ExplanationCard(props: ExplanationCardProps) {
         </>
       )}
       {note ? <p className={cn(outcome === "rejected" ? "text-body-s text-text-secondary" : "text-caption text-text-tertiary")}>{note}</p> : null}
-      {actions ? <div className="flex flex-wrap gap-cs-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap gap-cs-2 [&>[data-variant=ghost]:first-child]:-ml-cs-4">{actions}</div> : null}
     </section>
   );
 }

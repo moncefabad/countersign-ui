@@ -157,7 +157,7 @@ export function DataTable<Row>({
                 <td colSpan={columns.length} className="p-0 shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
                   {/* Static placeholders: loading rows never shimmer. */}
                   <div className="flex h-row-height items-center gap-cs-3 px-cell-pad-x">
-                    {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-sm bg-surface-inset" style={{ width: w }} />)}
+                    {[80, 140, 220, 90].map((w) => <span key={w} aria-hidden="true" className="h-2 rounded-xs bg-surface-hover" style={{ width: w }} />)}
                     <span className="text-data-xs font-cs-mono text-text-tertiary">Loading rows…</span>
                   </div>
                 </td>
@@ -189,7 +189,7 @@ export function DataTable<Row>({
                     } : undefined}
                     className={cn(
                       "shadow-[inset_0_-1px_0_var(--cs-border-subtle)]",
-                      selectable && "cursor-default hover:bg-surface-overlay",
+                      selectable && "cursor-default hover:bg-surface-hover",
                       // Selected: wash + 2 px bar + aria-selected, so it's never colour alone.
                       selected && "bg-accent-subtle shadow-[inset_2px_0_0_var(--cs-accent-focus-ring),inset_0_-1px_0_var(--cs-border-subtle)] hover:bg-accent-subtle",
                       selectable && cn(focusRing, "focus-visible:-outline-offset-2"),

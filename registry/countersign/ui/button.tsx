@@ -19,16 +19,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // One ion primary per view.
-        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed",
-        secondary: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        // One filled primary per view: ink on the page, near-white in dark and near-black in light.
+        primary: "bg-action-primary text-action-on-primary enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed",
+        secondary: "bg-action-secondary text-text-primary enabled:hover:bg-action-secondary-hover enabled:active:bg-action-secondary-pressed",
         // Ghost is neutral in every state: never ion.
-        ghost: "text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        ghost: "text-text-primary enabled:hover:bg-surface-hover enabled:active:bg-action-secondary",
         // Destructive is neutral too: colour only ever means a state. The trash icon and an explicit verb carry it.
-        destructive: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset",
+        destructive: "bg-action-secondary text-text-primary enabled:hover:bg-action-secondary-hover enabled:active:bg-action-secondary-pressed",
       },
       size: {
-        md: "h-control-height-md px-control-pad-x text-label-m",
+        md: "h-control-height-md px-cs-4 text-label-m",
         sm: "h-control-height-sm px-cs-3 text-label-s",
       },
     },
@@ -36,12 +36,11 @@ const buttonVariants = cva(
   },
 );
 
-// Disabled (exempt from contrast): primary keeps a neutral fill; secondary and destructive keep only a
-// subtle outline; ghost is text only. Same as the Figma variants.
+// Disabled (exempt from contrast): filled variants share one faint neutral fill; ghost is text only.
 const DISABLED: Record<string, string> = {
-  primary: "disabled:bg-surface-overlay disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
-  secondary: "disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
-  destructive: "disabled:text-text-disabled disabled:inset-ring disabled:inset-ring-border-subtle",
+  primary: "disabled:bg-surface-hover disabled:text-text-disabled",
+  secondary: "disabled:bg-surface-hover disabled:text-text-disabled",
+  destructive: "disabled:bg-surface-hover disabled:text-text-disabled",
   ghost: "disabled:text-text-disabled",
 };
 
@@ -97,9 +96,9 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent-default text-accent-on-accent enabled:hover:bg-accent-hover enabled:active:bg-accent-pressed disabled:bg-surface-overlay disabled:inset-ring disabled:inset-ring-border-subtle",
-        secondary: "inset-ring inset-ring-border-strong text-text-primary enabled:hover:bg-surface-overlay enabled:active:bg-surface-inset disabled:inset-ring disabled:inset-ring-border-subtle",
-        ghost: "text-text-secondary enabled:hover:bg-surface-overlay enabled:hover:text-text-primary enabled:active:bg-surface-inset",
+        primary: "bg-action-primary text-action-on-primary enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed disabled:bg-surface-hover",
+        secondary: "bg-action-secondary text-text-primary enabled:hover:bg-action-secondary-hover enabled:active:bg-action-secondary-pressed disabled:bg-surface-hover",
+        ghost: "text-text-secondary enabled:hover:bg-surface-hover enabled:hover:text-text-primary enabled:active:bg-action-secondary",
       },
       size: { md: "size-control-height-md", sm: "size-control-height-sm" },
     },

@@ -14,7 +14,7 @@ export function Badge({ size = "md", label, className, ...props }: BadgeProps) {
     <span
       data-size={size}
       className={cn(
-        "font-cs-sans inline-flex shrink-0 items-center rounded-pill bg-surface-overlay text-text-secondary inset-ring inset-ring-border-default",
+        "font-cs-sans inline-flex shrink-0 items-center rounded-pill bg-action-secondary text-text-secondary",
         size === "md" ? "px-cs-2 py-cs-0-5 text-label-s" : "h-4 px-cs-1-5 text-data-2xs font-cs-mono",
         className,
       )}

@@ -1,5 +1,7 @@
 # Agent Test Results
 
+Screenshots predate later visual refinements.
+
 Plan and rubric: `design/Agent Test Plan.md` (committed first, be17c33). Raw data per run: `design/agent-test/<id>/` (prompt, CLI session JSON, score JSON, a copy of the agent's own files). Screenshots: `design/screenshots/agent-test/`. Model `claude-sonnet-5-5` for every run, fresh scratch app per run, headless Claude Code on the subscription plan, no MCP servers, no web tools, reads outside the run's folder denied.
 
 ## Before you read the numbers

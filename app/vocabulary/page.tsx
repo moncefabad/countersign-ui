@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocShell, PageHeader, Prose } from "@/docs/site/shell";
+import { DocShell, PageHeader, Prose, SectionHeading } from "@/docs/site/shell";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 import { QualifierTag } from "@/registry/countersign/ui/badge";
@@ -35,7 +35,7 @@ export default function Vocabulary() {
     <DocShell current="/vocabulary">
       <PageHeader overline="Start" title="Decision-state vocabulary" lede="One set of words, shapes and colour roles for every decision, in any domain. The words here are the words on screen, in the screen-reader label and in the tests: they come from one file, lib/decision.ts." />
       <section aria-labelledby="frames" className="flex flex-col gap-cs-4">
-        <h2 id="frames" className="text-heading-2 text-text-primary">Three frames, three meanings</h2>
+        <SectionHeading id="frames" title="Three frames, three meanings" sub="The shape says what kind of thing happened." />
         <div className="grid gap-cs-3 sm:grid-cols-3">
           {([["Circle", "A decision was made, or is being made", "approved"], ["Diamond", "The system failed: no decision, or it didn’t run", "unavailable"], ["Square", "The run, not a single decision", "completed"]] as const).map(([t, d, g]) => (
             <div key={t} className="flex flex-col gap-cs-2 rounded-md bg-surface-raised p-panel-pad inset-ring inset-ring-border-subtle shadow-raised">
@@ -48,7 +48,7 @@ export default function Vocabulary() {
         <Prose><p>Interface icons are never framed, so a close ✕ can’t be mistaken for Rejected. Next to a visible label a glyph is hidden from screen readers; without one, the element carries the label.</p></Prose>
       </section>
       <section aria-labelledby="decisions" className="flex flex-col gap-cs-4">
-        <h2 id="decisions" className="text-heading-2 text-text-primary">Decision states</h2>
+        <SectionHeading id="decisions" title="Decision states" sub="What happened to one proposed action." />
         <Table caption="Decision states" head={["Glyph 12 · 16 · 20", "State", "UI label", "Colour role", "Can the person act?"]}>
           {DECISION_STATES.map((s) => (
             <tr key={s} className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
@@ -63,7 +63,7 @@ export default function Vocabulary() {
         <div className="flex flex-wrap gap-cs-2">{DECISION_STATES.filter((s) => s !== "proposed").map((s) => <DecisionBadge key={s} state={s as Exclude<typeof s, "proposed">} />)}</div>
       </section>
       <section aria-labelledby="runs" className="flex flex-col gap-cs-4">
-        <h2 id="runs" className="text-heading-2 text-text-primary">Run states</h2>
+        <SectionHeading id="runs" title="Run states" sub="What happened to the job behind it." />
         <Table caption="Run states" head={["Glyph", "State", "UI label", "Colour role", "When"]}>
           {RUN_STATES.map((s) => (
             <tr key={s} className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
@@ -77,14 +77,14 @@ export default function Vocabulary() {
         </Table>
       </section>
       <section aria-labelledby="qualifiers" className="flex flex-col gap-cs-4">
-        <h2 id="qualifiers" className="text-heading-2 text-text-primary">Qualifiers are not states</h2>
+        <SectionHeading id="qualifiers" title="Qualifiers are not states" sub="They describe the evidence." />
         <Prose><p>Facts about the evidence behind a decision. Any number can apply. They never change the decision’s glyph or colour, and they’re shown as text tags.</p></Prose>
         <div className="flex flex-wrap gap-cs-2">
           <QualifierTag qualifier="simulated" /><QualifierTag qualifier="estimated" /><QualifierTag qualifier="stale" text="Stale · 14 min" /><QualifierTag qualifier="low-confidence" text="Confidence 0.58 · low" /><QualifierTag qualifier="flagged" text="Flagged · new payee" /><QualifierTag qualifier="not-logged" />
         </div>
       </section>
       <section aria-labelledby="actors" className="flex flex-col gap-cs-4">
-        <h2 id="actors" className="text-heading-2 text-text-primary">Who acted</h2>
+        <SectionHeading id="actors" title="Who acted" sub="A check, an agent or a person." />
         <Prose>
           <p>Every state after Proposed names its actor: an automated check (“Risk check”), the agent (“Ops copilot”) or a person (“Sam Reyes”). In code these are four actor types: <code>HumanActor</code>, <code>AgentActor</code>, <code>CheckActor</code> and <code>SystemActor</code>.</p>
           <p><strong>The countersign stroke is human-only.</strong> It draws only when a person approves, approves an edit or overrides, and its <code>signedBy</code> prop accepts only a <code>HumanActor</code>: passing an agent is a TypeScript error.</p>

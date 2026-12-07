@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 277 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
+Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 278 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
 v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
 
@@ -23,7 +23,7 @@ v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision tim
 | 13 | Decision badge | Trust | Decision badge (18) | state · size · showQualifier · qualifier |
 | 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
-| 16 | Review panel | Trust | Review panel (12) | state · width |
+| 16 | Review panel | Trust | Review panel (13) | state · width |
 | 17 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
 | 18 | Confidence indicator | Trust | Confidence indicator (3) | band |
 | 19 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
@@ -41,7 +41,7 @@ The Countersign stroke's `progress=0 | 100` variants exist for the Figma prototy
 
 ## 1. Button and icon button
 
-Starts an action. Pill shaped. One primary (ion) action per view. Destructive actions are neutral: colour only ever means a state.
+Starts an action. Pill shaped. One filled primary (ink: near-white in Dark, near-black in Light) per view. Destructive actions are neutral: colour only ever means a state.
 
 **Anatomy**
 
@@ -52,8 +52,8 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 
 **Properties and variants**
 
-- variant: primary | secondary | ghost | destructive (neutral outline + Lucide trash + explicit verb)
-- size: md (32 compact / 36 comfortable) | sm (24 / 28)
+- variant: primary | secondary | ghost | destructive (neutral fill + Lucide trash + explicit verb)
+- size: md (34 compact / 40 comfortable) | sm (28 / 32)
 - state: default | hover | focus | pressed | disabled | loading
 - label: text (every variant, destructive included; 1:1 with the code prop, no per-instance text edits)
 - showIcon: boolean
@@ -70,10 +70,10 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 
 **Don't**
 
-- Don't use ion for anything but the primary action: no ion for 'Rejected' or 'Executed'.
+- Don't use ion as a button fill: ion is for focus, selection, links and live signals.
 - Don't use destructive for Reject: rejecting a proposal is a decision, not an irreversible delete.
 - Don't colour destructive buttons: fault (pink) means the system broke, and no status colour is ever borrowed for an action.
-- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/overlay, pressed is surface/inset.
+- Don't tint ghost with ion in any state: the label is text/primary, hover is surface/hover, pressed is action/secondary.
 
 **Copy**
 
@@ -89,7 +89,7 @@ Starts an action. Pill shaped. One primary (ion) action per view. Destructive ac
 - focus: focus ring, 2 px outline, 2 px offset, transparent gap, 3:1 on every surface
 - screen reader: label; icon button needs aria-label; loading sets aria-busy and keeps the label
 
-**Tokens:** accent/default, hover, pressed, on-accent, text; border/strong; surface/overlay, inset (secondary, ghost and destructive hover/pressed); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; focus ring
+**Tokens:** action/primary, primary-hover, primary-pressed, on-primary; action/secondary, secondary-hover, secondary-pressed; surface/hover (ghost hover, disabled fill); density/control-height-sm/md, control-pad-x, inline-gap; radius/pill; focus ring
 
 ## 2. Input
 
@@ -246,7 +246,7 @@ Switch between views of the same subject (Timeline, Rejected, Problems, Raw mess
 
 **Don't**
 
-- Don't use ion for the selected tab; the underline and label weight carry it.
+- Don't use ion for the selected tab; the soft fill, its outline and the label colour carry it.
 - Don't hide a tab when its count is zero.
 
 **Copy**
@@ -693,7 +693,7 @@ Where a person approves, edits or rejects before anything runs.
 
 **Properties and variants**
 
-- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden | executed | rejecting (inline reject reason, optional) | approved-edited (Edited before running badge, the Diff view, "Edited and approved by")
+- state: needs-review | approving | approved | rejected | expired | rejected-check | override | override-ready | overridden | executed | rejecting (inline reject reason, optional) | approved-edited (Edited before running badge, the Diff view, "Edited and approved by") | approve-unavailable (code: approveUnavailable reason; Approve unavailable and explained, Edit before running primary)
 - width: panel/review (480)
 
 **States:** needs-review, approving (loading), approved (countersigned), rejected (reason), expired, rejected-check (policy allows an override: Override… entry), override (reason empty → disabled), override-ready, overridden (marker + original + countersign), executed (result, countersign, links to the timeline entry and the raw call; the panel stays where the person acted and never just disappears)
@@ -702,11 +702,12 @@ Where a person approves, edits or rejects before anything runs.
 
 - Keep the three actions in the same order every time.
 - Show the expiry and the consequence before the buttons.
+- Approve runs exactly what's on screen: when that breaks a policy or runs an unchecked item, use approve-unavailable with the reason, so Edit before running is the primary.
 
 **Don't**
 
 - Don't allow Override without a written reason.
-- Don't make "Override and approve" the ion primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
+- Don't make "Override and approve" the filled primary: it is a secondary with the same weight as "Keep rejected"; overriding a risk rule is never nudged.
 - Don't hide the original rejection after an override.
 
 **Copy**
@@ -981,7 +982,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 **Don't**
 
 - Don't block on warnings.
-- Don't make Run anyway an ion button: it's a neutral ghost.
+- Don't make Run anyway a filled button: it's a ghost.
 - Don't fix silently; show the new value and Undo.
 
 **Copy**
@@ -1058,7 +1059,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Decision badge | Decision badge (30:175, 18) | `DecisionBadge` | `@countersign/decision-badge` | `registry/countersign/ui/decision-badge.tsx` |
 | Decision timeline | Decision timeline (46:1182, 2)<br>Timeline row (31:295, 20)<br>Timeline row · special (31:335, 4) | `DecisionTimeline`, `TimelineRow`, `entryAnnouncement` | `@countersign/decision-timeline` | `registry/countersign/ui/decision-timeline.tsx` |
 | Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
-| Review panel | Review panel (34:717, 12) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
+| Review panel | Review panel (34:717, 13) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
 | Tool-call card | Tool-call card (33:390, 6)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
 | Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
 | Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
@@ -1253,6 +1254,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `details` | `{ key, value }[]` | — | details rows |
 | `toolCall` | `{ name, input }` | — | tool call (Code block) |
 | `consequence` | `string` | — | consequence |
+| `approveUnavailable` | `string (the reason)` | — | state=approve-unavailable |
 | `signedBy / signedAt` | `HumanActor / string` | — | countersign (human-only in the type system) |
 | `countdown` | `number (s)` | — | consequence "Runs in 3 s" (approved) |
 | `edited / diff` | `boolean / ReactNode` | false | — (Edited before running, with the Diff view) |

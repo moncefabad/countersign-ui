@@ -85,7 +85,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button and icon button",
-      "description": "Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.",
+      "description": "Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"

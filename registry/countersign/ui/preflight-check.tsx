@@ -100,7 +100,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
 
   return (
     <section aria-labelledby={titleId} data-result={result} className={cn("font-cs-sans flex min-w-0 flex-col rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)} {...props}>
-      <div className="flex items-center gap-cs-2 px-cs-4 pt-cs-3 pb-cs-2">
+      <div className="flex items-center gap-cs-2 px-cs-5 pt-cs-4 pb-cs-2">
         <Glyph state="checking" size={16} />
         <H id={titleId} className="flex-1 text-label-m text-text-primary">{title}</H>
         <span className="text-data-xs font-cs-mono text-text-tertiary">{checkCount} checks</span>
@@ -159,7 +159,7 @@ export function PreflightCheck({ items, checkCount, clearNote, chosen, defaultCh
           </ul>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-cs-2 px-cs-4 py-cs-3">
+      <div className="flex flex-wrap items-center gap-cs-2 px-cs-5 py-cs-4 [&>[data-variant=ghost]:first-child]:-ml-cs-4">
         {result === "clear" ? <Button variant="primary" label="Run" onClick={() => onRun?.(picks)} /> : null}
         {result === "fix-chosen" ? <Button variant="primary" label={runLabel} onClick={() => onRun?.(picks)} /> : null}
         {result === "warnings" || result === "fix-chosen" ? <Button variant="ghost" label="Run anyway" aria-describedby={reasonId} onClick={() => onRunAnyway?.()} /> : null}

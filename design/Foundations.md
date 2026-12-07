@@ -23,12 +23,12 @@ Every variable has explicit scopes (text colours also allow strokes and shapes, 
 
 ### Primitives
 
-Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in gamut. Grey: hue 255, chroma 0.006 (a slight cool tint). Ion: hue 237, the only accent. Five hue ramps exist only for status roles.
+Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in gamut. Grey: pure neutral in the dark steps (700 and down), hue 286 and chroma 0.0018 in the light ones. Ion: hue 237, the only accent. Five hue ramps exist only for status roles.
 
 | Ramp | Steps |
 |---|---|
-| gray | 0 `#FFFFFF` · 25 `#F7FAFE` · 50 `#F2F5F9` · 100 `#E8EBEF` · 150 `#DFE1E5` · 200 `#D2D4D8` · 300 `#BBBEC2` · 400 `#9C9FA2` · 500 `#7E8084` · 600 `#67696C` · 700 `#4E5053` · 750 `#3E4043` · 800 `#2E3033` · 850 `#232528` · 900 `#1A1C1F` · 925 `#141619` · 950 `#0F1114` · 975 `#0B0D0F` · 1000 `#08090C` |
-| ion | 50 `#ECF7FE` · 100 `#D5EEFE` · 200 `#AFDFFE` · 300 `#78CCFF` · 400 `#03B4FE` · 500 `#0A9AD9` · 600 `#0880B6` · 700 `#026895` · 800 `#015074` · 900 `#013A55` · 950 `#072739` |
+| gray | 0 `#FFFFFF` · 25 `#F9FAFB` · 50 `#F4F4F6` · 100 `#EAEAEC` · 150 `#E3E3E4` · 200 `#D6D6D7` · 300 `#B9B9BA` · 400 `#9E9E9F` · 500 `#848486` · 600 `#6C6C6D` · 700 `#505050` · 750 `#343434` · 800 `#2B2B2B` · 850 `#252525` · 875 `#1F1F1F` · 900 `#1B1B1B` · 925 `#171717` · 950 `#0F0F0F` · 975 `#0A0A0A` · 1000 `#050505` |
+| ion | 50 `#ECF7FE` · 100 `#D5EEFE` · 200 `#AFDFFE` · 300 `#78CCFF` · 400 `#03B4FE` · 500 `#0A9AD9` · 600 `#0880B6` · 700 `#026895` · 800 `#015074` · 900 `#013A55` · 950 `#0E232F` |
 | amber | 50 `#FFF4E1` · 100 `#FFE6BD` · 200 `#FAD18B` · 300 `#ECB758` · 400 `#D89B0D` · 500 `#B98407` · 600 `#9B6E01` · 700 `#7E5902` · 800 `#624402` · 900 `#473101` · 950 `#2F2107` |
 | green | 50 `#E2FDEC` · 100 `#CDF5DC` · 200 `#AFE7C5` · 300 `#8BD4A9` · 400 `#65BD8D` · 500 `#43A573` · 600 `#278C5C` · 700 `#127248` · 800 `#0D5937` · 900 `#133F29` · 950 `#15291E` |
 | vermilion | 50 `#FEF2EE` · 100 `#FEE3DA` · 200 `#FFCAB9` · 300 `#FEA88D` · 400 `#FA805A` · 500 `#E26239` · 600 `#C5491E` · 700 `#A5360B` · 800 `#812908` · 900 `#5A210F` · 950 `#371B12` |
@@ -39,28 +39,36 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 
 | Token | Dark | Light | Purpose |
 |---|---|---|---|
-| `surface/base` | `gray/950` #0F1114 | `gray/25` #F7FAFE | Page background. |
-| `surface/raised` | `gray/900` #1A1C1F | `gray/0` #FFFFFF | Cards, panels, table body. Dark: one step lighter than base. Light: white with Elevation/Light/Raised. |
-| `surface/overlay` | `gray/850` #232528 | `gray/0` #FFFFFF | Dialogs, drawers, popovers. Always with an overlay shadow. |
-| `surface/inset` | `gray/1000` #08090C | `gray/50` #F2F5F9 | Code blocks, raw JSON, input wells. Darker than base in dark, slightly grey in light. |
-| `border/subtle` | `gray/800` #2E3033 | `gray/100` #E8EBEF | Row dividers, hairlines. Decorative; exempt from 3:1. |
-| `border/default` | `gray/750` #3E4043 | `gray/200` #D2D4D8 | Panel outlines (Direction A). Decorative; exempt from 3:1. |
-| `border/strong` | `gray/500` #7E8084 | `gray/500` #7E8084 | Inputs, checkboxes, secondary buttons: any boundary needed to identify a control. Must reach 3:1. |
-| `text/primary` | `gray/50` #F2F5F9 | `gray/975` #0B0D0F | Body text, headings, primary values. |
-| `text/secondary` | `gray/300` #BBBEC2 | `gray/700` #4E5053 | Supporting text, explanations, secondary values. |
-| `text/tertiary` | `gray/400` #9C9FA2 | `gray/600` #67696C | Metadata, timestamps, captions. Still 4.5:1 on every surface. |
-| `text/disabled` | `gray/700` #4E5053 | `gray/300` #BBBEC2 | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
-| `text/inverse` | `gray/950` #0F1114 | `gray/25` #F7FAFE | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
-| `accent/default` | `ion/400` #03B4FE | `ion/400` #03B4FE | Primary button fill. Ion blue. |
-| `accent/hover` | `ion/300` #78CCFF | `ion/300` #78CCFF | Primary button hover. |
-| `accent/pressed` | `ion/500` #0A9AD9 | `ion/500` #0A9AD9 | Primary button pressed. |
-| `accent/subtle` | `ion/950` #072739 | `ion/50` #ECF7FE | Selected or focused row wash; streaming row arrival wash. |
+| `surface/base` | `gray/975` #0A0A0A | `gray/0` #FFFFFF | Page background. |
+| `surface/raised` | `gray/925` #171717 | `gray/25` #F9FAFB | Cards, panels, table body. Flat, with a `border/subtle` hairline. |
+| `surface/overlay` | `gray/900` #1B1B1B | `gray/0` #FFFFFF | Dialogs, drawers, popovers. Always with the floating shadow. |
+| `surface/inset` | `gray/950` #0F0F0F | `gray/0` #FFFFFF | Code blocks, raw JSON, input wells, tab tracks. |
+| `border/subtle` | `gray/800` #2B2B2B | `gray/150` #E3E3E4 | Row dividers, hairlines. Decorative; exempt from 3:1. |
+| `border/default` | `gray/750` #343434 | `gray/200` #D6D6D7 | Panel outlines (Direction A). Decorative; exempt from 3:1. |
+| `border/strong` | `gray/600` #6C6C6D | `gray/500` #848486 | Inputs, checkboxes, the selected tab: any boundary needed to identify a control or its state. Must reach 3:1. |
+| `text/primary` | `gray/100` #EAEAEC | `gray/950` #0F0F0F | Body text, headings, primary values. |
+| `text/secondary` | `gray/300` #B9B9BA | `gray/700` #505050 | Supporting text, explanations, secondary values. |
+| `text/tertiary` | `gray/400` #9E9E9F | `gray/600` #6C6C6D | Metadata, timestamps, captions. Still 4.5:1 on every surface. |
+| `text/disabled` | `gray/700` #505050 | `gray/300` #B9B9BA | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
+| `text/inverse` | `gray/975` #0A0A0A | `gray/0` #FFFFFF | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
+| `surface/hover` | `gray/875` #1F1F1F | `gray/50` #F4F4F6 | Row, menu and ghost-button hover; disabled fills; loading placeholders. |
+| `action/primary` | `gray/50` #F4F4F6 | `gray/925` #171717 | The one filled primary per view: ink. |
+| `action/primary-hover` | `gray/0` #FFFFFF | `gray/750` #343434 | Primary hover. |
+| `action/primary-pressed` | `gray/200` #D6D6D7 | `gray/1000` #050505 | Primary pressed. |
+| `action/on-primary` | `gray/1000` #050505 | `gray/0` #FFFFFF | Text on the primary fill. |
+| `action/secondary` | `gray/850` #252525 | `gray/100` #EAEAEC | Secondary and destructive button fill; badges; the selected tab. |
+| `action/secondary-hover` | `gray/750` #343434 | `gray/200` #D6D6D7 | Secondary hover. |
+| `action/secondary-pressed` | `gray/900` #1B1B1B | `gray/150` #E3E3E4 | Secondary pressed. |
+| `accent/default` | `ion/400` #03B4FE | `ion/400` #03B4FE | Ion marks. Never a button fill. |
+| `accent/hover` | `ion/300` #78CCFF | `ion/300` #78CCFF | Lighter ion step. |
+| `accent/pressed` | `ion/500` #0A9AD9 | `ion/500` #0A9AD9 | Darker ion step. |
+| `accent/subtle` | `ion/950` #0E232F | `ion/50` #ECF7FE | Selected or focused row wash; streaming row arrival wash. |
 | `accent/focus-ring` | `ion/300` #78CCFF | `ion/600` #0880B6 | Keyboard focus ring (2 px outline, see Focus ring). Must reach 3:1. |
 | `accent/live` | `ion/400` #03B4FE | `ion/600` #0880B6 | The pulse inside the Running square. The only ion-blue mark in any glyph. |
-| `accent/on-accent` | `gray/1000` #08090C | `gray/1000` #08090C | Text on accent/default, hover and pressed. |
+| `accent/on-accent` | `gray/1000` #050505 | `gray/1000` #050505 | Text on an ion mark. |
 | `accent/text` | `ion/300` #78CCFF | `ion/700` #026895 | Links and text buttons. Never used for a status. |
 
-**Why the light accent keeps the vivid fill:** a primary button is identified by its label, so its fill isn't a required boundary (WCAG 1.4.11). Light mode keeps ion/400 as the fill, with dark text on it (8.50:1), so the primary action looks the same in both themes. Hover lightens (ion/300) and pressed darkens (ion/500), the same steps as Dark, so dark text stays at 6.29:1 or more in every state (changed in Step 3 from ion/500 and ion/600, which left pressed at 4.53:1). Anything that must reach 3:1 against a light surface (focus ring, live pulse) or 4.5:1 (accent text) uses a deeper step.
+**Why the primary is ink:** the one filled primary per view is near-white on dark and near-black on light, so it reads first in both themes without borrowing a colour. Ion is left for focus, selection, links and live signals.
 
 ### Semantic: status roles
 
@@ -81,7 +89,7 @@ Hue choices: amber (attention) and vermilion (negative) are 42° apart in OKLCH 
 
 The rule is absolute: in Countersign, a colour other than the neutral greys means a state, and nothing else.
 
-- **Ion** means focus, the primary action or a live signal.
+- **Ion** means focus, selection, a link or a live signal. It is never a button fill.
 - **Status colours** mean the six roles in the vocabulary.
 - **No action ever borrows a status colour.**
   - **Destructive buttons are neutral:** an outlined secondary button with a Lucide trash icon and an explicit verb ("Delete strategy", never "OK" or "Delete" alone). Fault (pink) means the system broke; a delete button must not look like a fault.
@@ -95,9 +103,9 @@ Three effect styles, and all three follow the colour mode. Figma effect styles a
 
 | Style | Dark | Light | Used by |
 |---|---|---|---|
-| `Elevation/Raised` | none (transparent layers): depth is the surface step (inset 1000 → base 950 → raised 900 → overlay 850) + `border/subtle` | 0 1 2 6% + 0 1 1 4% | Cards and panels |
-| `Elevation/Floating` | 0 16 48 55% + 0 2 8 40% black | 0 4 12 8% + 0 1 3 6% | Select listbox, menus, popovers, tooltips |
-| `Elevation/Overlay` | 0 16 48 55% + 0 2 8 40% black | 0 16 40 14% + 0 2 8 6% | Dialogs, side drawers, toasts |
+| `Elevation/Raised` | none | none | Cards and panels: a surface step and a `border/subtle` hairline |
+| `Elevation/Floating` | 0 16 56, 60% black | 0 16 56, 12% ink | Select listbox, menus, popovers, tooltips |
+| `Elevation/Overlay` | 0 16 56, 60% black | 0 16 56, 12% ink | Dialogs, side drawers, toasts |
 
 In code these are `--cs-elevation-raised`, `--cs-elevation-floating` and `--cs-elevation-overlay` (Tailwind `shadow-raised`, `shadow-floating`, `shadow-overlay`), resolved per mode by the token pipeline.
 
@@ -111,21 +119,21 @@ In code these are `--cs-elevation-raised`, `--cs-elevation-floating` and `--cs-e
 
 ## Spacing
 
-4 px base: `space/0` 0, `0-5` 2, `1` 4, `1-5` 6, `2` 8, `3` 12, `4` 16, `5` 20, `6` 24, `7` 28, `8` 32, `9` 36, `10` 40, `12` 48, `16` 64, `20` 80, `24` 96. Half steps (2, 6) are only for icon gaps and hairline offsets.
+4 px base: `space/0` 0, `0-5` 2, `1` 4, `1-5` 6, `2` 8, `3` 12, `4` 16, `5` 20, `6` 24, `7` 28, `8` 32, `8-5` 34, `9` 36, `10` 40, `11` 44, `12` 48, `16` 64, `20` 80, `24` 96. Half steps (2, 6) are only for icon gaps and hairline offsets.
 
 ## Density
 
 | Token | Compact (default) | Comfortable | Purpose |
 |---|---|---|---|
-| `density/control-height-sm` | 24 | 28 | Small buttons, tags with actions |
-| `density/control-height-md` | 32 | 36 | Default buttons, inputs, selects. Raised from 28 in Step 3 so primary actions are 32 px tall in Compact |
-| `density/control-height-lg` | 36 | 40 | Primary action in Direction B, review panel |
+| `density/control-height-sm` | 28 | 32 | Small buttons, tags with actions |
+| `density/control-height-md` | 34 | 40 | Default buttons, inputs, selects |
+| `density/control-height-lg` | 44 | 44 | Page-level actions |
 | `density/row-height` | 28 | 40 | Table, timeline and log rows |
 | `density/cell-pad-x` | 8 | 12 | Horizontal cell padding |
 | `density/cell-pad-y` | 4 | 8 | Vertical cell padding |
 | `density/control-pad-x` | 12 | 16 | Button and input side padding |
-| `density/panel-pad` | 12 | 20 | Panel and card padding |
-| `density/stack-gap` | 8 | 12 | Gap between stacked items |
+| `density/panel-pad` | 16 | 24 | Panel and card padding |
+| `density/stack-gap` | 12 | 16 | Gap between stacked items |
 | `density/section-gap` | 24 | 40 | Gap between sections |
 | `density/inline-gap` | 6 | 8 | Glyph-to-label and icon-to-label gap |
 
@@ -133,7 +141,7 @@ Compact is the terminal default for tables, timelines and logs. Comfortable is f
 
 ## Radius
 
-`radius/none` 0 (table cells, full-bleed rows), `radius/sm` 4 (inputs, swatches, chart tooltips, Direction A panels), `radius/md` 6 (cards, panels, dialogs), `radius/pill` 999 (badges, buttons, tags). Nothing bigger.
+`radius/none` 0 (table cells, full-bleed rows), `radius/xs` 4 (checkboxes, meter segments), `radius/sm` 8 (inputs, nested blocks, tooltips), `radius/md` 14 (cards, panels, toasts), `radius/lg` 20 (dialogs, drawers, outer frames), `radius/pill` 999 (buttons, badges, tags, tabs). An inner corner is the outer radius minus the padding between them, or smaller.
 
 ## Type
 
@@ -141,12 +149,12 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 
 | Style | Family · weight | Size / line | Tracking | Purpose |
 |---|---|---|---|---|
-| Display/XL | Geist SemiBold | 72 / 76 | −3.5% | Editorial display. One per page at most |
-| Display/L | Geist SemiBold | 56 / 60 | −3% | Large editorial headline; Direction B page titles |
-| Heading/1 | Geist SemiBold | 40 / 44 | −2.5% | Page title |
-| Heading/2 | Geist SemiBold | 28 / 34 | −1.5% | Section title; Direction A page titles |
-| Heading/3 | Geist SemiBold | 20 / 26 | −1% | Panel or card title |
-| Heading/4 | Geist SemiBold | 16 / 22 | −0.5% | Sub-section title |
+| Display/XL | Geist Medium | 56 / 60 | −3% | Editorial display. One per page at most |
+| Display/L | Geist Medium | 40 / 46 | −2.5% | Large editorial headline; Direction B page titles |
+| Heading/1 | Geist Medium | 32 / 38 | −2.2% | Page title |
+| Heading/2 | Geist Medium | 24 / 30 | −1.8% | Section title; Direction A page titles |
+| Heading/3 | Geist Medium | 18 / 24 | −1.2% | Panel or card title |
+| Heading/4 | Geist Medium | 15 / 20 | −0.6% | Sub-section title |
 | Body/L | Geist Regular | 16 / 24 | 0 | Long-form text, docs prose |
 | Body/M | Geist Regular | 14 / 20 | 0 | Default UI text, explanations |
 | Body/S | Geist Regular | 13 / 18 | 0 | Dense UI text |
@@ -154,8 +162,8 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 | Label/S | Geist Medium | 12 / 16 | 0 | Badges, state labels |
 | Caption | Geist Regular | 12 / 16 | 0 | Help text, footnotes |
 | Overline | Geist Medium, uppercase | 11 / 12 | +6% | Section eyebrows |
-| Metric/XL | Geist Mono Medium | 40 / 44 | −3% | Hero figure in a metric tile |
-| Metric/L | Geist Mono Medium | 28 / 32 | −2% | Large figure |
+| Metric/XL | Geist Mono Medium | 32 / 38 | −3% | Hero figure in a metric tile |
+| Metric/L | Geist Mono Medium | 22 / 28 | −2% | Large figure |
 | Data/L | Geist Mono Regular | 16 / 24 | 0 | Prominent values |
 | Data/M | Geist Mono Regular | 14 / 20 | 0 | Default numbers, IDs, timestamps |
 | Data/S | Geist Mono Regular | 13 / 18 | 0 | Table figures |
@@ -166,7 +174,7 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 
 Rules:
 - **Figures:** numbers are always Geist Mono, so every column of figures aligns without relying on the `tnum` feature. Signs on every change; true minus `−`.
-- **Tracking:** tighter as size grows; 0 at 16 px and below; uppercase styles are tracked out.
+- **Tracking:** tighter as size grows; headings stay slightly tight, text styles at 16 px and below are 0; uppercase styles are tracked out.
 - **Line height:** display ~1.05, headings 1.1–1.3, body 1.43–1.5, data 1.27–1.5.
 - **Limits:** 11 px is the minimum size; prose stops at `content/prose` (680 px).
 

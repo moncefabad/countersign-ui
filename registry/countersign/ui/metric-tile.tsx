@@ -41,7 +41,7 @@ export function MetricTile({ label, value, delta, size = "md", state = "default"
       </div>
       {state === "loading" ? (
         <>
-          <span aria-hidden="true" className={cn("w-[140px] rounded-sm bg-surface-inset", size === "lg" ? "h-10" : "h-7")} />
+          <span aria-hidden="true" className={cn("w-[140px] rounded-sm bg-surface-hover", size === "lg" ? "h-10" : "h-7")} />
           <span className="text-data-xs font-cs-mono text-text-tertiary">Loading…</span>
         </>
       ) : state === "not-logged" ? (

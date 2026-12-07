@@ -533,3 +533,9 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - Install test against the live registry, in a new app with no manual fixes (shadcn 4.24.1): all checks passed. Panel text renders in Geist when the app loads it and in the system sans (`.SF NS`) when Geist is unavailable, in dark and light, while the host's own text stays Times.
 - Scan of the full history before going public: no local paths, personal email addresses, Vercel IDs or secrets.
 - github.com/moncefabad/countersign-ui public at 16:53 UTC, with description, website and topics. Secret scanning and push protection are on; 0 secret scanning alerts at 16:58 UTC. Dependabot alerts were off at that point and turned on afterwards (alerts only, no update PRs). Code scanning isn't set up.
+
+## 2026-12-07 · Visual refinements (local branch)
+
+- Tokens, components, docs and demos updated together; the Figma variables and text styles match the code (210 variables, 0 drift). 256 contrast pairs, 0 failing. The rule "one filled primary per view" replaces the earlier wording everywhere.
+- Fixed on the way: the run status banner didn't set its own sans font (missed in the font fix), now covered by the font test.
+- A check run failed with 45 s timeouts because the Mac slept mid-run (lid closed, on battery). Repeated with the lid open and `caffeinate`: 141 unit, 176 e2e, all green.

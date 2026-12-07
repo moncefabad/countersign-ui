@@ -43,8 +43,8 @@ export function SideDrawer({ open, defaultOpen, onOpenChange, trigger, title, su
           onInteractOutside={modal ? undefined : (e) => e.preventDefault()}
           aria-describedby={undefined}
           className={cn(
-            "font-cs-sans fixed top-0 right-0 z-40 flex h-dvh w-panel-drawer max-w-full flex-col bg-surface-overlay outline-none",
-            "shadow-[inset_1px_0_0_var(--cs-border-default),var(--cs-elevation-overlay)]",
+            "font-cs-sans fixed top-0 right-0 z-40 flex h-dvh w-panel-drawer max-w-full flex-col rounded-l-lg bg-surface-overlay outline-none max-md:rounded-none",
+            "inset-ring inset-ring-border-default shadow-overlay",
             // Drawers fade and slide 16 px; reduced motion keeps only the fade (Motion Spec).
             "data-[state=open]:animate-[cs-drawer-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)]",
             "data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)]",

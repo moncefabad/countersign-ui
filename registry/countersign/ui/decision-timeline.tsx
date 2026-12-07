@@ -267,7 +267,7 @@ export function DecisionTimeline({
     <section
       aria-labelledby={titleId}
       data-streaming={streaming || undefined}
-      className={cn("font-cs-sans flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised inset-ring inset-ring-border-subtle shadow-raised", className)}
+      className={cn("font-cs-sans flex min-w-0 flex-col overflow-hidden rounded-md bg-surface-raised p-px inset-ring inset-ring-border-subtle shadow-raised", className)}
       {...props}
     >
       <div className="flex items-center gap-cs-2 px-panel-pad pt-cs-3 pb-cs-2">
@@ -279,7 +279,7 @@ export function DecisionTimeline({
       </div>
       {streaming && showRunControls && run ? (
         <div className="px-panel-pad pb-cs-2">
-          <div role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={run.total} aria-valuenow={run.current} aria-valuetext={`step ${run.current} of ${run.total}`} className="h-1 overflow-hidden rounded-pill bg-surface-inset">
+          <div role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={run.total} aria-valuenow={run.current} aria-valuetext={`step ${run.current} of ${run.total}`} className="h-1 overflow-hidden rounded-pill bg-border-default">
             <div className="h-full rounded-pill bg-text-secondary" style={{ width: `${Math.min(100, (run.current / run.total) * 100)}%` }} />
           </div>
         </div>
@@ -311,11 +311,11 @@ export function DecisionTimeline({
           return (
             <li key={entry.id} className="flex">
               {isGroup ? (
-                <button type="button" {...focusProps} aria-expanded={!!expanded[entry.id]} onClick={() => setExpanded((x) => ({ ...x, [entry.id]: !x[entry.id] }))} className={cn("flex w-full hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
+                <button type="button" {...focusProps} aria-expanded={!!expanded[entry.id]} onClick={() => setExpanded((x) => ({ ...x, [entry.id]: !x[entry.id] }))} className={cn("flex w-full hover:bg-surface-hover", focusRing, "focus-visible:-outline-offset-2")}>
                   {row}
                 </button>
               ) : interactive ? (
-                <button type="button" {...focusProps} aria-current={selectedId === entry.id ? "true" : undefined} onClick={() => onSelect?.(entry)} className={cn("flex w-full", selectedId !== entry.id && "hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
+                <button type="button" {...focusProps} aria-current={selectedId === entry.id ? "true" : undefined} onClick={() => onSelect?.(entry)} className={cn("flex w-full", selectedId !== entry.id && "hover:bg-surface-hover", focusRing, "focus-visible:-outline-offset-2")}>
                   {row}
                 </button>
               ) : (
@@ -326,7 +326,7 @@ export function DecisionTimeline({
         })}
         {showMore ? (
           <li className="flex">
-            <button type="button" data-timeline-item="__more" tabIndex={tabStop === "__more" ? 0 : -1} onFocus={() => setActiveId("__more")} onClick={showMore.onClick} className={cn("flex w-full items-center gap-cs-2 px-panel-pad py-cs-2 text-left hover:bg-surface-overlay", focusRing, "focus-visible:-outline-offset-2")}>
+            <button type="button" data-timeline-item="__more" tabIndex={tabStop === "__more" ? 0 : -1} onFocus={() => setActiveId("__more")} onClick={showMore.onClick} className={cn("flex w-full items-center gap-cs-2 px-panel-pad py-cs-2 text-left hover:bg-surface-hover", focusRing, "focus-visible:-outline-offset-2")}>
               <span className="text-label-m text-accent-text">{showMore.label}</span>
               {showMore.meta ? <span className="text-data-xs font-cs-mono text-text-tertiary">{showMore.meta}</span> : null}
             </button>

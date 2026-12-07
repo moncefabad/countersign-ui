@@ -39,7 +39,7 @@ export function Checkbox({ label, checked, defaultChecked, onCheckedChange, disa
         onCheckedChange={(c) => onCheckedChange?.(c === "indeterminate" ? "mixed" : c)}
         disabled={disabled}
         className={cn(
-          "peer flex size-4 shrink-0 items-center justify-center rounded-sm",
+          "peer flex size-4 shrink-0 items-center justify-center rounded-xs",
           stateTransition,
           "bg-surface-inset inset-ring inset-ring-border-strong hover:inset-ring-text-tertiary",
           "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0 data-[state=indeterminate]:bg-text-primary data-[state=indeterminate]:inset-ring-0",

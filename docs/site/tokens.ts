@@ -18,7 +18,7 @@ const hex = (v: unknown) => (v as { hex: string; alpha?: number }).hex.toUpperCa
 
 export type ColorRow = { name: string; cssVar: string; dark: string; light: string; alias: [string, string] };
 
-export function colorGroup(group: "surface" | "border" | "text" | "accent" | "status"): ColorRow[] {
+export function colorGroup(group: "surface" | "border" | "text" | "action" | "accent" | "status"): ColorRow[] {
   const out: ColorRow[] = [];
   const walk = (obj: Record<string, unknown>, p: string[]) => {
     for (const [k, v] of Object.entries(obj)) {

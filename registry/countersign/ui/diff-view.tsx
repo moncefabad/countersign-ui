@@ -52,7 +52,7 @@ export function DiffView({ fields, editedBy, editedAt, beforeLabel = "Proposed",
         <span className="flex-1 text-data-xs font-cs-mono text-text-secondary">by {editedBy} · {editedAt}</span>
         <span id={captionId} className="text-data-xs font-cs-mono text-text-tertiary">{changed} of {fields.length} fields changed</span>
       </div>
-      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm inset-ring inset-ring-border-subtle", focusRing)}>
+      <div ref={scrollRef} {...scrollRegionProps(overflows, "Changes")} className={cn("relative overflow-x-auto rounded-sm p-px inset-ring inset-ring-border-subtle", focusRing)}>
         <table aria-describedby={captionId} className="w-full min-w-[360px] border-collapse text-left">
           <caption className="sr-only">What changed before running: {changed} of {fields.length} fields</caption>
           <thead>

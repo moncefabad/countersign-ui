@@ -2,7 +2,7 @@
  "source": {
   "file": "MVpDNiTesFds85zGJX91RN",
   "name": "Countersign",
-  "pulled": "2026-12-02 (Step 5b: mode-aware elevation, Focus/Ring removed)",
+  "pulled": "2026-12-07 (Visual refinements)",
   "via": "Figma MCP use_figma (figma.variables.getLocalVariablesAsync, getLocalTextStylesAsync, getLocalEffectStylesAsync)"
  },
  "collections": [
@@ -24,7 +24,7 @@
      "gray/25",
      "C",
      [
-      "#f7fafe"
+      "#f9fafb"
      ],
      "var(--cs-color-gray-25)"
     ],
@@ -32,7 +32,7 @@
      "gray/50",
      "C",
      [
-      "#f2f5f9"
+      "#f4f4f6"
      ],
      "var(--cs-color-gray-50)"
     ],
@@ -40,7 +40,7 @@
      "gray/100",
      "C",
      [
-      "#e8ebef"
+      "#eaeaec"
      ],
      "var(--cs-color-gray-100)"
     ],
@@ -48,7 +48,7 @@
      "gray/150",
      "C",
      [
-      "#dfe1e5"
+      "#e3e3e4"
      ],
      "var(--cs-color-gray-150)"
     ],
@@ -56,7 +56,7 @@
      "gray/200",
      "C",
      [
-      "#d2d4d8"
+      "#d6d6d7"
      ],
      "var(--cs-color-gray-200)"
     ],
@@ -64,7 +64,7 @@
      "gray/300",
      "C",
      [
-      "#bbbec2"
+      "#b9b9ba"
      ],
      "var(--cs-color-gray-300)"
     ],
@@ -72,7 +72,7 @@
      "gray/400",
      "C",
      [
-      "#9c9fa2"
+      "#9e9e9f"
      ],
      "var(--cs-color-gray-400)"
     ],
@@ -80,7 +80,7 @@
      "gray/500",
      "C",
      [
-      "#7e8084"
+      "#848486"
      ],
      "var(--cs-color-gray-500)"
     ],
@@ -88,7 +88,7 @@
      "gray/600",
      "C",
      [
-      "#67696c"
+      "#6c6c6d"
      ],
      "var(--cs-color-gray-600)"
     ],
@@ -96,7 +96,7 @@
      "gray/700",
      "C",
      [
-      "#4e5053"
+      "#505050"
      ],
      "var(--cs-color-gray-700)"
     ],
@@ -104,7 +104,7 @@
      "gray/750",
      "C",
      [
-      "#3e4043"
+      "#343434"
      ],
      "var(--cs-color-gray-750)"
     ],
@@ -112,7 +112,7 @@
      "gray/800",
      "C",
      [
-      "#2e3033"
+      "#2b2b2b"
      ],
      "var(--cs-color-gray-800)"
     ],
@@ -120,7 +120,7 @@
      "gray/850",
      "C",
      [
-      "#232528"
+      "#252525"
      ],
      "var(--cs-color-gray-850)"
     ],
@@ -128,7 +128,7 @@
      "gray/900",
      "C",
      [
-      "#1a1c1f"
+      "#1b1b1b"
      ],
      "var(--cs-color-gray-900)"
     ],
@@ -136,7 +136,7 @@
      "gray/925",
      "C",
      [
-      "#141619"
+      "#171717"
      ],
      "var(--cs-color-gray-925)"
     ],
@@ -144,7 +144,7 @@
      "gray/950",
      "C",
      [
-      "#0f1114"
+      "#0f0f0f"
      ],
      "var(--cs-color-gray-950)"
     ],
@@ -152,7 +152,7 @@
      "gray/975",
      "C",
      [
-      "#0b0d0f"
+      "#0a0a0a"
      ],
      "var(--cs-color-gray-975)"
     ],
@@ -160,7 +160,7 @@
      "gray/1000",
      "C",
      [
-      "#08090c"
+      "#050505"
      ],
      "var(--cs-color-gray-1000)"
     ],
@@ -248,7 +248,7 @@
      "ion/950",
      "C",
      [
-      "#072739"
+      "#0e232f"
      ],
      "var(--cs-color-ion-950)"
     ],
@@ -691,6 +691,14 @@
       "#23232a"
      ],
      "var(--cs-color-slate-950)"
+    ],
+    [
+     "gray/875",
+     "C",
+     [
+      "#1f1f1f"
+     ],
+     "var(--cs-color-gray-875)"
     ]
    ]
   },
@@ -705,8 +713,8 @@
      "surface/base",
      "C",
      [
-      "{gray/950}",
-      "{gray/25}"
+      "{gray/975}",
+      "{gray/0}"
      ],
      "var(--cs-surface-base)"
     ],
@@ -714,8 +722,8 @@
      "surface/raised",
      "C",
      [
-      "{gray/900}",
-      "{gray/0}"
+      "{gray/925}",
+      "{gray/25}"
      ],
      "var(--cs-surface-raised)"
     ],
@@ -723,7 +731,7 @@
      "surface/overlay",
      "C",
      [
-      "{gray/850}",
+      "{gray/900}",
       "{gray/0}"
      ],
      "var(--cs-surface-overlay)"
@@ -732,8 +740,8 @@
      "surface/inset",
      "C",
      [
-      "{gray/1000}",
-      "{gray/50}"
+      "{gray/950}",
+      "{gray/0}"
      ],
      "var(--cs-surface-inset)"
     ],
@@ -742,7 +750,7 @@
      "C",
      [
       "{gray/800}",
-      "{gray/100}"
+      "{gray/150}"
      ],
      "var(--cs-border-subtle)"
     ],
@@ -759,7 +767,7 @@
      "border/strong",
      "C",
      [
-      "{gray/500}",
+      "{gray/600}",
       "{gray/500}"
      ],
      "var(--cs-border-strong)"
@@ -768,8 +776,8 @@
      "text/primary",
      "C",
      [
-      "{gray/50}",
-      "{gray/975}"
+      "{gray/100}",
+      "{gray/950}"
      ],
      "var(--cs-text-primary)"
     ],
@@ -804,8 +812,8 @@
      "text/inverse",
      "C",
      [
-      "{gray/950}",
-      "{gray/25}"
+      "{gray/975}",
+      "{gray/0}"
      ],
      "var(--cs-text-inverse)"
     ],
@@ -1048,7 +1056,7 @@
      "C",
      [
       "#00000000",
-      "#08090c0f"
+      "#00000000"
      ],
      "var(--cs-effect-raised-key-color)"
     ],
@@ -1057,7 +1065,7 @@
      "C",
      [
       "#00000000",
-      "#08090c0a"
+      "#00000000"
      ],
      "var(--cs-effect-raised-ambient-color)"
     ],
@@ -1065,8 +1073,8 @@
      "effect/floating-key-color",
      "C",
      [
-      "#0000008c",
-      "#08090c14"
+      "#00000099",
+      "#0f0f0f1f"
      ],
      "var(--cs-effect-floating-key-color)"
     ],
@@ -1075,7 +1083,7 @@
      "F",
      [
       16,
-      4
+      16
      ],
      "var(--cs-effect-floating-key-y)"
     ],
@@ -1083,8 +1091,8 @@
      "effect/floating-key-blur",
      "F",
      [
-      48,
-      12
+      56,
+      56
      ],
      "var(--cs-effect-floating-key-blur)"
     ],
@@ -1092,8 +1100,8 @@
      "effect/floating-ambient-color",
      "C",
      [
-      "#00000066",
-      "#08090c0f"
+      "#00000000",
+      "#00000000"
      ],
      "var(--cs-effect-floating-ambient-color)"
     ],
@@ -1101,8 +1109,8 @@
      "effect/floating-ambient-y",
      "F",
      [
-      2,
-      1
+      0,
+      0
      ],
      "var(--cs-effect-floating-ambient-y)"
     ],
@@ -1110,8 +1118,8 @@
      "effect/floating-ambient-blur",
      "F",
      [
-      8,
-      3
+      0,
+      0
      ],
      "var(--cs-effect-floating-ambient-blur)"
     ],
@@ -1119,8 +1127,8 @@
      "effect/overlay-key-color",
      "C",
      [
-      "#0000008c",
-      "#08090c24"
+      "#00000099",
+      "#0f0f0f1f"
      ],
      "var(--cs-effect-overlay-key-color)"
     ],
@@ -1128,8 +1136,8 @@
      "effect/overlay-key-blur",
      "F",
      [
-      48,
-      40
+      56,
+      56
      ],
      "var(--cs-effect-overlay-key-blur)"
     ],
@@ -1137,10 +1145,82 @@
      "effect/overlay-ambient-color",
      "C",
      [
-      "#00000066",
-      "#08090c0f"
+      "#00000000",
+      "#00000000"
      ],
      "var(--cs-effect-overlay-ambient-color)"
+    ],
+    [
+     "surface/hover",
+     "C",
+     [
+      "{gray/875}",
+      "{gray/50}"
+     ],
+     "var(--cs-surface-hover)"
+    ],
+    [
+     "action/primary",
+     "C",
+     [
+      "{gray/50}",
+      "{gray/925}"
+     ],
+     "var(--cs-action-primary)"
+    ],
+    [
+     "action/primary-hover",
+     "C",
+     [
+      "{gray/0}",
+      "{gray/750}"
+     ],
+     "var(--cs-action-primary-hover)"
+    ],
+    [
+     "action/primary-pressed",
+     "C",
+     [
+      "{gray/200}",
+      "{gray/1000}"
+     ],
+     "var(--cs-action-primary-pressed)"
+    ],
+    [
+     "action/on-primary",
+     "C",
+     [
+      "{gray/1000}",
+      "{gray/0}"
+     ],
+     "var(--cs-action-on-primary)"
+    ],
+    [
+     "action/secondary",
+     "C",
+     [
+      "{gray/850}",
+      "{gray/100}"
+     ],
+     "var(--cs-action-secondary)"
+    ],
+    [
+     "action/secondary-hover",
+     "C",
+     [
+      "{gray/750}",
+      "{gray/200}"
+     ],
+     "var(--cs-action-secondary-hover)"
+    ],
+    [
+     "action/secondary-pressed",
+     "C",
+     [
+      "{gray/900}",
+      "{gray/150}"
+     ],
+     "var(--cs-action-secondary-pressed)"
     ]
    ]
   },
@@ -1285,6 +1365,22 @@
       6
      ],
      "var(--cs-space-1-5)"
+    ],
+    [
+     "space/8-5",
+     "F",
+     [
+      34
+     ],
+     "var(--cs-space-8-5)"
+    ],
+    [
+     "space/11",
+     "F",
+     [
+      44
+     ],
+     "var(--cs-space-11)"
     ]
    ]
   },
@@ -1299,8 +1395,8 @@
      "density/control-height-sm",
      "F",
      [
-      "{space/6}",
-      "{space/7}"
+      "{space/7}",
+      "{space/8}"
      ],
      "var(--cs-density-control-height-sm)"
     ],
@@ -1308,8 +1404,8 @@
      "density/control-height-md",
      "F",
      [
-      "{space/8}",
-      "{space/9}"
+      "{space/8-5}",
+      "{space/10}"
      ],
      "var(--cs-density-control-height-md)"
     ],
@@ -1317,8 +1413,8 @@
      "density/control-height-lg",
      "F",
      [
-      "{space/9}",
-      "{space/10}"
+      "{space/11}",
+      "{space/11}"
      ],
      "var(--cs-density-control-height-lg)"
     ],
@@ -1362,8 +1458,8 @@
      "density/panel-pad",
      "F",
      [
-      "{space/3}",
-      "{space/5}"
+      "{space/4}",
+      "{space/6}"
      ],
      "var(--cs-density-panel-pad)"
     ],
@@ -1371,8 +1467,8 @@
      "density/stack-gap",
      "F",
      [
-      "{space/2}",
-      "{space/3}"
+      "{space/3}",
+      "{space/4}"
      ],
      "var(--cs-density-stack-gap)"
     ],
@@ -1414,7 +1510,7 @@
      "radius/sm",
      "F",
      [
-      4
+      8
      ],
      "var(--cs-radius-sm)"
     ],
@@ -1422,7 +1518,7 @@
      "radius/md",
      "F",
      [
-      6
+      14
      ],
      "var(--cs-radius-md)"
     ],
@@ -1433,6 +1529,22 @@
       999
      ],
      "var(--cs-radius-pill)"
+    ],
+    [
+     "radius/xs",
+     "F",
+     [
+      4
+     ],
+     "var(--cs-radius-xs)"
+    ],
+    [
+     "radius/lg",
+     "F",
+     [
+      20
+     ],
+     "var(--cs-radius-lg)"
     ]
    ]
   },
@@ -1745,50 +1857,50 @@
   [
    "Display/XL",
    "Geist",
-   "SemiBold",
-   72,
-   76,
-   "-3.5%"
-  ],
-  [
-   "Display/L",
-   "Geist",
-   "SemiBold",
+   "Medium",
    56,
    60,
    "-3%"
   ],
   [
+   "Display/L",
+   "Geist",
+   "Medium",
+   40,
+   46,
+   "-2.5%"
+  ],
+  [
    "Heading/1",
    "Geist",
-   "SemiBold",
-   40,
-   44,
-   "-2.5%"
+   "Medium",
+   32,
+   38,
+   "-2.2%"
   ],
   [
    "Heading/2",
    "Geist",
-   "SemiBold",
-   28,
-   34,
-   "-1.5%"
+   "Medium",
+   24,
+   30,
+   "-1.8%"
   ],
   [
    "Heading/3",
    "Geist",
-   "SemiBold",
-   20,
-   26,
-   "-1%"
+   "Medium",
+   18,
+   24,
+   "-1.2%"
   ],
   [
    "Heading/4",
    "Geist",
-   "SemiBold",
-   16,
-   22,
-   "-0.5%"
+   "Medium",
+   15,
+   20,
+   "-0.6%"
   ],
   [
    "Body/L",
@@ -1850,16 +1962,16 @@
    "Metric/XL",
    "Geist Mono",
    "Medium",
-   40,
-   44,
+   32,
+   38,
    "-3%"
   ],
   [
    "Metric/L",
    "Geist Mono",
    "Medium",
+   22,
    28,
-   32,
    "-2%"
   ],
   [
@@ -1952,10 +2064,10 @@
    [
     {
      "t": "DROP_SHADOW",
-     "c": "#0000008c",
+     "c": "#00000099",
      "x": 0,
      "y": 16,
-     "r": 48,
+     "r": 56,
      "s": 0,
      "bv": {
       "color": "effect/floating-key-color",
@@ -1965,10 +2077,10 @@
     },
     {
      "t": "DROP_SHADOW",
-     "c": "#00000066",
+     "c": "#00000000",
      "x": 0,
-     "y": 2,
-     "r": 8,
+     "y": 0,
+     "r": 0,
      "s": 0,
      "bv": {
       "color": "effect/floating-ambient-color",
@@ -1983,10 +2095,10 @@
    [
     {
      "t": "DROP_SHADOW",
-     "c": "#0000008c",
+     "c": "#00000099",
      "x": 0,
      "y": 16,
-     "r": 48,
+     "r": 56,
      "s": 0,
      "bv": {
       "color": "effect/overlay-key-color",
@@ -1995,7 +2107,7 @@
     },
     {
      "t": "DROP_SHADOW",
-     "c": "#00000066",
+     "c": "#00000000",
      "x": 0,
      "y": 2,
      "r": 8,

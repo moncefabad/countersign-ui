@@ -24,7 +24,7 @@ test.describe("keyboard", () => {
     await page.locator("label", { hasText: "Comfortable" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-density", "comfortable");
     const h = await page.getByRole("button", { name: "Copy install command" }).evaluate((el) => getComputedStyle(el).height);
-    expect(h).toBe("28px"); // control-height-sm, Comfortable
+    expect(h).toBe("32px"); // control-height-sm, Comfortable
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("html")).toHaveAttribute("data-density", "comfortable");

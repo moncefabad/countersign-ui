@@ -19,7 +19,7 @@
         "variants": 30
       }
     ],
-    "summary": "Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral.",
+    "summary": "Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral.",
     "props": [
       {
         "name": "variant",

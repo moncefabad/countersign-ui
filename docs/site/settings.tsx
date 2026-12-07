@@ -11,13 +11,13 @@ function Segmented({ legend, name, options, value, onChange, stacked = false }: 
     <fieldset className={cn("flex items-center gap-cs-2", stacked && "justify-between")}>
       <legend className="sr-only">{legend}</legend>
       <span aria-hidden="true" className={cn("text-label-s text-text-tertiary", stacked ? "inline" : "hidden lg:inline")}>{legend}</span>
-      <div className="flex rounded-pill p-cs-0-5 inset-ring inset-ring-border-default">
+      <div className="flex rounded-pill bg-surface-inset p-[3px] inset-ring inset-ring-border-subtle">
         {options.map((o) => (
           <label
             key={o.value}
             className={cn(
               "relative flex h-control-height-sm cursor-pointer items-center rounded-pill px-cs-2 text-label-s has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-focus-ring",
-              value === o.value ? "bg-surface-overlay text-text-primary inset-ring inset-ring-border-strong" : "text-text-secondary hover:text-text-primary",
+              value === o.value ? "bg-action-secondary text-text-primary inset-ring inset-ring-border-strong" : "text-text-secondary hover:text-text-primary",
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
@@ -66,7 +66,7 @@ export function SiteSettings() {
       <div className="hidden flex-wrap items-center gap-cs-3 md:flex">{groups("", false)}</div>
       {/* Below 768 px: one Display button with the settings in a popover (keyboard: Enter opens, Tab moves, Esc closes and returns focus). */}
       <PopoverPrimitive.Root>
-        <PopoverPrimitive.Trigger className={cn("inline-flex h-control-height-sm items-center gap-cs-1-5 rounded-pill px-cs-3 text-label-s text-text-primary inset-ring inset-ring-border-strong hover:bg-surface-overlay md:hidden", focusRing)}>
+        <PopoverPrimitive.Trigger className={cn("inline-flex h-control-height-sm items-center gap-cs-1-5 rounded-pill bg-action-secondary px-cs-3 text-label-s text-text-primary hover:bg-action-secondary-hover md:hidden", focusRing)}>
           <SlidersHorizontal aria-hidden="true" className="size-4" strokeWidth={1.5} absoluteStrokeWidth />
           Display
         </PopoverPrimitive.Trigger>

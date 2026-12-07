@@ -34,7 +34,7 @@ const overlay = cn(
   "data-[state=closed]:animate-[cs-fade-out_var(--cs-motion-duration-fast)_var(--cs-motion-easing-exit)]",
 );
 const panel = cn(
-  "font-cs-sans fixed top-1/2 left-1/2 z-50 flex w-[480px] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-cs-4 rounded-md bg-surface-overlay p-cs-6",
+  "font-cs-sans fixed top-1/2 left-1/2 z-50 flex w-[480px] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-cs-4 rounded-lg bg-surface-overlay p-cs-6",
   "inset-ring inset-ring-border-default shadow-overlay outline-none",
   // Dialogs fade; nothing slides or scales. Reduced motion keeps the fade (Motion Spec).
   "data-[state=open]:animate-[cs-fade-in_var(--cs-motion-duration-base)_var(--cs-motion-easing-enter)]",

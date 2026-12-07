@@ -1,33 +1,41 @@
 ---
 version: alpha
 name: Countersign
-description: "Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, the primary action and the live pulse."
+description: "Design system for interfaces where automation decides and AI copilots propose, and a person can read, check and override every decision. Monochrome, Geist and Geist Mono, colour only for state, ion blue only for focus, selection, links and live signals."
 colors:
-  primary: "#03B4FE"
+  primary: "#F4F4F6"
   dark:
-    surface-base: "#0F1114"
-    surface-raised: "#1A1C1F"
-    surface-overlay: "#232528"
-    surface-inset: "#08090C"
-    border-subtle: "#2E3033"
-    border-default: "#3E4043"
-    border-strong: "#7E8084"
-    text-primary: "#F2F5F9"
-    text-secondary: "#BBBEC2"
-    text-tertiary: "#9C9FA2"
-    text-disabled: "#4E5053"
-    text-inverse: "#0F1114"
+    surface-base: "#0A0A0A"
+    surface-raised: "#171717"
+    surface-overlay: "#1B1B1B"
+    surface-inset: "#0F0F0F"
+    surface-hover: "#1F1F1F"
+    border-subtle: "#2B2B2B"
+    border-default: "#343434"
+    border-strong: "#6C6C6D"
+    text-primary: "#EAEAEC"
+    text-secondary: "#B9B9BA"
+    text-tertiary: "#9E9E9F"
+    text-disabled: "#505050"
+    text-inverse: "#0A0A0A"
+    action-primary: "#F4F4F6"
+    action-primary-hover: "#FFFFFF"
+    action-primary-pressed: "#D6D6D7"
+    action-on-primary: "#050505"
+    action-secondary: "#252525"
+    action-secondary-hover: "#343434"
+    action-secondary-pressed: "#1B1B1B"
     accent-default: "#03B4FE"
     accent-hover: "#78CCFF"
     accent-pressed: "#0A9AD9"
-    accent-subtle: "#072739"
+    accent-subtle: "#0E232F"
     accent-focus-ring: "#78CCFF"
     accent-live: "#03B4FE"
-    accent-on-accent: "#08090C"
+    accent-on-accent: "#050505"
     accent-text: "#78CCFF"
-    status-neutral-fg: "#BBBEC2"
-    status-neutral-bg: "#2E3033"
-    status-neutral-border: "#7E8084"
+    status-neutral-fg: "#B9B9BA"
+    status-neutral-bg: "#2B2B2B"
+    status-neutral-border: "#848486"
     status-attention-fg: "#ECB758"
     status-attention-bg: "#2F2107"
     status-attention-border: "#9B6E01"
@@ -44,29 +52,37 @@ colors:
     status-unavailable-bg: "#23232A"
     status-unavailable-border: "#747491"
   light:
-    surface-base: "#F7FAFE"
-    surface-raised: "#FFFFFF"
+    surface-base: "#FFFFFF"
+    surface-raised: "#F9FAFB"
     surface-overlay: "#FFFFFF"
-    surface-inset: "#F2F5F9"
-    border-subtle: "#E8EBEF"
-    border-default: "#D2D4D8"
-    border-strong: "#7E8084"
-    text-primary: "#0B0D0F"
-    text-secondary: "#4E5053"
-    text-tertiary: "#67696C"
-    text-disabled: "#BBBEC2"
-    text-inverse: "#F7FAFE"
+    surface-inset: "#FFFFFF"
+    surface-hover: "#F4F4F6"
+    border-subtle: "#E3E3E4"
+    border-default: "#D6D6D7"
+    border-strong: "#848486"
+    text-primary: "#0F0F0F"
+    text-secondary: "#505050"
+    text-tertiary: "#6C6C6D"
+    text-disabled: "#B9B9BA"
+    text-inverse: "#FFFFFF"
+    action-primary: "#171717"
+    action-primary-hover: "#343434"
+    action-primary-pressed: "#050505"
+    action-on-primary: "#FFFFFF"
+    action-secondary: "#EAEAEC"
+    action-secondary-hover: "#D6D6D7"
+    action-secondary-pressed: "#E3E3E4"
     accent-default: "#03B4FE"
     accent-hover: "#78CCFF"
     accent-pressed: "#0A9AD9"
     accent-subtle: "#ECF7FE"
     accent-focus-ring: "#0880B6"
     accent-live: "#0880B6"
-    accent-on-accent: "#08090C"
+    accent-on-accent: "#050505"
     accent-text: "#026895"
-    status-neutral-fg: "#4E5053"
-    status-neutral-bg: "#F2F5F9"
-    status-neutral-border: "#7E8084"
+    status-neutral-fg: "#505050"
+    status-neutral-bg: "#F4F4F6"
+    status-neutral-border: "#848486"
     status-attention-fg: "#7E5902"
     status-attention-bg: "#FFF4E1"
     status-attention-border: "#9B6E01"
@@ -85,40 +101,40 @@ colors:
 typography:
   display-xl:
     fontFamily: Geist
-    fontSize: 72px
-    fontWeight: 600
-    lineHeight: 76px
-    letterSpacing: -0.035em
-  display-l:
-    fontFamily: Geist
     fontSize: 56px
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 60px
     letterSpacing: -0.03em
-  heading-1:
+  display-l:
     fontFamily: Geist
     fontSize: 40px
-    fontWeight: 600
-    lineHeight: 44px
+    fontWeight: 500
+    lineHeight: 46px
     letterSpacing: -0.025em
+  heading-1:
+    fontFamily: Geist
+    fontSize: 32px
+    fontWeight: 500
+    lineHeight: 38px
+    letterSpacing: -0.022em
   heading-2:
     fontFamily: Geist
-    fontSize: 28px
-    fontWeight: 600
-    lineHeight: 34px
-    letterSpacing: -0.015em
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 30px
+    letterSpacing: -0.018em
   heading-3:
     fontFamily: Geist
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 26px
-    letterSpacing: -0.01em
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 24px
+    letterSpacing: -0.012em
   heading-4:
     fontFamily: Geist
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 22px
-    letterSpacing: -0.005em
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 20px
+    letterSpacing: -0.006em
   body-l:
     fontFamily: Geist
     fontSize: 16px
@@ -163,15 +179,15 @@ typography:
     letterSpacing: 0.06em
   metric-xl:
     fontFamily: "Geist Mono"
-    fontSize: 40px
+    fontSize: 32px
     fontWeight: 500
-    lineHeight: 44px
+    lineHeight: 38px
     letterSpacing: -0.03em
   metric-l:
     fontFamily: "Geist Mono"
-    fontSize: 28px
+    fontSize: 22px
     fontWeight: 500
-    lineHeight: 32px
+    lineHeight: 28px
     letterSpacing: -0.02em
   data-l:
     fontFamily: "Geist Mono"
@@ -217,9 +233,11 @@ typography:
     letterSpacing: 0.04em
 rounded:
   none: 0px
-  sm: 4px
-  md: 6px
+  sm: 8px
+  md: 14px
   pill: 999px
+  xs: 4px
+  lg: 20px
 spacing:
   0: 0px
   0-5: 2px
@@ -232,34 +250,36 @@ spacing:
   6: 24px
   7: 28px
   8: 32px
+  8-5: 34px
   9: 36px
   10: 40px
+  11: 44px
   12: 48px
   16: 64px
   20: 80px
   24: 96px
   compact:
-    control-height-sm: 24px
-    control-height-md: 32px
-    control-height-lg: 36px
+    control-height-sm: 28px
+    control-height-md: 34px
+    control-height-lg: 44px
     row-height: 28px
     cell-pad-x: 8px
     cell-pad-y: 4px
     control-pad-x: 12px
-    panel-pad: 12px
-    stack-gap: 8px
+    panel-pad: 16px
+    stack-gap: 12px
     section-gap: 24px
     inline-gap: 6px
   comfortable:
-    control-height-sm: 28px
-    control-height-md: 36px
-    control-height-lg: 40px
+    control-height-sm: 32px
+    control-height-md: 40px
+    control-height-lg: 44px
     row-height: 40px
     cell-pad-x: 12px
     cell-pad-y: 8px
     control-pad-x: 16px
-    panel-pad: 20px
-    stack-gap: 12px
+    panel-pad: 24px
+    stack-gap: 16px
     section-gap: 40px
     inline-gap: 8px
 motion:
@@ -293,12 +313,12 @@ components:
     backgroundColor: "{colors.dark.surface-raised}"
     textColor: "{colors.dark.text-primary}"
     rounded: "{rounded.md}"
-    padding: 12px
+    padding: 16px
   panel-overlay-dark:
     backgroundColor: "{colors.dark.surface-overlay}"
     textColor: "{colors.dark.text-primary}"
-    rounded: "{rounded.md}"
-    padding: 16px
+    rounded: "{rounded.lg}"
+    padding: 24px
   code-block-dark:
     backgroundColor: "{colors.dark.surface-inset}"
     textColor: "{colors.dark.text-primary}"
@@ -306,27 +326,28 @@ components:
     rounded: "{rounded.sm}"
     padding: 12px
   button-primary-dark:
-    backgroundColor: "{colors.dark.accent-default}"
-    textColor: "{colors.dark.accent-on-accent}"
+    backgroundColor: "{colors.dark.action-primary}"
+    textColor: "{colors.dark.action-on-primary}"
     typography: "{typography.label-m}"
     rounded: "{rounded.pill}"
-    height: 32px
+    height: 34px
   button-primary-hover-dark:
-    backgroundColor: "{colors.dark.accent-hover}"
+    backgroundColor: "{colors.dark.action-primary-hover}"
   button-primary-pressed-dark:
-    backgroundColor: "{colors.dark.accent-pressed}"
+    backgroundColor: "{colors.dark.action-primary-pressed}"
   button-primary-disabled-dark:
-    backgroundColor: "{colors.dark.surface-overlay}"
+    backgroundColor: "{colors.dark.surface-hover}"
     textColor: "{colors.dark.text-disabled}"
   button-secondary-dark:
+    backgroundColor: "{colors.dark.action-secondary}"
     textColor: "{colors.dark.text-primary}"
     typography: "{typography.label-m}"
     rounded: "{rounded.pill}"
-    height: 32px
+    height: 34px
   button-secondary-hover-dark:
-    backgroundColor: "{colors.dark.surface-overlay}"
+    backgroundColor: "{colors.dark.action-secondary-hover}"
   button-secondary-pressed-dark:
-    backgroundColor: "{colors.dark.surface-inset}"
+    backgroundColor: "{colors.dark.action-secondary-pressed}"
   text-secondary-dark:
     textColor: "{colors.dark.text-secondary}"
     typography: "{typography.body-s}"
@@ -380,12 +401,12 @@ components:
     backgroundColor: "{colors.light.surface-raised}"
     textColor: "{colors.light.text-primary}"
     rounded: "{rounded.md}"
-    padding: 12px
+    padding: 16px
   panel-overlay-light:
     backgroundColor: "{colors.light.surface-overlay}"
     textColor: "{colors.light.text-primary}"
-    rounded: "{rounded.md}"
-    padding: 16px
+    rounded: "{rounded.lg}"
+    padding: 24px
   code-block-light:
     backgroundColor: "{colors.light.surface-inset}"
     textColor: "{colors.light.text-primary}"
@@ -393,27 +414,28 @@ components:
     rounded: "{rounded.sm}"
     padding: 12px
   button-primary-light:
-    backgroundColor: "{colors.light.accent-default}"
-    textColor: "{colors.light.accent-on-accent}"
+    backgroundColor: "{colors.light.action-primary}"
+    textColor: "{colors.light.action-on-primary}"
     typography: "{typography.label-m}"
     rounded: "{rounded.pill}"
-    height: 32px
+    height: 34px
   button-primary-hover-light:
-    backgroundColor: "{colors.light.accent-hover}"
+    backgroundColor: "{colors.light.action-primary-hover}"
   button-primary-pressed-light:
-    backgroundColor: "{colors.light.accent-pressed}"
+    backgroundColor: "{colors.light.action-primary-pressed}"
   button-primary-disabled-light:
-    backgroundColor: "{colors.light.surface-overlay}"
+    backgroundColor: "{colors.light.surface-hover}"
     textColor: "{colors.light.text-disabled}"
   button-secondary-light:
+    backgroundColor: "{colors.light.action-secondary}"
     textColor: "{colors.light.text-primary}"
     typography: "{typography.label-m}"
     rounded: "{rounded.pill}"
-    height: 32px
+    height: 34px
   button-secondary-hover-light:
-    backgroundColor: "{colors.light.surface-overlay}"
+    backgroundColor: "{colors.light.action-secondary-hover}"
   button-secondary-pressed-light:
-    backgroundColor: "{colors.light.surface-inset}"
+    backgroundColor: "{colors.light.action-secondary-pressed}"
   text-secondary-light:
     textColor: "{colors.light.text-secondary}"
     typography: "{typography.body-s}"
@@ -477,11 +499,11 @@ Countersign is a design system for interfaces where automation makes decisions a
 2. **A failure is never a decision.** When a system fails, say so with the diamond family (Unavailable, Approved, not executed), its own label and colour. Never draw a timeout, error or outage as a rejection, even when the system fails closed. A run with any fault ends "Completed with errors", never "Completed". Count faults and rejections apart.
 3. **Nothing happens off the record.** Every step has a state, an actor and a time, including Held ("no action, already in a position"). Label what isn't plain observed fact: Simulated, Estimated, Stale · 14 min, Not logged. A value that was never recorded is never shown as 0, a dash or a blank.
 4. **The person has the last word.** Always offer Approve, Edit before running, Reject, in that order, before anything runs. Keep anything still cancellable visibly cancellable until it runs. Record overrides with the person, the time, the reason and the decision overridden; the original rejection stays visible. The countersign stroke is for people only.
-5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label, never the only one. Ion blue is kept for focus, the one primary action per view and the live pulse, never for a status. Motion is kept for three moments: the countersign stroke, an audit line drawing to a new entry, a streaming row arriving.
+5. **Quiet until it matters.** Colour is the third carrier of meaning after shape and label, never the only one. Ion blue is kept for focus, selection, links and live signals, never for a status or a button fill. Motion is kept for three moments: the countersign stroke, an audit line drawing to a new entry, a streaming row arriving.
 
 ## Colors
 
-The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. Ion blue (`primary`) means focus, the primary action or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
+The rule: **the accent is never a status, and status is never colour alone.** Greys carry the interface. The one filled primary per view is ink (`action-primary`): near-white on dark, near-black on light. Ion blue means focus, selection, a link or a live signal. Six status roles mean the decision states in the vocabulary below, and nothing else: no button, link or decoration ever borrows a status colour.
 
 
 **In code, never the hex.** Use the utility (`bg-status-attention-bg`, `text-text-secondary`) or `var(--cs-status-attention-bg)`. The hex values below are for reference and for tools that read this file.
@@ -490,39 +512,47 @@ The rule: **the accent is never a status, and status is never colour alone.** Gr
 
 | Token | CSS variable | Dark | Light | Use |
 |---|---|---|---|---|
-| `surface/base` | `--cs-surface-base` | #0F1114 | #F7FAFE | Page background |
-| `surface/raised` | `--cs-surface-raised` | #1A1C1F | #FFFFFF | Cards, panels, table body |
-| `surface/overlay` | `--cs-surface-overlay` | #232528 | #FFFFFF | Dialogs, drawers, popovers, toasts |
-| `surface/inset` | `--cs-surface-inset` | #08090C | #F2F5F9 | Code blocks, raw JSON, input wells, loading placeholders |
-| `border/subtle` | `--cs-border-subtle` | #2E3033 | #E8EBEF | Row dividers, hairlines (decorative) |
-| `border/default` | `--cs-border-default` | #3E4043 | #D2D4D8 | Panel outlines (decorative) |
-| `border/strong` | `--cs-border-strong` | #7E8084 | #7E8084 | Input, checkbox and secondary button boundaries (3:1) |
-| `text/primary` | `--cs-text-primary` | #F2F5F9 | #0B0D0F | Body text, headings, primary values |
-| `text/secondary` | `--cs-text-secondary` | #BBBEC2 | #4E5053 | Supporting text, explanations |
-| `text/tertiary` | `--cs-text-tertiary` | #9C9FA2 | #67696C | Metadata, timestamps, captions (still 4.5:1) |
-| `text/disabled` | `--cs-text-disabled` | #4E5053 | #BBBEC2 | Disabled controls only (exempt) |
-| `text/inverse` | `--cs-text-inverse` | #0F1114 | #F7FAFE | Text on an inverted chip |
-| `accent/default` | `--cs-accent-default` | #03B4FE | #03B4FE | The one primary button fill (ion) |
-| `accent/hover` | `--cs-accent-hover` | #78CCFF | #78CCFF | Primary hover |
-| `accent/pressed` | `--cs-accent-pressed` | #0A9AD9 | #0A9AD9 | Primary pressed |
-| `accent/subtle` | `--cs-accent-subtle` | #072739 | #ECF7FE | Selected row wash; streaming arrival wash |
+| `surface/base` | `--cs-surface-base` | #0A0A0A | #FFFFFF | Page background |
+| `surface/raised` | `--cs-surface-raised` | #171717 | #F9FAFB | Cards, panels, table body |
+| `surface/overlay` | `--cs-surface-overlay` | #1B1B1B | #FFFFFF | Dialogs, drawers, popovers, toasts |
+| `surface/inset` | `--cs-surface-inset` | #0F0F0F | #FFFFFF | Code blocks, raw JSON, input wells, tab tracks |
+| `surface/hover` | `--cs-surface-hover` | #1F1F1F | #F4F4F6 | Row, menu and ghost hover; disabled fills; loading placeholders |
+| `border/subtle` | `--cs-border-subtle` | #2B2B2B | #E3E3E4 | Row dividers, hairlines (decorative) |
+| `border/default` | `--cs-border-default` | #343434 | #D6D6D7 | Panel outlines (decorative) |
+| `border/strong` | `--cs-border-strong` | #6C6C6D | #848486 | Input and checkbox boundaries, the selected tab's outline (3:1) |
+| `text/primary` | `--cs-text-primary` | #EAEAEC | #0F0F0F | Body text, headings, primary values |
+| `text/secondary` | `--cs-text-secondary` | #B9B9BA | #505050 | Supporting text, explanations |
+| `text/tertiary` | `--cs-text-tertiary` | #9E9E9F | #6C6C6D | Metadata, timestamps, captions (still 4.5:1) |
+| `text/disabled` | `--cs-text-disabled` | #505050 | #B9B9BA | Disabled controls only (exempt) |
+| `text/inverse` | `--cs-text-inverse` | #0A0A0A | #FFFFFF | Text on an inverted chip |
+| `action/primary` | `--cs-action-primary` | #F4F4F6 | #171717 | The one filled primary per view (ink) |
+| `action/primary-hover` | `--cs-action-primary-hover` | #FFFFFF | #343434 | Primary hover |
+| `action/primary-pressed` | `--cs-action-primary-pressed` | #D6D6D7 | #050505 | Primary pressed |
+| `action/on-primary` | `--cs-action-on-primary` | #050505 | #FFFFFF | Text on the primary fill |
+| `action/secondary` | `--cs-action-secondary` | #252525 | #EAEAEC | Secondary and destructive button fill, badges, the selected tab |
+| `action/secondary-hover` | `--cs-action-secondary-hover` | #343434 | #D6D6D7 | Secondary hover |
+| `action/secondary-pressed` | `--cs-action-secondary-pressed` | #1B1B1B | #E3E3E4 | Secondary pressed |
+| `accent/default` | `--cs-accent-default` | #03B4FE | #03B4FE | Ion marks; never a button fill |
+| `accent/hover` | `--cs-accent-hover` | #78CCFF | #78CCFF | Lighter ion step |
+| `accent/pressed` | `--cs-accent-pressed` | #0A9AD9 | #0A9AD9 | Darker ion step |
+| `accent/subtle` | `--cs-accent-subtle` | #0E232F | #ECF7FE | Selected row wash; streaming arrival wash |
 | `accent/focus-ring` | `--cs-accent-focus-ring` | #78CCFF | #0880B6 | Keyboard focus outline |
 | `accent/live` | `--cs-accent-live` | #03B4FE | #0880B6 | The live pulse only |
-| `accent/on-accent` | `--cs-accent-on-accent` | #08090C | #08090C | Text on the primary fill |
+| `accent/on-accent` | `--cs-accent-on-accent` | #050505 | #050505 | Text on an ion mark |
 | `accent/text` | `--cs-accent-text` | #78CCFF | #026895 | Links and text buttons (never a status) |
 
 ### Status roles
 
 | Role | fg (Dark / Light) | bg (Dark / Light) | border | Means |
 |---|---|---|---|---|
-| `status/neutral` | #BBBEC2 / #4E5053 | #2E3033 / #F2F5F9 | #7E8084 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen |
+| `status/neutral` | #B9B9BA / #505050 | #2B2B2B / #F4F4F6 | #848486 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. Quiet: most of any screen |
 | `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFF4E1 | #9B6E01 | Needs review; run Waiting for review. Asks for a person |
 | `status/positive` | #8BD4A9 / #127248 | #15291E / #E2FDEC | #278C5C | Approved, Edited before running, Executed. Muted, never celebratory |
 | `status/negative` | #FEA88D / #A5360B | #371B12 / #FEF2EE | #C5491E | Rejected. A rule worked; not an error colour |
 | `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFF1F6 | #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. Something broke |
 | `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #F4F4FE | #747491 | Unavailable · no decision. Slate, drawn dashed; distinct from neutral and fault |
 
-Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 194 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
+Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (badge fill) and `border` (badge outline, 3:1). Contrast is checked for 256 pairs in both themes (0 fail). Themes switch with `data-theme="dark" | "light"` on any element, or follow the OS when unset.
 
 ## Typography
 
@@ -530,12 +560,12 @@ Geist for words, Geist Mono (tabular by construction) for every number, ID, time
 
 | Style | Family · weight | Size / line | Tracking | Tailwind |
 |---|---|---|---|---|
-| Display/XL | Geist 600 | 72 / 76 | -3.5% | `text-display-xl` |
-| Display/L | Geist 600 | 56 / 60 | -3.0% | `text-display-l` |
-| Heading/1 | Geist 600 | 40 / 44 | -2.5% | `text-heading-1` |
-| Heading/2 | Geist 600 | 28 / 34 | -1.5% | `text-heading-2` |
-| Heading/3 | Geist 600 | 20 / 26 | -1.0% | `text-heading-3` |
-| Heading/4 | Geist 600 | 16 / 22 | -0.5% | `text-heading-4` |
+| Display/XL | Geist 500 | 56 / 60 | -3.0% | `text-display-xl` |
+| Display/L | Geist 500 | 40 / 46 | -2.5% | `text-display-l` |
+| Heading/1 | Geist 500 | 32 / 38 | -2.2% | `text-heading-1` |
+| Heading/2 | Geist 500 | 24 / 30 | -1.8% | `text-heading-2` |
+| Heading/3 | Geist 500 | 18 / 24 | -1.2% | `text-heading-3` |
+| Heading/4 | Geist 500 | 15 / 20 | -0.6% | `text-heading-4` |
 | Body/L | Geist 400 | 16 / 24 | 0 | `text-body-l` |
 | Body/M | Geist 400 | 14 / 20 | 0 | `text-body-m` |
 | Body/S | Geist 400 | 13 / 18 | 0 | `text-body-s` |
@@ -543,8 +573,8 @@ Geist for words, Geist Mono (tabular by construction) for every number, ID, time
 | Label/S | Geist 500 | 12 / 16 | 0 | `text-label-s` |
 | Caption | Geist 400 | 12 / 16 | 0 | `text-caption` |
 | Overline | Geist 500 | 11 / 12 | 6.0% | `text-overline` |
-| Metric/XL | Geist Mono 500 | 40 / 44 | -3.0% | `text-metric-xl` |
-| Metric/L | Geist Mono 500 | 28 / 32 | -2.0% | `text-metric-l` |
+| Metric/XL | Geist Mono 500 | 32 / 38 | -3.0% | `text-metric-xl` |
+| Metric/L | Geist Mono 500 | 22 / 28 | -2.0% | `text-metric-l` |
 | Data/L | Geist Mono 400 | 16 / 24 | 0 | `text-data-l` |
 | Data/M | Geist Mono 400 | 14 / 20 | 0 | `text-data-m` |
 | Data/S | Geist Mono 400 | 13 / 18 | 0 | `text-data-s` |
@@ -555,21 +585,21 @@ Geist for words, Geist Mono (tabular by construction) for every number, ID, time
 
 ## Layout
 
-A 4 px spacing scale. **Page level is generous; panels are compact.** Page sections, headings and the gaps between panels use the larger steps (24–64 px). Inside every panel, table, timeline, card and log, use Compact density (28 px rows, 12 px panel padding), so a review screen shows the whole decision without scrolling. Comfortable density (`data-density="comfortable"`) is for review panels on touch devices and docs.
+A 4 px spacing scale. **Page level is generous; panels are compact.** Page sections, headings and the gaps between panels use the larger steps (24–64 px). Inside every panel, table, timeline, card and log, use Compact density (28 px rows, 16 px panel padding), so a review screen shows the whole decision without scrolling. Comfortable density (`data-density="comfortable"`) is for review panels on touch devices and docs.
 
-Space: `0` 0 · `0-5` 2 · `1` 4 · `1-5` 6 · `2` 8 · `3` 12 · `4` 16 · `5` 20 · `6` 24 · `7` 28 · `8` 32 · `9` 36 · `10` 40 · `12` 48 · `16` 64 · `20` 80 · `24` 96 (px).
+Space: `0` 0 · `0-5` 2 · `1` 4 · `1-5` 6 · `2` 8 · `3` 12 · `4` 16 · `5` 20 · `6` 24 · `7` 28 · `8` 32 · `8-5` 34 · `9` 36 · `10` 40 · `11` 44 · `12` 48 · `16` 64 · `20` 80 · `24` 96 (px).
 
 | Density token | Compact (default) | Comfortable |
 |---|---|---|
-| `control-height-sm` | 24 px | 28 px |
-| `control-height-md` | 32 px | 36 px |
-| `control-height-lg` | 36 px | 40 px |
+| `control-height-sm` | 28 px | 32 px |
+| `control-height-md` | 34 px | 40 px |
+| `control-height-lg` | 44 px | 44 px |
 | `row-height` | 28 px | 40 px |
 | `cell-pad-x` | 8 px | 12 px |
 | `cell-pad-y` | 4 px | 8 px |
 | `control-pad-x` | 12 px | 16 px |
-| `panel-pad` | 12 px | 20 px |
-| `stack-gap` | 8 px | 12 px |
+| `panel-pad` | 16 px | 24 px |
+| `stack-gap` | 12 px | 16 px |
 | `section-gap` | 24 px | 40 px |
 | `inline-gap` | 6 px | 8 px |
 
@@ -579,13 +609,13 @@ Use the named utilities, not arbitrary values: page width `max-w-content-max` (1
 
 ## Elevation & Depth
 
-Dark builds depth from the surface step (inset → base → raised → overlay) plus a 1 px `border-subtle`; Light adds three small shadows. The three elevation styles follow the theme.
+Cards are flat: a surface step and a 1 px `border-subtle`, no shadow. In Dark, cards sit above a near-black page and nested blocks are cut back into them. In Light, cards are a breath darker than the white page and nested blocks are white. Floating layers (menus, tooltips, dialogs, drawers, toasts) share one large soft shadow.
 
 | Elevation | Dark | Light | Use |
 |---|---|---|---|
 | `--cs-elevation-raised` | `0px 1px 2px 0px #00000000, 0px 1px 1px 0px #00000000` | `0px 1px 2px 0px #00000000, 0px 1px 1px 0px #00000000` | Cards, panels |
-| `--cs-elevation-floating` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | Menus, listboxes, popovers, tooltips |
-| `--cs-elevation-overlay` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | `0px 16px 48px 0px #0000008c, 0px 2px 8px 0px #00000066` | Dialogs, drawers, toasts |
+| `--cs-elevation-floating` | `0px 16px 56px 0px #00000099, 0px 0px 0px 0px #00000000` | `0px 16px 56px 0px #00000099, 0px 0px 0px 0px #00000000` | Menus, listboxes, popovers, tooltips |
+| `--cs-elevation-overlay` | `0px 16px 56px 0px #00000099, 0px 2px 8px 0px #00000000` | `0px 16px 56px 0px #00000099, 0px 2px 8px 0px #00000000` | Dialogs, drawers, toasts |
 
 **Focus ring:** a 2 px outline in `accent-focus-ring`, 2 px outside the control, with a transparent gap; table cells and rows draw it 2 px inside. Always an outline, never a box-shadow, so it survives Windows high-contrast (forced-colors) mode.
 
@@ -594,11 +624,13 @@ Dark builds depth from the surface step (inset → base → raised → overlay) 
 | Token | Value | Use |
 |---|---|---|
 | `rounded-none` | 0 px | Table cells, full-bleed rows |
-| `rounded-sm` | 4 px | Inputs, code blocks, swatches |
-| `rounded-md` | 6 px | Cards, panels, dialogs |
-| `rounded-pill` | 999 px | Buttons, badges, tags |
+| `rounded-sm` | 8 px | Inputs, code and nested blocks, tooltips |
+| `rounded-md` | 14 px | Cards, panels, toasts |
+| `rounded-pill` | 999 px | Buttons, badges, tags, tabs |
+| `rounded-xs` | 4 px | Checkboxes, meter segments |
+| `rounded-lg` | 20 px | Dialogs, drawers, outer frames |
 
-Buttons, badges and tags are pills. Cards, panels and dialogs use `md`. Inputs, code blocks and swatches use `sm`. Nothing bigger than `md` except pills.
+Buttons, badges, tags, tabs and segmented controls are pills. Cards and panels use `md`; dialogs, drawers and outer frames use `lg`; inputs and nested blocks use `sm`; checkboxes use `xs`. An inner corner is the outer radius minus the padding between them, or smaller.
 
 ## Motion & Micro-interaction
 
@@ -723,7 +755,7 @@ Install from the registry after adding `"registries": { "@countersign": "https:/
 
 | Component | Use it for | Key props | Install |
 |---|---|---|---|
-| **Button and icon button** (`Button`) | Starts an action. Pill shaped, one ion primary per view, and destructive actions stay neutral. | `variant`, `size`, `label`, `showIcon`, `icon` | `npx shadcn@latest add @countersign/button` |
+| **Button and icon button** (`Button`) | Starts an action. Pill shaped, one filled primary per view, and destructive actions stay neutral. | `variant`, `size`, `label`, `showIcon`, `icon` | `npx shadcn@latest add @countersign/button` |
 | **Input** (`Input`) | Single-line text or number entry with a label, unit prefix or suffix, a hint and an error message. | `label`, `showLabel`, `value / defaultValue`, `prefix`, `suffix` | `npx shadcn@latest add @countersign/input` |
 | **Select** (`Select`) | Pick one option from a short list, with the consequential number next to each option. | `label`, `options`, `value / defaultValue`, `error`, `disabled` | `npx shadcn@latest add @countersign/select` |
 | **Checkbox and switch** (`Checkbox`) | Checkbox includes or excludes an item. Switch turns a setting on or off immediately, with the state written. | `Checkbox.checked`, `Checkbox.label`, `Checkbox.onCheckedChange`, `Switch.on`, `Switch.label` | `npx shadcn@latest add @countersign/checkbox` |
@@ -742,7 +774,7 @@ Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 
 
 ### Review and approve (a person decides before it runs)
 
-Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One ion primary per view: when the panel is open, the banner's action is secondary.
+Run status banner (`waiting`, one action) → the queue (Data table, newest first, one selection) → Review panel for the selected item (badge, actor · time, expiry, title, explanation in the rule · limit · actual pattern, details, the exact tool-call input, the consequence line, then Approve · Edit before running · Reject) → Decision timeline (the audit trail, the same item selected). Approve: the panel shows the countersign stroke and "Runs in 3 s. You can cancel until it runs." with focus on Cancel; when it runs, the panel stays in place as Executed and the timeline gains the entry. Edit before running opens the editable fields, then the panel shows the Diff view and "Edited and approved by {person}". Reject asks for an optional reason. One filled primary per view: when the panel is open, the banner's action is secondary.
 
 **Approve runs exactly what's on screen.** Before making Approve the primary, check what it would run. If running the proposal as it stands would break a policy (outside a change window, over a limit with no override) or would run something that has no check result (an order whose check is Unavailable), Approve isn't the primary: pass `approveUnavailable` with the reason ("policy allows production migrations only 22:00–06:00 UTC. Use Edit before running to schedule it."). Approve keeps its place but is unavailable (`aria-disabled`, focusable, explained), and Edit before running becomes the primary. When only part of a proposal is checked, either make the approval cover only that part and say so in the title and the consequence ("Sell 300 NOVA (orders 1 and 2). Order 3 has no risk check result and isn't sent."), or make Approve unavailable until the missing check has a result. Never offer an exception path ("approve anyway, with a reason") unless the policy has one; that's the override pattern, off by default.
 
@@ -782,7 +814,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 
 - Write every decision as rule · limit · actual · margin, with the actor and the time.
 - Give every state its glyph and its vocabulary label, and keep qualifiers as text tags beside it.
-- Keep one ion primary per view: the action the screen exists for.
+- Keep one filled primary per view: the action the screen exists for.
 - Put numbers, IDs, times and money in Geist Mono, with signs and units.
 - Say before the button when an action can't be undone.
 - Keep the original proposal and the original rejection on the record.
@@ -793,7 +825,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 - **Colour-only state:** never a coloured dot, row or bar without a glyph and a label.
 - **An outage worded or coloured as a decision:** never "rejected", "denied", "blocked", the rejection cross or the negative colour for a timeout, error or unavailable system.
 - **A countersign on an automated action:** the stroke is for a person's approval, edit or override only; never for a check, a policy or an agent.
-- **More than one ion primary per view,** or a primary for "Override and approve" or "Run anyway".
+- **More than one filled primary per view,** or a primary for "Override and approve" or "Run anyway".
 - **An Approve that breaks policy or runs unchecked items:** Approve as the primary when running the proposal as it stands is outside policy, or includes an item with no check result. Make Approve unavailable with the reason and Edit before running the primary, or narrow the approval to the checked items and name them.
 - **Shimmer or decorative motion:** no skeleton shimmer, bounce, parallax, counting numbers or confetti.
 - **Destructive buttons in a status colour:** destructive actions are neutral, with a trash icon, an explicit verb and a confirmation that names the object.

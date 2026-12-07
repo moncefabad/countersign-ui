@@ -19,7 +19,7 @@ Countersign is a design system for trust UIs: every decision shows its working, 
 ## Non-negotiables
 
 - Every state: glyph + vocabulary label (never colour alone).
-- Ion blue (accent) is never a status. One ion primary per view.
+- Ion blue (accent) is never a status and never a button fill. One filled primary per view.
 - An outage is never worded or coloured as a rejection.
 - The countersign stroke is for a person only (`signedBy` takes a `HumanActor`).
 - Numbers, IDs, times and money in Geist Mono (`font-mono`), with signs and units.
