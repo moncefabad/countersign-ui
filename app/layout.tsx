@@ -5,12 +5,17 @@ import "./globals.css";
 import { THEME_SCRIPT } from "@/docs/site/theme-script";
 import { SkipLink } from "@/docs/site/settings";
 import { SiteHeader } from "@/docs/site/header";
-import { GITHUB_URL } from "@/docs/site/content";
+import { GITHUB_URL, SITE_URL } from "@/docs/site/content";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Countersign", template: "%s · Countersign" },
   description: "An open-source design system for interfaces where automation decides and people countersign.",
+  // Every page gets the shared preview image (app/opengraph-image.png) and points search engines at the main domain.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Countersign", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

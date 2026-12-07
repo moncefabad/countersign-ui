@@ -15,12 +15,12 @@ Run in order for every release of the docs site and registry. A failing or unexp
 
 ## Verify production
 
-6. Every page returns 200: home, `/getting-started`, `/for-ai-agents`, both demos, component pages. `/r/registry.json`, `/r/<name>.json`, `/llms.txt` and `/DESIGN.md` load, and the pages print `https://countersign-ui.vercel.app/r/{name}.json`.
+6. Every page returns 200: home, `/getting-started`, `/for-ai-agents`, both demos, component pages. `/r/registry.json`, `/r/<name>.json`, `/llms.txt` and `/DESIGN.md` load, and the pages print `https://countersign.moncef.co/r/{name}.json`.
 7. No response mentions `localhost`, a preview host or the team slug; the security headers (CSP `frame-ancestors`, `X-Frame-Options`, `nosniff`, referrer and permissions policies) and HSTS are on every response.
 8. **Install test**, against the live registry, in a new app:
 
    ```sh
-   node scripts/install-test.mjs                    # default: --registry https://countersign-ui.vercel.app/r, a new temp folder
+   node scripts/install-test.mjs                    # default: --registry https://countersign.moncef.co/r, a new temp folder
    ```
 
    It creates a fresh Next.js app outside the repo (`create-next-app` at the repo's Next.js version, `shadcn@latest init --defaults`), follows only the README steps (registry in `components.json`, `shadcn@latest add @countersign/review-panel @countersign/run-status-banner`, import `styles/countersign.css`, render both), and checks four cases: Geist loaded and not loaded, each in dark and with `data-theme="light"`. Per case: the fonts Chromium actually used are sans for the panel text (Geist when loaded) and never a serif, mono text is mono, the theme applied, Approve works, no console errors. Screenshots: `<work>/shots/InstallTest<Geist|NoGeist><Dark|Light>.png`. Exit code 1 on any failure.

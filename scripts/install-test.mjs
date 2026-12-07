@@ -1,6 +1,6 @@
 // Install test: does Countersign work when installed the way the README says, into a brand-new app?
 //
-//   node scripts/install-test.mjs [--registry https://countersign-ui.vercel.app/r] [--work <dir>] [--port 3400]
+//   node scripts/install-test.mjs [--registry https://countersign.moncef.co/r] [--work <dir>] [--port 3400]
 //
 // 1. A fresh app outside the repo: create-next-app (the repo's Next.js version), then `shadcn@latest init --defaults`.
 // 2. The README steps, nothing else: add the @countersign registry to components.json, `shadcn@latest add
@@ -25,7 +25,7 @@ const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > -1 ? process.argv[i + 1] : fallback;
 };
-const REGISTRY = arg("registry", "https://countersign-ui.vercel.app/r").replace(/\/$/, "");
+const REGISTRY = arg("registry", "https://countersign.moncef.co/r").replace(/\/$/, "");
 const WORK = path.resolve(arg("work", path.join(tmpdir(), `countersign-install-test-${Date.now()}`)));
 const PORT = Number(arg("port", "3400"));
 if (WORK.startsWith(ROOT + path.sep)) throw new Error("--work must be outside the repository");

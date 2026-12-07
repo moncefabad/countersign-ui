@@ -555,3 +555,9 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - **Logo:** the new symbol and wordmark, shapes unchanged from the source files (`public/brand/`). One inline SVG in the site header (`docs/site/logo.tsx`) that takes the text colour: the full logo from 768 px, the symbol alone on phones, because the full logo doesn't fit beside the nav at 360 or 390 px. New favicon (black or white with the browser theme), apple-touch-icon, README header and Figma cover.
 - **Recordings:** `scripts/record-flows.mjs` now renders frame by frame at 2880 x 2000 and 60 fps, instead of using the browser's low-bitrate recorder.
 - **Text:** the Colour page says 304 pairs; the Principles page and the checkbox comments follow the current ion and type rules.
+
+## New address and link preview (2026-12-07)
+
+- The docs site and registry are now at https://countersign.moncef.co. countersign-ui.vercel.app keeps serving the same site, with no redirect, so existing installs still work. Pages name the new address as canonical.
+- Link preview for X, LinkedIn and Slack: `app/opengraph-image.png` (2400 × 1260) with alt text, and Open Graph and card tags on every page. The image uses the real review panel after an approval, with two detail rows left out.
+- New test: `e2e/social.spec.ts`. `npm run check`: 141 unit and 206 e2e tests passed.

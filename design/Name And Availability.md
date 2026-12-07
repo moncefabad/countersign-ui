@@ -8,9 +8,9 @@ Countersign was not the first name: an earlier working name was changed to avoid
 |---|---|---|
 | Product name | Countersign | |
 | Local folder | ~/countersign | Done |
-| GitHub repo | moncefabad/countersign-ui | Created 2026-12-04 (private for now) |
+| GitHub repo | moncefabad/countersign-ui | Public since 2026-12-06 |
 | shadcn registry namespace | @countersign | Not in the shadcn registry directory (631 registries listed on 2026-12-01) |
-| Docs URL | countersign-ui.vercel.app | Live 2026-12-06 (Vercel, MandM team). The shorter vercel.app name was taken |
+| Docs URL | countersign.moncef.co | Live 2026-12-07. countersign-ui.vercel.app (live 2026-12-06) keeps serving the same site, so existing installs still work |
 | npm (later) | countersign-ui | Unused (404; re-checked 2026-12-03). Bare `countersign` is taken (a password strength library) |
 
 Created so far: the GitHub repo (private) and the Vercel project with the docs site and registry. npm comes later.

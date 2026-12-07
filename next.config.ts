@@ -7,11 +7,11 @@ const pageExtensions = ["tsx", "ts", "jsx", "js"];
 if (process.env.PARITY === "1") pageExtensions.unshift("parity.tsx");
 
 // Where this docs site lives, for the registry URL, /llms.txt and copy-paste commands. Locally http://localhost:3100.
-// On Vercel: the production alias for production builds, the deployment's own URL for previews. Override with
+// On Vercel: the custom domain for production builds (countersign-ui.vercel.app serves the same site), the deployment's own URL for previews. Override with
 // NEXT_PUBLIC_SITE_URL.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === "production" ? "https://countersign-ui.vercel.app" : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3100");
+  (process.env.VERCEL_ENV === "production" ? "https://countersign.moncef.co" : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3100");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

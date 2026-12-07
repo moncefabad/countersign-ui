@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "countersign",
-  "homepage": "https://countersign-ui.vercel.app",
+  "homepage": "https://countersign.moncef.co",
   "items": [
     {
       "name": "tokens",
