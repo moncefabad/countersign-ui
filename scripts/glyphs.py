@@ -37,6 +37,7 @@ def glyph(name, s, w):
         "executed-buy": solid(disc + f" M{P(8, 4.9)} L{P(11.1, 10.2)} L{P(4.9, 10.2)} Z"),
         "executed-sell": solid(disc + f" M{P(8, 11.1)} L{P(4.9, 5.8)} L{P(11.1, 5.8)} Z"),
         "expired": ring + (solid("M3.5 3.1 H8.5 V4.1 L6.7 6 L8.5 7.9 V8.9 H3.5 V7.9 L5.3 6 L3.5 4.1 Z") if s == 12 else line(f"M{P(5.6, 5.2)} H{f(10.4 * k)} L{P(5.6, 10.8)} H{f(10.4 * k)} Z")),
+        "sent-back": ring + line(f"M{P(6.9, 4.9)} L{P(5, 6.8)} L{P(6.9, 8.7)} M{P(5.2, 6.8)} H{f(8.9 * k)} A{f(1.9 * k)} {f(1.9 * k)} 0 0 1 {P(8.9, 10.6)} H{f(7 * k)}"),
         # faults (diamond)
         "unavailable": f'<path d="{dia()}" fill="none" stroke="#000" stroke-width="{f(w)}" stroke-linejoin="round" stroke-dasharray="{f(2.2 * k)} {f(1.6 * k)}"/>',
         "not-executed": solid(dia(-w / 2) + f" M{P(7.2, 4.4)} H{f(8.8 * k)} V{f(9.2 * k)} H{f(7.2 * k)} Z M{P(7.2, 10.4)} H{f(8.8 * k)} V{f(12 * k)} H{f(7.2 * k)} Z"),
@@ -56,7 +57,7 @@ GLYPHS = {
     "decision": [("proposed", "Proposed", "neutral"), ("needs-review", "Needs review", "attention"), ("approved", "Approved", "positive"),
                  ("edited", "Edited before running", "positive"), ("rejected", "Rejected", "negative"), ("held", "Held", "neutral"),
                  ("executed", "Executed", "positive"), ("executed-buy", "Bought", "positive"), ("executed-sell", "Sold", "positive"),
-                 ("expired", "Expired", "neutral")],
+                 ("expired", "Expired", "neutral"), ("sent-back", "Sent back", "neutral")],
     "fault": [("unavailable", "Unavailable", "unavailable"), ("not-executed", "Approved, not executed", "fault")],
     "run": [("checking", "Checking", "neutral"), ("running", "Running", "neutral"), ("waiting", "Waiting for review", "attention"),
             ("cancelled", "Cancelled", "neutral"), ("completed", "Completed", "neutral"), ("completed-errors", "Completed with errors", "fault"),

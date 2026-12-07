@@ -1,8 +1,8 @@
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
-import { DECISION_STATES, type DecisionState } from "@/registry/countersign/lib/decision";
+import { ALL_DECISION_STATES, type AnyDecisionState } from "@/registry/countersign/lib/decision";
 import { Example } from "@/docs/site/doc-page";
 
-const STATES = DECISION_STATES.filter((s) => s !== "proposed") as Exclude<DecisionState, "proposed">[];
+const STATES = ALL_DECISION_STATES.filter((s) => s !== "proposed") as Exclude<AnyDecisionState, "proposed">[];
 
 export default function DecisionBadgeExamples() {
   return (

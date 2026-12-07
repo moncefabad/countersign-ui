@@ -1,12 +1,12 @@
 import * as React from "react";
 import { cn } from "@/registry/countersign/lib/utils";
-import { DECISION, type DecisionState } from "@/registry/countersign/lib/decision";
+import { DECISION, type AnyDecisionState } from "@/registry/countersign/lib/decision";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import { QualifierTag, type QualifierTagProps } from "@/registry/countersign/ui/badge";
 
 /*
  * Decision badge. Figma: Trust › Decision badge (30:175).
- * Figma properties: state (10), size md | sm, showQualifier + qualifier (instance swap).
+ * Figma properties: state (10: every state except Proposed), size md | sm, showQualifier + qualifier (instance swap).
  * Glyph + label + status role, pill shaped. The qualifier sits beside the pill, never inside.
  * Proposed isn't a standalone badge: it appears only in the timeline and the tool-call card.
  */
@@ -22,7 +22,7 @@ const ROLE: Record<string, string> = {
 
 export type DecisionBadgeProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {
   /** Figma `state`. The label comes from the vocabulary. */
-  state: Exclude<DecisionState, "proposed">;
+  state: Exclude<AnyDecisionState, "proposed">;
   size?: "md" | "sm";
   /** Trading: Executed shows Bought or Sold with its own glyph. */
   trade?: "buy" | "sell";

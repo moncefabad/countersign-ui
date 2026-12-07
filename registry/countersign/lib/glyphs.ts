@@ -101,6 +101,16 @@ export const GLYPHS = {
       "20": "<circle cx=\"10\" cy=\"10\" r=\"8.62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M7 6.5 H13 L7 13.5 H13 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
     }
   },
+  "sent-back": {
+    "family": "decision",
+    "label": "Sent back",
+    "role": "neutral",
+    "sizes": {
+      "12": "<circle cx=\"6\" cy=\"6\" r=\"5.12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"/><path d=\"M5.18 3.68 L3.75 5.1 L5.18 6.52 M3.9 5.1 H6.68 A1.42 1.42 0 0 1 6.68 7.95 H5.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "16": "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6.9 4.9 L5 6.8 L6.9 8.7 M5.2 6.8 H8.9 A1.9 1.9 0 0 1 8.9 10.6 H7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "20": "<circle cx=\"10\" cy=\"10\" r=\"8.62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M8.62 6.12 L6.25 8.5 L8.62 10.88 M6.5 8.5 H11.12 A2.38 2.38 0 0 1 11.12 13.25 H8.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    }
+  },
   "unavailable": {
     "family": "fault",
     "label": "Unavailable",

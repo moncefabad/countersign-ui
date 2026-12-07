@@ -30,6 +30,12 @@ export function isHuman(actor: unknown): actor is HumanActor {
 
 export const DECISION_STATES = ["proposed", "needs-review", "approved", "edited", "rejected", "held", "executed", "expired", "not-executed", "unavailable"] as const;
 export type DecisionState = (typeof DECISION_STATES)[number];
+/**
+ * Every decision state, with Sent back (new in 0.2). It isn't part of DecisionState yet, so an app that already maps
+ * all ten states still compiles after an update. It joins them in the next version that may break things.
+ */
+export type AnyDecisionState = DecisionState | "sent-back";
+export const ALL_DECISION_STATES = [...DECISION_STATES, "sent-back"] as const satisfies readonly AnyDecisionState[];
 
 export type StatusRole = "neutral" | "attention" | "positive" | "negative" | "fault" | "unavailable";
 
@@ -37,7 +43,7 @@ export type StatusRole = "neutral" | "attention" | "positive" | "negative" | "fa
  * label: the words on screen, in the screen-reader label and in the tests. glyph: the drawn mark (frame + inner
  * mark); ref: its Unicode reference for plain text and docs only (the UI always draws the SVG). meaning: one line.
  */
-export const DECISION: Record<DecisionState, { label: string; role: StatusRole; glyph: string; ref: string; meaning: string; act: string }> = {
+export const DECISION: Record<AnyDecisionState, { label: string; role: StatusRole; glyph: string; ref: string; meaning: string; act: string }> = {
   proposed: { label: "Proposed", role: "neutral", glyph: "dotted circle", ref: "◌", meaning: "Automation produced a candidate action; nothing and no one has decided yet.", act: "No. It goes straight to a check or a person." },
   "needs-review": { label: "Needs review", role: "attention", glyph: "half-filled circle", ref: "◐", meaning: "The policy says a person must decide before it runs.", act: "Approve, Edit before running, Reject." },
   approved: { label: "Approved", role: "positive", glyph: "circle with a check", ref: "✓", meaning: "A check or a person said yes, as proposed. It hasn't run yet, or is running.", act: "Cancel, only until it runs." },
@@ -48,6 +54,7 @@ export const DECISION: Record<DecisionState, { label: string; role: StatusRole; 
   expired: { label: "Expired", role: "neutral", glyph: "circle with an hourglass", ref: "⧖", meaning: "It needed review and nobody acted in time. Nothing ran.", act: "Request review again." },
   "not-executed": { label: "Approved, not executed", role: "fault", glyph: "solid diamond with !", ref: "◆!", meaning: "Approved, but the action failed when it tried to run. A system fault, not a decision.", act: "Retry; open the raw call." },
   unavailable: { label: "Unavailable · no decision", role: "unavailable", glyph: "dashed hollow diamond", ref: "◇", meaning: "A system that had to decide didn't respond or returned something unusable, so no decision was made. Never shown as Rejected.", act: "Retry; check the system." },
+  "sent-back": { label: "Sent back", role: "neutral", glyph: "circle with a return arrow", ref: "↩", meaning: "A person asked a question or for a change. Nothing ran, and it isn't a rejection: the agent's answer comes back as a new version.", act: "Wait for the new version." },
 };
 
 // ---------- Run states ----------

@@ -3,7 +3,7 @@ import { DocShell, PageHeader, Prose, SectionHeading } from "@/docs/site/shell";
 import { Glyph } from "@/registry/countersign/ui/glyph";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 import { QualifierTag } from "@/registry/countersign/ui/badge";
-import { DECISION, DECISION_STATES, RUN, RUN_STATES, ROLE_TEXT } from "@/registry/countersign/lib/decision";
+import { DECISION, ALL_DECISION_STATES, RUN, RUN_STATES, ROLE_TEXT } from "@/registry/countersign/lib/decision";
 import { ScrollX } from "@/docs/site/scroll-x";
 
 export const metadata: Metadata = { title: "Decision-state vocabulary", description: "Every decision and run state with its glyph, label and colour role." };
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Decision-state vocabulary", descript
 const ACT: Record<string, string> = {
   proposed: "No. It’s routed straight to a check or a person", "needs-review": "Approve, Edit before running, Reject", approved: "Cancel, only until it runs", edited: "Cancel until it runs; view the diff",
   rejected: "View the reason. Override only if the policy allows it, with a reason", held: "No. View why", executed: "View the result; Undo where the tool supports it", expired: "Request review again",
-  "not-executed": "Retry; open the raw call", unavailable: "Retry; check the system",
+  "not-executed": "Retry; open the raw call", unavailable: "Retry; check the system", "sent-back": "Wait for the new version",
 };
 const RUN_WHEN: Record<string, string> = {
   ready: "Configured, not started", checking: "Pre-flight checks running or showing results", running: "Decisions are arriving", waiting: "Paused until a person acts", cancelled: "A person stopped it",
@@ -50,7 +50,7 @@ export default function Vocabulary() {
       <section aria-labelledby="decisions" className="flex flex-col gap-cs-4">
         <SectionHeading id="decisions" title="Decision states" sub="What happened to one proposed action." />
         <Table caption="Decision states" head={["Glyph 12 · 16 · 20", "State", "UI label", "Colour role", "Can the person act?"]}>
-          {DECISION_STATES.map((s) => (
+          {ALL_DECISION_STATES.map((s) => (
             <tr key={s} className="shadow-[inset_0_-1px_0_var(--cs-border-subtle)]">
               <td className="px-cs-3 py-cs-2"><span className="flex items-center gap-cs-2"><Glyph state={s} size={12} /><Glyph state={s} size={16} /><Glyph state={s} size={20} /></span></td>
               <th scope="row" className="px-cs-3 py-cs-2 text-data-s font-mono font-normal text-text-secondary">{s}</th>
@@ -60,7 +60,7 @@ export default function Vocabulary() {
             </tr>
           ))}
         </Table>
-        <div className="flex flex-wrap gap-cs-2">{DECISION_STATES.filter((s) => s !== "proposed").map((s) => <DecisionBadge key={s} state={s as Exclude<typeof s, "proposed">} />)}</div>
+        <div className="flex flex-wrap gap-cs-2">{ALL_DECISION_STATES.filter((s) => s !== "proposed").map((s) => <DecisionBadge key={s} state={s as Exclude<typeof s, "proposed">} />)}</div>
       </section>
       <section aria-labelledby="runs" className="flex flex-col gap-cs-4">
         <SectionHeading id="runs" title="Run states" sub="What happened to the job behind it." />
