@@ -549,3 +549,9 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - The sheets exposed a code bug: the small badge dropped the space between Mono and Sans parts ("12tool calls"). Fixed, and `e2e/fonts.spec.ts` now checks for it.
 - Last copy fixes: after a decision the review text reads "Needed review" (home stage, copilot demo, review panel examples; tested), the home preview says "Edited and approved by Sam Reyes", and the review panel preview has no fade over its buttons.
 - Released 2026-12-07: e7c4190 is live at countersign-ui.vercel.app, CI green. Live checks passed: pages, 64 internal links, security headers, 30 registry files identical to the commit, install test (dark and light, with and without Geist), Lighthouse 100 on 8 runs. Two mistakes in one new test stopped the release before the merge; both were corrected before the full check passed.
+
+## 2026-12-07 · New logo, sharper recordings
+
+- **Logo:** the new symbol and wordmark, shapes unchanged from the source files (`public/brand/`). One inline SVG in the site header (`docs/site/logo.tsx`) that takes the text colour: the full logo from 768 px, the symbol alone on phones, because the full logo doesn't fit beside the nav at 360 or 390 px. New favicon (black or white with the browser theme), apple-touch-icon, README header and Figma cover.
+- **Recordings:** `scripts/record-flows.mjs` now renders frame by frame at 2880 x 2000 and 60 fps, instead of using the browser's low-bitrate recorder.
+- **Text:** the Colour page says 304 pairs; the Principles page and the checkbox comments follow the current ion and type rules.
