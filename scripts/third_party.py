@@ -20,7 +20,7 @@ ROLE = {
     "tailwindcss": "Styling (registry peer)", "@tailwindcss/postcss": "Tailwind build", "typescript": "Type checking", "eslint": "Linting", "eslint-config-next": "Lint rules",
     "vitest": "Unit tests", "@vitejs/plugin-react": "Unit tests", "jsdom": "Unit tests", "@testing-library/react": "Unit tests", "@testing-library/user-event": "Unit tests",
     "@testing-library/jest-dom": "Unit tests", "@playwright/test": "Keyboard and axe tests", "@axe-core/playwright": "Accessibility tests", "lighthouse": "Local Lighthouse",
-    "shadcn": "Registry build and install (CLI)", "rolldown": "Bundle-size measurement (scripts/bundle-size.mjs)", "marked": "Renders DESIGN.md on the For AI agents page (server-side, at build time)", "@types/node": "Types", "@types/react": "Types", "@types/react-dom": "Types",
+    "shadcn": "Registry build and install (CLI)", "ai": "AI SDK connection tests and example (scripted model, no network)", "rolldown": "Bundle-size measurement (scripts/bundle-size.mjs)", "marked": "Renders DESIGN.md on the For AI agents page (server-side, at build time)", "@types/node": "Types", "@types/react": "Types", "@types/react-dom": "Types",
 }
 
 rows = []

@@ -61,6 +61,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `@types/react` | 19.3.3 | devDependency | MIT | Types |
 | `@types/react-dom` | 19.3.0 | devDependency | MIT | Types |
 | `@vitejs/plugin-react` | 6.3.1 | devDependency | MIT | Unit tests |
+| `ai` | 7.1.1 | devDependency | Apache-2.0 | AI SDK connection tests and example (scripted model, no network) |
 | `eslint` | 10.16.0 | devDependency | MIT | Linting |
 | `eslint-config-next` | 16.4.6 | devDependency | MIT | Lint rules |
 | `jsdom` | 31.0.1 | devDependency | MIT | Unit tests |
@@ -73,7 +74,7 @@ None of these ships in the registry or in the docs site's client bundle.
 
 ## All installed packages
 
-716 packages are installed by `npm ci` (direct and transitive). By licence: MIT 600, Apache-2.0 43, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, CC0-1.0 1.
+725 packages are installed by `npm ci` (direct and transitive). By licence: MIT 602, Apache-2.0 49, ISC 24, BSD-2-Clause 14, BSD-3-Clause 13, BlueOak-1.0.0 8, MPL-2.0 5, (MIT OR CC0-1.0) 2, 0BSD 2, SIL OPEN FONT LICENSE 1, LGPL-3.0-or-later 1, FSL-1.1-Apache-2.0 1, CC-BY-4.0 1, (AFL-2.1 OR BSD-3-Clause) 1, CC0-1.0 1.
 
 <details>
 <summary>Full inventory</summary>
@@ -81,6 +82,9 @@ None of these ships in the registry or in the docs site's client bundle.
 | Package | Version | Licence |
 |---|---|---|
 | `@adobe/css-tools` | 4.5.0 | MIT |
+| `@ai-sdk/gateway` | 4.0.163 | Apache-2.0 |
+| `@ai-sdk/provider` | 4.0.40 | Apache-2.0 |
+| `@ai-sdk/provider-utils` | 5.0.88 | Apache-2.0 |
 | `@alloc/quick-lru` | 5.3.0 | MIT |
 | `@axe-core/playwright` | 4.14.1 | MPL-2.0 |
 | `@babel/code-frame` | 7.29.7 | MIT |
@@ -243,6 +247,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `@sentry/server-utils` | 11.22.0 | MIT |
 | `@shadcn/registry` | 0.2.2 | MIT |
 | `@sindresorhus/merge-streams` | 4.0.0 | MIT |
+| `@standard-schema/spec` | 1.1.0 | MIT |
 | `@swc/helpers` | 0.5.23 | Apache-2.0 |
 | `@tailwindcss/node` | 4.3.5 | MIT |
 | `@tailwindcss/oxide` | 4.3.5 | MIT |
@@ -277,11 +282,14 @@ None of these ships in the registry or in the docs site's client bundle.
 | `@typescript-eslint/utils` | 8.74.0 | MIT |
 | `@typescript-eslint/visitor-keys` | 8.74.0 | MIT |
 | `@unrs/resolver-binding-darwin-arm64` | 1.13.0 | MIT |
+| `@vercel/oidc` | 3.2.0 | Apache-2.0 |
 | `@vitejs/plugin-react` | 6.3.1 | MIT |
 | `@vitest/mocker` | 5.1.2 | MIT |
 | `@vitest/spy` | 5.1.2 | MIT |
+| `@workflow/serde` | 4.1.0 | Apache-2.0 |
 | `acorn` | 8.19.0 | MIT |
 | `acorn-jsx` | 5.3.2 | MIT |
+| `ai` | 7.1.1 | Apache-2.0 |
 | `ajv` | 6.15.0 | MIT |
 | `ajv` | 8.20.0 | MIT |
 | `ajv-formats` | 2.1.1 | MIT |
@@ -418,6 +426,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `estraverse` | 5.3.0 | BSD-2-Clause |
 | `estree-walker` | 3.0.3 | MIT |
 | `esutils` | 2.0.3 | BSD-2-Clause |
+| `eventsource-parser` | 3.1.1 | MIT |
 | `execa` | 5.1.1 | MIT |
 | `execa` | 9.6.1 | MIT |
 | `expect-type` | 1.4.0 | Apache-2.0 |
@@ -543,6 +552,7 @@ None of these ships in the registry or in the docs site's client bundle.
 | `js-tokens` | 4.0.0 | MIT |
 | `jsdom` | 31.0.1 | MIT |
 | `jsesc` | 3.1.0 | MIT |
+| `json-schema` | 0.4.0 | (AFL-2.1 OR BSD-3-Clause) |
 | `json-schema-traverse` | 0.4.1 | MIT |
 | `json-schema-traverse` | 1.0.0 | MIT |
 | `json-schema-typed` | 7.0.3 | BSD-2-Clause |
