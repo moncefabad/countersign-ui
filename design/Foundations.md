@@ -8,11 +8,11 @@ Countersign v0.1 foundations, as built in the Figma file "Countersign" (in the a
 
 | Collection | Modes | Variables | What it holds |
 |---|---|---|---|
-| Primitives | Value | 85 | Colour ramps. Hidden from pickers (no scopes); semantic tokens alias them |
-| Color | **Dark** (default), Light | 49 | Semantic colour: surface, border, text, accent, status; plus 11 `effect/*` shadow parameters that make the Elevation styles mode-aware |
-| Space | Value | 17 | The 4 px scale |
+| Primitives | Value | 89 | Colour ramps. Hidden from pickers (no scopes); semantic tokens alias them |
+| Color | **Dark** (default), Light | 62 | Semantic colour: surface, border, text, action, accent, status; plus 11 `effect/*` shadow parameters that make the Elevation styles mode-aware |
+| Space | Value | 19 | The 4 px scale |
 | Density | **Compact** (default), Comfortable | 11 | Control heights, row height, paddings and gaps, aliased to Space |
-| Radius | Value | 4 | none, sm, md, pill |
+| Radius | Value | 6 | none, xs, sm, md, lg, pill |
 | Layout | Value | 18 | Breakpoints, content widths, panel widths, grid margins and gutters |
 | Type | Value | 2 | Font families |
 | Motion | Value | 11 | Durations (Figma TIMING) and easing curves (Figma EASING) |
@@ -42,15 +42,15 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 | `surface/base` | `gray/1000` #050505 | `gray/0` #FFFFFF | Page background. |
 | `surface/raised` | `gray/925` #171717 | `gray/0` #FFFFFF | Cards, panels, table body. |
 | `surface/overlay` | `gray/900` #1C1C1C | `gray/0` #FFFFFF | Dialogs, drawers, popovers. Always with the floating shadow. |
-| `surface/inset` | `gray/950` #0F0F0F | `gray/50` #F4F4F4 | Code blocks, raw JSON, input wells. |
+| `surface/inset` | `gray/950` #0F0F0F | `gray/50` #F4F4F4 | Code blocks, raw JSON, nested blocks. |
 | `border/subtle` | `gray/875` #1F1F1F | `gray/100` #EBEBEB | Very faint table dividers. Decorative; exempt from 3:1. |
-| `border/default` | `gray/750` #343434 | `gray/200` #D6D6D6 | Panel outlines (Direction A). Decorative; exempt from 3:1. |
+| `border/default` | `gray/750` #343434 | `gray/200` #D6D6D6 | Edges of floating layers (dialogs, menus, toasts) and the audit line. Decorative; exempt from 3:1. |
 | `border/strong` | `gray/550` #747474 | `gray/500` #848484 | Inputs, checkboxes: any boundary needed to identify a control. Must reach 3:1. |
 | `text/primary` | `gray/50` #F4F4F4 | `gray/975` #0A0A0A | Body text, headings, primary values. |
 | `text/secondary` | `gray/300` #B9B9B9 | `gray/700` #4D4D4D | Supporting text, explanations, secondary values. |
 | `text/tertiary` | `gray/400` #9E9E9E | `gray/600` #676767 | Metadata, timestamps, captions. Still 4.5:1 on every surface. |
 | `text/disabled` | `gray/700` #4D4D4D | `gray/300` #B9B9B9 | Disabled controls only. Exempt from contrast (WCAG 1.4.3). |
-| `text/inverse` | `gray/1000` #050505 | `gray/0` #FFFFFF | Text on an inverted chip (e.g. a tooltip in the opposite theme). |
+| `text/inverse` | `gray/1000` #050505 | `gray/0` #FFFFFF | Marks on a filled checkbox or switch. |
 | `surface/hover` | `gray/875` #1F1F1F | `gray/50` #F4F4F4 | Row, menu and ghost-button hover; disabled fills; loading placeholders. |
 | `surface/selected` | `gray/850` #242424 | `gray/75` #F0F0F0 | Selected row. |
 | `surface/track` | `gray/875` #1F1F1F | `gray/75` #F0F0F0 | Tab and switcher track. |
@@ -61,7 +61,7 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 | `action/primary-hover` | `gray/0` #FFFFFF | `gray/750` #343434 | Primary hover. |
 | `action/primary-pressed` | `gray/200` #D6D6D6 | `gray/1000` #050505 | Primary pressed. |
 | `action/on-primary` | `gray/1000` #050505 | `gray/0` #FFFFFF | Text on the primary fill. |
-| `action/secondary` | `gray/800` #262626 | `gray/75` #F0F0F0 | Secondary and destructive button fill; badges and tags. |
+| `action/secondary` | `gray/800` #262626 | `gray/100` #EBEBEB | Secondary and destructive button fill; badges and tags. |
 | `action/secondary-hover` | `gray/750` #343434 | `gray/150` #E5E5E5 | Secondary hover. |
 | `action/secondary-pressed` | `gray/900` #1C1C1C | `gray/200` #D6D6D6 | Secondary pressed. |
 | `accent/default` | `ion/400` #03B4FE | `ion/400` #03B4FE | Ion marks. Never a button fill. |
@@ -77,16 +77,16 @@ Defined in OKLCH and converted to sRGB, reducing chroma until the colour is in g
 
 ### Semantic: status roles
 
-Each role has fg (glyph and label text), bg (badge fill, used in Direction B) and border (badge outline).
+Each role has fg (glyph and label text), bg (soft badge fill, no outline) and border (the dashed outage edge, an input error).
 
 | Role | fg (Dark / Light) | bg (Dark / Light) | border (Dark / Light) | Used by |
 |---|---|---|---|---|
-| `status/neutral` | #BBBEC2 / #4E5053 | #2E3033 / #F2F5F9 | #7E8084 / #7E8084 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. |
-| `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFF4E1 | #9B6E01 / #9B6E01 | Needs review; run Waiting for review. |
-| `status/positive` | #8BD4A9 / #127248 | #15291E / #E2FDEC | #278C5C / #278C5C | Approved, Edited before running, Executed (Bought, Sold). Muted, never celebratory. |
-| `status/negative` | #FEA88D / #A5360B | #371B12 / #FEF2EE | #C5491E / #C5491E | Rejected. A rule worked; not an error colour. |
-| `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFF1F6 | #BE437C / #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. |
-| `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #F4F4FE | #747491 / #747491 | Unavailable · no decision. Slate, distinct from neutral; drawn dashed. |
+| `status/neutral` | #B9B9B9 / #4D4D4D | #262626 / #F0F0F0 | #848484 / #848484 | Proposed, Held, Expired; runs Checking, Running (frame), Cancelled, Completed. |
+| `status/attention` | #ECB758 / #7E5902 | #2F2107 / #FFE6BD | #9B6E01 / #9B6E01 | Needs review; run Waiting for review. |
+| `status/positive` | #8BD4A9 / #127248 | #15291E / #CDF5DC | #278C5C / #278C5C | Approved, Edited before running, Executed (Bought, Sold). Muted, never celebratory. |
+| `status/negative` | #FEA88D / #A5360B | #371B12 / #FEE3DA | #C5491E / #C5491E | Rejected. A rule worked; not an error colour. |
+| `status/fault` | #FF9FC5 / #9E3065 | #361A25 / #FFE0EB | #BE437C / #BE437C | Approved, not executed; runs Completed with errors, Stopped, Couldn't start. |
+| `status/unavailable` | #BEBED8 / #5E5D77 | #23232A / #E8E8F7 | #747491 / #747491 | Unavailable · no decision. Slate, distinct from neutral; drawn dashed. |
 
 Hue choices: amber (attention) and vermilion (negative) are 42° apart in OKLCH hue, and magenta (fault) sits far from both. Colour is still never the only carrier: frame, inner mark and label differ for every state.
 
@@ -97,9 +97,9 @@ The rule is absolute: in Countersign, a colour other than the neutral greys mean
 - **Ion** means focus, selection, a link or a live signal. It is never a button fill.
 - **Status colours** mean the six roles in the vocabulary.
 - **No action ever borrows a status colour.**
-  - **Destructive buttons are neutral:** an outlined secondary button with a Lucide trash icon and an explicit verb ("Delete strategy", never "OK" or "Delete" alone). Fault (pink) means the system broke; a delete button must not look like a fault.
+  - **Destructive buttons are neutral:** a secondary button (soft neutral fill, no outline) with a Lucide trash icon and an explicit verb ("Delete strategy", never "OK" or "Delete" alone). Fault (pink) means the system broke; a delete button must not look like a fault.
   - **Irreversible destructive actions always confirm** in a Dialog (`kind=destructive`). The title names the object, the body states the consequence and what is kept, and the confirm button repeats the verb and object.
-  - **Ghost buttons** use neutral hover/pressed backgrounds (`surface/overlay`, `surface/inset`), not an ion tint.
+  - **Ghost buttons** use neutral hover/pressed backgrounds (`surface/hover`, `action/secondary`), not an ion tint.
   - **Overriding a risk rule is never nudged:** "Override and approve" is a secondary button with the same weight as "Keep rejected".
 
 ## Elevation
@@ -175,12 +175,12 @@ Geist for words (UI and editorial headings). Geist Mono for every number, ID, ti
 | Data/XS | Geist Mono Regular | 12 / 16 | 0 | Dense tables, timeline times |
 | Data/2XS | Geist Mono Regular | 11 / 14 | 0 | Axis labels, audit timestamps. Minimum size |
 | Code/M | Geist Mono Regular | 13 / 20 | 0 | Raw JSON, tool-call input and output |
-| Tag | Geist Mono Medium, uppercase | 11 / 14 | +4% | Qualifier tags: SIMULATED, ESTIMATED |
+| Tag | Geist Mono Medium, uppercase | 11 / 14 | +4% | Not used by any component: qualifier tags are Label/S in sentence case (Simulated, Estimated) |
 
 Rules:
 - **Figures:** numbers are always Geist Mono, so every column of figures aligns without relying on the `tnum` feature. Signs on every change; true minus `−`.
 - **Tracking:** tighter as size grows; headings stay slightly tight, text styles at 16 px and below are 0; uppercase styles are tracked out.
-- **Line height:** display ~1.05, headings 1.1–1.3, body 1.43–1.5, data 1.27–1.5.
+- **Line height:** display 1.07–1.16, headings 1.2–1.33, body 1.43–1.5, data 1.27–1.5.
 - **Limits:** 11 px is the minimum size; prose stops at `content/prose` (680 px).
 
 ## Layout
@@ -207,7 +207,7 @@ Content widths: `content/prose` 680, `content/max` 1280. Panel widths: `panel/na
 
 - **Library:** Lucide (`lucide-static` 0.460.0), permissively licensed (ISC), at 16 px with a 1.5 px stroke in `text/secondary`.
 - **Never framed:** an icon is "framed" when an outer circle, square or diamond encloses another mark. Framed icons are banned because they read as state glyphs: `circle-check` looks like Approved, `circle-x` like Rejected, `square-x` like the Stopped run state, and `info` is framed too.
-- **Info banners:** use an Overline label instead of an icon.
+- **Info banners:** use a short text label ("Info", Label/M) instead of an icon.
 - **Licence:** permissively licensed (Lucide, ISC). Accepted by Moncef on 2026-12-01. Licence text in `THIRD PARTY NOTICES.md`.
 
 ## Countersign stroke

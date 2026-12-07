@@ -803,7 +803,7 @@ Outage state for a whole view: the dashed Unavailable diamond, "Unavailable · n
 
 ### Explanation (why a decision came out this way)
 
-Explanation card: Decision badge, subject in Mono, time; the title "{outcome} by {actor} · {rule}"; four cells (Rule, Limit, Actual, Margin; the over-limit margin in the negative role); then every rule in order as Passed, Failed or Not checked. Unavailable has no cells and no rule rows.
+Explanation card: Decision badge, subject, time; the title "{outcome} by {actor} · {rule}"; four cells (Rule, Limit, Actual, Margin; the over-limit margin in the negative role); then every rule in order as Passed, Failed or Not checked. Unavailable has no cells and no rule rows.
 
 ### Streaming run
 
@@ -836,7 +836,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 
 ### Don't (anti-patterns)
 
-- **Accent as status:** never colour a state, label or badge ion blue. Ion is focus, the primary action and the live pulse only.
+- **Accent as status:** never colour a state, label or badge ion blue. Ion is focus, selection, links and live signals only, never a button fill.
 - **Colour-only state:** never a coloured dot, row or bar without a glyph and a label.
 - **An outage worded or coloured as a decision:** never "rejected", "denied", "blocked", the rejection cross or the negative colour for a timeout, error or unavailable system.
 - **A countersign on an automated action:** the stroke is for a person's approval, edit or override only; never for a check, a policy or an agent.

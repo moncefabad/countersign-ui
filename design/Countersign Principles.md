@@ -55,7 +55,7 @@ This means we…
 **The surface stays monochrome and still, so the few things that carry meaning, the decisions, the faults and one ion-blue live signal, are impossible to miss.**
 
 This means we…
-- use colour as the third carrier of meaning, never the only one: every state has a shape, a label and a colour role. Ion blue is kept for focus, primary actions and the live "running" dot, never for a status;
+- use colour as the third carrier of meaning, never the only one: every state has a shape, a label and a colour role. Ion blue is kept for focus, selection, links and the live "running" pulse, never for a status or a button fill;
 - keep motion for three moments only: the countersign stroke drawing under a decision a person has approved, an audit line drawing to a new entry, a streaming row arriving. Everything else stays still, and reduced motion swaps all three for a fade or an instant change.
 
 - **Trading:** during a run, the only moving, coloured thing is the ion pulse inside the Running square beside "Running · step 143 of 500". Numbers are Geist Mono with tabular figures. Gains and losses carry a true minus sign, not green and red.

@@ -29,7 +29,7 @@ import { DiffView, diffChange } from "@/components/ui/diff-view";
 
 ## States
 
-changed (~), added (+), removed (− struck), unchanged (·)
+changed (~), added (+), removed (−), unchanged (·)
 
 ## Accessibility
 

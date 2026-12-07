@@ -126,7 +126,7 @@ A short, signature-like stroke drawn under a decision **only when a person appro
 
 ## Qualifiers (not states)
 
-Shown as outline text tags next to the value or decision. They have no framed glyph and no status colour, so they can't be read as states.
+Shown as soft neutral text tags (no outline) next to the value or decision. They have no framed glyph and no status colour, so they can't be read as states.
 
 | Qualifier | Tag text | Applies to | Effect on routing |
 |---|---|---|---|
@@ -211,7 +211,7 @@ stateDiagram-v2
 
 | # | Trust component | States it shows |
 |---|---|---|
-| 1 | Decision badge | All 10 decision states. Glyph + label, pill shape |
+| 1 | Decision badge | Nine decision states (not Proposed, which is never a standalone badge). Glyph + label, pill shape |
 | 2 | Decision timeline / audit trail | All decision states, each transition with actor and time; qualifiers inline; the run state as its header |
 | 3 | Explanation card | Approved and Rejected (rule · limit · actual · margin), Held (reason), Edited (what changed), Approved, not executed (what failed). On Unavailable it shows what failed and **no rule rows**, so it can't look like a rejection |
 | 4 | Review panel | Needs review (Approve · Edit before running · Reject), Expired (request again), Rejected (override, where allowed) |
@@ -225,7 +225,7 @@ stateDiagram-v2
 | 12 | Pre-flight check with one-click fixes | Checking; prevents avoidable Rejected and Couldn't start |
 | 13 | Labelled metric tile | Simulated and Estimated qualifiers; counts by state ("Rejected 2", "Unavailable 9") |
 
-## Colour roles (semantic names; values in Step 2)
+## Colour roles (semantic names; values in `Foundations.md`)
 
 | Role | States | Note |
 |---|---|---|
@@ -235,9 +235,9 @@ stateDiagram-v2
 | `status.negative` | Rejected | A rule worked. Not the error colour |
 | `status.fault` | Approved, not executed; runs Completed with errors, Stopped, Couldn't start | Something broke |
 | `status.unavailable` | Unavailable | Distinct from neutral and fault; dashed stroke |
-| `accent.live` | The pulse inside the Running square only | Ion blue. Also used for focus and primary actions, never for a status |
+| `accent.live` | The pulse inside the Running square only | Ion blue. Ion is also used for focus, selection and links, never for a status or a button fill |
 
-Each role needs 4.5:1 as text and 3:1 as a graphic on every surface, in both themes. We'll measure it in Step 2 with the method we used for the console's contrast check.
+Each role needs 4.5:1 as text and 3:1 as a graphic on every surface, in both themes. The results are in `Tokens And Contrast.md`.
 
 ## Decisions
 

@@ -201,7 +201,7 @@
         "name": "options",
         "type": "{ value, label, detail?, disabled? }[]",
         "default": "required",
-        "figma": "listbox options (name + detail in Mono)"
+        "figma": "listbox options (name + detail)"
       },
       {
         "name": "value / defaultValue",
@@ -539,7 +539,7 @@
         "name": "subtitle",
         "type": "ReactNode",
         "default": "—",
-        "figma": "subtitle (ID · time in Mono)"
+        "figma": "subtitle (ID · time)"
       },
       {
         "name": "footer",

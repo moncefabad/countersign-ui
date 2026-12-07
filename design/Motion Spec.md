@@ -44,7 +44,7 @@ In Figma these are TIMING and EASING variables in the Motion collection. In code
 | Time | Frame |
 |---|---|
 | 0 ms | Previous entry visible; connector length 0 |
-| 0–420 ms | Connector (1.5 px, `border/strong`) grows downward on `easing/enter`: 68% at 100 ms, 88% at 200 ms, 97% at 300 ms |
+| 0–420 ms | Connector (1 px, `border/default`) grows downward on `easing/enter`: 68% at 100 ms, 88% at 200 ms, 97% at 300 ms |
 | 420 ms | New entry's glyph appears at the end of the line |
 | 420–540 ms | New entry's text fades in (`duration/fast`) |
 

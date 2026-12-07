@@ -21,7 +21,7 @@ import { Select } from "@/components/ui/select";
 | Prop | Type | Default | Figma property |
 |---|---|---|---|
 | `label` | `string` | required | label |
-| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail in Mono) |
+| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail) |
 | `value / defaultValue` | `string` | — | value |
 | `onValueChange` | `(value: string) => void` | — | — |
 | `error` | `string` | — | state=error |
@@ -37,7 +37,7 @@ default, hover, focus, open (listbox), error, disabled (exempt)
 
 - role: combobox + listbox / option
 - keyboard: Enter/Space/↓ open; ↑/↓ move; Enter selects; Esc closes and returns focus; type-ahead
-- focus: focus ring on the trigger; active option highlighted with surface/raised
+- focus: focus ring on the trigger; active option highlighted with surface/hover
 - screen reader: aria-expanded, aria-activedescendant, aria-selected on the chosen option
 
 ## Do

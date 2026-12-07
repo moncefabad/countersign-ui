@@ -2,7 +2,7 @@
 
 Reads tokens/component-pairs.json (fg/bg variable pairs extracted from every
 component variant in Figma) and tokens/tokens.json (semantic -> primitive hex per
-mode). '*' backgrounds are checked against all four surfaces and the worst result
+mode). '*' backgrounds are checked against all six surfaces and the worst result
 is kept. Text needs 4.5:1, glyphs and icons 3:1. Disabled states are exempt and
 listed separately.
 Usage: python3 scripts/component_contrast.py  -> tokens/component-contrast.md
@@ -20,7 +20,7 @@ def lum(h):
 def ratio(a, b):
     la, lb = sorted([lum(a), lum(b)], reverse=True); return (la + 0.05) / (lb + 0.05)
 hx = lambda m, t: P[S[m][t]]
-SURF = ["surface/base", "surface/raised", "surface/overlay", "surface/inset"]
+SURF = ["surface/base", "surface/raised", "surface/overlay", "surface/inset", "surface/hover", "surface/selected"]
 
 rows, exempt, fails = [], [], []
 for key, comps in data["pairs"].items():

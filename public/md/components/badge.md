@@ -47,6 +47,6 @@ static
 
 ## Copy
 
-- Qualifiers are nouns or adjectives plus the number, uppercase by style.
+- Qualifiers are nouns or adjectives plus the number, in sentence case.
 
 Figma: Badge (27:188, 2 variants), Qualifier tag (27:202, 6 variants).

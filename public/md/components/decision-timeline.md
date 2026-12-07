@@ -40,7 +40,7 @@ all ten states, selected, countersigned, override, grouped ("Unavailable · no d
 
 - role: an ordered list; selectable rows are buttons (one tab stop, roving focus)
 - keyboard: ↑/↓ move, Home/End jump, Enter/Space select or expand a grouped row
-- focus: focus ring drawn inside the row; selected adds wash + bar + aria-current
+- focus: focus ring drawn inside the row; selected adds a soft fill + a short marker + aria-current
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
 ## Do

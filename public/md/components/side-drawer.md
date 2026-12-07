@@ -21,7 +21,7 @@ import { SideDrawer, SideDrawerClose } from "@/components/ui/side-drawer";
 | Prop | Type | Default | Figma property |
 |---|---|---|---|
 | `title` | `ReactNode` | required | title |
-| `subtitle` | `ReactNode` | — | subtitle (ID · time in Mono) |
+| `subtitle` | `ReactNode` | — | subtitle (ID · time) |
 | `footer` | `ReactNode` | — | showFooter + footer actions |
 | `modal` | `boolean` | false | — (Figma documents the modal option) |
 | `open / onOpenChange / trigger` | `—` | — | — |

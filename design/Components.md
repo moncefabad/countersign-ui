@@ -2,7 +2,7 @@
 
 Countersign v0.1 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 24 components, 38 component sets or components, 278 variants. Direction B (Editorial-led): page-level rhythm is generous, every panel, table, timeline and card keeps Compact density.
 
-v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 32 px tall in Compact; fictional data only.
+v0.1 = 24 components (Step 3 review: Streaming progress merged into Decision timeline as `streaming`; Outage state reduced to the full-panel case). Build rules applied: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.
 
 ## Inventory
 
@@ -134,7 +134,7 @@ Single-line text or number entry with label, hint, prefix/suffix units and an er
 - focus: focus ring on the field
 - screen reader: aria-describedby → hint or error; aria-invalid="true" on error; prefix/suffix read as part of the label ("Max trade size, US dollars")
 
-**Tokens:** surface/inset, raised; border/strong, subtle; accent/focus-ring; status/fault/border, fg; text/primary, secondary, tertiary, disabled; density/control-height-md, control-pad-x; radius/sm
+**Tokens:** surface/hover (disabled, read-only); border/strong; accent/focus-ring; status/fault/border, fg; text/primary, secondary, tertiary, disabled; density/control-height-md, control-pad-x; radius/sm
 
 ## 3. Select
 
@@ -174,10 +174,10 @@ Pick one option from a short list.
 
 - role: combobox + listbox / option
 - keyboard: Enter/Space/↓ open; ↑/↓ move; Enter selects; Esc closes and returns focus; type-ahead
-- focus: focus ring on the trigger; active option highlighted with surface/raised
+- focus: focus ring on the trigger; active option highlighted with surface/hover
 - screen reader: aria-expanded, aria-activedescendant, aria-selected on the chosen option
 
-**Tokens:** surface/inset, overlay, raised; border/strong, default; accent/focus-ring; text/primary, tertiary; density/control-height-md, row-height; radius/sm, md
+**Tokens:** surface/overlay, hover; border/strong, default; accent/focus-ring; text/primary, tertiary; density/control-height-md, row-height; radius/sm, md
 
 ## 4. Checkbox and switch
 
@@ -219,7 +219,7 @@ Checkbox: include or exclude an item. Switch: turn a setting on or off immediate
 - focus: focus ring on the box or track
 - screen reader: label + state; mixed reads "partially checked"
 
-**Tokens:** text/primary (checked fill), text/inverse (mark); surface/inset, raised; border/strong, subtle; space/2, radius/sm, radius/pill
+**Tokens:** text/primary (checked fill), text/inverse (mark); border/strong, default (disabled fill); space/2, radius/xs, radius/pill
 
 ## 5. Tabs
 
@@ -304,7 +304,7 @@ Dense, sortable rows of decisions or tool calls. Numbers right-aligned in Mono. 
 - focus: focus ring on the row; selection isn't colour-only (bar + aria-selected)
 - screen reader: decision cell reads its label; aria-busy while loading
 
-**Tokens:** surface/raised, overlay, inset; surface/selected, hover; accent/focus-ring (marker); border/card, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
+**Tokens:** surface/raised, selected, hover; accent/focus-ring (marker); border/card, subtle; text/primary, secondary, tertiary; density/row-height, cell-pad-x; radius/md, sm
 
 ## 7. Dialog
 
@@ -312,7 +312,7 @@ Interrupts to confirm a consequential action. Every irreversible destructive act
 
 **Anatomy**
 
-- overlay surface (radius/md, Elevation overlay)
+- overlay surface (radius/lg, Elevation overlay)
 - title (Heading/3)
 - close icon button
 - body (consequence)
@@ -346,7 +346,7 @@ Interrupts to confirm a consequential action. Every irreversible destructive act
 - focus order: least destructive action first, then close; focus returns to the trigger
 - screen reader: title then body are announced on open
 
-**Tokens:** surface/overlay; border/default; Elevation/Overlay; space/6, space/4; radius/md
+**Tokens:** surface/overlay; border/default; Elevation/Overlay; space/6, space/4; radius/lg
 
 ## 8. Side drawer
 
@@ -387,7 +387,7 @@ Shows detail beside the work (an explanation, a tool call, a diff) without leavi
 - focus order: close, body, footer
 - screen reader: title + subtitle announced
 
-**Tokens:** surface/overlay; border/default, subtle; panel/drawer; space/4, space/6
+**Tokens:** surface/overlay; border/default, subtle; Elevation/Overlay; panel/drawer; space/4, space/6; radius/lg
 
 ## 9. Tooltip
 
@@ -435,7 +435,7 @@ Transient notice after an event, mirrored in the audit trail.
 **Anatomy**
 
 - container (surface/overlay, radius/md)
-- glyph (decision-related) or INFO label
+- glyph (decision-related) or Info label
 - title (Label/M) + body (Body/S)
 - action (ghost button, optional)
 - close icon button
@@ -476,7 +476,7 @@ Badge: neutral metadata pill. Qualifier tag: marks evidence as Simulated, Estima
 **Anatomy**
 
 - pill (radius/pill)
-- label (Label/S or Data/2XS) / uppercase Tag text
+- label (Label/S; small badge Data/2XS size, words in Geist, numbers in Mono)
 
 **Properties and variants**
 
@@ -497,7 +497,7 @@ Badge: neutral metadata pill. Qualifier tag: marks evidence as Simulated, Estima
 
 **Copy**
 
-- Qualifiers are nouns or adjectives plus the number, uppercase by style.
+- Qualifiers are nouns or adjectives plus the number, in sentence case.
 
 **Accessibility**
 
@@ -505,7 +505,7 @@ Badge: neutral metadata pill. Qualifier tag: marks evidence as Simulated, Estima
 - keyboard: not focusable
 - screen reader: "Portfolio, $99,491, simulated"
 
-**Tokens:** surface/overlay; border/default, strong; text/secondary; space/0-5, space/2; radius/pill
+**Tokens:** action/secondary; text/secondary; space/0-5, space/2; radius/pill
 
 ## 12. Card
 
@@ -545,7 +545,7 @@ Groups related content on a surface step.
 - keyboard: not focusable
 - screen reader: title as heading
 
-**Tokens:** surface/base, raised, inset; border/subtle; Elevation/Raised; density/panel-pad, stack-gap; radius/md
+**Tokens:** surface/base, raised, inset; border/card (base and raised); density/panel-pad, stack-gap; radius/md
 
 ## 13. Decision badge
 
@@ -629,7 +629,7 @@ Every step in order, with its state, actor and time. Nothing happens off the rec
 
 - role: an ordered list; selectable rows are buttons (one tab stop, roving focus)
 - keyboard: ↑/↓ move, Home/End jump, Enter/Space select or expand a grouped row
-- focus: focus ring drawn inside the row; selected adds wash + bar + aria-current
+- focus: focus ring drawn inside the row; selected adds a soft fill + a short marker + aria-current
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
 **Tokens:** status/*/fg; border/default (line); surface/selected, accent/focus-ring (marker), accent/subtle (arrival); text/secondary, tertiary; density/panel-pad; space/1 to space/3
@@ -722,7 +722,7 @@ Where a person approves, edits or rejects before anything runs.
 - focus order: Approve, Edit before running, Reject; override reason field before its buttons
 - screen reader: "Override and approve" has aria-describedby pointing at "Write a reason to enable Override and approve." (and aria-disabled while empty); countersign read as "countersigned by Sam Reyes"
 
-**Tokens:** surface/raised, inset; status/*; accent/default; panel/review; space/5, space/3; Countersign stroke
+**Tokens:** surface/raised, inset; status/*; action/primary, secondary; border/card; panel/review; space/5, space/3; Countersign stroke
 
 ## 17. Tool-call card
 
@@ -763,7 +763,7 @@ One tool call: input, output, timing, status and the raw JSON.
 - keyboard: Enter toggles; Copy JSON is a button
 - screen reader: status word read with the tool name; code is selectable text
 
-**Tokens:** surface/raised, inset; border/subtle; status/positive/fg, fault/fg; text/*; radius/md, sm
+**Tokens:** surface/raised, inset, track; border/card; status/positive/fg, fault/fg; text/*; radius/md, sm
 
 ## 18. Confidence indicator
 
@@ -801,7 +801,7 @@ Model confidence as a number, a 3-step meter and a band word.
 - role: none (text) or meter with aria-valuenow
 - screen reader: "Confidence 0.82, high"
 
-**Tokens:** text/primary, secondary; border/strong; radius/sm, space/2
+**Tokens:** text/primary, secondary; border/strong; radius/xs, space/2
 
 ## 19. Data freshness indicator
 
@@ -916,7 +916,7 @@ A whole view has no decisions because a system failed. Full-panel case only: one
 - role: status (alert for panel scope)
 - screen reader: label + body
 
-**Tokens:** status/unavailable/*, fault/*; radius/md; space/3 to space/8
+**Tokens:** status/unavailable/fg, border; radius/md; space/3 to space/8
 
 ## 22. Before/after diff view
 
@@ -933,7 +933,7 @@ What a person changed before approving (Edited before running).
 
 - Diff row change: changed | added | removed | unchanged
 
-**States:** changed (~), added (+), removed (− struck), unchanged (·)
+**States:** changed (~), added (+), removed (−), unchanged (·)
 
 **Do**
 
@@ -954,7 +954,7 @@ What a person changed before approving (Edited before running).
 - role: table
 - screen reader: "amount, changed from 240.00 to 180.00"
 
-**Tokens:** surface/raised, inset; text/*; border/subtle; radius/md, sm
+**Tokens:** surface/raised; text/*; border/card, subtle; radius/md, sm
 
 ## 23. Pre-flight check
 
@@ -995,7 +995,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 - keyboard: fixes are buttons
 - screen reader: severity word read first
 
-**Tokens:** surface/raised; status/attention/fg, fault/fg; border/subtle; radius/md
+**Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; radius/md
 
 ## 24. Labelled metric tile
 
@@ -1036,7 +1036,7 @@ One number with its label, delta and qualifier.
 - role: group labelled by the label
 - screen reader: "Portfolio, $99,491, simulated, down $509 since step 0"
 
-**Tokens:** surface/raised; text/*; Qualifier tag; density/panel-pad; radius/md
+**Tokens:** surface/raised, hover (loading); border/card; text/*; Qualifier tag; density/panel-pad; radius/md
 
 ## Figma ↔ code mapping (core and trust components)
 
@@ -1106,7 +1106,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Code prop | Type | Default | Figma property |
 |---|---|---|---|
 | `label` | `string` | required | label |
-| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail in Mono) |
+| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail) |
 | `value / defaultValue` | `string` | — | value |
 | `onValueChange` | `(value: string) => void` | — | — |
 | `error` | `string` | — | state=error |
@@ -1166,7 +1166,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Code prop | Type | Default | Figma property |
 |---|---|---|---|
 | `title` | `ReactNode` | required | title |
-| `subtitle` | `ReactNode` | — | subtitle (ID · time in Mono) |
+| `subtitle` | `ReactNode` | — | subtitle (ID · time) |
 | `footer` | `ReactNode` | — | showFooter + footer actions |
 | `modal` | `boolean` | false | — (Figma documents the modal option) |
 | `open / onOpenChange / trigger` | `—` | — | — |

@@ -154,7 +154,7 @@ import { Select } from "@/components/ui/select";
 | Prop | Type | Default | Figma property |
 |---|---|---|---|
 | `label` | `string` | required | label |
-| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail in Mono) |
+| `options` | `{ value, label, detail?, disabled? }[]` | required | listbox options (name + detail) |
 | `value / defaultValue` | `string` | — | value |
 | `onValueChange` | `(value: string) => void` | — | — |
 | `error` | `string` | — | state=error |
@@ -170,7 +170,7 @@ default, hover, focus, open (listbox), error, disabled (exempt)
 
 - role: combobox + listbox / option
 - keyboard: Enter/Space/↓ open; ↑/↓ move; Enter selects; Esc closes and returns focus; type-ahead
-- focus: focus ring on the trigger; active option highlighted with surface/raised
+- focus: focus ring on the trigger; active option highlighted with surface/hover
 - screen reader: aria-expanded, aria-activedescendant, aria-selected on the chosen option
 
 ### Do
@@ -443,7 +443,7 @@ import { SideDrawer, SideDrawerClose } from "@/components/ui/side-drawer";
 | Prop | Type | Default | Figma property |
 |---|---|---|---|
 | `title` | `ReactNode` | required | title |
-| `subtitle` | `ReactNode` | — | subtitle (ID · time in Mono) |
+| `subtitle` | `ReactNode` | — | subtitle (ID · time) |
 | `footer` | `ReactNode` | — | showFooter + footer actions |
 | `modal` | `boolean` | false | — (Figma documents the modal option) |
 | `open / onOpenChange / trigger` | `—` | — | — |
@@ -632,7 +632,7 @@ static
 
 ### Copy
 
-- Qualifiers are nouns or adjectives plus the number, uppercase by style.
+- Qualifiers are nouns or adjectives plus the number, in sentence case.
 
 Figma: Badge (27:188, 2 variants), Qualifier tag (27:202, 6 variants).
 
@@ -784,7 +784,7 @@ all ten states, selected, countersigned, override, grouped ("Unavailable · no d
 
 - role: an ordered list; selectable rows are buttons (one tab stop, roving focus)
 - keyboard: ↑/↓ move, Home/End jump, Enter/Space select or expand a grouped row
-- focus: focus ring drawn inside the row; selected adds wash + bar + aria-current
+- focus: focus ring drawn inside the row; selected adds a soft fill + a short marker + aria-current
 - screen reader: "Rejected, max trade size $10,469 against $10,000, Risk check 14:04:31"; new entries via polite live region
 
 ### Do
@@ -1225,7 +1225,7 @@ import { DiffView, diffChange } from "@/components/ui/diff-view";
 
 ### States
 
-changed (~), added (+), removed (− struck), unchanged (·)
+changed (~), added (+), removed (−), unchanged (·)
 
 ### Accessibility
 

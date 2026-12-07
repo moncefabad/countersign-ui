@@ -46,7 +46,7 @@ Step 4. Two product screens built only from Countersign component instances plus
 - Page header (lg, no tags);
 - Run status banner (waiting: "3 actions need you…"). "Review now" is secondary while the review panel is open, so Approve is the only filled primary; it is primary only in C1, where the panel is closed;
 - Data freshness indicator (updated: "Customer data updated 14:05:12 · 2 min ago");
-- Data table (`width=fill`, so its right edge lines up with the cards below) as the queue, newest first. Decision cells show 3 × Needs review, Edited before running and Expired (order 4799, "no review in 30 min"). The selected row is order 4821, and the timeline highlights the same item (its Needs review entry); the footer says "5 of 14 actions today · newest first".
+- Data table (`width=fill`, so its right edge lines up with the cards below) as the queue, newest first. Decision cells show 3 × Needs review, Edited before running, Rejected (order 4790, "over $500") and Expired (order 4799, "no review in 30 min"). The selected row is order 4821, and the timeline highlights the same item (its Needs review entry); the footer says "6 of 14 actions today · newest first".
 - Review panel (needs-review, order 4821: expiry, consequence line, Approve · Edit before running · Reject);
 - Tool-call card (expanded: input and output for the edited order 4815, timings in Mono);
 - Before/after diff view (Edited before running: amount 240.00 → 180.00, coupon removed, note added);
