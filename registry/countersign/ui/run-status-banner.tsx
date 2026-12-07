@@ -49,7 +49,7 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
     <div
       data-run-state={state}
       className={cn(
-        "flex flex-col gap-cs-2 rounded-md bg-surface-raised px-cs-4 py-cs-3",
+        "font-cs-sans flex flex-col gap-cs-2 rounded-md bg-surface-raised px-cs-4 py-cs-3",
         fault ? "inset-ring inset-ring-status-fault-border shadow-raised" : "inset-ring inset-ring-border-subtle shadow-raised",
         className,
       )}

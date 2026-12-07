@@ -6,6 +6,7 @@ import { Button } from "@/registry/countersign/ui/button";
 import { Card } from "@/registry/countersign/ui/card";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
 import { Input } from "@/registry/countersign/ui/input";
+import { RunStatusBanner } from "@/registry/countersign/ui/run-status-banner";
 import { ReviewPanel } from "@/registry/countersign/ui/review-panel";
 
 // Components set their own fonts from --cs-font-sans / --cs-font-mono (utilities font-cs-sans, font-cs-mono),
@@ -28,11 +29,12 @@ describe("Countersign components own their fonts", () => {
         <Card title="Card">Body</Card>
         <DecisionBadge state="approved" />
         <Input label="Quantity" />
+        <RunStatusBanner state="completed" summary="500 steps" />
         <ReviewPanel state="needs-review" actor="Ops copilot" time="14:05:10" title="Send refund" explanation="Needs review." />
       </>,
     );
     const roots = Array.from(container.children);
-    expect(roots).toHaveLength(6);
+    expect(roots).toHaveLength(7);
     for (const el of roots) expect(el.className, el.outerHTML.slice(0, 80)).toContain("font-cs-sans");
     expect(screen.getByText("12 tool calls").className).toContain("font-cs-sans");
   });

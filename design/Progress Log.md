@@ -533,3 +533,7 @@ Authors, committers, dates and messages unchanged in 37 of 37 commits. The plan 
 - Install test against the live registry, in a new app with no manual fixes (shadcn 4.24.1): all checks passed. Panel text renders in Geist when the app loads it and in the system sans (`.SF NS`) when Geist is unavailable, in dark and light, while the host's own text stays Times.
 - Scan of the full history before going public: no local paths, personal email addresses, Vercel IDs or secrets.
 - github.com/moncefabad/countersign-ui public at 16:53 UTC, with description, website and topics. Secret scanning and push protection are on; 0 secret scanning alerts at 16:58 UTC. Dependabot alerts were off at that point and turned on afterwards (alerts only, no update PRs). Code scanning isn't set up.
+
+## 2026-12-07 · Run status banner font
+
+- The run status banner didn't set its own sans font, so its text could inherit a host app's serif. Fixed. A browser audit of all 24 components (and open dialogs, drawers, menus, tooltips and toasts) found no other gap; it's now `e2e/fonts.spec.ts`, which fails on the banner without the fix. The install test renders the banner too.

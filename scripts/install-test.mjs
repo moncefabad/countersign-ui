@@ -4,7 +4,7 @@
 //
 // 1. A fresh app outside the repo: create-next-app (the repo's Next.js version), then `shadcn@latest init --defaults`.
 // 2. The README steps, nothing else: add the @countersign registry to components.json, `shadcn@latest add
-//    @countersign/review-panel`, import styles/countersign.css after Tailwind, render the review panel.
+//    @countersign/review-panel @countersign/run-status-banner`, import styles/countersign.css after Tailwind, render both.
 //    The starter app is never fixed by hand: if its own fonts or theme are broken, Countersign has to cope.
 // 3. Two hosts: the starter as generated (Geist loaded with next/font) and the same app without Geist (next/font
 //    removed, and a Geist installed on the machine hidden, so the system-font fallback is what gets tested).
@@ -55,19 +55,21 @@ const shadcnVersion = sh("npx --yes shadcn@latest --version").trim();
 const cj = JSON.parse(readFileSync(path.join(APP, "components.json"), "utf8"));
 cj.registries = { ...cj.registries, "@countersign": `${REGISTRY}/{name}.json` };
 writeFileSync(path.join(APP, "components.json"), JSON.stringify(cj, null, 2));
-const added = sh("npx --yes shadcn@latest add @countersign/review-panel --yes --overwrite");
+const added = sh("npx --yes shadcn@latest add @countersign/review-panel @countersign/run-status-banner --yes --overwrite");
 edit("app/globals.css", '@import "tailwindcss";\n', '@import "tailwindcss";\n@import "../styles/countersign.css";\n');
 writeFileSync(
   path.join(APP, "app/page.tsx"),
   `"use client";
 import { useState } from "react";
 import { ReviewPanel, type ReviewState } from "@/components/ui/review-panel";
+import { RunStatusBanner } from "@/components/ui/run-status-banner";
 
 export default function Page() {
   const [state, setState] = useState<ReviewState>("needs-review");
   return (
     <main style={{ maxWidth: 560, margin: "0 auto", padding: 32 }}>
       <p id="host-text">Host app body text (the app's own font, not Countersign's).</p>
+      <RunStatusBanner state="waiting" summary="1 action needs you. The run continues after." />
       <ReviewPanel
         state={state}
         actor="Ops copilot"
@@ -131,6 +133,7 @@ async function check(host) {
       await page.locator("h3").first().evaluate((el) => el.setAttribute("data-it", "title"));
       await page.getByText("Needs review · refund policy").first().evaluate((el) => el.setAttribute("data-it", "body"));
       await page.getByText("#4821 · 2 items · $312.40").first().evaluate((el) => el.setAttribute("data-it", "mono"));
+      await page.getByText("1 action needs you.").last().evaluate((el) => el.setAttribute("data-it", "banner"));
       const cdp = await page.context().newCDPSession(page);
       await cdp.send("DOM.enable");
       await cdp.send("CSS.enable");
@@ -138,6 +141,7 @@ async function check(host) {
         host: await platformFonts(page, cdp, "#host-text"),
         title: await platformFonts(page, cdp, '[data-it="title"]'),
         body: await platformFonts(page, cdp, '[data-it="body"]'),
+        banner: await platformFonts(page, cdp, '[data-it="banner"]'),
         mono: await platformFonts(page, cdp, '[data-it="mono"]'),
       };
       const panelBg = await page.locator("h3").first().evaluate((el) => getComputedStyle(el.closest("section,[role=region],div.rounded-md") ?? el).backgroundColor);
@@ -146,12 +150,12 @@ async function check(host) {
         return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
       })();
       const id = `${host} ${theme}`;
-      for (const part of ["title", "body"]) {
+      for (const part of ["title", "body", "banner"]) {
         const f = used[part].join(", ");
-        if (!f || used[part].some((n) => SERIF.test(n))) fail(`${id}: panel ${part} uses ${f || "no font"} (serif or missing)`);
-        else if (host === "Geist" && !/geist/i.test(f)) fail(`${id}: panel ${part} uses ${f}, expected Geist`);
-        else if (host === "NoGeist" && /geist/i.test(f)) fail(`${id}: panel ${part} uses ${f}, but Geist should be unavailable here`);
-        else pass(`${id}: panel ${part} uses ${f}`);
+        if (!f || used[part].some((n) => SERIF.test(n))) fail(`${id}: ${part} text uses ${f || "no font"} (serif or missing)`);
+        else if (host === "Geist" && !/geist/i.test(f)) fail(`${id}: ${part} text uses ${f}, expected Geist`);
+        else if (host === "NoGeist" && /geist/i.test(f)) fail(`${id}: ${part} text uses ${f}, but Geist should be unavailable here`);
+        else pass(`${id}: ${part} text uses ${f}`);
       }
       const mono = used.mono.join(", ");
       if (!mono || used.mono.some((n) => SERIF.test(n)) || (host === "Geist" ? !/geist mono/i.test(mono) : /geist/i.test(mono))) fail(`${id}: mono text uses ${mono || "no font"}`);
