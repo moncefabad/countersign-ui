@@ -112,6 +112,11 @@ describe("the sample can't be made easier", () => {
     await openItem(s.stores, "g", { by: SAM, item: p, at, evidence: () => [{ label: "Carrier", value: "Delivered" }] });
     expect(code(await approve(s))).toBe("sample");
   });
+  it("a value missing from the evidence says so", async () => {
+    const s = await setup(), [p] = picked(await s.g());
+    await openItem(s.stores, "g", { by: SAM, item: p, at, evidence: () => [{ label: "Signed for", value: null as unknown as string }] });
+    expect((await s.view()).sample[0].evidence).toEqual([{ label: "Signed for", value: "Not logged" }]);
+  });
   it("each person answers for themselves, on the same sample, without seeing the other's answers", async () => {
     const s = await setup();
     await doSample(s, DANA);
@@ -280,6 +285,13 @@ describe("things happening at once, and saves that fail", () => {
     await run(s, paid);
     expect(paid).toHaveLength(4);
   });
+  it("the server stops after paying, before recording it: it isn't paid again, and the result says so", async () => {
+    const s = await setup(3);
+    await doSample(s); await approve(s); s.claim("r1"); // r1 was paid, and then the server went down
+    const paid: string[] = [], r = await run(s, paid);
+    expect(paid).toEqual(["r2", "r3"]);
+    expect(r.ok && r.results[0]).toMatchObject({ id: "r1", ok: false, reason: expect.stringContaining("already ran, or it's running now") });
+  });
   it("a request that changes after it was signed doesn't run, and says why", async () => {
     const s = await setup(4);
     await doSample(s); await approve(s); await edit(s, "r1", refund(1, { title: "Changed" }));
@@ -309,7 +321,7 @@ it("stress: 300 random mixes of people, changes and failing saves never break a 
   const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
   for (let round = 0; round < 300; round++) {
     const s = await setup(5 + rnd(4), { open: 1 + rnd(3) }), paid: string[] = [];
-    const flaky = <T extends { load: (id: string) => unknown; save: (x: never, e: number) => unknown }>(x: T): T => ({ ...x, load: async (id: string) => { for (let i = rnd(4); i--;) await null; return x.load(id); }, save: async (v: never, e: number) => { for (let i = rnd(4); i--;) await null; if (rnd(12) === 0) throw new Error("save failed"); return x.save(v, e); } });
+    const flaky = <T extends { load: (id: string) => unknown; save: (x: never, e: number) => unknown }>(x: T): T => ({ ...x, load: async (id: string) => { for (let i = rnd(4); i--;) await null; const v = await x.load(id); return v && JSON.parse(JSON.stringify(v)); }, save: async (v: never, e: number) => { for (let i = rnd(4); i--;) await null; if (rnd(12) === 0) throw new Error("save failed"); return x.save(v, e); } });
     const bad: S = { ...s, stores: { reviews: flaky(s.stores.reviews), groups: flaky(s.stores.groups as GroupStore) } };
     const act = async () => {
       const by = rnd(2) ? SAM : DANA, id = s.ids[rnd(s.ids.length)], what = rnd(14);

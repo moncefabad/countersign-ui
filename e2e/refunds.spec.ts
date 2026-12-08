@@ -136,7 +136,7 @@ test.describe("review desk", () => {
     await page.evaluate(() => window.scrollTo(0, 200));
     await row(page, "Deploy").click();
     await expect(row(page, "Deploy")).toBeHidden();
-    await expect(page.getByRole("region", { name: "Review" })).toBeFocused();
+    await expect(page.getByRole("group", { name: "Review", exact: true })).toBeFocused();
     await page.goBack();
     await expect(row(page, "Deploy")).toBeFocused();
     expect(await page.evaluate(() => window.scrollY)).toBe(200);

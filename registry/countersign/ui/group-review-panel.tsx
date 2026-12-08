@@ -153,11 +153,11 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
       {!live && view.record ? (
         <ul aria-label="Results" className="flex flex-col gap-cs-1-5">
           {single.map((i) => <Result key={i.id} state={i.state} title={`${i.title}${i.amountText ? ` · ${i.amountText}` : ""}`} note={`${DECISION[i.state].label}${i.note ? `: ${i.note}` : ""}`} />)}
-          {waiting.length ? <Result state="approved" title={`${countOf(waiting.length, noun)} signed, not run yet`} /> : null}
+          {waiting.length ? <Result state="approved" title={`${countOf(waiting.length, noun)} signed, no result yet`} /> : null}
           {ran.length ? <Result state="executed" title={`${countOf(ran.length, noun)} ran${totalOf(ran) ? ` · ${totalOf(ran)}` : ""}`} /> : null}
         </ul>
       ) : null}
-      {view.left.length ? <ul role="status" aria-label="Left the group" className="flex flex-col gap-cs-0-5">{view.left.map((l) => <li key={l.id} className="text-body-s text-text-secondary">{`Not included: ${l.title}. ${l.reason}.`}</li>)}</ul> : null}
+      <div role="status" className="empty:absolute">{view.left.length ? <ul aria-label="Left the group" className="flex flex-col gap-cs-0-5">{view.left.map((l) => <li key={l.id} className="text-body-s text-text-secondary">{`Not included: ${l.title}. ${l.reason}.`}</li>)}</ul> : null}</div>
 
       {live && view.items.length ? (
         <More title={`All ${countOf(view.items.length, noun)}`} note={out.length && ticked.length < view.items.length ? `${view.items.length - ticked.length} taken out` : range}>

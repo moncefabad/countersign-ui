@@ -236,7 +236,7 @@ const closed = (g: Group): GroupRefusal | null => {
 export async function openItem(stores: Stores, id: string, a: { by: Signer; item: string; at: string; evidence: (review: Review) => Fact[] | Promise<Fact[]> }): Promise<GroupOutcome> {
   const review = await stores.reviews.load(a.item);
   let evidence: Fact[] = [];
-  try { if (review) evidence = (await a.evidence(review)).map((f) => ({ label: String(f.label), value: String(f.value) })); } catch { /* refused below */ }
+  try { if (review) evidence = (await a.evidence(review)).map((f) => ({ label: String(f.label), value: String(f.value ?? "Not logged") })); } catch { /* refused below */ }
   return change(stores, id, a.by, a.at, ({ group, left }) => {
     const item = group.items.find((i) => i.id === a.item);
     if (!item) return no("not-in-group", "That request isn’t in this group.");

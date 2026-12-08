@@ -193,7 +193,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
           )}
         </div>
 
-        <div ref={region} role="region" aria-label="Review" tabIndex={-1} className={cn("flex min-w-0 scroll-mt-[calc(var(--cs-desk-top,0px)+48px)] flex-col gap-cs-3 outline-none", !onPhone && "max-md:hidden")}>
+        <div ref={region} role="group" aria-label="Review" tabIndex={-1} className={cn("flex min-w-0 scroll-mt-[calc(var(--cs-desk-top,0px)+48px)] flex-col gap-cs-3 outline-none", !onPhone && "max-md:hidden")}>
           {item ? <React.Fragment key={item.id}><Item id={item.id} render={renderItem} unavailable={off && (!online ? "You’re offline, so this can’t be approved now." : status === "outage" ? "It may have changed, so it can’t be approved now." : "Getting the latest version…")} open={show} /><History items={history?.(item.id)} /></React.Fragment> : current ? <p className="text-body-m text-text-secondary">This request isn’t in the queue any more.</p> : null}
         </div>
       </div>

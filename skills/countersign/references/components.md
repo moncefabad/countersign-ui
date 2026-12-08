@@ -1091,7 +1091,7 @@ ready, new requests waiting, decided (Next appears), empty, loading, outage, off
 
 ### Accessibility
 
-- role: region labelled by the count; the rows are buttons, the open one has aria-current
+- role: region labelled by the count; the review is a group; the rows are buttons, the open one has aria-current
 - keyboard: J and K move between rows, ? shows the help; they can be turned off, and no key approves anything
 - focus: opening a row moves to the review; on phones, Back returns to the same row and place
 - screen reader: rows read state, title, note, amount; new requests and lost connections are announced politely
