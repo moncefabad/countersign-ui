@@ -17,3 +17,6 @@ e2e-report
 # Playwright output (never commit traces or failure screenshots)
 test-results*/
 playwright-report*/
+
+# Written by `next dev` for coding agents
+AGENTS.md
