@@ -6,7 +6,7 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "design", "screenshots", "parity")
 COLORS = {"Dark": ((5, 5, 5), (244, 244, 244), (158, 158, 158)), "Light": ((255, 255, 255), (10, 10, 10), (103, 103, 103))}
-NAMES = ["DecisionBadge", "DecisionTimeline", "ExplanationCard", "ReviewPanel", "SignOffPanel", "ToolCallCard", "ConfidenceIndicator", "DataFreshness", "RunStatusBanner", "OutageState", "DiffView", "PreflightCheck", "MetricTile"]
+NAMES = ["DecisionBadge", "DecisionTimeline", "ExplanationCard", "ReviewPanel", "SignOffPanel", "GroupReviewPanel", "ReviewDesk", "ToolCallCard", "ConfidenceIndicator", "DataFreshness", "RunStatusBanner", "OutageState", "DiffView", "PreflightCheck", "MetricTile"]
 DEMOS = {"CopilotDemo": "CopilotReviewQueue", "TradingDemo": "TradingRunReview"}
 
 def font(size):

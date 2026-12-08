@@ -121,3 +121,12 @@ All 52 sheets were regenerated from a fresh Figma export after the library was s
 | S1 | 640 px wide | Up to 680 px (`content/prose`) | The panel fills its column |
 | S2 | No approved, rejected, expired or not-executed variant | All four | They reuse the Decision badge and one line of text |
 | S3 | The supplier payment demo isn't drawn as a full page | Live page | The panel states are drawn; the guide bar and "Try to cheat" are site content |
+
+## Group review panel and review desk (v0.3)
+
+| # | Figma | Code | Why |
+|---|---|---|---|
+| G1 | `ready` shows all three answers folded | The last one stays open until the next is opened, or the page reloads | Saving must not move Approve under the pointer |
+| G2 | No saving, sent-back, split or empty variant | All four | They reuse the same title, one line of text and the result rows |
+| G3 | The desk shows the group panel | The docs page shows a placeholder panel | `renderItem` takes any panel; the desk demo uses the real ones |
+| G4 | "Change" isn't drawn beside an answer | A ghost button | People can correct an answer until the group is decided |
