@@ -63,6 +63,10 @@ export type RequestContent = {
   /** Set by your app's policy, never by the model. High risk (permanent or large) needs a key fact. */
   policy: { name: string; signatures: 1 | 2; risk: "normal" | "high" };
   keyFact?: KeyFact;
+  /** New in 0.3, both optional. What your app's rule said about this request. Only requests that passed one can be reviewed as a group. */
+  check?: { rule: string; passed: boolean };
+  /** In the currency's smallest unit: 3850 is $38.50. Groups add these up, so the total is always what was signed. */
+  amount?: { value: number; currency: string };
 };
 
 export type Version = { revision: number; fingerprint: string; content: RequestContent };
@@ -75,6 +79,8 @@ export type Signature = {
   at: string;
   covers: { requestId: string; revision: number; fingerprint: string };
   answer?: Answer;
+  /** Signed as part of a group (lib/review-group), and whether the person opened this one. */
+  group?: { id: string; opened: boolean };
 };
 
 export type ReviewEvent =
@@ -193,6 +199,20 @@ const shown = (review: Review): Version => { const run = runOf(review); return (
 
 export type ReviewStatus = { state: AnyDecisionState; closed: boolean; word: string; needed: 1 | 2; signatures: Signature[]; voided: Signature[] };
 
+/**
+ * Why this request can't be reviewed as part of a group, or null. A group is for small, ordinary requests that passed the
+ * same rule. Anything high-risk, or that needs a second person or its own question, is reviewed on its own.
+ */
+export function aloneBecause(c: RequestContent): string | null {
+  if (c.policy.signatures !== 1) return "It needs two signatures";
+  if (c.policy.risk !== "normal") return "It’s high risk";
+  if (c.keyFact) return "It has its own question to answer";
+  if (!c.check) return "It has no check result";
+  if (c.check.passed !== true) return "It didn’t pass the check";
+  if (c.amount && !(Number.isSafeInteger(c.amount.value) && c.amount.value >= 0 && /^[A-Z]{3}$/.test(c.amount.currency))) return "Its amount can’t be added up";
+  return null;
+}
+
 /** Why this signature doesn't count, or null. `before` is the signatures already counted. */
 function flaw(review: Review, sig: Signature, before: Signature[]): Refusal | null {
   const v = current(review);
@@ -202,6 +222,8 @@ function flaw(review: Review, sig: Signature, before: Signature[]): Refusal | nu
   if (sig.covers.fingerprint !== v.fingerprint) return no("changed", "What was signed isn't what this version says.");
   if (review.requestedBy && review.requestedBy.id === sig.by.id) return no("requester", `${sig.by.name} asked for this, so someone else has to sign it.`);
   if (before.some((b) => b.by.id === sig.by.id)) return no("already-signed", `${sig.by.name} has already signed. The second signature has to come from someone else.`);
+  const alone = sig.group && aloneBecause(v.content);
+  if (alone) return no("waiting", `${alone}, so it can't be signed as part of a group.`);
   const k = v.content.keyFact;
   if (k?.changed) {
     const c = k.changed.confirmations.find((x) => x.value === sig.answer?.confirmation);
@@ -253,10 +275,10 @@ function guard(review: Review, a: Act, open: AnyDecisionState[]): Refusal | null
 const add = (review: Review, e: ReviewEvent): Outcome => ({ ok: true, review: { ...review, events: [...review.events, e] } });
 
 /** Sign the version the person was shown. Pass back the revision and fingerprint from the view they had open. */
-export function sign(review: Review, a: Act & { fingerprint: string; answer?: Answer }): Outcome {
+export function sign(review: Review, a: Act & { fingerprint: string; answer?: Answer; group?: Signature["group"] }): Outcome {
   const g = guard(review, a, ["needs-review"]);
   if (g) return g.code === "too-late" && status(review, a.at).signatures.some((s) => s.by.id === a.by.id) ? no("already-signed", `${a.by.name} has already signed.`) : g;
-  const signature: Signature = { by: { kind: "person", name: a.by.name, id: a.by.id }, at: a.at, covers: { requestId: review.id, revision: a.revision, fingerprint: a.fingerprint }, answer: a.answer && copy(a.answer) };
+  const signature: Signature = { by: { kind: "person", name: a.by.name, id: a.by.id }, at: a.at, covers: { requestId: review.id, revision: a.revision, fingerprint: a.fingerprint }, answer: a.answer && copy(a.answer), ...(a.group && { group: { id: a.group.id, opened: a.group.opened === true } }) };
   return flaw(review, signature, status(review, a.at).signatures) ?? add(review, { type: "signed", at: a.at, signature });
 }
 
@@ -420,7 +442,7 @@ export type ReviewView = {
   /** The viewer has signed this version. */
   mine: boolean;
   /** Signatures that count, in order. Empty until this person has decided, so nobody leans on a colleague's name. */
-  signatures: { name: string; at: string; confirmation?: string }[];
+  signatures: { name: string; at: string; confirmation?: string; /** "in a group, not opened" */ how?: string }[];
   voided: { name: string; at: string; revision: number }[];
   /** Why this person can't sign, in plain words. */
   blocked?: string;
@@ -442,6 +464,7 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
   const blocked = s.state !== "needs-review" || mine ? undefined : review.requestedBy?.id === viewer.id ? "You asked for this, so someone else has to sign it." : undefined;
   const counted = new Set(s.signatures);
   const said = (x: Signature) => review.versions.find((y) => y.revision === x.covers.revision)?.content.keyFact?.changed?.confirmations.find((c) => c.value === x.answer?.confirmation)?.label;
+  const how = (x: Signature) => (x.group ? `in a group, ${x.group.opened ? "opened" : "not opened"}` : undefined);
   const back = review.events.findLast((e) => e.type === "sent-back"), last = review.events.findLast((e) => e.type === "changed");
   const end = review.events.findLast((e) => e.type === "executed" || e.type === "not-executed" || e.type === "rejected");
   let n = 0;
@@ -456,7 +479,7 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
         n += 1;
         const said1 = said(e.signature);
         if (!decided) return item(`${n} of ${s.needed} signed`, at);
-        return item(`${e.signature.by.name} signed`, counted.has(e.signature) ? `${at} · ${n} of ${s.needed}${said1 ? ` · ${said1.toLowerCase()}` : ""}` : `${at} · withdrawn`, counted.has(e.signature) && n === s.needed ? "approved" : undefined);
+        return item(`${e.signature.by.name} signed`, counted.has(e.signature) ? `${at} · ${n} of ${s.needed}${said1 ? ` · ${said1.toLowerCase()}` : ""}${e.signature.group ? ` · ${how(e.signature)}` : ""}` : `${at} · withdrawn`, counted.has(e.signature) && n === s.needed ? "approved" : undefined);
       }
       case "withdrawn": n = Math.max(0, n - 1); return item(decided ? `${e.by.name} withdrew the signature` : "A signature was withdrawn", `version ${e.revision}`);
       case "rejected": return item(`Rejected by ${e.by.name}`, `version ${e.revision}${e.reason ? ` · ${e.reason}` : ""}`, "rejected");
@@ -468,7 +491,7 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
   return {
     id: review.id, revision: v.revision, fingerprint: v.fingerprint, state: s.state, content: v.content, proposedBy: review.proposedBy.name, requestedBy: review.requestedBy?.name, expiresAt: review.expiresAt,
     needed: s.needed, signed: s.signatures.length, mine, blocked,
-    signatures: decided ? s.signatures.map((x) => ({ name: x.by.name, at: x.at, confirmation: said(x) })) : [],
+    signatures: decided ? s.signatures.map((x) => ({ name: x.by.name, at: x.at, confirmation: said(x), ...(x.group && { how: how(x) }) })) : [],
     voided: s.voided.map((x) => ({ name: x.by.name, at: x.at, revision: x.covers.revision })),
     question: back?.type === "sent-back" ? back.question : undefined, reply: last?.type === "changed" ? last.reply : undefined,
     outcome: end?.type === "executed" ? end.result : end?.type === "not-executed" ? end.error : end?.type === "rejected" ? end.reason : undefined,

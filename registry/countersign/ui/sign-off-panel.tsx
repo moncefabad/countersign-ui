@@ -160,7 +160,7 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
             <li key={i} data-voided={stale || undefined} className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-0-5">
               <span className={cn("text-label-m transition-colors duration-(--cs-motion-duration-slow) ease-standard reduce-motion:transition-none", stale ? "text-text-tertiary" : "text-text-primary")}>{s.name} signed</span>
               <StrokeMark second={i === 1} draw={drawn === i} className={stale ? "text-text-tertiary" : undefined} />
-              <span className={cn("text-data-xs", stale ? "text-text-primary" : "text-text-tertiary")}>{stale ? "no longer counts" : mixed([s.confirmation?.toLowerCase(), formatTime(s.at)].filter(Boolean).join(" · "))}</span>
+              <span className={cn("text-data-xs", stale ? "text-text-primary" : "text-text-tertiary")}>{stale ? "no longer counts" : mixed([s.confirmation?.toLowerCase(), s.how, formatTime(s.at)].filter(Boolean).join(" · "))}</span>
             </li>
           ))}
           {view.voided.map((s, i) => <li key={`v${i}`} className="text-body-s text-text-tertiary">{mixed(`${s.name} signed version ${s.revision} · no longer counts`)}</li>)}
