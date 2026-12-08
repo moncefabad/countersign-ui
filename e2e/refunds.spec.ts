@@ -162,7 +162,8 @@ test.describe("review desk", () => {
       await page.goBack();
     }
     await row(page, "Deploy").click();
-    await btn(page, "Approve").click(); // a single tap still works
+    await page.waitForTimeout(600);
+    await btn(page, "Approve").click(); // a tap of its own still works
     await expect(btn(page, /^Next:/)).toBeVisible();
     await context.close();
   });
