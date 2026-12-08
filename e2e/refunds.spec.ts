@@ -44,7 +44,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 test("a sample that misses: the refunds run, and the page says 5 were wrong", async ({ page }) => {
   await page.addInitScript(() => { const order = [0, 1, 1]; let i = 0; crypto.getRandomValues = ((a: Uint32Array) => a.fill(order[i++ % 3])) as typeof crypto.getRandomValues; }); // lost, returned, lost
   await open(page, "/demos/refunds");
-  for (const a of ["Lost", "Returned", "Lost"]) { await btn(page, openNext).first().click(); await expect(page.locator("[data-evidence]")).toContainText(a); await btn(page, a).click(); await btn(page, /^Save answer/).click(); await expect(page.locator("[data-evidence]")).toHaveCount(0); }
+  for (const a of ["Lost", "Returned", "Lost"]) { await btn(page, openNext).first().click(); await expect(page.locator("[data-evidence]")).toContainText(a); await btn(page, a).click(); await btn(page, /^Save answer/).click(); await expect(btn(page, /^Saved answer/)).toBeVisible(); }
   await expect(panel(page)).toContainText("Nobody has looked at the other 8.");
   await btn(page, "Approve 11 refunds").click();
   await expect(panel(page)).toContainText("Sam Reyes signed 11 refunds, $412.50 in total, and opened 3");
@@ -52,6 +52,27 @@ test("a sample that misses: the refunds run, and the page says 5 were wrong", as
   await expect(page.locator("[data-guide]")).toContainText("5 were wrong: $201.00");
   await expect(page.locator("[data-guide]")).toContainText("12% of the time");
 });
+
+for (const [width, height] of [[1440, 900], [1024, 800], [390, 844], [320, 640]]) {
+  test(`${width} px: saving an answer moves nothing, so a double click on it never approves`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => { const order = [0, 1, 1]; let i = 0; crypto.getRandomValues = ((a: Uint32Array) => a.fill(order[i++ % 3])) as typeof crypto.getRandomValues; });
+    await open(page, "/demos/refunds");
+    for (const a of ["Lost", "Returned", "Lost"]) {
+      await btn(page, openNext).first().click();
+      await expect(page.locator("[data-evidence]")).toContainText(a);
+      await btn(page, a).click();
+      const save = btn(page, /^Save answer/), approve = btn(page, "Approve 11 refunds");
+      await save.scrollIntoViewIfNeeded();
+      const at = (await save.boundingBox())!, gap = (await approve.boundingBox())!.y - at.y;
+      for (let i = 0; i < 2; i++) { await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2); await page.waitForTimeout(80); }
+      const after = btn(page, /^Saved answer/);
+      await expect(after).toBeVisible();
+      expect(Math.abs((await approve.boundingBox())!.y - (await after.boundingBox())!.y - gap)).toBeLessThanOrEqual(width < 768 ? 20 : 1);
+    }
+    await expect(panel(page)).toHaveAttribute("data-state", "open");
+  });
+}
 
 test("the chance control works its numbers out", async ({ page }) => {
   await picks(page, 1); // the first pick is a delivered one

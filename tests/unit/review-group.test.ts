@@ -318,6 +318,7 @@ describe("things happening at once, and saves that fail", () => {
 
 it("stress: 300 random mixes of people, changes and failing saves never break a rule", async () => {
   let seed = 7;
+  const quiet = vi.spyOn(console, "error").mockImplementation(() => {}); // runOnce() reports every failed save
   const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
   for (let round = 0; round < 300; round++) {
     const s = await setup(5 + rnd(4), { open: 1 + rnd(3) }), paid: string[] = [];
@@ -347,7 +348,8 @@ it("stress: 300 random mixes of people, changes and failing saves never break a 
     }
     if (e?.type === "approved") for (const x of e.opened) expect(g.events.slice(0, yes).some((y) => y.type === "answered" && y.id === x && y.by.id === e.by.id && y.value === "lost")).toBe(true);
   }
-});
+  quiet.mockRestore();
+}, 30_000); // about 2 s alone; more when the machine is busy
 
 it("the numbers are worked out", () => {
   const pct = (wrong: number) => [1, 2, 3, 4, 5].map((opened) => Math.round(chanceToNotice({ items: 11, wrong, opened }) * 100));

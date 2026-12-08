@@ -22,6 +22,8 @@ import { AnswerOption } from "@/registry/countersign/ui/sign-off-panel";
  * - The sample is for noticing a wrong rule, not for finding one bad request. The panel says so, and never says "safe".
  * - Each opened request shows its evidence and asks a question about it.
  * - Approve comes after the sample in the page, on phones too. It isn't pinned.
+ * - Saving an answer moves nothing: the request stays open until the next one is. If it folded away at once, Approve
+ *   would slide under the pointer, and a double click on "Save answer" would approve the group.
  * - After approval every failure has its own line. Only the ones that ran are added up.
  */
 
@@ -56,7 +58,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
   const id = React.useId();
   const [out, setOut] = React.useState<string[]>([]);
   const [picks, setPicks] = React.useState<Record<string, string>>({});
-  const [changing, setChanging] = React.useState<string | null>(null);
+  const [kept, setKept] = React.useState<string | null>(null); // answered, and still open
   const [reason, setReason] = React.useState<string | null>(null);
   const [drawn, setDrawn] = React.useState(false);
   const root = React.useRef<HTMLElement>(null), next = React.useRef<Focus>(null), field = React.useRef<HTMLInputElement>(null);
@@ -64,7 +66,12 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
   const { noun, sample, state } = view;
   const live = state === "open" || state === "stopped";
   const ticked = view.items.filter((i) => !out.includes(i.id)), total = totalOf(ticked);
-  const done = sample.filter((s) => s.answer && changing !== s.id).length, ready = done === sample.length;
+  type Sampled = GroupView["sample"][number];
+  const reading = sample.some((s) => s.evidence && !s.answer && !s.left);
+  const isOpen = (s: Sampled) => !!s.evidence && !s.left && (s.answer ? kept === s.id && !reading : state === "open");
+  const pickOf = (s: Sampled) => picks[s.id] ?? view.answers.find((a) => a.label === s.answer)?.value;
+  const saved = (s: Sampled) => !!s.answer && (!isOpen(s) || view.answers.find((a) => a.value === pickOf(s))?.label === s.answer);
+  const done = sample.filter(saved).length, ready = done === sample.length;
   const covers = `${countOf(ticked.length, noun)}${total ? `, ${total} in total` : ""}`;
 
   // Focus follows this person's own action, once its result is on screen. If the server refuses, it stays where it is.
@@ -105,7 +112,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
             {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}, and ${sample.length === 1 ? "it fits" : "they fit"} the rule` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
           </p>
           {sample.filter((s) => state === "open" || s.answer).map((s) => {
-            const open = state === "open" && !!s.evidence && (!s.answer || changing === s.id), value = picks[s.id];
+            const open = isOpen(s), value = pickOf(s), same = saved(s);
             return (
               <div key={s.id} className={cn(well, "flex flex-col gap-cs-2 px-cs-3 py-cs-1-5")}>
                 <div className="flex min-h-7 items-center gap-x-cs-3 max-md:min-h-11">
@@ -113,7 +120,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
                   {open ? null : s.answer ? (
                     <>
                       <span className="text-label-s text-text-primary"><span className="sr-only">Your answer: </span>{s.answer}</span>
-                      {state === "open" && !s.left ? <Button variant="ghost" size="sm" label="Change" aria-label={`Change the answer for ${s.title}`} className="-mr-cs-2 max-md:h-11" onClick={() => { next.current = { after: "open", id: s.id }; setPicks((p) => ({ ...p, [s.id]: "" })); setChanging(s.id); }} /> : null}
+                      {state === "open" && !s.left ? <Button variant="ghost" size="sm" label="Change" aria-label={`Change the answer for ${s.title}`} className="-mr-cs-2 max-md:h-11" onClick={() => { next.current = { after: "open", id: s.id }; setKept(s.id); }} /> : null}
                     </>
                   ) : <Button variant="secondary" size="sm" label="Open" aria-label={`Open ${s.title}`} data-next={firstOpen === s ? "" : undefined} className="max-md:h-11 max-md:px-cs-5" onClick={() => { next.current = { after: "open", id: s.id }; onOpen?.(s.id); }} />}
                 </div>
@@ -130,10 +137,10 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
                     <div role="group" aria-label={view.question} className="flex flex-col gap-cs-1-5">
                       <p aria-hidden="true" className="text-label-m text-text-primary">{view.question}</p>
                       <div className="grid grid-cols-2 gap-cs-1-5 lg:grid-cols-4 [&>button]:bg-surface-raised [&>button[aria-pressed=true]]:bg-surface-selected [&>button[aria-pressed=true]]:inset-ring [&>button[aria-pressed=true]]:inset-ring-border-strong">
-                        {view.answers.map((a) => <AnswerOption key={a.value} label={a.label} on={value === a.value} onClick={() => setPicks((p) => ({ ...p, [s.id]: a.value }))} />)}
+                        {view.answers.map((a) => <AnswerOption key={a.value} label={a.label} on={value === a.value} disabled={state !== "open"} onClick={() => setPicks((p) => ({ ...p, [s.id]: a.value }))} />)}
                       </div>
                     </div>
-                    <Button size="sm" variant={value ? "primary" : "secondary"} label="Save answer" aria-label={`Save answer for ${s.title}`} loading={pending} {...(value && !unavailable ? { className: "self-start max-md:h-11 max-md:px-cs-5", onClick: () => { next.current = { after: "answer", id: s.id }; setChanging(null); onAnswer?.(s.id, value); } } : { ...OFF, className: cn(OFF.className, "self-start max-md:h-11 max-md:px-cs-5") })} />
+                    <Button size="sm" variant={value && !same && !unavailable ? "primary" : "secondary"} label={same ? "Saved" : "Save answer"} aria-label={`${same ? "Saved" : "Save"} answer for ${s.title}`} loading={pending} {...(value && !same && !unavailable ? { className: "self-start max-md:h-11 max-md:px-cs-5", onClick: () => { next.current = { after: "answer", id: s.id }; setKept(s.id); onAnswer?.(s.id, value); } } : { ...OFF, className: cn(OFF.className, "self-start max-md:h-11 max-md:px-cs-5") })} />
                   </div>
                 ) : null}
               </div>
