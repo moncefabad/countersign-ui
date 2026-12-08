@@ -4,6 +4,9 @@ import * as React from "react";
 import { cn, mixed } from "@/registry/countersign/lib/utils";
 import { isHuman, type HumanActor } from "@/registry/countersign/lib/decision";
 
+// Types only: projects without @types/node (Vite's default) don't know `process`. Bundlers replace process.env.NODE_ENV.
+declare const process: { env: { NODE_ENV?: string } };
+
 /*
  * Countersign stroke. Figma: Motion › Countersign stroke (47:88), 120 × 16, 1.5 px, round caps, text/primary.
  * The mark of a person's sign-off: drawn only when a person approves, approves an edit, or overrides an

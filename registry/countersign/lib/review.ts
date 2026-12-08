@@ -1,5 +1,8 @@
 import { isHuman, type AgentActor, type AnyDecisionState, type HumanActor } from "@/registry/countersign/lib/decision";
 
+// Types only: projects without @types/node (Vite's default) don't know `process`. Bundlers replace process.env.NODE_ENV.
+declare const process: { env: { NODE_ENV?: string } };
+
 /*
  * Review core: a signature says who signed, what they were shown, and what it covers.
  *
