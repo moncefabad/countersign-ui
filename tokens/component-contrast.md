@@ -11,7 +11,7 @@
 | Dark | text | `text/tertiary` | `surface/hover` | 6.15 | 4.5 | Input,Select |
 | Dark | text | `text/tertiary` | `surface/overlay` | 6.36 | 4.5 | Select,Side drawer,Toast |
 | Dark | graphic | `accent/live` | `* (worst: surface/selected)` | 6.63 | 3.0 | Data freshness indicator |
-| Dark | graphic | `text/tertiary` | `surface/raised` | 6.69 | 3.0 | Data table,Decision timeline,Review panel |
+| Dark | graphic | `text/tertiary` | `surface/raised` | 6.69 | 3.0 | Data table,Decision timeline,Review panel,Sign-off panel |
 | Dark | text | `text/tertiary` | `surface/raised` | 6.69 | 4.5 | Data table,Decision timeline,Diff view,Explanation card,Metric tile,Pre-flight check,Review panel,Sign-off panel,Tool-call card |
 | Dark | text | `text/tertiary` | `surface/inset` | 7.15 | 4.5 | Explanation card,Sign-off panel |
 | Dark | graphic | `accent/live` | `surface/raised` | 7.65 | 3.0 | Decision timeline,Run status banner |
@@ -147,7 +147,7 @@
 | Light | graphic | `status/fault/fg` | `status/fault/bg` | 5.58 | 3.0 | Decision badge |
 | Light | text | `status/fault/fg` | `status/fault/bg` | 5.58 | 4.5 | Decision badge |
 | Light | text | `text/tertiary` | `surface/overlay` | 5.66 | 4.5 | Select,Side drawer,Toast |
-| Light | graphic | `text/tertiary` | `surface/raised` | 5.66 | 3.0 | Data table,Decision timeline,Review panel |
+| Light | graphic | `text/tertiary` | `surface/raised` | 5.66 | 3.0 | Data table,Decision timeline,Review panel,Sign-off panel |
 | Light | text | `text/tertiary` | `surface/raised` | 5.66 | 4.5 | Data table,Decision timeline,Diff view,Explanation card,Metric tile,Pre-flight check,Review panel,Sign-off panel,Tool-call card |
 | Light | text | `status/attention/fg` | `surface/inset` | 5.76 | 4.5 | Sign-off panel |
 | Light | graphic | `status/attention/fg` | `accent/subtle` | 5.82 | 3.0 | Decision timeline |

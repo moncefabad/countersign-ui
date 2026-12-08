@@ -1069,7 +1069,7 @@
       {
         "set": "Sign-off panel",
         "node": "125:1798",
-        "variants": 9
+        "variants": 10
       }
     ],
     "summary": "One person's view of a request that needs one or two signatures. Asks for the key fact before showing it.",

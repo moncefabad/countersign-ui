@@ -6,8 +6,8 @@
    "nodes": 563
   },
   "trust": {
-   "variants": 126,
-   "nodes": 1213
+   "variants": 127,
+   "nodes": 1236
   }
  },
  "pairs": {
@@ -65,7 +65,7 @@
   "text|text/primary|surface/selected|req": "Data table,Sign-off panel,Table row",
   "graphic|status/negative/fg|surface/selected|req": "Data table,Decision timeline,Table row,Timeline row",
   "graphic|text/primary|surface/raised|req": "Data table,Decision timeline,Review panel,Sign-off panel",
-  "graphic|text/tertiary|surface/raised|req": "Data table,Decision timeline,Review panel",
+  "graphic|text/tertiary|surface/raised|req": "Data table,Decision timeline,Review panel,Sign-off panel",
   "graphic|status/positive/fg|surface/raised|req": "Data table,Decision timeline,Review panel,Tool-call card",
   "graphic|status/neutral/fg|surface/raised|req": "Data table,Decision timeline,Pre-flight check,Run status banner",
   "graphic|status/attention/fg|surface/raised|req": "Data table,Decision timeline,Run status banner",

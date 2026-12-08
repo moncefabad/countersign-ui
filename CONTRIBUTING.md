@@ -21,7 +21,7 @@ It runs:
 
 - token parity with the Figma variables, and contrast for 304 colour pairs in both themes;
 - the DESIGN.md drift check, typecheck and lint;
-- 206 unit and principle tests, including the AI SDK example with a scripted model;
+- 228 unit and principle tests, including the AI SDK example with a scripted model;
 - the production build, then 224 browser tests: keyboard, demo flows, reduced motion, axe on every page in both themes, and no sideways scroll at 390 px.
 
 Investigate a failing test; don't rerun it until it passes. Notes on the browser tests are in [e2e/README.md](e2e/README.md).

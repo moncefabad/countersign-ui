@@ -159,7 +159,7 @@ const keyProps = (c) => c.props.filter((p) => !p.name.startsWith("(") && !/^on[A
 const components = () => ["trust", "core"].map((g) => [
   `### ${g === "trust" ? "Trust components" : "Core components"}`, "",
   table(["Component", "Use it for", "Key props", "Install"], COMPONENTS.filter((c) => c.group === g).map((c) => [`**${c.name}** (\`${c.exports[0]}\`)`, c.summary, keyProps(c), `\`npx shadcn@latest add @countersign/${c.slug}\``])),
-].join("\n")).join("\n\n") + "\n\nBuilding blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures and `authorize()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).";
+].join("\n")).join("\n\n") + "\n\nBuilding blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures, `update()` and `runOnce()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).";
 
 const out = read("design/DESIGN.template.md")
   .replace("{{frontmatter}}", frontmatter())

@@ -33,7 +33,7 @@ import { SignOffPanel, SignOffHistory } from "@/components/ui/sign-off-panel";
 
 ## States
 
-asked, same, different, signed (one of two), new-version (the request changed while open), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code
+asked, same, different, signed (one of two), new-version (the request changed while open), voided (the same, with your signature on it: grey stroke, "no longer counts", 0 of 2), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code
 
 ## Accessibility
 
@@ -47,7 +47,7 @@ asked, same, different, signed (one of two), new-version (the request changed wh
 - Ask about the one fact that would do the most harm if it were wrong.
 - Take the choices from your own data: the supplier's accounts, your databases.
 - Put "Not confirmed" first, so the honest answer is the easy one.
-- Call authorize() on your server just before the action.
+- On your server, save changes with update() and run the action with runOnce().
 
 ## Don't
 
@@ -62,4 +62,4 @@ asked, same, different, signed (one of two), new-version (the request changed wh
 - "Sam Reyes signed version 1 · no longer counts".
 - Say "signed", not "checked": we know who signed, not who looked.
 
-Figma: Sign-off panel (125:1798, 9 variants).
+Figma: Sign-off panel (125:1798, 10 variants).

@@ -785,7 +785,7 @@ Install from the registry after adding `"registries": { "@countersign": "https:/
 | **Badge and qualifier tag** (`Badge`) | Badge is neutral metadata. Qualifier tag marks evidence as simulated, estimated, stale, low confidence, flagged or not logged. | `Badge.size`, `Badge.label`, `QualifierTag.qualifier`, `QualifierTag.text` | `npx shadcn@latest add @countersign/badge` |
 | **Card** (`Card`) | Groups related content on a surface step. | `surface`, `title`, `titleAs`, `region` | `npx shadcn@latest add @countersign/card` |
 
-Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures and `authorize()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).
+Building blocks: `@countersign/glyph` (Glyph: decision, fault and run glyphs at 12, 16 and 20 px), `@countersign/countersign-stroke` (CountersignStroke, human-only), `@countersign/decision` (states, labels, actors, `money()`), `@countersign/review` (the sign-off core: versions, signatures, `update()` and `runOnce()`), `@countersign/review-ai-sdk` (`guarded()` and `responseFor()` for AI SDK tools), `@countersign/tokens` (the CSS), `@countersign/utils` (`cn`, `focusRing`).
 
 ## Layout Patterns
 
@@ -801,7 +801,7 @@ Review panel `rejected-check` keeps the original rejection (rule, limit, actual)
 
 ### Two-person sign-off (permanent or large actions)
 
-A signature says who signed, what they were shown, and what it covers. Sign-off panel, with `@countersign/review` on the server. An approval covers one exact version: when anything on screen changes, older signatures stop counting, and the panel keeps the old version still until the person asks for the new one. The second signer is a different person, isn't the one who asked for it, and sees "1 of 2 signed" without a name until they've decided. Ask for the key fact before showing it ("Which account should this pay?"), with choices from real data and "I'm not sure". When that fact is new or changed, show the change at once and ask how it was confirmed; "Not confirmed" leads to Send back. Send back isn't a rejection: the agent's answer returns as a new version. Say "signed", never "checked". Run `authorize()` on the server just before the action: without it nothing is enforced.
+A signature says who signed, what they were shown, and what it covers. Sign-off panel, with `@countersign/review` on the server. An approval covers one exact version: when anything on screen changes, older signatures stop counting, and the panel keeps the old version still until the person asks for the new one. The second signer is a different person, isn't the one who asked for it, and sees "1 of 2 signed" without a name until they've decided. Ask for the key fact before showing it ("Which account should this pay?"), with choices from real data and "I'm not sure". When that fact is new or changed, show the change at once and ask how it was confirmed; "Not confirmed" leads to Send back. Send back isn't a rejection: the agent's answer returns as a new version. Say "signed", never "checked". On the server, save every change through `update()` and run the action through `runOnce()`, which calls `authorize()` first: without them nothing is enforced.
 
 ### Outage (a system failed)
 

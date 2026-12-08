@@ -402,7 +402,7 @@
       "name": "review",
       "type": "registry:lib",
       "title": "Review core",
-      "description": "Two-person sign-off with no framework: versions, fingerprints, who may sign, send back, and authorize(), the check to run on your server just before the action.",
+      "description": "Two-person sign-off with no framework: versions, fingerprints, who may sign and send back. update() keeps two people from overwriting each other, and runOnce() checks, runs and records the action once, on your server.",
       "registryDependencies": [
         "@countersign/decision"
       ],

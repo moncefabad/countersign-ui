@@ -31,45 +31,80 @@ export default function SignOff() {
       <section aria-labelledby="server" className="flex flex-col gap-cs-4">
         <SectionHeading id="server" title="On your server" sub="The rules live here, not in the panel." />
         <Prose><p>Keep one review per request in your own store. Describe the request once, in a function you can call again later.</p></Prose>
-        <Code>{`import { authorize, openReview, sign, viewFor, type RequestContent } from "@/lib/review";
+        <Code>{`import { openReview, revise, runOnce, sign, update, viewFor, type RequestContent, type ReviewStore } from "@/lib/review";
 import { agent } from "@/lib/decision";
 
 async function payment(invoiceId: string): Promise<RequestContent> {
   const { amount, supplier } = await db.invoice(invoiceId); // looked up every time
+  const { account, accounts } = supplier; // accounts: the ones you already trust
   return {
     title: \`Pay \${amount} to \${supplier.name}\`,
-    action: { name: "payments.send", input: { invoiceId, amount, account: supplier.account.id } },
+    action: { name: "payments.send", input: { invoiceId, amount, account: account.id } },
     facts: [
       { label: "Amount", value: amount },
-      { label: "Account", value: supplier.account.label, key: true }, // hidden until answered
+      { label: "Account", value: account.label, key: true }, // hidden until answered
     ],
     policy: { name: "Payments over $25,000", signatures: 2, risk: "high" },
     keyFact: {
       question: "Which account should this pay?",
-      value: supplier.account.id,
-      choices: supplier.accounts.map((a) => ({ value: a.id, label: a.label })),
+      value: account.id,
+      choices: accounts.map((a) => ({ value: a.id, label: a.label })),
+      // Not one you trust yet: show it at once, and ask how it was confirmed.
+      changed: accounts.some((a) => a.id === account.id) ? undefined : {
+        title: "The bank account is new", from: accounts[0]?.label ?? "none", to: account.label, source: account.source,
+        question: "How was it confirmed?",
+        confirmations: [
+          { value: "no", label: "Not confirmed", confirms: false },
+          { value: "phone", label: "Called the number on file", confirms: true },
+        ],
+      },
     },
   };
 }
 
+// Your store. save() must check and write in one step.
+const store: ReviewStore = {
+  load: (id) => db.reviews.find(id),
+  save: (review, expected) => db.reviews.saveIf({ id: review.id, events: expected }, review), // true if it saved
+};
+
 // 1. The agent proposes it.
-let review = await openReview({ id, proposedBy: agent("Payables agent"), requestedBy, content: await payment(invoiceId), at: now() });
+await store.save(await openReview({ id, proposedBy: agent("Payables agent"), requestedBy, content: await payment(invoiceId), at: now() }), 0);
 
 // 2. Send each person only their own view. The first signer's name isn't in it.
-viewFor(review, user, now());
+const review = await store.load(id);
+if (review) send(viewFor(review, user, now()));
 
-// 3. Somebody signs the version they had open.
-const signed = sign(review, { by: user, at: now(), revision, fingerprint, answer });
-if (signed.ok) review = signed.review; // else show signed.reason
+// 3. Every change goes through update(): sign, reject, send back, withdraw, revise.
+const signed = await update(store, id, (r) => sign(r, { by: user, at: now(), revision, fingerprint, answer }));
+if (!signed.ok) show(signed.reason);
 
-// 4. Just before paying: check everything again, then run exactly what comes back.
-const yes = await authorize(review, { now: now(), load: () => payment(invoiceId), claim: db.claimOnce });
-if (yes.ok) await bank.pay(yes.input);`}</Code>
+// 4. Check everything again, pay once, and record the outcome.
+const paid = await runOnce(store, id, {
+  load: () => payment(invoiceId),
+  claim: (key) => db.claims.insertUnique(key), // true only the first time
+  run: (input) => bank.pay(input),
+  describe: (receipt) => \`Paid, reference \${receipt.id}\`,
+});
+if (!paid.ok) show(paid.reason);`}</Code>
         <Prose>
-          <p><strong>You have to call <code>authorize()</code>, on the server, in the same place that runs the action.</strong> Without it nothing is enforced: the panel is only a screen.</p>
+          <p><strong>Run the action through <code>runOnce()</code>, on the server.</strong> It calls <code>authorize()</code> just before the action and records what happened, whether it worked or failed. Without it nothing is enforced: the panel is only a screen.</p>
           <p><code>load</code> rebuilds the request from its source. If the supplier’s account changed after the last signature, the fingerprint is different and it won’t run, even when the agent’s tool input is the same.</p>
-          <p><code>claim</code> must reserve the key once and for good, such as a unique row in your database. If your server stops after claiming and before paying, it won’t run by itself again: check with the bank before you retry.</p>
-          <p>When the data changes, call <code>revise()</code>. It makes a new version that nobody has signed. Describe a new or changed key fact in <code>keyFact.changed</code>, and people are asked how it was confirmed.</p>
+          <p><strong>Save through <code>update()</code>.</strong> If Dana rejects while Sam signs, a plain save keeps only the last one, and the rejection is lost. <code>update()</code> saves only if the review still has the number of events it read. Otherwise it reads again and judges the action against what’s there now. In SQL: <code>UPDATE reviews SET data = ?, events = ? WHERE id = ? AND events = ?</code>.</p>
+          <p><code>claim</code> reserves the request id once and for good, such as a unique row in your database. A request runs once, whatever its version. If a run fails, or your server stops halfway, it won’t run again: find out what happened, then make a new request with a new id.</p>
+          <p>When the data changes, call <code>revise()</code> inside <code>update()</code>. It makes a new version that nobody has signed.</p>
+          <details>
+            <summary className={cn("cursor-pointer rounded-sm text-text-primary", focusRing)}>Calling <code>authorize()</code> yourself</summary>
+            <div className="pt-cs-3"><Code>{`const review = await store.load(id);
+if (!review) return "Nobody has reviewed this.";
+const yes = await authorize(review, { now: now(), load: () => payment(invoiceId), claim });
+if (!yes.ok) return yes.reason;
+let outcome: { result: string } | { error: string };
+try { outcome = { result: \`Paid, reference \${(await bank.pay(yes.input)).id}\` }; }
+catch (e) { outcome = { error: String(e) }; }
+// The version that ran, saved onto the newest review: it may have changed during the run.
+await update(store, id, (r) => recordRun(r, { revision: yes.revision, at: now(), ...outcome }));`}</Code></div>
+          </details>
         </Prose>
       </section>
 
@@ -95,11 +130,11 @@ const payInvoice = tool({
   description: "Pay a supplier invoice",
   inputSchema,
   execute: guarded({
-    review: (input) => db.review(input.invoiceId), // your store, never the chat
+    store, // your own, never the chat
+    id: (input) => input.invoiceId,
     load: (input) => payment(input.invoiceId),
-    claim: db.claimOnce,
+    claim,
     run: (signed) => bank.pay(signed),
-    save: db.saveReview,
   }),
 });
 
@@ -121,6 +156,8 @@ if (answer) addToolApprovalResponse(answer);`}</Code>
         <Prose>
           <p><strong>It doesn’t prove identity.</strong> People are told apart by the id your sign-in gives them. One person with two accounts is two people to Countersign.</p>
           <p><strong>It doesn’t prove anyone looked.</strong> It records what was on screen and what they answered. “Called the number on file” is that person’s statement, not evidence of a call.</p>
+          <p><strong>It can’t lock your database.</strong> If your <code>save</code> ignores the number it’s given, two people acting at once can still overwrite each other, and a rejection can be lost.</p>
+          <p><strong>It can’t stop what has started.</strong> A change or a rejection that lands after the last check doesn’t stop the payment. The record shows both.</p>
           <p><strong>The fingerprint detects changes.</strong> It isn’t a digital signature, and someone who can write to your database can rewrite the record.</p>
           <p><strong>The hidden answer isn’t secret.</strong> The key fact is in the page’s data, so a curious person can find it. It’s there to make people think, not to keep them out.</p>
         </Prose>
