@@ -78,13 +78,32 @@ describe("SignOffPanel: it changes while open", () => {
     expect(document.activeElement).toBe(focused);
     expect(screen.queryByText("ending 7731")).toBeNull();
     expect(screen.getByText("You’re looking at version 1. It can’t be signed any more.")).toBeInTheDocument();
-    expect(screen.getByText("This request changed. Version 2 is ready to show.")).toHaveAttribute("role", "status");
+    expect(screen.getByText("This request changed. The signature on it no longer counts. Version 2 is ready to show.")).toHaveAttribute("role", "status");
+    expect(screen.getByRole("region")).toHaveTextContent("0 of 2 signed");
     await u.click(btn("Approve payment")); await u.click(btn("Reject")); await u.click(btn(/^Ending 4410/));
     expect(onSign).not.toHaveBeenCalled(); expect(onReject).not.toHaveBeenCalled();
     expect(screen.queryByRole("textbox")).toBeNull();
     await u.click(btn("Show version 2"));
     expect(screen.getByText("ending 7731")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Pay $48,000.00 to Ostrel Packaging" })).toHaveFocus();
+  });
+  it("marks a signature on the old version at once, in words and not only in colour", () => {
+    const signed: ReviewView = { ...VIEW, mine: true, signatures: [{ name: "Sam Reyes", at: "2026-12-10T14:44:00Z" }] };
+    const { show, container } = setup(signed);
+    expect(screen.getByRole("list", { name: "Signatures" })).toHaveTextContent("Sam Reyes signed14:44");
+    show(V2);
+    expect(screen.getByRole("list", { name: "Signatures" })).toHaveTextContent("Sam Reyes signedno longer counts");
+    expect(container.querySelector("[data-countersign-stroke]")).toHaveClass("text-text-tertiary");
+    expect(screen.getByRole("region")).toHaveTextContent("0 of 2 signed");
+    expect(screen.getByText("Nothing has run.")).toBeInTheDocument();
+    expect(screen.getByText("This request changed. Your signature no longer counts. Version 2 is ready to show.")).toHaveAttribute("role", "status");
+    expect(screen.queryByText("ending 7731")).toBeNull(); // the old facts stay still
+  });
+  it("says so when the older version ran while this one was open", () => {
+    const { show } = setup(V2);
+    show({ ...VIEW, state: "executed", outcome: "Paid" });
+    expect(screen.getByText("Version 1 already ran")).toBeInTheDocument();
+    expect(screen.getByText("You’re looking at version 2, which didn’t run.")).toBeInTheDocument();
   });
   it("takes updates to the same version without asking", () => {
     const { show } = setup({ ...VIEW, signed: 0 });

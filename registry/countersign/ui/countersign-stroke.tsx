@@ -68,7 +68,7 @@ export function CountersignStroke({ signedBy, signedAt, signerText, draw = false
 /** The stroke on its own (decorative). Use inside a component that already says who signed. */
 export function StrokeMark({ draw = false, second = false, className }: { draw?: boolean; /** The second of two signatures. */ second?: boolean; className?: string }) {
   return (
-    <svg aria-hidden="true" focusable="false" width="120" height="16" viewBox="0 0 120 16" overflow="visible" data-countersign-stroke={draw ? "draw" : "static"} className={cn("shrink-0 text-text-primary", className)}>
+    <svg aria-hidden="true" focusable="false" width="120" height="16" viewBox="0 0 120 16" overflow="visible" data-countersign-stroke={draw ? "draw" : "static"} className={cn("shrink-0 text-text-primary transition-colors duration-(--cs-motion-duration-slow) ease-standard reduce-motion:transition-none", className)}>
       <path
         d={second ? SECOND : PATH}
         pathLength={1}

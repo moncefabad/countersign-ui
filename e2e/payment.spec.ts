@@ -20,6 +20,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await press(page, "Change the bank account");
     await expect(btn(page, "Show version 2")).toBeVisible();
     await expect(panel(page)).not.toContainText("7731"); // nothing swapped under the reader
+    await expect(panel(page)).toContainText("0 of 2 signed");
+    await expect(panel(page).getByRole("list", { name: "Signatures" })).toContainText("no longer counts");
     await expectNoViolations(page, `${width} changed while open`);
 
     await press(page, "Switch to Dana");

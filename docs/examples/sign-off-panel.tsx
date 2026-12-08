@@ -16,10 +16,10 @@ const noop = () => {};
 const P = ({ view, name, ...props }: Partial<React.ComponentProps<typeof SignOffPanel>> & { view: ReviewView; name: string }) => <SignOffPanel aria-labelledby={undefined} aria-label={`Example: ${name}`} view={view} titleAs="h3" approveLabel="Approve payment" onSign={noop} onWithdraw={noop} onReject={noop} onSendBack={noop} {...props} />;
 
 /** A new version arrives while version 1 is open. */
-function Changing() {
-  const [view, setView] = React.useState<ReviewView>({ ...VIEW, signed: 1 });
+function Changing({ from, name }: { from: ReviewView; name: string }) {
+  const [view, setView] = React.useState(from);
   React.useEffect(() => { const x = window.setTimeout(() => setView(V2), 0); return () => window.clearTimeout(x); }, []);
-  return <P name="it changes while open" view={view} />;
+  return <P name={name} view={view} />;
 }
 
 export default function Examples() {
@@ -29,7 +29,8 @@ export default function Examples() {
       <Example title="Same" description="The pick matches the request."><P name="same" view={VIEW} defaultAnswer={{ picked: "4410" }} /></Example>
       <Example title="Different" description="Nothing is signed, and Send back is the next step."><P name="different" view={VIEW} defaultAnswer={{ picked: "2096" }} /></Example>
       <Example title="Signed by one of two"><P name="signed by one of two" view={{ ...VIEW, signed: 1, mine: true, signatures: [{ name: "Sam Reyes", at: t(44) }] }} /></Example>
-      <Example title="It changes while open" description="The old version stays put and can’t be signed. Focus doesn’t move."><Changing /></Example>
+      <Example title="It changes while open" description="The old version stays put and can’t be signed. Focus doesn’t move."><Changing name="it changes while open" from={{ ...VIEW, signed: 1 }} /></Example>
+      <Example title="Your signature stops counting" description="Marked at once, in words as well as grey."><Changing name="your signature stops counting" from={{ ...VIEW, signed: 1, mine: true, signatures: [{ name: "Sam Reyes", at: t(44) }] }} /></Example>
       <Example title="A new key fact" description="The change is shown straight away, and the question is how it was confirmed."><P name="a new key fact" view={V2} /></Example>
       <Example title="Not confirmed"><P name="not confirmed" view={V2} defaultAnswer={{ confirmation: "no" }} /></Example>
       <Example title="Sent back"><P name="sent back" view={{ ...V2, state: "sent-back", question: "Who confirmed the new account?" }} /></Example>

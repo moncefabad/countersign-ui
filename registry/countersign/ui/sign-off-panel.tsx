@@ -20,7 +20,8 @@ import { StrokeMark } from "@/registry/countersign/ui/countersign-stroke";
  * - The answers are buttons, not radios: arrowing through radios selects them, so a keyboard user would see the
  *   answer before choosing.
  * - Never swap content under the pointer: when a new version arrives, the old one stays on screen, can't be signed,
- *   and a notice offers the new one. Focus doesn't move.
+ *   and a notice offers the new one. Focus doesn't move. Signatures on the old version are marked at once: the stroke
+ *   fades to grey, "no longer counts" replaces the time, and the count drops to 0.
  * - Who signed first stays hidden until this person has decided (the name isn't in the view).
  * - On phones the actions stick to the bottom of the screen.
  */
@@ -105,14 +106,18 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   const closeForm = () => { focusNext.current = approveRef; setForm(null); };
   const submit = () => { if (form === "reject") onReject?.(view.revision, text.trim()); else if (text.trim()) onSendBack?.(view.revision, text.trim()); else { fieldRef.current?.focus(); return; } focusNext.current = afterRef; };
 
-  const after = state === "approved" ? "Signed. It hasn’t run yet." : state === "executed" ? view.outcome : state === "not-executed" ? `It was approved, but it didn’t run: ${view.outcome}` : state === "rejected" ? `Nothing ran.${view.outcome ? ` Reason: ${view.outcome}` : ""}` : state === "expired" ? "Nobody finished signing in time. Nothing ran." : state === "sent-back" ? `You’ll see the answer as a new version. Nothing can run until then. The question: “${view.question}”` : view.mine ? "Nothing has run. A second person has to sign it too." : null;
+  // A version can run while somebody is reading a newer one that arrived during the run.
+  const ranOther = stale && latest.revision < view.revision;
+  const news = state === "sent-back" ? `${view.proposedBy} answered` : ranOther ? `Version ${latest.revision} already ran` : "This request changed";
+  const lost = ranOther || !view.signed ? "" : view.mine && view.signed === 1 ? "Your signature no longer counts." : view.signed === 1 ? "The signature on it no longer counts." : "The signatures on it no longer count.";
+  const after = state === "approved" ? (stale ? "It has to be signed again." : "Signed. It hasn’t run yet.") : state === "executed" ? view.outcome : state === "not-executed" ? `It was approved, but it didn’t run: ${view.outcome}` : state === "rejected" ? `Nothing ran.${view.outcome ? ` Reason: ${view.outcome}` : ""}` : state === "expired" ? "Nobody finished signing in time. Nothing ran." : state === "sent-back" ? `You’ll see the answer as a new version. Nothing can run until then. The question: “${view.question}”` : view.mine ? (stale ? "Nothing has run." : "Nothing has run. A second person has to sign it too.") : null;
 
   return (
     <section ref={panelRef} aria-labelledby={`${id}-title`} data-sign-off-panel="" data-state={state} data-stale={stale || undefined} className={cn("font-cs-sans flex w-full max-w-[var(--cs-content-prose)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card max-md:p-cs-4", className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-cs-2 gap-y-cs-1">
         {state === "proposed" ? null : <DecisionBadge state={state} />}
         <span className="text-data-xs text-text-secondary">{mixed(`${view.proposedBy} · version ${view.revision}${expiry && state === "needs-review" ? ` · ${expiry}` : ""}`)}</span>
-        {view.needed === 2 ? <span className="text-label-s text-text-primary">{mixed(`${view.signed} of 2 signed`)}</span> : null}
+        {view.needed === 2 ? <span className="text-label-s text-text-primary">{mixed(`${stale ? 0 : view.signed} of 2 signed`)}</span> : null}
       </div>
       <div className="flex flex-col gap-cs-1">
         <H id={`${id}-title`} ref={titleRef} tabIndex={-1} className="text-heading-3 text-balance text-text-primary outline-none">{content.title}</H>
@@ -152,13 +157,13 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
       {view.signatures.length || view.voided.length ? (
         <ul aria-label="Signatures" className="flex flex-col gap-cs-2">
           {view.signatures.map((s, i) => (
-            <li key={s.name + s.at} className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-0-5">
-              <span className="text-label-m text-text-primary">{s.name} signed</span>
-              <StrokeMark second={i === 1} draw={drawn === i} />
-              <span className="text-data-xs text-text-tertiary">{mixed([s.confirmation?.toLowerCase(), formatTime(s.at)].filter(Boolean).join(" · "))}</span>
+            <li key={i} data-voided={stale || undefined} className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-0-5">
+              <span className={cn("text-label-m transition-colors duration-(--cs-motion-duration-slow) ease-standard reduce-motion:transition-none", stale ? "text-text-tertiary" : "text-text-primary")}>{s.name} signed</span>
+              <StrokeMark second={i === 1} draw={drawn === i} className={stale ? "text-text-tertiary" : undefined} />
+              <span className={cn("text-data-xs", stale ? "text-text-primary" : "text-text-tertiary")}>{stale ? "no longer counts" : mixed([s.confirmation?.toLowerCase(), formatTime(s.at)].filter(Boolean).join(" · "))}</span>
             </li>
           ))}
-          {view.voided.map((s) => <li key={`v${s.revision}${s.name}`} className="text-body-s text-text-tertiary">{mixed(`${s.name} signed version ${s.revision} · no longer counts`)}</li>)}
+          {view.voided.map((s, i) => <li key={`v${i}`} className="text-body-s text-text-tertiary">{mixed(`${s.name} signed version ${s.revision} · no longer counts`)}</li>)}
         </ul>
       ) : null}
 
@@ -193,15 +198,15 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
           {stale ? (
             <div className="flex flex-col items-start gap-cs-2 rounded-sm bg-surface-inset p-cs-3 max-md:-order-1">
               <div id={`${id}-stale`} className="flex flex-col gap-cs-0-5">
-                <p className="text-label-m text-text-primary">{state === "sent-back" ? `${view.proposedBy} answered` : "This request changed"}</p>
-                <p className="text-body-s text-pretty text-text-secondary">{state === "sent-back" ? `It’s now version ${latest.revision}.` : `You’re looking at version ${view.revision}. It can’t be signed any more.${view.mine ? " Your signature doesn’t cover the new one." : ""}`}</p>
+                <p className="text-label-m text-text-primary">{news}</p>
+                <p className="text-body-s text-pretty text-text-secondary">{state === "sent-back" ? `It’s now version ${latest.revision}.` : ranOther ? `You’re looking at version ${view.revision}, which didn’t run.` : `You’re looking at version ${view.revision}. It can’t be signed any more.`}</p>
               </div>
               <Button variant="primary" label={`Show version ${latest.revision}`} onClick={() => { focusNext.current = titleRef; setHeld(latest); }} />
             </div>
           ) : null}
         </div>
       ) : null}
-      <p role="status" className="sr-only">{stale ? `This request changed. Version ${latest.revision} is ready to show.` : ""}</p>
+      <p role="status" className="sr-only">{stale ? `${news}.${lost ? ` ${lost}` : ""} Version ${latest.revision} is ready to show.` : ""}</p>
     </section>
   );
 }
