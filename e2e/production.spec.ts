@@ -15,7 +15,7 @@ test("agents get DESIGN.md, llms.txt and a Markdown version of each component pa
   const llmsText = await llms.text();
   const base = new URL(llms.url()).origin;
   const links = [...llmsText.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
-  expect(links.length).toBe(26); // DESIGN.md and 25 components
+  expect(links.length).toBe(28); // DESIGN.md and 27 components
   for (const l of links) expect(l.startsWith(`${base}/`)).toBe(true);
   expect(llmsText).toContain(`Registry: ${base}/r/{name}.json`);
   expect(llmsText).not.toContain("Local registry");

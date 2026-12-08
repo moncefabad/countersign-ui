@@ -91,6 +91,16 @@ export const LLMS_ENTRIES: { title: string; path: string; summary: string }[] = 
     "summary": "One person's view of a request that needs one or two signatures. Asks for the key fact before showing it."
   },
   {
+    "title": "Group review panel",
+    "path": "/components/group-review-panel.md",
+    "summary": "Requests that passed the same rule, approved together after opening a few picked at random. For noticing a wrong rule."
+  },
+  {
+    "title": "Review desk",
+    "path": "/components/review-desk.md",
+    "summary": "The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself."
+  },
+  {
     "title": "Tool-call card",
     "path": "/components/tool-call-card.md",
     "summary": "One tool call: input, output, timing, status and the raw JSON one click away."

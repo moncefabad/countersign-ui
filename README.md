@@ -18,7 +18,7 @@ An open-source design system for reviewing what AI agents do.
 
 When a person approves an agent's action, a signature draws under their name. Agents and policies can't have one: in code, signing as anything but a person is a type error. It's a rule for the interface, not cryptography or a security control.
 
-**Live demos:** [copilot review queue](https://countersign.moncef.co/demos/copilot), [trading run](https://countersign.moncef.co/demos/trading) and [two-person payment](https://countersign.moncef.co/demos/payment) · [Docs](https://countersign.moncef.co) · [Agent test results](design/Agent%20Test%20Results.md)
+**Live demos:** [copilot review queue](https://countersign.moncef.co/demos/copilot), [trading run](https://countersign.moncef.co/demos/trading), [two-person payment](https://countersign.moncef.co/demos/payment), [14 refunds](https://countersign.moncef.co/demos/refunds) and [review desk](https://countersign.moncef.co/demos/desk) · [Docs](https://countersign.moncef.co) · [Agent test results](design/Agent%20Test%20Results.md)
 
 ## Install
 
@@ -73,9 +73,9 @@ You need React 19, Tailwind CSS v4 and a project set up for [shadcn](https://ui.
    ```
 
 - **Fonts:** load Geist and Geist Mono for the intended look. Without them, you get system fonts.
-- **Theme:** it follows the operating system. If your app is always light, set `data-theme="light"` on `<html>`.
+- **Theme:** it follows the operating system. If your app is always light, set `data-theme="light"` on `<html>`. To use your own shadcn colours, corners and fonts, see [your app's theme](https://countersign.moncef.co/your-theme).
 
-[Getting started](https://countersign.moncef.co/getting-started) covers the rest. For payments and other permanent actions, see [two-person sign-off](https://countersign.moncef.co/sign-off).
+[Getting started](https://countersign.moncef.co/getting-started) covers the rest. For payments and other permanent actions, see [two-person sign-off](https://countersign.moncef.co/sign-off). For many small ones at once, see [group review](https://countersign.moncef.co/group-review).
 
 ## Principles
 
@@ -96,6 +96,6 @@ One model built the same briefs three ways: alone, with DESIGN.md, and with the 
 
 ## Status
 
-v0.2, not on npm. All example data is fictional. To work on it, see [CONTRIBUTING.md](CONTRIBUTING.md).
+v0.3, not on npm. All example data is fictional. To work on it, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licence: [MIT](LICENSE), with [third-party notices](THIRD%20PARTY%20NOTICES.md).

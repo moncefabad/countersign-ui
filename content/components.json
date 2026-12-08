@@ -1138,6 +1138,125 @@
     "group": "trust"
   },
   {
+    "slug": "group-review-panel",
+    "name": "Group review panel",
+    "docs": "Group review panel",
+    "exports": [
+      "GroupReviewPanel"
+    ],
+    "figma": [
+      {
+        "set": "Group review panel",
+        "node": "129:6265",
+        "variants": 5
+      }
+    ],
+    "summary": "Requests that passed the same rule, approved together after opening a few picked at random. For noticing a wrong rule.",
+    "props": [
+      {
+        "name": "view",
+        "type": "GroupView",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "refusal",
+        "type": "string",
+        "default": "—",
+        "figma": "— (the server's reason)"
+      },
+      {
+        "name": "unavailable",
+        "type": "string",
+        "default": "—",
+        "figma": "— (offline, or a check is down)"
+      },
+      {
+        "name": "pending",
+        "type": "boolean",
+        "default": "false",
+        "figma": "Button state=loading"
+      },
+      {
+        "name": "onOpen, onAnswer, onSign, onSendBack, onSplit, onReview",
+        "type": "functions",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "titleAs",
+        "type": "h2 | h3",
+        "default": "h3",
+        "figma": "—"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "review-desk",
+    "name": "Review desk",
+    "docs": "Review desk",
+    "exports": [
+      "ReviewDesk",
+      "deskRequest",
+      "deskGroup",
+      "inGroups"
+    ],
+    "figma": [
+      {
+        "set": "Review desk",
+        "node": "129:6490",
+        "variants": 3
+      }
+    ],
+    "summary": "The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself.",
+    "props": [
+      {
+        "name": "items",
+        "type": "DeskItem[]",
+        "default": "required",
+        "figma": "queue rows"
+      },
+      {
+        "name": "renderItem",
+        "type": "(id, { unavailable, open }) => ReactNode",
+        "default": "required",
+        "figma": "review"
+      },
+      {
+        "name": "history",
+        "type": "(id) => HistoryItem[]",
+        "default": "—",
+        "figma": "history"
+      },
+      {
+        "name": "status",
+        "type": "ready | loading | outage",
+        "default": "ready",
+        "figma": "—"
+      },
+      {
+        "name": "asOf",
+        "type": "string",
+        "default": "—",
+        "figma": "updated line"
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "default": "—",
+        "figma": "—"
+      },
+      {
+        "name": "titleAs",
+        "type": "h1 | h2",
+        "default": "h2",
+        "figma": "—"
+      }
+    ],
+    "group": "trust"
+  },
+  {
     "slug": "tool-call-card",
     "name": "Tool-call card",
     "docs": "Tool-call card",

@@ -1,0 +1,73 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { ReviewView } from "@/registry/countersign/lib/review";
+import { GroupReviewPanel } from "@/registry/countersign/ui/group-review-panel";
+import { deskGroup, deskRequest, inGroups, ReviewDesk, type DeskItem } from "@/registry/countersign/ui/review-desk";
+import { GROUP } from "@/docs/examples/group-review-panel";
+import { paymentContent } from "@/docs/demos/payment-data";
+
+const VIEW: ReviewView = { id: "p", revision: 1, fingerprint: "f", state: "needs-review", content: paymentContent("4410"), proposedBy: "Payables agent", needed: 2, signed: 1, mine: false, signatures: [], voided: [], history: [] };
+const row = (id: string, filter: DeskItem["filter"] = "review"): DeskItem => ({ id, title: `Request ${id}`, state: "needs-review", filter });
+beforeAll(() => { window.matchMedia ??= (() => ({ matches: false })) as unknown as typeof window.matchMedia; });
+
+describe("queue rows", () => {
+  it("never give away the key fact, even when it's the amount", () => {
+    expect(deskRequest(VIEW)).toMatchObject({ note: "1 of 2 signed", filter: "review" });
+    expect(JSON.stringify(deskRequest(VIEW))).not.toContain("4410");
+    const content = { ...VIEW.content, title: "Pay the invoice", amount: { value: 4800000, currency: "USD" } };
+    expect(deskRequest({ ...VIEW, content }).amount).toBe("$48,000.00");
+    expect(deskRequest({ ...VIEW, content: { ...content, keyFact: { question: "How much?", value: "a", choices: [{ value: "a", label: "$48,000.00" }] } } }).amount).toBeUndefined();
+  });
+  it("a group is one row with the ones set apart, and says when something didn't run", () => {
+    expect(deskGroup(GROUP)).toMatchObject({ title: "14 refunds", note: "11 alike, 3 set apart", amount: "$654.50", filter: "review" });
+    expect(inGroups([GROUP]).size).toBe(14);
+    const items = GROUP.items.map((i, n) => ({ ...i, state: n ? ("executed" as const) : ("not-executed" as const) }));
+    expect(deskGroup({ ...GROUP, state: "signed", record: "x", items })).toMatchObject({ note: "1 didn’t run", state: "not-executed", filter: "done" });
+  });
+});
+
+it("rows stay put when requests arrive or are decided, until the person asks", async () => {
+  const user = userEvent.setup(), desk = (items: DeskItem[]) => <ReviewDesk items={items} renderItem={(id) => <p>Panel {id}</p>} />;
+  const ids = () => screen.getAllByRole("button").flatMap((b) => b.dataset.row ?? []);
+  const { rerender } = render(desk([row("a"), row("b")]));
+  rerender(desk([row("new"), row("a", "done"), row("b")]));
+  expect(ids()).toEqual(["a", "b"]);
+  expect(screen.getByText("Panel a")).toBeInTheDocument(); // the decided one is still open
+  expect(screen.getByRole("heading")).toHaveTextContent("2 to review");
+  await user.click(screen.getByRole("button", { name: "Next: Request b" }));
+  expect(screen.getByText("Panel b")).toBeInTheDocument();
+  expect(ids()).toEqual(["new", "b"]);
+});
+
+it("offline, the panel is told why nothing can be approved", () => {
+  render(<ReviewDesk items={[row("a")]} renderItem={(_, { unavailable }) => <p>{unavailable ?? "ready"}</p>} />);
+  expect(screen.getByText("ready")).toBeInTheDocument();
+  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  act(() => void window.dispatchEvent(new Event("offline")));
+  expect(screen.getByText("You’re offline, so this can’t be approved now.")).toBeInTheDocument();
+  online.mockRestore();
+});
+
+describe("group review panel", () => {
+  const signed = { ...GROUP, state: "signed" as const, record: "Sam Reyes signed 11 refunds, $412.50 in total, and opened 3" };
+  it("gives every failure its own line and adds up only what ran", () => {
+    const items = GROUP.items.map((i) => (i.id === "r7706" ? { ...i, state: "not-executed" as const, note: "the card is closed" } : i.id === "r7701" ? { ...i, state: "needs-review" as const, note: "It changed after it was signed, so it won’t run" } : { ...i, state: "executed" as const }));
+    render(<GroupReviewPanel view={{ ...signed, items }} />);
+    const results = screen.getByRole("list", { name: "Results" });
+    expect(results).toHaveTextContent("Approved, not executed: the card is closed");
+    expect(results).toHaveTextContent("It changed after it was signed, so it won’t run");
+    expect(results).toHaveTextContent("9 refunds ran · $352.50");
+  });
+  it("signs only what's still ticked, and not before the sample is answered", async () => {
+    const user = userEvent.setup(), onSign = vi.fn(), done = GROUP.sample.map((s) => ({ ...s, evidence: [{ label: "Carrier", value: "Lost" }], answer: "Lost" }));
+    const { rerender } = render(<GroupReviewPanel view={GROUP} onSign={onSign} />);
+    await user.click(screen.getByRole("button", { name: "Approve 11 refunds" }));
+    expect(onSign).not.toHaveBeenCalled();
+    rerender(<GroupReviewPanel view={{ ...GROUP, sample: done }} onSign={onSign} />);
+    await user.click(screen.getByText(/^All/));
+    await user.click(screen.getByRole("checkbox", { name: "Refund order 7701" }));
+    expect(screen.getByText(/Your signature will cover/)).toHaveTextContent("10 refunds, $394.50 in total");
+    await user.click(screen.getByRole("button", { name: "Approve 10 refunds" }));
+    expect(onSign.mock.calls[0][0]).toHaveLength(10);
+  });
+});

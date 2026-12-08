@@ -11,7 +11,7 @@ export async function open(page: Page, path: string, theme: "dark" | "light" = "
 export const CORE = components.filter((c) => c.group === "core").map((c) => c.slug);
 export const TRUST = components.filter((c) => c.group === "trust").map((c) => c.slug);
 export const SLUGS = [...CORE, ...TRUST];
-export const CONTENT = ["/getting-started", "/principles", "/vocabulary", "/voice-and-copy", "/for-ai-agents", "/sign-off", ...["colour", "type", "spacing", "radius", "elevation", "motion"].map((f) => `/foundations/${f}`)];
+export const CONTENT = ["/getting-started", "/principles", "/vocabulary", "/voice-and-copy", "/for-ai-agents", "/sign-off", "/group-review", "/your-theme", ...["colour", "type", "spacing", "radius", "elevation", "motion"].map((f) => `/foundations/${f}`)];
 
 /** Press Tab until `target` has focus (keyboard-only navigation). */
 export async function tabTo(page: Page, target: Locator, max = 80) {

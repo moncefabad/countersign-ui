@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.2 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 39 component sets or components, 290 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
+Countersign v0.2 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 41 component sets or components, 298 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
 
 v0.2 has 25 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.
 
@@ -25,14 +25,16 @@ v0.2 has 25 components. Streaming progress is part of Decision timeline (`stream
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
 | 16 | Review panel | Trust | Review panel (13) | state · width |
 | 17 | Sign-off panel | Trust | Sign-off panel (10) | state · width |
-| 18 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
-| 19 | Confidence indicator | Trust | Confidence indicator (3) | band |
-| 20 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
-| 21 | Run status banner | Trust | Run status banner (9) | state · showAction |
-| 22 | Outage state | Trust | Outage state (1) | scope |
-| 23 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
-| 24 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
-| 25 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
+| 18 | Group review panel | Trust | Group review panel (5) | state |
+| 19 | Review desk | Trust | Review desk (3) | layout |
+| 20 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
+| 21 | Confidence indicator | Trust | Confidence indicator (3) | band |
+| 22 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
+| 23 | Run status banner | Trust | Run status banner (9) | state · showAction |
+| 24 | Outage state | Trust | Outage state (1) | scope |
+| 25 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
+| 26 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
+| 27 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
 
 Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
@@ -775,7 +777,102 @@ One person's view of a request that needs one or two signatures. A signature say
 
 **Tokens:** surface/raised, inset, selected; border/card, strong; status/attention/fg; action/primary, secondary; content/prose; Countersign stroke, first and second
 
-## 18. Tool-call card
+## 18. Group review panel
+
+Many ordinary requests that passed the same rule, approved together after opening a few picked at random. The sample is for noticing that the rule is wrong, not for finding one bad request.
+
+**Anatomy**
+
+- header (badge, agent)
+- count and total, and the rule they passed
+- the sample: each opened request shows its evidence and one question
+- all requests, with a checkbox each (closed)
+- the ones set apart, with the reason (closed)
+- what the signature will cover
+- actions: Approve, Send all back
+
+**Properties and variants**
+
+- state: before | during | stopped | ready | signed
+
+**States:** before, during, stopped (an answer didn't fit, so they can't be approved together any more), ready, signed (each failure on its own line); plus saving (the server stopped halfway), sent-back, split and empty in code
+
+**Do**
+
+- Look the evidence up when it's opened, at the source. If the rule's own data was wrong, people would be shown the same mistake.
+- Ask what the evidence says, with more than one answer that fits, so people have to read it.
+- Set the odd ones apart with your own rules, and always say why.
+- Use chanceToNotice() to decide how many to open.
+
+**Don't**
+
+- Don't call a group safe or checked.
+- Don't use it to look for one bad request: opening 3 of 11 finds it 27% of the time.
+- Don't pin Approve over the sample.
+- Don't ask a person what your app could read itself: fix the rule.
+
+**Copy**
+
+- "Sam Reyes signed 11 refunds, $412.50 in total, and opened 3".
+- "Nobody has looked at the other 8."
+- "This is to notice a wrong rule, not to find one bad refund."
+
+**Accessibility**
+
+- role: region labelled by the title; each opened request and its question are groups
+- keyboard: the answers are buttons, so moving through them doesn't pick one
+- focus: opening moves to the evidence, saving an answer to the next request, and finishing the sample to its result, never to Approve
+- screen reader: Open, Change and Save answer name their request; Approve says why it's unavailable
+
+**Tokens:** surface/raised, inset, selected; border/card, strong; action/primary, secondary; Countersign stroke
+
+## 19. Review desk
+
+The queue, the review and its history in one block, for desktop and phones.
+
+**Anatomy**
+
+- count, Next and the ? help
+- a line for the last update, or for being offline
+- filters: To review, Waiting, Done
+- rows: glyph, title, note, amount
+- the review: any panel
+- history, closed, under the review
+
+**Properties and variants**
+
+- layout: desktop | phone list | phone review (from 768 px down)
+
+**States:** ready, new requests waiting, decided (Next appears), empty, loading, outage, offline
+
+**Do**
+
+- Build rows with deskRequest() and deskGroup(), so a key fact can't end up in the queue.
+- Pass unavailable on to your panel, so nothing can be approved offline.
+- Set --cs-desk-top to the height of your own sticky header.
+
+**Don't**
+
+- Don't load the next request by yourself after a decision. People press Next.
+- Don't keep answers made offline to send later.
+- Don't add a key that approves.
+
+**Copy**
+
+- "4 to review", with "14 refunds" as one row.
+- "Show 2 new", never a list that moves.
+- "You're offline. You can read, but not approve. Nothing is saved up to send later."
+
+**Accessibility**
+
+- role: region labelled by the count; the rows are buttons, the open one has aria-current
+- keyboard: J and K move between rows, ? shows the help; they can be turned off, and no key approves anything
+- focus: opening a row moves to the review; on phones, Back returns to the same row and place
+- screen reader: rows read state, title, note, amount; new requests and lost connections are announced politely
+
+**Tokens:** surface/raised, selected; border/card; accent/default (the open row's marker); text/*
+
+## 20. Tool-call card
 
 One tool call: input, output, timing, status and the raw JSON.
 
@@ -816,7 +913,7 @@ One tool call: input, output, timing, status and the raw JSON.
 
 **Tokens:** surface/raised, inset, track; border/card; status/positive/fg, fault/fg; text/*; radius/md, sm
 
-## 19. Confidence indicator
+## 21. Confidence indicator
 
 Model confidence as a number, a 3-step meter and a band word.
 
@@ -854,7 +951,7 @@ Model confidence as a number, a 3-step meter and a band word.
 
 **Tokens:** text/primary, secondary; border/strong; radius/xs, space/2
 
-## 20. Data freshness indicator
+## 22. Data freshness indicator
 
 How old the data behind a view is.
 
@@ -891,7 +988,7 @@ How old the data behind a view is.
 
 **Tokens:** accent/live; text/*; Qualifier tag
 
-## 21. Run status banner
+## 23. Run status banner
 
 The one place that says what the run is doing.
 
@@ -931,7 +1028,7 @@ The one place that says what the run is doing.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; accent/live (pulse); text/secondary; radius/md, space/3, space/4
 
-## 22. Outage state
+## 24. Outage state
 
 A whole view has no decisions because a system failed. Full-panel case only: one decision's outage uses Explanation card (unavailable); an approved action that failed uses Tool-call card (error).
 
@@ -969,7 +1066,7 @@ A whole view has no decisions because a system failed. Full-panel case only: one
 
 **Tokens:** status/unavailable/fg, border; radius/md; space/3 to space/8
 
-## 23. Before/after diff view
+## 25. Before/after diff view
 
 What a person changed before approving (Edited before running).
 
@@ -1007,7 +1104,7 @@ What a person changed before approving (Edited before running).
 
 **Tokens:** surface/raised; text/*; border/card, subtle; radius/md, sm
 
-## 24. Pre-flight check
+## 26. Pre-flight check
 
 Catches settings that will make a run fail or reject, with one-click fixes.
 
@@ -1048,7 +1145,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; radius/md
 
-## 25. Labelled metric tile
+## 27. Labelled metric tile
 
 One number with its label, delta and qualifier.
 
@@ -1112,6 +1209,8 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Explanation card | Explanation card (32:350, 3)<br>Rule cell (32:204, 3)<br>Rule check row (32:217, 6) | `ExplanationCard`, `RuleCell`, `RuleCheckRow` | `@countersign/explanation-card` | `registry/countersign/ui/explanation-card.tsx` |
 | Review panel | Review panel (34:717, 13) | `ReviewPanel` | `@countersign/review-panel` | `registry/countersign/ui/review-panel.tsx` |
 | Sign-off panel | Sign-off panel (125:1798, 10) | `SignOffPanel`, `SignOffHistory` | `@countersign/sign-off-panel` | `registry/countersign/ui/sign-off-panel.tsx` |
+| Group review panel | Group review panel (129:6265, 5) | `GroupReviewPanel` | `@countersign/group-review-panel` | `registry/countersign/ui/group-review-panel.tsx` |
+| Review desk | Review desk (129:6490, 3) | `ReviewDesk`, `deskRequest`, `deskGroup`, `inGroups` | `@countersign/review-desk` | `registry/countersign/ui/review-desk.tsx` |
 | Tool-call card | Tool-call card (33:390, 6)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
 | Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
 | Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
@@ -1329,6 +1428,29 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `formatTime` | `(iso) => string` | UTC hh:mm | — |
 | `onSign, onWithdraw, onReject, onSendBack` | `functions` | — | — |
 | `titleAs` | `h2 &#124; h3` | h3 | — |
+
+### Group review panel
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `view` | `GroupView` | required | state |
+| `refusal` | `string` | — | — (the server's reason) |
+| `unavailable` | `string` | — | — (offline, or a check is down) |
+| `pending` | `boolean` | false | Button state=loading |
+| `onOpen, onAnswer, onSign, onSendBack, onSplit, onReview` | `functions` | — | — |
+| `titleAs` | `h2 &#124; h3` | h3 | — |
+
+### Review desk
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `items` | `DeskItem[]` | required | queue rows |
+| `renderItem` | `(id, { unavailable, open }) => ReactNode` | required | review |
+| `history` | `(id) => HistoryItem[]` | — | history |
+| `status` | `ready &#124; loading &#124; outage` | ready | — |
+| `asOf` | `string` | — | updated line |
+| `onRetry` | `() => void` | — | — |
+| `titleAs` | `h1 &#124; h2` | h2 | — |
 
 ### Tool-call card
 

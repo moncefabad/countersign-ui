@@ -1,0 +1,157 @@
+import { expect, test, type Page } from "@playwright/test";
+import { expectNoViolations } from "./axe-helper";
+import { open } from "./helpers";
+
+const btn = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" });
+const panel = (page: Page) => page.locator("[data-group-review-panel]");
+const press = async (page: Page, name: string | RegExp) => { await btn(page, name).first().focus(); await page.keyboard.press("Enter"); };
+const openNext = /^Open Refund order \d+$/;
+
+/** Makes the browser's random source give fixed numbers, so a test can choose which refunds are picked. */
+const picks = (page: Page, n: number) => page.addInitScript((v) => { crypto.getRandomValues = ((a: Uint32Array) => a.fill(v)) as typeof crypto.getRandomValues; }, n);
+// The 11 in order: 0 lost, 1 delivered, 2 returned, 3 lost… Always taking the first gives lost, delivered, returned.
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`14 refunds, keyboard only at ${width}: a delivered parcel stops the group`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await picks(page, 0);
+    await open(page, "/demos/refunds");
+    await expect(panel(page)).toContainText("Open 3 picked at random");
+    await expect(btn(page, "Approve 11 refunds")).toHaveAttribute("aria-disabled", "true");
+    await press(page, openNext);
+    await expect(page.locator("[data-evidence]")).toBeFocused();
+    await expectNoViolations(page, `${width} opened`);
+    await press(page, "Lost");
+    await press(page, /^Save answer/);
+    await expect(btn(page, openNext).first()).toBeFocused(); // the next one, never Approve
+    await page.keyboard.press("Enter");
+    await expect(page.locator("[data-evidence]")).toContainText("Delivered 1 Dec");
+    await press(page, "Delivered");
+    await press(page, /^Save answer/);
+    await expect(panel(page)).toContainText("These can’t be approved together any more");
+    await expect(btn(page, /^Approve/)).toHaveCount(0);
+    await expect(page.locator("[data-guide]")).toContainText("Caught");
+    await expectNoViolations(page, `${width} stopped`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await press(page, "Send all back");
+    await expect(page.getByRole("textbox")).toHaveValue(/Delivered/);
+    await page.keyboard.press("Enter");
+    await expect(panel(page)).toContainText("Sam Reyes sent back 11 refunds");
+  });
+}
+
+test("a sample that misses: the refunds run, and the page says 5 were wrong", async ({ page }) => {
+  await page.addInitScript(() => { const order = [0, 1, 1]; let i = 0; crypto.getRandomValues = ((a: Uint32Array) => a.fill(order[i++ % 3])) as typeof crypto.getRandomValues; }); // lost, returned, lost
+  await open(page, "/demos/refunds");
+  for (const a of ["Lost", "Returned", "Lost"]) { await btn(page, openNext).first().click(); await expect(page.locator("[data-evidence]")).toContainText(a); await btn(page, a).click(); await btn(page, /^Save answer/).click(); await expect(page.locator("[data-evidence]")).toHaveCount(0); }
+  await expect(panel(page)).toContainText("Nobody has looked at the other 8.");
+  await btn(page, "Approve 11 refunds").click();
+  await expect(panel(page)).toContainText("Sam Reyes signed 11 refunds, $412.50 in total, and opened 3");
+  await expect(panel(page).locator("[data-countersign-stroke]")).toHaveCount(1);
+  await expect(page.locator("[data-guide]")).toContainText("5 were wrong: $201.00");
+  await expect(page.locator("[data-guide]")).toContainText("12% of the time");
+});
+
+test("the chance control works its numbers out", async ({ page }) => {
+  await picks(page, 1); // the first pick is a delivered one
+  await open(page, "/demos/refunds");
+  await btn(page, openNext).first().click(); await btn(page, "Delivered").click(); await btn(page, /^Save answer/).click();
+  const chance = page.locator("[data-chance]");
+  await expect(chance).toContainText("88%");
+  await btn(page, "1 wrong").click();
+  await expect(chance).toContainText("27%");
+  await btn(page, "Open 5: 45%").click();
+  await expect(chance).toContainText("if you open 5 of 11 and 1 is wrong");
+  await expectNoViolations(page, "chance");
+});
+
+test("both ways to cheat are refused", async ({ page }) => {
+  await open(page, "/demos/refunds");
+  for (const [name, reason] of [["Skip the sample", "Open and answer the 3 refunds picked at random first."], ["Slip in $48,000", "The payment was set apart. It needs two signatures."]]) {
+    await btn(page, name).click();
+    await expect(page.getByRole("listitem").filter({ has: btn(page, name) })).toContainText(`Refused. ${reason}`);
+  }
+});
+
+test.describe("review desk", () => {
+  const row = (page: Page, text: string) => page.locator("[data-row]").filter({ hasText: text });
+
+  test("1440 × 900: 4 to review, no key fact in the queue, and the group's decision needs no scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, "/demos/desk");
+    await expect(page.getByRole("heading", { name: "4 to review" })).toBeVisible();
+    await expect(page.locator("[data-row]")).toHaveCount(4);
+    for (const secret of ["customers-production", "4410"]) await expect(page.getByRole("list", { name: "To review" })).not.toContainText(secret);
+    await row(page, "14 refunds").click();
+    await btn(page, openNext).first().click();
+    const b = (await btn(page, "Approve 11 refunds").boundingBox())!;
+    expect(b.y + b.height).toBeLessThanOrEqual(900); // even with one opened
+  });
+
+  test("nothing moves by itself, and Next is the only way on", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, "/demos/desk");
+    const y = async () => (await row(page, "14 refunds").boundingBox())!.y, before = await y();
+    await btn(page, "Add a new request").click();
+    await expect(btn(page, "Show 1 new")).toBeVisible();
+    expect(await y()).toBe(before);
+    await row(page, "Deploy web 4.18.0").click();
+    await btn(page, "Approve").click();
+    await expect(page.getByRole("heading", { name: "Deploy web 4.18.0" })).toBeVisible();
+    expect(await y()).toBe(before);
+    const next = (await btn(page, /^Next:/).boundingBox())!;
+    await page.mouse.dblclick(next.x + 10, next.y + 10); // a double click must not decide on the next request
+    await expect(btn(page, "Waiting 1")).toBeVisible();
+    await expect(btn(page, "Done 0")).toBeVisible();
+  });
+
+  test("offline: read, but not approve, and nothing is sent later", async ({ page, context }) => {
+    await open(page, "/demos/desk");
+    await row(page, "Deploy").click();
+    await context.setOffline(true);
+    await expect(page.getByText("Nothing is saved up to send later.")).toBeVisible();
+    await btn(page, "Approve").click({ force: true });
+    await context.setOffline(false);
+    await expect(btn(page, "Approve")).not.toHaveAttribute("aria-disabled", "true");
+    await expect(page.locator("[data-sign-off-panel]")).toHaveAttribute("data-state", "needs-review");
+  });
+
+  test("shortcuts move focus, approve nothing and can be turned off", async ({ page }) => {
+    await open(page, "/demos/desk");
+    await row(page, "Deploy").click();
+    for (const k of "abcdefghijklmnopqrstuvwxyz") await page.keyboard.press(k);
+    await expect(btn(page, "To review 4")).toBeVisible();
+    await page.keyboard.press("?");
+    await page.getByRole("switch", { name: /shortcuts/ }).click();
+    await page.keyboard.press("Escape");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.keyboard.press("?");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("phone: the list, the review, and Back to the same place", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 420 });
+    await open(page, "/demos/desk");
+    await page.evaluate(() => window.scrollTo(0, 200));
+    await row(page, "Deploy").click();
+    await expect(row(page, "Deploy")).toBeHidden();
+    await expect(page.getByRole("region", { name: "Review" })).toBeFocused();
+    await page.goBack();
+    await expect(row(page, "Deploy")).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(200);
+  });
+
+  for (const [name, width, height] of [["320 px", 320, 640], ["200% zoom", 720, 450], ["on-screen keyboard", 390, 440]] as const) {
+    test(`${name}: no sideways scroll, and the field you type in is on screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, "/demos/desk");
+      await row(page, "14 refunds").click();
+      await btn(page, "Send all back").click();
+      const f = (await page.getByRole("textbox").boundingBox())!;
+      expect(f.y).toBeGreaterThanOrEqual(0);
+      expect(f.y + f.height).toBeLessThanOrEqual(height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+});

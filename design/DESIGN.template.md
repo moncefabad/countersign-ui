@@ -143,6 +143,14 @@ Review panel `rejected-check` keeps the original rejection (rule, limit, actual)
 
 A signature says who signed, what they were shown, and what it covers. Sign-off panel, with `@countersign/review` on the server. An approval covers one exact version: when anything on screen changes, older signatures stop counting, and the panel keeps the old version still until the person asks for the new one. The second signer is a different person, isn't the one who asked for it, and sees "1 of 2 signed" without a name until they've decided. Ask for the key fact before showing it ("Which account should this pay?"), with choices from real data and "I'm not sure". When that fact is new or changed, show the change at once and ask how it was confirmed; "Not confirmed" leads to Send back. Send back isn't a rejection: the agent's answer returns as a new version. Say "signed", never "checked". On the server, save every change through `update()` and run the action through `runOnce()`, which calls `authorize()` first: without them nothing is enforced.
 
+### Group review (many ordinary requests that passed one rule)
+
+Group review panel, with `@countersign/review-group` on the server. The person opens a few requests picked at random before approving the rest. It's for noticing that a rule is wrong, when many requests are bad for the same reason. It isn't for finding one bad request: opening 3 of 11 shows a single bad one 27% of the time, and one of five 88% of the time. Never call a group "safe" or "checked". High-risk requests, two-person requests and requests without a passed check are reviewed on their own, and the odd ones are set apart with the reason. Look the evidence up when it's opened, not from the data the rule used, and ask what it says. One answer that doesn't fit stops the group: send it all back, or review one by one. The record says what happened ("Sam Reyes signed 11 refunds, $412.50 in total, and opened 3"), and every failure has its own line.
+
+### Review desk (the queue)
+
+Review desk: "4 to review", with a whole group as one row. Nothing moves by itself: new requests wait behind "Show 2 new", and a decided request stays until the person presses Next. Rows never show a key fact. Offline or during an outage people can read but not approve, and nothing is kept to send later. No key approves anything.
+
 ### Outage (a system failed)
 
 Outage state for a whole view: the dashed Unavailable diamond, "Unavailable · no decision", what failed and since when, "nothing ran", "This isn't a rejection" where it could be confused, then Retry and the service status. In timelines, consecutive Unavailable entries collapse into one grouped row with the step range and count. The run ends "Completed with errors" with the count; tiles show "Rejected 0 · Unavailable 9" apart.

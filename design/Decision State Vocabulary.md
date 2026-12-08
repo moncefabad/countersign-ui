@@ -123,6 +123,10 @@ A signature says who signed, what they were shown, and what it covers. Say "sign
 | No longer counts | The request changed after the signature, even if it later changed back |
 | Withdrawn | The signer took it back before the last signature |
 | Key fact | The one fact the person answers before a permanent or large action |
+| Group | Ordinary requests that passed the same rule, approved together. Never "safe" or "checked" |
+| Set apart | Left out of a group, always with the reason |
+| Sample | The few requests in a group picked at random to open. For noticing a wrong rule, not one bad request |
+| Opened | The person saw the evidence and answered a question about it |
 
 ### Who acted
 

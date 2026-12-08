@@ -993,6 +993,129 @@ asked, same, different, signed (one of two), new-version (the request changed wh
 
 Figma: Sign-off panel (125:1798, 10 variants).
 
+## Group review panel
+
+Requests that passed the same rule, approved together after opening a few picked at random. For noticing a wrong rule.
+
+Many ordinary requests that passed the same rule, approved together after opening a few picked at random. The sample is for noticing that the rule is wrong, not for finding one bad request.
+
+### Install
+
+```sh
+npx shadcn@latest add @countersign/group-review-panel
+```
+
+Brings: button, checkbox, countersign-stroke, decision, decision-badge, glyph, input, review-group, sign-off-panel, tokens, utils; npm: lucide-react.
+
+```tsx
+import { GroupReviewPanel } from "@/components/ui/group-review-panel";
+```
+
+### Props
+
+| Prop | Type | Default | Figma property |
+|---|---|---|---|
+| `view` | `GroupView` | required | state |
+| `refusal` | `string` | — | — (the server's reason) |
+| `unavailable` | `string` | — | — (offline, or a check is down) |
+| `pending` | `boolean` | false | Button state=loading |
+| `onOpen, onAnswer, onSign, onSendBack, onSplit, onReview` | `functions` | — | — |
+| `titleAs` | `h2 \| h3` | h3 | — |
+
+### States
+
+before, during, stopped (an answer didn't fit, so they can't be approved together any more), ready, signed (each failure on its own line); plus saving (the server stopped halfway), sent-back, split and empty in code
+
+### Accessibility
+
+- role: region labelled by the title; each opened request and its question are groups
+- keyboard: the answers are buttons, so moving through them doesn't pick one
+- focus: opening moves to the evidence, saving an answer to the next request, and finishing the sample to its result, never to Approve
+- screen reader: Open, Change and Save answer name their request; Approve says why it's unavailable
+
+### Do
+
+- Look the evidence up when it's opened, at the source. If the rule's own data was wrong, people would be shown the same mistake.
+- Ask what the evidence says, with more than one answer that fits, so people have to read it.
+- Set the odd ones apart with your own rules, and always say why.
+- Use chanceToNotice() to decide how many to open.
+
+### Don't
+
+- Don't call a group safe or checked.
+- Don't use it to look for one bad request: opening 3 of 11 finds it 27% of the time.
+- Don't pin Approve over the sample.
+- Don't ask a person what your app could read itself: fix the rule.
+
+### Copy
+
+- "Sam Reyes signed 11 refunds, $412.50 in total, and opened 3".
+- "Nobody has looked at the other 8."
+- "This is to notice a wrong rule, not to find one bad refund."
+
+Figma: Group review panel (129:6265, 5 variants).
+
+## Review desk
+
+The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself.
+
+The queue, the review and its history in one block, for desktop and phones.
+
+### Install
+
+```sh
+npx shadcn@latest add @countersign/review-desk
+```
+
+Brings: button, checkbox, decision, dialog, glyph, review, review-group, sign-off-panel, tokens, utils; npm: lucide-react.
+
+```tsx
+import { ReviewDesk, deskRequest, deskGroup, inGroups } from "@/components/ui/review-desk";
+```
+
+### Props
+
+| Prop | Type | Default | Figma property |
+|---|---|---|---|
+| `items` | `DeskItem[]` | required | queue rows |
+| `renderItem` | `(id, { unavailable, open }) => ReactNode` | required | review |
+| `history` | `(id) => HistoryItem[]` | — | history |
+| `status` | `ready \| loading \| outage` | ready | — |
+| `asOf` | `string` | — | updated line |
+| `onRetry` | `() => void` | — | — |
+| `titleAs` | `h1 \| h2` | h2 | — |
+
+### States
+
+ready, new requests waiting, decided (Next appears), empty, loading, outage, offline
+
+### Accessibility
+
+- role: region labelled by the count; the rows are buttons, the open one has aria-current
+- keyboard: J and K move between rows, ? shows the help; they can be turned off, and no key approves anything
+- focus: opening a row moves to the review; on phones, Back returns to the same row and place
+- screen reader: rows read state, title, note, amount; new requests and lost connections are announced politely
+
+### Do
+
+- Build rows with deskRequest() and deskGroup(), so a key fact can't end up in the queue.
+- Pass unavailable on to your panel, so nothing can be approved offline.
+- Set --cs-desk-top to the height of your own sticky header.
+
+### Don't
+
+- Don't load the next request by yourself after a decision. People press Next.
+- Don't keep answers made offline to send later.
+- Don't add a key that approves.
+
+### Copy
+
+- "4 to review", with "14 refunds" as one row.
+- "Show 2 new", never a list that moves.
+- "You're offline. You can read, but not approve. Nothing is saved up to send later."
+
+Figma: Review desk (129:6490, 3 variants).
+
 ## Tool-call card
 
 One tool call: input, output, timing, status and the raw JSON one click away.

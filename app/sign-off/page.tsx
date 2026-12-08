@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocShell, PageHeader, Prose, SectionHeading } from "@/docs/site/shell";
+import { Code } from "@/docs/site/code";
 import { CopyCommand } from "@/docs/site/copy-command";
 import { GITHUB_URL } from "@/docs/site/content";
 import { cn, focusRing } from "@/registry/countersign/lib/utils";
 
 export const metadata: Metadata = { title: "Sign-off", description: "Two-person sign-off, requests that change after they're signed, and the check to run on your server." };
 
-function Code({ children }: { children: string }) {
-  return <pre tabIndex={0} className={cn("overflow-x-auto rounded-sm bg-surface-inset p-cs-3 text-code-m font-mono text-text-primary", focusRing)}><code>{children}</code></pre>;
-}
 const a = cn("rounded-sm text-accent-text underline", focusRing);
 
 export default function SignOff() {

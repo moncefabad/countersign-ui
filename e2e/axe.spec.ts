@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { CONTENT, open, SLUGS } from "./helpers";
 import { expectNoViolations, WCAG } from "./axe-helper";
 
-const PAGES = ["/", ...CONTENT, ...SLUGS.map((s) => `/components/${s}`), "/demos/copilot", "/demos/trading", "/demos/payment"];
+const PAGES = ["/", ...CONTENT, ...SLUGS.map((s) => `/components/${s}`), "/demos/copilot", "/demos/trading", "/demos/payment", "/demos/refunds", "/demos/desk"];
 
 for (const theme of ["dark", "light"] as const) {
   test.describe(`axe · ${theme}`, () => {

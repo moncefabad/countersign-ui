@@ -26,4 +26,6 @@ Countersign is a design system for trust UIs: every decision shows its working, 
 - Numbers, IDs, times, money and code in Geist Mono (`font-mono`), with signs and units. Words beside them stay in Geist.
 - Irreversible actions say so before the button.
 - Permanent or large actions, or ones that need two people: `@countersign/sign-off-panel`, with `update()` for every change and `runOnce()` for the action, from `@countersign/review`, on the server. With the AI SDK, wrap the tool in `guarded()` from `@countersign/review-ai-sdk`.
+- Many small requests that passed the same rule: `@countersign/group-review-panel` with `openGroup()`, `signGroup()` and `runGroup()` from `@countersign/review-group`, on the server. The random sample is for noticing a wrong rule; never call a group safe or checked. A queue: `@countersign/review-desk`.
+- The app has its own shadcn theme: add `@countersign/app-theme`, import `countersign-theme.css` after `countersign.css`, and run `node scripts/countersign-contrast.mjs <globals.css>`.
 - Approve runs exactly what's on screen: if that breaks a policy or runs something unchecked, Approve is unavailable with the reason (`approveUnavailable`) and Edit before running is the primary.

@@ -5,7 +5,7 @@ import { expectNoViolations, WCAG } from "./axe-helper";
 // Every page fits a 390 px phone with no horizontal page scroll (wide tables scroll inside their own box).
 test.describe("390 px: no horizontal page scroll, and no axe violations at phone width", () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const path of ["/", ...CONTENT, ...SLUGS.map((s) => `/components/${s}`), "/demos/copilot", "/demos/trading", "/demos/payment"]) {
+  for (const path of ["/", ...CONTENT, ...SLUGS.map((s) => `/components/${s}`), "/demos/copilot", "/demos/trading", "/demos/payment", "/demos/refunds", "/demos/desk"]) {
     test(path, async ({ page }) => {
       await page.goto(path, { waitUntil: "networkidle" });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
