@@ -134,7 +134,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
   const ignoreSecondPress = (e: React.MouseEvent) => {
     const p = press.current, now = { at: e.timeStamp, x: e.clientX, y: e.clientY, screen };
     press.current = now;
-    if (!e.detail || p.screen === screen || now.at - p.at > 500 || Math.hypot(now.x - p.x, now.y - p.y) > 24) return; // detail 0: the keyboard
+    if (!e.detail || p.screen === screen || now.at - p.at > 500 || Math.hypot(now.x - p.x, now.y - p.y) > 24 || (!onPhone && isPhone())) return; // detail 0: the keyboard. A phone's list can't decide anything
     press.current = { ...now, screen: p.screen }; // a third quick press is ignored too
     e.preventDefault();
     e.stopPropagation();

@@ -184,6 +184,7 @@ test.describe("review desk", () => {
       await page.setViewportSize({ width, height });
       await open(page, "/demos/desk");
       await row(page, "14 refunds").click();
+      await page.waitForTimeout(600); // a person's pace: a second press on the same spot within half a second is ignored
       await btn(page, "Send all back").click();
       const f = (await page.getByRole("textbox").boundingBox())!;
       expect(f.y).toBeGreaterThanOrEqual(0);
