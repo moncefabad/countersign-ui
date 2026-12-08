@@ -97,6 +97,7 @@ export const countOf = (n: number, noun: Group["noun"]) => `${n} ${n === 1 ? nou
 
 /**
  * Make a group, once, on your server. Call it where requests arrive, not when a page loads.
+ * `requests` are the ones meant for this group, such as today's refunds. Don't pass the whole queue.
  * `setApart` is your own rule for the odd ones: return the reason ("3 times the usual amount"), or nothing.
  * `claim` is the one you use for runOnce(): it reserves a key once, for good. If the server stops while this runs, the
  * requests it had claimed are reviewed one by one.
@@ -356,7 +357,8 @@ export type GroupView = {
   sample: (GroupViewItem & { evidence?: Fact[]; answer?: string; left?: string })[];
   /** What a signature would cover now, if nothing is unticked. After the decision: what was really signed. */
   items: (GroupViewItem & { state: AnyDecisionState; note?: string })[];
-  apart: (GroupViewItem & { reason: string })[];
+  /** Set apart when the group was made. They're reviewed on their own, so each has its own state. */
+  apart: (GroupViewItem & { reason: string; state: AnyDecisionState })[];
   /** Dropped out since the group was made, and why. */
   left: (GroupViewItem & { reason: string })[];
   /** Approved, but the signature isn't saved yet. */
@@ -380,6 +382,7 @@ export async function groupView(stores: Stores, id: string, viewer: Signer, now:
   const shown = d?.type === "approved" ? signed : d ? group.items.filter((i) => !left.has(i.id) || d.type === "sent-back") : group.items.filter((i) => !left.has(i.id) && !own(i));
   const mine = answersBy(group, viewer.id), opened = openedBy(group, viewer.id);
   const total = totalOf(signed);
+  const apart = await Promise.all(group.apart.map(async (x) => { const r = await stores.reviews.load(x.id); return { ...line(x), reason: x.reason, state: r ? status(r, now).state : ("unavailable" as const) }; }));
   return {
     id: group.id, rule: group.rule, noun: group.noun, question: group.question,
     proposedBy: [...reviews.values()].find(Boolean)?.proposedBy.name ?? "",
@@ -391,7 +394,7 @@ export async function groupView(stores: Stores, id: string, viewer: Signer, now:
       const voided = d?.type === "approved" && r && !end && !s!.signatures.some((x) => x.group?.id === group.id);
       return { ...line(i), state: s?.state ?? "unavailable", note: voided ? "It changed after it was signed, so it won’t run" : end?.type === "executed" ? end.result : end?.type === "not-executed" ? end.error : undefined };
     }),
-    apart: group.apart.map((x) => ({ ...line(x), reason: x.reason })),
+    apart,
     left: d?.type === "sent-back" ? [] : group.items.flatMap((i) => {
       const asked = reviews.get(i.id)?.requestedBy?.id;
       const reason = left.get(i.id) ?? (own(i) ? "You asked for it, so someone else has to sign it" : d?.type === "approved" && !d.ids.includes(i.id) ? (asked === d.by.id ? `${d.by.name} asked for it, so someone else has to sign it` : `${d.by.name} took it out`) : null);

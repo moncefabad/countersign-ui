@@ -145,10 +145,10 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
         <div role="group" aria-labelledby={`${id}-q`} className="flex flex-col gap-cs-1-5">
           <p id={`${id}-q`} className="text-label-m text-text-primary">{change ? change.question : key.question}</p>
           {change
-            ? change.confirmations.map((c) => <Option key={c.value} label={c.label} on={answer.confirmation === c.value} disabled={stale} onClick={() => setAnswer({ confirmation: c.value })} />)
+            ? change.confirmations.map((c) => <AnswerOption key={c.value} label={c.label} on={answer.confirmation === c.value} disabled={stale} onClick={() => setAnswer({ confirmation: c.value })} />)
             : [...key.choices, { value: "not-sure", label: "I’m not sure", note: "Show me the facts" }].map((c) => {
                 const you = answer.picked === c.value, it = revealed && c.value === key.value;
-                return <Option key={c.value} label={c.label} note={c.note} on={you} tag={c.value === "not-sure" ? undefined : you && it ? "You and the request" : you ? "You" : it ? "The request" : undefined} disabled={stale} onClick={() => pick(c.value)} />;
+                return <AnswerOption key={c.value} label={c.label} note={c.note} on={you} tag={c.value === "not-sure" ? undefined : you && it ? "You and the request" : you ? "You" : it ? "The request" : undefined} disabled={stale} onClick={() => pick(c.value)} />;
               })}
           <p id={`${id}-line`} role="status" className="text-body-s text-pretty text-text-secondary max-md:min-h-[2lh]">{line}</p>
         </div>
@@ -211,7 +211,8 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   );
 }
 
-function Option({ label, note, on, tag, disabled, onClick }: { label: string; note?: string; on: boolean; tag?: string; disabled?: boolean; onClick: () => void }) {
+/** One answer to a question. A button, not a radio, so arrow keys never choose for somebody. */
+export function AnswerOption({ label, note, on, tag, disabled, onClick }: { label: string; note?: string; on: boolean; tag?: string; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" aria-pressed={on} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} className={cn("flex min-h-10 w-full items-center gap-cs-3 rounded-sm px-cs-3 py-cs-2 text-left max-md:min-h-12", on || tag ? "bg-surface-selected" : "bg-surface-inset not-aria-disabled:hover:bg-surface-hover", stateTransition, focusRing)}>
       <span aria-hidden="true" className={cn("size-4 shrink-0 rounded-pill", on ? "border-[5px] border-text-primary" : "border-[1.5px] border-border-strong")} />

@@ -11,6 +11,7 @@ import { cn, focusRing } from "@/registry/countersign/lib/utils";
 import { authorize, memoryClaims, recordRun, reject, revise, sendBack, sign, status, viewFor, withdraw, type Outcome, type Review } from "@/registry/countersign/lib/review";
 import { SignOffHistory, SignOffPanel } from "@/registry/countersign/ui/sign-off-panel";
 import { Button } from "@/registry/countersign/ui/button";
+import { Cheats } from "@/docs/demos/cheats";
 import { at, CHEATS, DANA, paymentContent, SAM } from "@/docs/demos/payment-data";
 
 export function PaymentDemo({ initial }: { initial: Review }) {
@@ -91,30 +92,10 @@ function Story({ initial, onReset }: { initial: Review; onReset: () => void }) {
         <SignOffHistory titleAs="h2" items={view.history} />
       </div>
 
-      <Cheats />
+      <div className="mt-cs-6"><Cheats cheats={CHEATS} what="payment" /></div>
       <p className="max-w-[680px] text-body-s text-pretty text-text-tertiary">
         This page runs the checks in your browser. In a real app they run on your server, and your sign-in decides who “Sam” is. <Link href="/sign-off" className={cn("rounded-sm text-accent-text underline", focusRing)}>How it works, and what it can’t do</Link>
       </p>
     </div>
-  );
-}
-
-function Cheats() {
-  const [results, setResults] = React.useState<Record<string, string>>({});
-  return (
-    <section aria-labelledby="cheat" className="mt-cs-6 flex max-w-[680px] flex-col gap-cs-3">
-      <div className="flex flex-col gap-cs-1">
-        <h2 id="cheat" className="text-heading-3 text-text-primary">Try to cheat</h2>
-        <p className="text-body-s text-text-secondary">Each button tries it for real, on a fresh copy of the payment.</p>
-      </div>
-      <ul className="flex flex-col gap-cs-2">
-        {CHEATS.map((c) => (
-          <li key={c.id} className="flex min-h-14 flex-wrap items-center gap-x-cs-4 gap-y-cs-2 rounded-md bg-surface-raised px-cs-4 py-cs-2 inset-ring inset-ring-border-card">
-            <Button variant="secondary" label={c.label} className="w-[180px] max-md:w-full" onClick={async () => { const r = await c.attempt(); setResults((x) => ({ ...x, [c.id]: r.ok ? "It worked. That’s a bug: please report it." : `Refused. ${r.reason}` })); }} />
-            <p role="status" className="min-w-0 flex-1 basis-[220px] text-body-s text-pretty text-text-primary">{results[c.id]}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
