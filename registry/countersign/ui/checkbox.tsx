@@ -90,7 +90,7 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
         }}
         disabled={disabled}
         className={cn(
-          "flex h-5 w-8 shrink-0 items-center rounded-pill px-cs-0-5",
+          "flex h-5 w-8 shrink-0 items-center rounded-full px-cs-0-5",
           stateTransition,
           "inset-ring inset-ring-border-strong",
           "data-[state=checked]:bg-text-primary data-[state=checked]:inset-ring-0",
@@ -102,7 +102,7 @@ export function Switch({ label, on, defaultOn, onOnChange, showStateText = true,
         <SwitchPrimitive.Thumb
           className={cn(
             // The thumb jumps: state changes cross-fade colour only and never move (Motion Spec).
-            "block size-4 rounded-pill bg-text-secondary",
+            "block size-4 rounded-full bg-text-secondary",
             stateTransition,
             "data-[state=checked]:translate-x-3 data-[state=checked]:bg-text-inverse",
             disabled && "bg-text-disabled data-[state=checked]:bg-text-disabled",

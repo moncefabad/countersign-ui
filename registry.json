@@ -455,6 +455,98 @@
       ]
     },
     {
+      "name": "review-group",
+      "type": "registry:lib",
+      "title": "Group review core",
+      "description": "Approve many ordinary requests at once, after opening a few picked at random and stored. For noticing that a rule is wrong. High-risk and two-person requests can't be in a group.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/review"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-group.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "group-review-panel",
+      "type": "registry:ui",
+      "title": "Group review panel",
+      "description": "Requests that passed the same rule, with a random sample to open and answer before approving them together. Every failure has its own line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/checkbox",
+        "@countersign/countersign-stroke",
+        "@countersign/decision",
+        "@countersign/decision-badge",
+        "@countersign/glyph",
+        "@countersign/input",
+        "@countersign/review-group",
+        "@countersign/sign-off-panel",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/group-review-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "review-desk",
+      "type": "registry:ui",
+      "title": "Review desk",
+      "description": "The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself, and no key approves anything.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/checkbox",
+        "@countersign/decision",
+        "@countersign/dialog",
+        "@countersign/glyph",
+        "@countersign/review",
+        "@countersign/review-group",
+        "@countersign/sign-off-panel",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/review-desk.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-theme",
+      "type": "registry:item",
+      "title": "Your app's theme",
+      "description": "Opt-in: your shadcn colours, corners and fonts, with Countersign's status colours. Includes a command that checks contrast in your theme.",
+      "files": [
+        {
+          "path": "registry/countersign/styles/countersign-theme.css",
+          "type": "registry:file",
+          "target": "~/styles/countersign-theme.css"
+        },
+        {
+          "path": "registry/countersign/scripts/countersign-contrast.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/countersign-contrast.mjs"
+        }
+      ],
+      "registryDependencies": [
+        "@countersign/tokens"
+      ]
+    },
+    {
       "name": "tool-call-card",
       "type": "registry:ui",
       "title": "Tool-call card",

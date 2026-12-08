@@ -30,6 +30,10 @@ const ITEMS = [
   ["review", "registry:lib", ["lib/review.ts"], "Review core", "Two-person sign-off with no framework: versions, fingerprints, who may sign and send back. update() keeps two people from overwriting each other, and runOnce() checks, runs and records the action once, on your server."],
   ["review-ai-sdk", "registry:lib", ["lib/review-ai-sdk.ts"], "Review core for the AI SDK", "guarded() wraps a tool so it runs only with real signatures from your store. Maps every tool part status to a decision state. Tested with ai 7.1.1."],
   ["sign-off-panel", "registry:ui", ["ui/sign-off-panel.tsx"], "Sign-off panel", "One person's view of a request that needs one or two signatures: asks for the key fact before showing it, and stops counting signatures when the request changes."],
+  ["review-group", "registry:lib", ["lib/review-group.ts"], "Group review core", "Approve many ordinary requests at once, after opening a few picked at random and stored. For noticing that a rule is wrong. High-risk and two-person requests can't be in a group."],
+  ["group-review-panel", "registry:ui", ["ui/group-review-panel.tsx"], "Group review panel", "Requests that passed the same rule, with a random sample to open and answer before approving them together. Every failure has its own line."],
+  ["review-desk", "registry:ui", ["ui/review-desk.tsx"], "Review desk", "The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself, and no key approves anything."],
+  ["app-theme", "registry:item", ["styles/countersign-theme.css", "scripts/countersign-contrast.mjs"], "Your app's theme", "Opt-in: your shadcn colours, corners and fonts, with Countersign's status colours. Includes a command that checks contrast in your theme."],
   ["tool-call-card", "registry:ui", ["ui/tool-call-card.tsx"], "Tool-call card", "One tool call: input, output, timing, status and the raw JSON one click away."],
   ["confidence-indicator", "registry:ui", ["ui/confidence-indicator.tsx"], "Confidence indicator", "Model confidence as a number, a 3-step meter and a band word. Never a colour-only bar."],
   ["data-freshness", "registry:ui", ["ui/data-freshness.tsx"], "Data freshness indicator", "How old the data behind a view is: live, updated, stale or unknown. One live pulse per view."],
@@ -59,7 +63,8 @@ const items = ITEMS.map(([name, type, files, title, description]) => {
   const item = { name, type, title: title ?? m.title, description: description ?? m.description };
   if (npm.size) item.dependencies = [...npm].sort();
   if (reg.size) item.registryDependencies = [...reg].sort();
-  item.files = files.map((f) => ({ path: `registry/countersign/${f}`, type: f.startsWith("styles/") ? "registry:file" : f.startsWith("lib/") ? "registry:lib" : "registry:ui", ...(f.startsWith("styles/") ? { target: "~/styles/countersign.css" } : {}) }));
+  item.files = files.map((f) => ({ path: `registry/countersign/${f}`, type: /^(styles|scripts)\//.test(f) ? "registry:file" : f.startsWith("lib/") ? "registry:lib" : "registry:ui", ...(/^(styles|scripts)\//.test(f) ? { target: `~/${f}` } : {}) }));
+  if (name === "app-theme") item.registryDependencies = ["@countersign/tokens"];
   return item;
 });
 

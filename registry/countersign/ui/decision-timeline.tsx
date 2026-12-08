@@ -117,7 +117,7 @@ export function TimelineRow({ entry, line = true, selected = false, motion, draw
       className={cn(
         "font-cs-sans grid w-full grid-cols-[16px_minmax(0,1fr)_auto] gap-x-cs-3 rounded-sm px-[calc(var(--cs-density-panel-pad)-6px)] pt-cs-2 text-left",
         indent && "pl-[calc(var(--cs-density-panel-pad)+22px)]",
-        selected && "relative bg-surface-selected before:absolute before:top-cs-2 before:left-0 before:h-4 before:w-0.5 before:rounded-pill before:bg-accent-focus-ring",
+        selected && "relative bg-surface-selected before:absolute before:top-cs-2 before:left-0 before:h-4 before:w-0.5 before:rounded-full before:bg-accent-focus-ring",
         motion?.arrive && "animate-[cs-row-arrive_var(--cs-motion-duration-stream)_var(--cs-motion-easing-enter)_both,cs-wash-out_960ms_linear_var(--cs-motion-duration-stream)_both] reduce-motion:animate-none",
       )}
     >
@@ -279,8 +279,8 @@ export function DecisionTimeline({
       </div>
       {streaming && showRunControls && run ? (
         <div className="px-panel-pad pb-cs-2">
-          <div role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={run.total} aria-valuenow={run.current} aria-valuetext={`step ${run.current} of ${run.total}`} className="h-1 overflow-hidden rounded-pill bg-border-default">
-            <div className="h-full rounded-pill bg-text-secondary" style={{ width: `${Math.min(100, (run.current / run.total) * 100)}%` }} />
+          <div role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={run.total} aria-valuenow={run.current} aria-valuetext={`step ${run.current} of ${run.total}`} className="h-1 overflow-hidden rounded-full bg-border-default">
+            <div className="h-full rounded-full bg-text-secondary" style={{ width: `${Math.min(100, (run.current / run.total) * 100)}%` }} />
           </div>
         </div>
       ) : null}

@@ -102,7 +102,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
       {live ? (
         <div role="group" aria-labelledby={`${id}-sample`} className="flex flex-col gap-cs-1-5">
           <p id={`${id}-sample`} role="status" tabIndex={-1} data-next={state === "open" && ready ? "" : undefined} className="text-label-m text-text-primary outline-none">
-            {mixed(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}, and ${sample.length === 1 ? "it fits" : "they fit"} the rule` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
+            {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}, and ${sample.length === 1 ? "it fits" : "they fit"} the rule` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
           </p>
           {sample.filter((s) => state === "open" || s.answer).map((s) => {
             const open = state === "open" && !!s.evidence && (!s.answer || changing === s.id), value = picks[s.id];

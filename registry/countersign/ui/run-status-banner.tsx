@@ -72,9 +72,9 @@ export function RunStatusBanner({ state, summary, announcement, action, progress
           aria-valuemax={progress.total}
           aria-valuenow={progress.current}
           aria-valuetext={`step ${progress.current} of ${progress.total}`}
-          className="h-1 overflow-hidden rounded-pill bg-border-default"
+          className="h-1 overflow-hidden rounded-full bg-border-default"
         >
-          <div className="h-full rounded-pill bg-text-secondary" style={{ width: `${Math.min(100, (progress.current / progress.total) * 100)}%` }} />
+          <div className="h-full rounded-full bg-text-secondary" style={{ width: `${Math.min(100, (progress.current / progress.total) * 100)}%` }} />
         </div>
       ) : null}
       <span role="status" aria-live="polite" className="sr-only">{polite}</span>

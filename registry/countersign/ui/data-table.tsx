@@ -197,7 +197,7 @@ export function DataTable<Row>({
                     )}
                   >
                     {columns.map((c, i) => (
-                      <td key={c.key} role={selectable ? "gridcell" : undefined} className={cn("relative p-0", selectable && "first:rounded-l-sm last:rounded-r-sm", selected && i === 0 && "before:absolute before:top-1/2 before:left-0 before:h-3.5 before:w-0.5 before:-translate-y-1/2 before:rounded-pill before:bg-accent-focus-ring")}>
+                      <td key={c.key} role={selectable ? "gridcell" : undefined} className={cn("relative p-0", selectable && "first:rounded-l-sm last:rounded-r-sm", selected && i === 0 && "before:absolute before:top-1/2 before:left-0 before:h-3.5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-accent-focus-ring")}>
                         <Cell kind={c.kind ?? "text"} value={c.value(row)} align={c.align ?? (c.kind === "numeric" ? "end" : "start")} />
                       </td>
                     ))}

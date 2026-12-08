@@ -215,7 +215,7 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
 export function AnswerOption({ label, note, on, tag, disabled, onClick }: { label: string; note?: string; on: boolean; tag?: string; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" aria-pressed={on} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} className={cn("flex min-h-10 w-full items-center gap-cs-3 rounded-sm px-cs-3 py-cs-2 text-left max-md:min-h-12", on || tag ? "bg-surface-selected" : "bg-surface-inset not-aria-disabled:hover:bg-surface-hover", stateTransition, focusRing)}>
-      <span aria-hidden="true" className={cn("size-4 shrink-0 rounded-pill", on ? "border-[5px] border-text-primary" : "border-[1.5px] border-border-strong")} />
+      <span aria-hidden="true" className={cn("size-4 shrink-0 rounded-full", on ? "border-[5px] border-text-primary" : "border-[1.5px] border-border-strong")} />
       <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-cs-2">
         <span className="text-label-m text-text-primary">{mixed(label)}</span>
         {note ? <span className="text-caption text-text-secondary"><span className="sr-only">, </span>{mixed(note)}</span> : null}
@@ -234,7 +234,7 @@ export function SignOffHistory({ items, title = "History", formatTime = hhmm, ti
       <ol className="flex flex-col gap-cs-3">
         {items.map((h) => (
           <li key={h.id} className="flex gap-cs-2">
-            {h.state ? <Glyph state={h.state} size={16} /> : <span aria-hidden="true" data-event-dot="" className="flex size-4 shrink-0 items-center justify-center"><span className="size-1.5 rounded-pill bg-text-tertiary" /></span>}
+            {h.state ? <Glyph state={h.state} size={16} /> : <span aria-hidden="true" data-event-dot="" className="flex size-4 shrink-0 items-center justify-center"><span className="size-1.5 rounded-full bg-text-tertiary" /></span>}
             <span className="flex min-w-0 flex-col gap-cs-0-5">
               <span className={cn("text-label-m", h.state ? "text-text-primary" : "text-text-secondary")}>{mixed(h.text)}<span className="sr-only">, </span></span>
               <span className="text-data-xs text-pretty text-text-tertiary">{mixed(`${h.meta} · ${formatTime(h.at)}`)}</span>
