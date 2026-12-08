@@ -23,6 +23,8 @@ const slot = { asChild: true } as const; // spread, not a prop: see ui/dialog
  * - The queue never gives away a key fact: deskRequest() and deskGroup() only use the title, the agent and the amount.
  * - Phones: the list, then the review, then back to the same place. The browser's Back button works.
  * - Offline, or during an outage, people can read but not approve, and nothing is kept to send later.
+ * - A double press that opens a request never decides on it: the second press is ignored when it lands on the same spot
+ *   within half a second and the screen changed in between. Nobody has to wait for anything.
  * - Shortcuts only move focus. They can be turned off, and no key approves anything.
  */
 
@@ -128,11 +130,21 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
     else if (m === "list" && isPhone()) { window.scrollTo(0, scroll.current); row(current)?.focus({ preventScroll: true }); }
   });
 
+  const press = React.useRef({ at: -Infinity, x: 0, y: 0, screen: "" }), screen = `${current} ${onPhone}`;
+  const ignoreSecondPress = (e: React.MouseEvent) => {
+    const p = press.current, now = { at: e.timeStamp, x: e.clientX, y: e.clientY, screen };
+    press.current = now;
+    if (!e.detail || p.screen === screen || now.at - p.at > 500 || Math.hypot(now.x - p.x, now.y - p.y) > 24) return; // detail 0: the keyboard
+    press.current = { ...now, screen: p.screen }; // a third quick press is ignored too
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   const [help, setHelp] = React.useState(false);
   const stored = React.useSyncExternalStore(never, readKeys, () => true), [set, setKeys] = React.useState<boolean | null>(null), keys = set ?? stored;
   React.useEffect(() => {
     if (!keys) return;
-    const press = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || t.closest?.("input, textarea, select, [contenteditable=true], [role=dialog], [role=alertdialog]")) return;
       if (e.key === "?") { e.preventDefault(); setHelp(true); return; }
@@ -141,12 +153,12 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
       const from = at < 0 ? all.findIndex((b) => b.getAttribute("aria-current")) : at + (e.key === "j" ? 1 : -1);
       all[Math.max(0, Math.min(all.length - 1, from))]?.focus();
     };
-    document.addEventListener("keydown", press);
-    return () => document.removeEventListener("keydown", press);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [keys]);
 
   return (
-    <section aria-labelledby={`${id}-title`} data-review-desk="" data-view={onPhone ? "review" : "list"} className={cn("font-cs-sans flex w-full min-w-0 flex-col gap-cs-4", className)} {...props}>
+    <section aria-labelledby={`${id}-title`} data-review-desk="" data-view={onPhone ? "review" : "list"} className={cn("font-cs-sans flex w-full min-w-0 flex-col gap-cs-4", className)} {...props} onClickCapture={(e) => { ignoreSecondPress(e); props.onClickCapture?.(e); }}>
       <header className={cn("flex min-h-11 flex-wrap items-center gap-x-cs-4 gap-y-cs-2", onPhone && "max-md:sticky max-md:top-(--cs-desk-top,0px) max-md:z-20 max-md:-mx-cs-4 max-md:bg-surface-base max-md:px-cs-4")}>
         <H id={`${id}-title`} className={cn("text-heading-2 text-text-primary", onPhone && "max-md:sr-only")}>{mixed(count)}</H>
         {onPhone ? <Button variant="ghost" icon={ChevronLeft} showIcon label={count} aria-label={`Back to the list, ${count}`} className="-ml-cs-3 h-11 md:hidden" onClick={back} /> : null}

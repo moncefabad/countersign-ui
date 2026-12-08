@@ -151,6 +151,22 @@ test.describe("review desk", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("phone: a double tap on a row opens the request, and never approves it", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 700 }, hasTouch: true }), page = await context.newPage();
+    await open(page, "/demos/desk");
+    for (const y of [290, 310, 330]) { // where Approve turns up once the request is open
+      await row(page, "Deploy").waitFor();
+      await page.evaluate((to) => { document.body.style.paddingBottom = "900px"; const e = [...document.querySelectorAll("[data-row]")].find((x) => x.textContent!.includes("Deploy"))!; window.scrollBy(0, e.getBoundingClientRect().top + 30 - to); }, y);
+      for (let i = 0; i < 2; i++) { await page.touchscreen.tap(120, y); await page.waitForTimeout(60); }
+      await expect(page.locator("[data-sign-off-panel]")).toHaveAttribute("data-state", "needs-review");
+      await page.goBack();
+    }
+    await row(page, "Deploy").click();
+    await btn(page, "Approve").click(); // a single tap still works
+    await expect(btn(page, /^Next:/)).toBeVisible();
+    await context.close();
+  });
+
   test("phone: the list, the review, and Back to the same place", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 420 });
     await open(page, "/demos/desk");
