@@ -267,6 +267,21 @@ describe("things happening at once, and saves that fail", () => {
     await Promise.all([run(s, paid), run(s, paid), run(s, paid)]);
     expect(paid.sort()).toEqual([...s.ids].sort());
   });
+  it("approved, then the store fails, then a sampled request is rejected: that one doesn't run, the others do, because the approval came first", async () => {
+    const s = await setup(5), [p] = picked(await s.g()), paid: string[] = [];
+    await doSample(s);
+    const down: Stores = { groups: s.stores.groups, reviews: { load: s.stores.reviews.load, save: () => { throw new Error("down"); } } };
+    expect((await signGroup(down, "g", { by: SAM, items: s.ids, at })).ok).toBe(true);
+    expect(await s.view()).toMatchObject({ state: "saving", unsaved: 5 });
+    expect((await alone(s, p, DANA, "reject")).ok).toBe(true);
+    await run(s, paid);
+    expect(paid.sort()).toEqual(s.ids.filter((x) => x !== p).sort());
+    expect(status(await s.review(p), at)).toMatchObject({ state: "rejected", signatures: [] });
+    expect(await s.view()).toMatchObject({ state: "signed", unsaved: 0, left: [{ id: p, reason: "Dana Okafor rejected it" }], record: expect.stringContaining("Sam Reyes signed 4 refunds") });
+    const before = await setup(5), [q] = picked(await before.g()); // the same rejection first: the whole group stops
+    await doSample(before); await alone(before, q, DANA, "reject");
+    expect(code(await approve(before))).toBe("stopped");
+  });
   it("finishing days later doesn't sign a request that expired meanwhile", async () => {
     const s = await setup(2, { open: 1, extra: [await make("soon", refund(70), { expiresAt: "2026-12-10T11:00:00Z" })] });
     await doSample(s);

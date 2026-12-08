@@ -72,6 +72,7 @@ if (ran.ok) for (const r of ran.results) if (!r.ok) report(r.id, r.reason);`}</C
           <p><strong>Everybody gets the same sample, and answers it themselves.</strong> One answer that doesn’t fit stops the group for everyone. So does rejecting a sampled request on its own.</p>
           <p><strong>Nobody can get an easier sample.</strong> It’s stored, and the same request content is never in two groups. If a sampled request leaves, its replacement is picked at random and stored too.</p>
           <p>If a request changes, expires or is decided by someone else, it leaves the group and the panel says why. If your server stops halfway, call <code>finishGroup()</code> or <code>runGroup()</code>: they finish what was decided, and nothing is signed or run twice.</p>
+          <p><strong>An approval counts from the moment it’s saved on the group,</strong> before the signatures are. Say Sam approves 11 refunds, your store fails before the signatures are saved, and Dana then rejects one of the sampled refunds. That one doesn’t run. The other 10 still do when you finish the group, because the approval came first. If Dana had rejected it before the approval, the whole group would have stopped. To stop the others now, reject each one before you call <code>finishGroup()</code> or <code>runGroup()</code>.</p>
           <p>The group store works like the review store: <code>save(group, expected)</code> writes only if the stored group still has that many events.</p>
         </Prose>
       </section>
@@ -94,7 +95,7 @@ if (ran.ok) for (const r of ran.results) if (!r.ok) report(r.id, r.reason);`}</C
       <section aria-labelledby="limits" className="flex flex-col gap-cs-4">
         <SectionHeading id="limits" title="What it can’t do" sub="Read this before you rely on it." />
         <Prose>
-          <p><strong>It can’t tell whether someone read the evidence.</strong> It records what was shown and what they answered.</p>
+          <p><strong>It can’t tell whether someone read the evidence, or answered correctly.</strong> It records what was shown and what they answered. “Your answers fit the rule” is about the answers, not the refunds.</p>
           <p><strong>It can’t replace a better rule.</strong> If your app can read the evidence itself, check all of them and skip the person.</p>
           <p><strong>It can’t recognise the same refund under a new id.</strong> An agent that proposes it again as a new request gets a new sample. Fix the rule after a group is stopped.</p>
           <p><strong>It can’t stop what’s already approved.</strong> If someone finds a problem after the approval, the requests may already be running.</p>

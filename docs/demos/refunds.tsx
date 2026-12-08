@@ -37,10 +37,11 @@ function Story({ onReset }: { onReset: () => void }) {
   const answered = view?.sample.filter((s) => s.answer).length ?? 0, ran = view?.items.some((i) => i.state === "executed");
   const stopped = view?.state === "stopped", end = stopped || ran || view?.state === "sent-back" || view?.state === "split";
   const paid = view?.items.filter((i) => i.state === "executed" && DELIVERED.includes(i.id)) ?? [], overlooked = view?.sample.find((s) => DELIVERED.includes(s.id) && s.answer !== "Delivered");
-  const wasDelivered = view?.sample.some((s) => DELIVERED.includes(s.id) && s.answer === "Delivered");
+  const stopper = view?.sample.find((s) => s.answer === "Delivered" || s.answer === "I can’t tell"), arrived = !!stopper && DELIVERED.includes(stopper.id);
   const guide: [string, string] = !view ? ["1 of 2", "Picking 3 at random…"]
     : ran ? ["End", !paid.length ? "They ran, and none of them were wrong. You took out the bad ones." : overlooked ? `They ran, and ${paid.length} were wrong: ${totalOf(paid)} for parcels that had arrived. One of them was ${overlooked.title.replace("Refund ", "")}, which you opened.` : `They ran, and ${paid.length} were wrong: ${totalOf(paid)} for parcels that had arrived. None of the ones you opened showed it. With 3, that happens ${missed}% of the time.`]
-    : stopped && !wasDelivered ? ["End", "Stopped. That parcel really hadn’t arrived, but 5 of the others had: the tracking feed was down."]
+    : stopped && arrived && stopper?.answer !== "Delivered" ? ["End", "Stopped. That parcel had arrived, and so had 4 of the others: the tracking feed was down."]
+    : stopped && !arrived ? ["End", "Stopped. That parcel really hadn’t arrived, but 5 of the others had: the tracking feed was down."]
     : stopped ? ["Caught", "The tracking feed was down, so the rule was wrong. 5 of these 11 parcels had arrived."]
     : view.state === "sent-back" ? ["End", "Nothing was refunded. The agent has to check all 11 again."]
     : view.state === "split" ? ["End", "Nothing was refunded. Each one now needs its own decision."]

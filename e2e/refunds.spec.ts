@@ -74,6 +74,22 @@ for (const [width, height] of [[1440, 900], [1024, 800], [390, 844], [320, 640]]
   });
 }
 
+test("a wrong answer: the panel doesn't vouch for it, and the end says which one it was", async ({ page }) => {
+  await picks(page, 0); // lost, delivered, returned
+  await open(page, "/demos/refunds");
+  for (const [record, a] of [["Lost", "Lost"], ["Delivered 1 Dec", "Lost"], ["Returned", "Returned"]]) { await btn(page, openNext).first().click(); await expect(page.locator("[data-evidence]")).toContainText(record); await btn(page, a).click(); await btn(page, /^Save answer/).click(); await expect(btn(page, /^Saved answer/)).toBeVisible(); }
+  await expect(panel(page)).toContainText("You opened 3. Your answers fit the rule.");
+  await btn(page, "Approve 11 refunds").click();
+  await expect(page.locator("[data-guide]")).toContainText("One of them was order 7702, which you opened.");
+});
+
+test("“I can’t tell” for a parcel that had arrived says so", async ({ page }) => {
+  await picks(page, 1);
+  await open(page, "/demos/refunds");
+  await btn(page, openNext).first().click(); await btn(page, "I can’t tell").click(); await btn(page, /^Save answer/).click();
+  await expect(page.locator("[data-guide]")).toContainText("That parcel had arrived, and so had 4 of the others");
+});
+
 test("the chance control works its numbers out", async ({ page }) => {
   await picks(page, 1); // the first pick is a delivered one
   await open(page, "/demos/refunds");

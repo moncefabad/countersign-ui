@@ -800,7 +800,7 @@ Many ordinary requests that passed the same rule, approved together after openin
 **Do**
 
 - Look the evidence up when it's opened, at the source. If the rule's own data was wrong, people would be shown the same mistake.
-- Ask what the evidence says, with more than one answer that fits, so people have to read it.
+- Ask what the evidence says, with more than one answer that fits, so there's a reason to read it.
 - Set the odd ones apart with your own rules, and always say why.
 - Use chanceToNotice() to decide how many to open.
 
@@ -814,6 +814,7 @@ Many ordinary requests that passed the same rule, approved together after openin
 **Copy**
 
 - "Sam Reyes signed 11 refunds, $412.50 in total, and opened 3".
+- "You opened 3. Your answers fit the rule." Never "they fit the rule": the answers may be wrong.
 - "Nobody has looked at the other 8."
 - "This is to notice a wrong rule, not to find one bad refund."
 

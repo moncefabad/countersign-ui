@@ -20,7 +20,8 @@ import { AnswerOption } from "@/registry/countersign/ui/sign-off-panel";
  * live in that core and on your server, not here.
  *
  * - The sample is for noticing a wrong rule, not for finding one bad request. The panel says so, and never says "safe".
- * - Each opened request shows its evidence and asks a question about it.
+ * - Each opened request shows its evidence and asks a question about it. The panel only repeats what the person
+ *   answered ("Your answers fit the rule"): it can't know whether the answers are right.
  * - Approve comes after the sample in the page, on phones too. It isn't pinned.
  * - Saving an answer moves nothing: the request stays open until the next one is. If it folded away at once, Approve
  *   would slide under the pointer, and a double click on "Save answer" would approve the group.
@@ -109,7 +110,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
       {live ? (
         <div role="group" aria-labelledby={`${id}-sample`} className="flex flex-col gap-cs-1-5">
           <p id={`${id}-sample`} role="status" tabIndex={-1} data-next={state === "open" && ready ? "" : undefined} className="text-label-m text-text-primary outline-none">
-            {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}, and ${sample.length === 1 ? "it fits" : "they fit"} the rule` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
+            {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}. Your ${sample.length === 1 ? "answer fits" : "answers fit"} the rule.` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
           </p>
           {sample.filter((s) => state === "open" || s.answer).map((s) => {
             const open = isOpen(s), value = pickOf(s), same = saved(s);

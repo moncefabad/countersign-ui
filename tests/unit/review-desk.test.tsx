@@ -58,6 +58,14 @@ describe("group review panel", () => {
     expect(results).toHaveTextContent("It changed after it was signed, so it won’t run");
     expect(results).toHaveTextContent("9 refunds ran · $352.50");
   });
+  it("only repeats what the person answered, because an answer can be wrong", () => {
+    const wrong = GROUP.sample.map((s) => ({ ...s, evidence: [{ label: "Carrier", value: "Delivered 2 Dec, 14:10" }], answer: "Lost" }));
+    const { rerender } = render(<GroupReviewPanel view={{ ...GROUP, sample: wrong }} />);
+    expect(screen.getByText("You opened 3. Your answers fit the rule.")).toHaveAttribute("role", "status"); // what a screen reader hears
+    rerender(<GroupReviewPanel view={{ ...GROUP, sample: wrong.slice(0, 1) }} />);
+    expect(screen.getByText("You opened 1. Your answer fits the rule.")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/they fit|it fits|fit the rule, and/i);
+  });
   it("signs only what's still ticked, and not before the sample is answered", async () => {
     const user = userEvent.setup(), onSign = vi.fn(), done = GROUP.sample.map((s) => ({ ...s, evidence: [{ label: "Carrier", value: "Lost" }], answer: "Lost" }));
     const { rerender } = render(<GroupReviewPanel view={GROUP} onSign={onSign} />);

@@ -19,7 +19,12 @@ import { aloneBecause, current, runOnce, sendBack, sign, status, update, type Au
  *   call finishGroup() or runGroup(): they finish what was decided, and nothing is signed or run twice.
  * - What happened is read from the requests themselves, so the record only counts what was really signed.
  *
- * What it can't do: know whether the person read the evidence. If your app can read the evidence itself, fix the rule
+ * An approval counts from the moment it's saved on the group, before the signatures are. Say Sam approves, the store fails
+ * before the signatures are saved, and Dana then rejects a sampled request on its own. That request isn't signed and
+ * doesn't run. The others still do once finishGroup() or runGroup() picks them up, because the approval came first. The
+ * same rejection before the approval would have stopped the whole group.
+ *
+ * What it can't do: know whether the person read the evidence, or answered correctly. If your app can read the evidence itself, fix the rule
  * instead of asking a person.
  */
 
