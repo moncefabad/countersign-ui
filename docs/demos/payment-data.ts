@@ -1,5 +1,5 @@
 import { agent } from "@/registry/countersign/lib/decision";
-import { authorize, current, memoryClaims, openReview, revise, sign, type Outcome, type RequestContent, type Review, type Signer } from "@/registry/countersign/lib/review";
+import { authorize, current, memoryClaims, memoryStore, openReview, revise, runOnce, sign, type Outcome, type RequestContent, type Review, type Signer } from "@/registry/countersign/lib/review";
 
 // Fictional people, supplier and bank accounts. Nothing is sent or saved.
 export const SAM: Signer = { kind: "person", name: "Sam Reyes", id: "u-sam" };
@@ -43,11 +43,11 @@ export const newPayment = () => openReview({ id: "pay-INV-2207", proposedBy: age
 const must = (o: Outcome): Review => { if (!o.ok) throw new Error(o.reason); return o.review; };
 const signAs = (r: Review, by: Signer, n: number) => sign(r, { by, at: at(n), revision: current(r).revision, fingerprint: current(r).fingerprint, answer: { picked: "4410" } });
 const signedByBoth = async () => must(signAs(must(signAs(await newPayment(), SAM, 1)), DANA, 2));
-const run = (r: Review, claim = memoryClaims(), revision?: number) => authorize(r, { now: at(4), load: () => paymentContent("4410"), claim, revision });
+const last = { now: () => at(4), load: () => paymentContent("4410") };
 
 export const CHEATS: { id: string; label: string; attempt: () => Promise<{ ok: boolean; reason?: string }> }[] = [
   { id: "twice", label: "Sign twice as Sam", attempt: async () => signAs(must(signAs(await newPayment(), SAM, 1)), SAM, 2) },
   { id: "agent", label: "Sign as the agent", attempt: async () => signAs(await newPayment(), { kind: "agent", name: "Payables agent", id: "agent" } as unknown as Signer, 1) },
-  { id: "old", label: "Run the old version", attempt: async () => run(must(await revise(await signedByBoth(), { content: paymentContent("7731"), by: "Supplier record", what: "Bank account changed", at: at(3) })), undefined, 1) },
-  { id: "again", label: "Run it twice", attempt: async () => { const r = await signedByBoth(), claim = memoryClaims(); await run(r, claim); return run(r, claim); } },
+  { id: "old", label: "Run the old version", attempt: async () => authorize(must(await revise(await signedByBoth(), { content: paymentContent("7731"), by: "Supplier record", what: "Bank account changed", at: at(3) })), { now: at(4), load: last.load, claim: memoryClaims(), revision: 1 }) },
+  { id: "again", label: "Run it twice", attempt: async () => { const r = await signedByBoth(), store = memoryStore(r), pay = { ...last, claim: memoryClaims(), run: () => "Paid" }; await runOnce(store, r.id, pay); return runOnce(store, r.id, pay); } },
 ];

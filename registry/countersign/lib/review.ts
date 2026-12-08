@@ -14,7 +14,11 @@ import { isHuman, type AgentActor, type AnyDecisionState, type HumanActor } from
  * - Only a person signs. An agent, a check or a system is refused, even from JavaScript.
  * - High-risk requests need their key fact answered. A new or changed key fact needs a confirmation.
  * - authorize() runs last, on your server, just before the action. It rebuilds the request from its source and
- *   refuses if anything the signers were shown is different now.
+ *   refuses if anything the signers were shown is different now. A request runs once, whatever its version.
+ *
+ * The safe way to use it: update() for every change, and runOnce() to run it. update() saves only if nobody else has
+ * saved since it read, so a rejection can't be lost to a signature made at the same moment. runOnce() calls
+ * authorize(), runs the action and records what happened.
  *
  * What this is not: the fingerprint detects changes, it doesn't prove who signed. People are told apart by the id
  * your app gives them, so your sign-in decides what that's worth. "Called the number on file" is the person's own
@@ -91,7 +95,7 @@ export type Review = {
   events: ReviewEvent[];
 };
 
-export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty";
+export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty" | "busy" | "not-found";
 export type Refusal = { ok: false; code: RefusalCode; reason: string };
 export type Outcome = { ok: true; review: Review } | Refusal;
 
@@ -130,10 +134,22 @@ function checkContent(c: RequestContent) {
     if (!k.changed.confirmations.some((x) => !x.confirms)) throw new Error("keyFact.changed.confirmations needs a choice with confirms: false, such as “Not confirmed”.");
     return; // a changed value is shown straight away, so nothing is hidden
   }
-  const target = k.choices.find((x) => x.value === k.value);
-  if (!target || k.choices.length < 2) throw new Error("keyFact.choices needs the real value and at least one real alternative. If the value is new, describe it in keyFact.changed.");
-  const shown = [c.title, c.consequence ?? "", ...c.facts.filter((f) => !f.key).flatMap((f) => [f.label, f.value])].join("\n").toLowerCase();
-  if (shown.includes(target.label.toLowerCase()) || shown.includes(k.value.toLowerCase())) throw new Error(`“${target.label}” is the answer to “${k.question}”, so it can't be in the title, the consequence or an ordinary fact. Mark that fact key: true.`);
+  if (!k.choices.some((x) => x.value === k.value)) throw new Error("keyFact.value isn't one of keyFact.choices. A value that's new or unknown has to be described in keyFact.changed, so people are asked how it was confirmed.");
+  const leak = process.env.NODE_ENV === "production" ? null : givesAwayAnswer(c);
+  if (leak) console.warn(`Countersign: ${leak}`);
+}
+
+/**
+ * Does something on screen give away the key fact before it's asked about? Returns what, or null. Warns in development;
+ * use it in your own tests. It never stops a request, because real data can match by chance (an account "Main", a
+ * supplier on Main Street). It looks for the answer's whole label, so an invoice INV-4410 doesn't match "Ending 4410".
+ */
+export function givesAwayAnswer(c: RequestContent): string | null {
+  const k = c.keyFact, label = k?.choices.find((x) => x.value === k.value)?.label.trim().toLowerCase();
+  if (!k || k.changed || !label) return null;
+  const has = (text: string | undefined) => ` ${(text ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `.includes(` ${label.replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `);
+  const where = has(c.title) ? "the title" : has(c.consequence) ? "the consequence" : c.facts.find((f) => !f.key && has(f.value))?.label;
+  return where ? `the answer to “${k.question}” is already in ${where}. If that's a fact, mark it key: true.` : null;
 }
 
 const copy = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
@@ -162,7 +178,13 @@ export async function revise(review: Review, change: { content: RequestContent; 
   return { ok: true, review: { ...review, versions: [...review.versions, next], events: [...review.events, { type: "changed", at: change.at, by: change.by, revision: next.revision, what: change.what, reply: change.reply }] } };
 }
 
+/** The newest version. */
 export const current = (review: Review): Version => review.versions[review.versions.length - 1];
+
+type RunEvent = Extract<ReviewEvent, { type: "executed" | "not-executed" }>;
+const runOf = (review: Review) => review.events.find((e): e is RunEvent => e.type === "executed" || e.type === "not-executed");
+/** The version to show: the one that ran, even if the request changed during the run. Otherwise the newest. */
+const shown = (review: Review): Version => { const run = runOf(review); return (run && review.versions.find((v) => v.revision === run.revision)) ?? current(review); };
 
 // ---------- state ----------
 
@@ -199,11 +221,16 @@ export function status(review: Review, now: string): ReviewStatus {
     else if (e.type === "withdrawn") { const i = live.findIndex((s) => s.by.id === e.by.id); if (i > -1) live.splice(i, 1); }
     else if (e.type !== "proposed") state = e.type;
   }
+  const run = runOf(review);
+  if (run) { // it ran: what counts is what was signed for that version, whatever happened to the request meanwhile
+    const all = [...voided, ...live], ran = all.filter((x) => x.covers.revision === run.revision);
+    return { state: run.type, closed: true, word: run.type === "executed" ? "done" : "finished with an error", needed: shown(review).content.policy.signatures, signatures: ran, voided: all.filter((x) => !ran.includes(x)) };
+  }
   const needed = v.content.policy.signatures;
   if (state === "needs-review" && live.length >= needed) state = "approved";
-  const ended = state === "rejected" || state === "executed" || state === "not-executed";
+  const ended = state === "rejected";
   if (!ended && review.expiresAt && !(Date.parse(now) < Date.parse(review.expiresAt))) state = "expired"; // an unreadable date counts as expired
-  const word = { rejected: "rejected", executed: "done", "not-executed": "finished with an error", expired: "expired" }[state as string] ?? "open";
+  const word = state === "rejected" || state === "expired" ? state : "open";
   return { state, closed: ended || state === "expired", word, needed, signatures: live, voided };
 }
 
@@ -250,13 +277,15 @@ export function sendBack(review: Review, a: Act & { question: string }): Outcome
 
 // ---------- the last check ----------
 
-export type Authorized = { ok: true; /** Frozen. Run exactly this; don't look anything up again. */ input: unknown; key: string; signatures: Signature[] };
+export type Authorized = { ok: true; /** Frozen. Run exactly this; don't look anything up again. */ input: unknown; /** The request id. Pass it on as the idempotency key if the other side takes one. */ key: string; /** The version that runs. recordRun() needs it. */ revision: number; signatures: Signature[] };
 
 /**
  * Call this on your server, in the same place that runs the action, just before it runs.
  * - `review` comes from your own store, never from the browser.
  * - `load` rebuilds the request from its source: look the supplier, the account and the amounts up again.
- * - `claim` reserves the key once, for good (a unique row in your database). Return false if it's already taken.
+ * - `claim` reserves the request id once, for good (a unique row in your database). Return false if it's already taken.
+ *   It's the id, not the version, so a change that lands during a run can't start a second one.
+ * Then save the outcome with recordRun(). runOnce() does all of it.
  */
 export async function authorize(review: Review, o: { now: string; load: () => RequestContent | Promise<RequestContent>; claim: (key: string) => boolean | Promise<boolean>; revision?: number }): Promise<Authorized | Refusal> {
   const v = current(review), s = status(review, o.now);
@@ -267,9 +296,8 @@ export async function authorize(review: Review, o: { now: string; load: () => Re
   if (s.state !== "approved") return no("waiting", s.state === "sent-back" ? "It was sent back, and it's waiting for the agent." : `It has ${s.signatures.length} of ${s.needed} signatures. Nothing ran.`);
   const now = copy(await o.load());
   if ((await fingerprint(review.id, now)) !== v.fingerprint || (await fingerprint(review.id, v.content)) !== v.fingerprint) return no("changed", "Something changed after it was signed, so it didn't run. It needs to be signed again.");
-  const key = `${review.id}:${v.revision}`;
-  if (!(await o.claim(key))) return no("already-ran", "This already ran. It won't run twice.");
-  return { ok: true, input: freeze(now.action.input), key, signatures: s.signatures };
+  if ((await o.claim(review.id)) !== true) return no("already-ran", "This already ran, or it's running now. It won't run twice.");
+  return { ok: true, input: freeze(now.action.input), key: review.id, revision: v.revision, signatures: s.signatures };
 }
 
 function freeze<T>(v: T): T {
@@ -277,11 +305,92 @@ function freeze<T>(v: T): T {
   return v;
 }
 
-/** Record what happened after authorize() said yes. */
-export const recordRun = (review: Review, r: { at: string; result: string } | { at: string; error: string }): Review => ({
-  ...review,
-  events: [...review.events, "error" in r ? { type: "not-executed", at: r.at, revision: current(review).revision, error: r.error } : { type: "executed", at: r.at, revision: current(review).revision, result: r.result }],
-});
+/**
+ * Record what happened after authorize() said yes, for success and for failure. Pass the newest stored review (use
+ * update()) and the revision from authorize(): the request may have changed, or even been rejected, during the run,
+ * and none of that is lost. The first outcome stands.
+ */
+export function recordRun(review: Review, r: { revision: number; at: string } & ({ result: string } | { error: string })): Outcome {
+  if (runOf(review)) return { ok: true, review };
+  if (!review.versions.some((v) => v.revision === r.revision)) return no("not-found", `There's no version ${r.revision} of this request.`);
+  return add(review, "error" in r ? { type: "not-executed", at: r.at, revision: r.revision, error: r.error } : { type: "executed", at: r.at, revision: r.revision, result: r.result });
+}
+
+// ---------- the safe way ----------
+
+export type ReviewStore = {
+  load: (id: string) => Review | undefined | Promise<Review | undefined>;
+  /**
+   * Save only if the stored review still has `expected` events (0: it doesn't exist yet), in one step, and say whether
+   * it saved. In SQL: UPDATE reviews SET data = ?, events = ? WHERE id = ? AND events = expected.
+   */
+  save: (review: Review, expected: number) => boolean | Promise<boolean>;
+};
+
+/**
+ * Every change goes through here: read, change, save if nobody else saved first, otherwise read again and retry. So
+ * when two people act at once, the second one's action is judged against what the first one did.
+ */
+export async function update(store: ReviewStore, id: string, change: (review: Review) => Outcome | Promise<Outcome>, tries = 10): Promise<Outcome> {
+  for (let i = 0; i < tries; i++) {
+    const review = await store.load(id);
+    if (!review) return no("not-found", "There's no request with this id.");
+    const next = await change(review);
+    if (!next.ok || next.review === review || (await store.save(next.review, review.events.length)) === true) return next;
+  }
+  return no("busy", "Other people are changing this request right now. Nothing was saved. Try again.");
+}
+
+/**
+ * Check, run and record, once. Returns the output, or a refusal if it didn't run. If the action throws, the failure is
+ * recorded and the error thrown again. A failed run isn't retried, because the other side may have acted: find out,
+ * then make a new request with a new id.
+ */
+export async function runOnce<R, O>(store: ReviewStore, id: string, o: {
+  load: () => RequestContent | Promise<RequestContent>;
+  claim: (key: string) => boolean | Promise<boolean>;
+  /** Gets action.input exactly as it was signed, frozen. Looking things up again here reopens the gap. */
+  run: (input: R, ctx: Authorized) => O | Promise<O>;
+  /** The outcome in words, for the history: "Paid to the account ending 4410". */
+  describe?: (output: O) => string;
+  now?: () => string;
+  /** It ran, but the outcome couldn't be saved. The output is still returned. Default: console.error. */
+  onUnsaved?: (info: { id: string; revision: number; outcome: string; error: unknown }) => void;
+}): Promise<{ ok: true; output: O } | Refusal> {
+  const now = o.now ?? (() => new Date().toISOString());
+  const review = await store.load(id);
+  if (!review) return no("not-found", "Nobody has reviewed this, so it didn't run.");
+  const yes = await authorize(review, { now: now(), load: o.load, claim: o.claim });
+  if (!yes.ok) return yes;
+  // From here it may have run, so a problem while saving must never look like "it didn't run", or hide the real error.
+  const record = async (r: { result: string } | { error: string }) => {
+    let error: unknown;
+    try {
+      const saved = await update(store, id, (x) => recordRun(x, { revision: yes.revision, at: now(), ...r }), 50);
+      if (saved.ok) return;
+      error = new Error(saved.reason);
+    } catch (e) { error = e; }
+    const info = { id, revision: yes.revision, outcome: "error" in r ? r.error : r.result, error };
+    if (o.onUnsaved) o.onUnsaved(info); else console.error("Countersign: this ran, but its outcome wasn't saved.", info);
+  };
+  let output: O;
+  try {
+    output = await o.run(yes.input as R, yes);
+  } catch (e) {
+    await record({ error: e instanceof Error ? e.message : String(e) });
+    throw e;
+  }
+  let result = "Done";
+  try { result = o.describe?.(output) ?? result; } catch { /* the wording failed, not the action */ }
+  await record({ result });
+  return { ok: true, output };
+}
+
+/** For tests and demos: saves like a database would, in one step. */
+export function memoryStore(...reviews: Review[]): ReviewStore {
+  const all = new Map(reviews.map((r) => [r.id, r]));
+  return { load: (id) => all.get(id), save: (r, expected) => ((all.get(r.id)?.events.length ?? 0) === expected ? (all.set(r.id, r), true) : false) };
+}
 
 /** For tests and demos. In production use a unique row in your database. */
 export function memoryClaims() {
@@ -324,7 +433,7 @@ export type ReviewView = {
  * aren't hidden by the UI, they aren't in the data.
  */
 export function viewFor(review: Review, viewer: Signer, now: string): ReviewView {
-  const v = current(review), s = status(review, now);
+  const v = shown(review), s = status(review, now);
   const mine = s.signatures.some((x) => x.by.id === viewer.id);
   const decided = mine || s.state !== "needs-review";
   const blocked = s.state !== "needs-review" || mine ? undefined : review.requestedBy?.id === viewer.id ? "You asked for this, so someone else has to sign it." : undefined;
@@ -340,7 +449,7 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
       case "changed": n = 0; return item(e.what, `version ${e.revision} · ${e.by}`);
       case "signed": {
         const at = `version ${e.signature.covers.revision}`;
-        if (e.signature.covers.revision < v.revision) return item(`${e.signature.by.name} signed ${at}`, "no longer counts");
+        if (e.signature.covers.revision !== v.revision) return item(`${e.signature.by.name} signed ${at}`, "no longer counts");
         n += 1;
         const said1 = said(e.signature);
         if (!decided) return item(`${n} of ${s.needed} signed`, at);

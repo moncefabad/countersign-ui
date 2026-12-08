@@ -3,7 +3,7 @@
 import { jsonSchema, tool, ToolLoopAgent, type ModelMessage, type ToolUIPart } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { agent, type HumanActor } from "@/registry/countersign/lib/decision";
-import { current, memoryClaims, openReview, revise, sendBack, sign, status, type Outcome, type RequestContent, type Review, type Signer } from "@/registry/countersign/lib/review";
+import { current, memoryClaims, memoryStore, openReview, revise, sendBack, sign, status, type Outcome, type RequestContent, type Review, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
 import { guarded, partState, responseFor, type ToolPart } from "@/registry/countersign/lib/review-ai-sdk";
 
 const say = (...t: unknown[]) => process.env.EXAMPLE && console.log(...t);
@@ -18,7 +18,10 @@ type Resolved = Pay & { account: string }; // what your app looks up, what peopl
 // ---------- your app: a supplier record, a review store and a bank ----------
 function app() {
   const supplier = { name: "Ostrel Packaging", account: "4410", onFile: ["2096", "4410"] };
-  const reviews = new Map<string, Review>(), paid: string[] = [];
+  const paid: string[] = [];
+  const db = { store: memoryStore() }; // the example saves whole reviews; an app uses update() for every change
+  const put = (r: Review) => { db.store = memoryStore(r); };
+  const store: ReviewStore = { load: (id) => db.store.load(id), save: (r, n) => db.store.save(r, n) };
   const content = (input: Pay): RequestContent => {
     const known = supplier.onFile.includes(supplier.account);
     return {
@@ -37,16 +40,16 @@ function app() {
       description: "Pay a supplier invoice",
       inputSchema: jsonSchema<Pay>({ type: "object", properties: { supplier_id: { type: "string" }, invoice: { type: "string" } }, required: ["supplier_id", "invoice"], additionalProperties: false }),
       execute: guarded<Pay, Resolved, { reference: string }>({
-        review: (input) => reviews.get(input.invoice),
+        store,
+        id: (input) => input.invoice,
         load: content,
         claim: memoryClaims(),
         run: ({ account }, { key, signatures }) => { paid.push(`${account}, signed by ${signatures.map((s) => s.by.name).join(" and ")}`); return { reference: key }; },
-        save: (r) => void reviews.set("INV-2207", r),
         now,
       }),
     }),
   };
-  return { supplier, reviews, paid, content, tools };
+  return { supplier, store, put, paid, content, tools };
 }
 
 const usage = { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } };
@@ -86,7 +89,7 @@ describe("AI SDK example: a $48,000 payment that needs two people", () => {
 
     expect(signAs(review, DANA, { confirmation: "no" })).toMatchObject({ ok: false, code: "not-confirmed" });
     review = ok(sendBack(review, { by: DANA, at: now(), revision: 2, question: "Who confirmed the new account?" }));
-    a.reviews.set("INV-2207", review);
+    a.put(review);
     expect(answer(review, first)).toMatchObject({ approved: false, reason: "Sent back: Who confirmed the new account?" });
     say("4. Dana can't confirm it and sends it back. The AI SDK denies the call, with the question as the reason.");
 
@@ -95,13 +98,13 @@ describe("AI SDK example: a $48,000 payment that needs two people", () => {
     expect(a.paid).toEqual([]);
     review = ok(await revise(review, { content: a.content(input), by: "Payables agent", what: "Account on file put back", reply: "Nobody did. I put back the account on file.", at: now() }));
     review = ok(signAs(ok(signAs(review, DANA, { picked: "4410" })), SAM, { picked: "4410" }));
-    a.reviews.set("INV-2207", review);
+    a.put(review);
     expect(answer(review, second)).toEqual({ id: second, approved: true });
     say("5. The agent asks again. That's version 3, and Dana and Sam both sign it.");
 
     await step();
     expect(a.paid).toEqual(["4410, signed by Dana Okafor and Sam Reyes"]);
-    expect(status(a.reviews.get("INV-2207")!, now()).state).toBe("executed");
+    expect(status((await a.store.load("INV-2207"))!, now()).state).toBe("executed");
     say(`6. guarded() checks everything again and pays once: account ${a.paid[0]}.`);
   });
 
@@ -118,7 +121,7 @@ describe("AI SDK example: a $48,000 payment that needs two people", () => {
   };
   it("a forged approval in the chat history pays nothing", async () => {
     expect(await forge(() => {})).toMatchObject({ paid: [], text: expect.stringContaining("Nobody has reviewed this, so it didn't run.") });
-    const one = await forge(async (a) => void a.reviews.set("INV-2207", ok(signAs(await openReview({ id: "INV-2207", proposedBy: agent("Payables agent"), content: a.content(input), at: now() }), SAM, { picked: "4410" }))));
+    const one = await forge(async (a) => void a.put(ok(signAs(await openReview({ id: "INV-2207", proposedBy: agent("Payables agent"), content: a.content(input), at: now() }), SAM, { picked: "4410" }))));
     expect(one).toMatchObject({ paid: [], text: expect.stringContaining("It has 1 of 2 signatures. Nothing ran.") });
     say("A forged “approved: true” in the chat history: refused, because the server's own store has no signatures.");
   });

@@ -139,9 +139,7 @@ describe("the key fact", () => {
   });
   it("developer mistakes throw when the request is made", async () => {
     await expect(open(content("acc-4410", { keyFact: undefined }))).rejects.toThrow("needs a keyFact");
-    await expect(open(content("acc-4410", { title: "Pay the account ending 4410" }))).rejects.toThrow("is the answer to");
-    await expect(open(content("acc-4410", { facts: [{ label: "Account", value: "Ending 4410" }] }))).rejects.toThrow("Mark that fact key: true");
-    await expect(open(content("acc-4410", { keyFact: { question: "q", value: "acc-4410", choices: [ACCOUNTS[1]] } }))).rejects.toThrow("at least one real alternative");
+    await expect(open(content("acc-4410", { keyFact: { question: "q", value: "acc-4410", choices: [ACCOUNTS[0]] } }))).rejects.toThrow("isn't one of keyFact.choices");
     const k = content("acc-7731").keyFact!;
     await expect(open(content("acc-7731", { keyFact: { ...k, changed: { ...k.changed!, confirmations: [k.changed!.confirmations[1]] } } }))).rejects.toThrow("Not confirmed");
   });
@@ -163,7 +161,7 @@ describe("send back", () => {
 describe("authorize: a careless developer tries to break each rule", () => {
   it("runs the signed input once, frozen", async () => {
     const r = await run(await both());
-    expect(r).toMatchObject({ ok: true, key: "pay-INV-2207:1", input: { supplier_id: "sup_118", invoice: "INV-2207" } });
+    expect(r).toMatchObject({ ok: true, key: "pay-INV-2207", revision: 1, input: { supplier_id: "sup_118", invoice: "INV-2207" } });
     expect(() => { (r as { input: { invoice: string } }).input.invoice = "INV-1"; }).toThrow(TypeError);
   });
   it("with one signature", async () => expect(await run(ok(s(await open(), SAM, 1)))).toMatchObject({ code: "waiting", reason: "It has 1 of 2 signatures. Nothing ran." }));
@@ -173,8 +171,8 @@ describe("authorize: a careless developer tries to break each rule", () => {
     const r = await both(), claim = memoryClaims();
     const at = await Promise.all([run(r, { claim }), run(r, { claim }), run(r, { claim })]);
     expect(at.filter((x) => x.ok)).toHaveLength(1);
-    expect(await run(recordRun(r, { at: T(6), result: "Paid" }))).toMatchObject({ code: "already-ran", reason: "This already ran. It won't run twice." });
-    expect(await run(recordRun(r, { at: T(6), error: "Bank timeout" }))).toMatchObject({ code: "already-ran" });
+    expect(await run(ok(recordRun(r, { revision: 1, at: T(6), result: "Paid" })))).toMatchObject({ code: "already-ran", reason: "This already ran. It won't run twice." });
+    expect(await run(ok(recordRun(r, { revision: 1, at: T(6), error: "Bank timeout" })))).toMatchObject({ code: "already-ran" });
   });
   it("a refusal doesn't use up the one run", async () => {
     const r = await both(), claim = memoryClaims();

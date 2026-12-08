@@ -1,5 +1,5 @@
 import type { AnyDecisionState } from "@/registry/countersign/lib/decision";
-import { authorize, recordRun, status, type RequestContent, type Review, type Signature } from "@/registry/countersign/lib/review";
+import { runOnce, status, type Authorized, type RequestContent, type Review, type ReviewStore } from "@/registry/countersign/lib/review";
 
 /*
  * Connects the review core to the AI SDK's tool approvals. Tested with ai 7.1.1. No dependency on the package: these
@@ -48,37 +48,28 @@ export function responseFor(review: Review, approvalId: string, now: string): { 
 }
 
 /**
- * Wrap a tool's execute. It runs authorize() just before the action, whatever the chat history says, and throws the
- * reason when it's refused, so the model and the UI both see why nothing ran.
+ * Wrap a tool's execute. It goes through runOnce(), so it checks your own store just before the action, whatever the
+ * chat history says, and records the outcome. When it's refused it throws the reason, so the model and the UI both see
+ * why nothing ran.
  */
 export function guarded<I, R, O>(o: {
-  /** From your own store, by the tool call or by the input. Never from the chat messages. */
-  review: (input: I, toolCallId: string) => Review | undefined | Promise<Review | undefined>;
+  /** Your own store. Never the chat messages. */
+  store: ReviewStore;
+  /** Which request this tool call is for. One id per real-world action, such as the invoice. */
+  id: (input: I, toolCallId: string) => string;
   /** Rebuild the request from its source. Put what you look up (the account, not only the supplier id) in action.input. */
   load: (input: I) => RequestContent | Promise<RequestContent>;
-  /** Reserve the key once, for good (a unique row in your database). */
+  /** Reserve the request id once, for good (a unique row in your database). */
   claim: (key: string) => boolean | Promise<boolean>;
-  /** Gets action.input exactly as it was signed, frozen. Use that; looking things up again here reopens the gap. */
-  run: (resolved: R, ctx: { key: string; signatures: Signature[] }) => O | Promise<O>;
-  /** Save the review with its outcome. */
-  save?: (review: Review) => void | Promise<void>;
+  /** Gets action.input exactly as it was signed, frozen. */
+  run: (resolved: R, ctx: Authorized) => O | Promise<O>;
   describe?: (output: O) => string;
   now?: () => string;
+  onUnsaved?: (info: { id: string; revision: number; outcome: string; error: unknown }) => void;
 }) {
-  const now = o.now ?? (() => new Date().toISOString());
   return async (input: I, { toolCallId }: { toolCallId: string }): Promise<O> => {
-    const review = await o.review(input, toolCallId);
-    if (!review) throw new Error("Nobody has reviewed this, so it didn't run.");
-    const yes = await authorize(review, { now: now(), load: () => o.load(input), claim: o.claim });
-    if (!yes.ok) throw new Error(yes.reason);
-    let output: O;
-    try {
-      output = await o.run(yes.input as R, yes);
-    } catch (e) {
-      await o.save?.(recordRun(review, { at: now(), error: e instanceof Error ? e.message : String(e) }));
-      throw e;
-    }
-    await o.save?.(recordRun(review, { at: now(), result: o.describe?.(output) ?? "Done" }));
-    return output;
+    const done = await runOnce<R, O>(o.store, o.id(input, toolCallId), { load: () => o.load(input), claim: o.claim, run: o.run, describe: o.describe, now: o.now, onUnsaved: o.onUnsaved });
+    if (!done.ok) throw new Error(done.reason);
+    return done.output;
   };
 }

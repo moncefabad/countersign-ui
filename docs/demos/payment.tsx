@@ -41,7 +41,7 @@ function Story({ initial, onReset }: { initial: Review; onReset: () => void }) {
         take(await revise(review, { content: paymentContent("4410"), by: "Payables agent", what: account === "7731" ? "Old account put back" : "Answered, no change", reply: account === "7731" ? "Nobody confirmed the new account. I put the old one back." : "Priya asked for it. Nothing changed.", at: now }));
       } else {
         const yes = await authorize(review, { now, load: () => paymentContent(account), claim: claim.current });
-        if (yes.ok) setReview(recordRun(review, { at: now, result: `Paid to the account ending ${(yes.input as { account: string }).account}` }));
+        if (yes.ok) setReview((r) => { const done = recordRun(r, { revision: yes.revision, at: now, result: `Paid to the account ending ${(yes.input as { account: string }).account}` }); return done.ok ? done.review : r; });
         else setRefusal(yes.reason);
       }
     }, 1600);
