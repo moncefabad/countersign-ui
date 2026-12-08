@@ -160,8 +160,8 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
             </div>
           } />
         </div>
-        {/* Always one line tall, so going offline doesn't push anything down. */}
-        <div className={cn("flex min-h-7 basis-full flex-wrap items-center gap-x-cs-3", onPhone && !off && "max-md:hidden")}>
+        {/* Always one line tall, so going offline doesn't push anything down. In a phone's review, the panel says it. */}
+        <div className={cn("flex min-h-7 basis-full flex-wrap items-center gap-x-cs-3", onPhone && "max-md:hidden")}>
           <p role="status" className={cn("text-body-s text-pretty", off ? "text-text-primary" : "text-text-tertiary")}>{off ?? (asOf ? mixed(`Updated ${asOf}`) : "")}</p>
           {status === "outage" && online && onRetry ? <Button variant="secondary" size="sm" label="Try again" onClick={onRetry} /> : null}
         </div>

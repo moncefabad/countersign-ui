@@ -20,7 +20,7 @@ export function Chance({ items, wrong: known, opened: start }: { items: number; 
       </div>
       <div role="status" className="flex flex-col gap-cs-1">
         <p className="text-[72px] leading-none font-medium tracking-[-0.04em] text-text-primary">{pct(chance(opened))}</p>
-        <p className="text-body-m text-pretty text-text-secondary">chance to notice if you open <span className="text-text-primary">{opened}</span> of {items} and <span className="text-text-primary">{wrong === 1 ? "1 is" : `${wrong} are`}</span> wrong</p>
+        <p className="text-body-m text-balance text-text-secondary">chance to notice if you open <span className="text-text-primary">{opened}</span> of {items} and <span className="text-text-primary">{wrong === 1 ? "1 is" : `${wrong} are`}</span> wrong</p>
       </div>
       <div role="group" aria-label="How many to open" className="grid grid-cols-5 gap-cs-2">
         {[1, 2, 3, 4, 5].map((n) => {

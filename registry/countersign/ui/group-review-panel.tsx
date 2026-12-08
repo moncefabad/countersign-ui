@@ -139,7 +139,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
               </div>
             );
           })}
-          {state === "open" ? <p className="text-body-s text-pretty text-text-tertiary">{mixed(ready && view.items.length > sample.length ? `Nobody has looked at the other ${view.items.filter((i) => !sample.some((s) => s.id === i.id)).length}.` : `This is to notice a wrong rule, not to find one bad ${noun.one}.`)}</p> : null}
+          {state === "open" ? <p className="text-body-s text-pretty text-text-tertiary">{(ready && view.items.length > sample.length ? `Nobody has looked at the other ${view.items.filter((i) => !sample.some((s) => s.id === i.id)).length}.` : `This is to notice a wrong rule, not to find one bad ${noun.one}.`)}</p> : null}
         </div>
       ) : null}
 
