@@ -118,7 +118,7 @@ export type Review = {
   events: ReviewEvent[];
 };
 
-export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty" | "busy" | "not-found" | "permission";
+export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty" | "busy" | "not-found" | "permission" | "not-allowed";
 export type Refusal = { ok: false; code: RefusalCode; reason: string };
 export type Outcome = { ok: true; review: Review } | Refusal;
 

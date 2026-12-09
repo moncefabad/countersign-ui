@@ -1,5 +1,5 @@
 import { isHuman } from "@/registry/countersign/lib/decision";
-import { aloneBecause, canonical, current, status, update, type Outcome, type PermissionCheck, type PermitRef, type RequestContent, type Review, type ReviewEvent, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
+import { aloneBecause, canonical, current, status, update, type Outcome, type PermissionCheck, type PermitRef, type RequestContent, type ReviewEvent, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
 
 /*
  * Standing permission: one person lets an agent do one kind of action, within limits, until a date, without asking each time.
