@@ -93,7 +93,7 @@ test("“I can’t tell” for a parcel that had arrived says so", async ({ page
 test("the unavailable Approve says why, an extra refund isn't called random, and an empty Send back says what to write", async ({ page }) => {
   await open(page, "/demos/refunds");
   const y = (await btn(page, "Approve 11 refunds").boundingBox())!.y;
-  await btn(page, "Approve 11 refunds").click();
+  await btn(page, "Approve 11 refunds").click({ force: true }); // aria-disabled: Playwright won't press it unless forced, a person can
   expect((await btn(page, "Approve 11 refunds").boundingBox())!.y).toBe(y); // the message goes below
   await expect(panel(page).getByRole("status").filter({ hasText: "Open and answer the 3 picked refunds first." })).toBeVisible();
   await panel(page).getByText(/^All 11/).click();
