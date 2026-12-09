@@ -1136,7 +1136,7 @@ A standing permission: one action that passed one rule, with limits and an end d
 npx shadcn@latest add @countersign/permission-panel
 ```
 
-Brings: badge, button, countersign-stroke, glyph, review-permission, tokens, utils.
+Brings: badge, button, countersign-stroke, glyph, review-permission, tokens, utils; npm: lucide-react.
 
 ```tsx
 import { PermissionPanel, PermissionDraft } from "@/components/ui/permission-panel";
