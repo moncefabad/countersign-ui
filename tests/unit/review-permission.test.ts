@@ -304,3 +304,9 @@ it("authorize() alone, with a permit and the check, takes the use before the cla
   expect(taken).toEqual(["refund-7712"]);
   expect(await used(s)).toEqual({ count: 1, amount: 3850 });
 });
+
+it("fingerprints made by v0.3 are the same now", async () => {
+  // Computed by v0.3.1's lib/review.ts, installed from the live registry, in the v0.3 → v0.4 upgrade test.
+  const v3: RequestContent = { title: "Refund order 7712", action: { name: "refunds.issue", input: { order: 7712, cents: 3850 } }, facts: [{ label: "Order", value: "7712" }], policy: { name: "Refunds under $60", signatures: 1, risk: "normal" }, check: { rule: "parcel not delivered", passed: true }, amount: { value: 3850, currency: "USD" } };
+  expect(await fingerprint("refund-7712", v3)).toBe("5a47c910e3382a213d65c0a5399819f98de89cebb0c1e3b792b78fb88edc00cd");
+});
