@@ -65,6 +65,21 @@ describe("SignOffPanel, new in 0.4", () => {
     expect(onUndo).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
+  it("after Confirm undo, focus lands on the undo's region, not the page; what's announced has its spaces", async () => {
+    // Found in the VoiceOver walk: the confirm buttons went away and focus fell back to the page.
+    const u = userEvent.setup();
+    const view = { state: "available" as const, until: "2026-12-12T18:05:00.000Z", does: "Takes $18.00 back from the customer’s card." };
+    const { rerender } = render(<SignOffPanel view={RAN} undo={view} onUndo={() => rerender(<SignOffPanel view={RAN} undo={{ state: "running", by: "Sam Reyes" }} onUndo={() => {}} />)} />);
+    await new Promise((r) => setTimeout(r, 550));
+    await u.click(btn("Undo"));
+    await new Promise((r) => setTimeout(r, 550));
+    await u.click(btn("Confirm undo"));
+    await act(() => new Promise((r) => requestAnimationFrame(() => r(undefined))));
+    expect(document.activeElement).toHaveAttribute("data-undo-region");
+    expect(document.activeElement).toHaveTextContent("Undoing…");
+    rerender(<SignOffPanel view={RAN} undo={{ state: "done", by: "Sam Reyes", at: "2026-12-11T18:14:00.000Z", undo: "u" }} onUndo={() => {}} />);
+    expect(document.querySelector("[data-undo=done]")!.textContent).toBe("Undone by Sam Reyes · 18:14 It stays Executed and keeps its record. The undo has its own.");
+  });
   it("Undo: running, done, failed with a retry, too late, someone else", () => {
     const { rerender } = render(<SignOffPanel view={RAN} undo={{ state: "running", by: "Sam Reyes" }} onUndo={() => {}} />);
     expect(btn("Undoing…")).toBeInTheDocument();
@@ -117,6 +132,10 @@ describe("PermissionDraft", () => {
     const rows = screen.getByRole("list", { name: "What it would have approved" }).querySelectorAll("li");
     expect(Array.from(rows).slice(0, preview.laterSentBack).every((li) => li.textContent!.includes("Later sent back"))).toBe(true);
     expect(screen.getByText(whole(/^Your signature lets the support agent go ahead with up to 50 refunds, at most \$50\.00 each and \$500\.00 in total, until 10 January, without asking\./))).toHaveTextContent(`would also have approved the ${preview.laterSentBack} refunds that were later sent back`);
+  });
+  it("the note is announced with the numbers, with a space between them", () => {
+    const { container } = render(<PermissionDraft terms={terms} preview={preview} note="Fix the check, not the limit." now="2026-12-11T18:02:00.000Z" timeZone="UTC" />);
+    expect(container.querySelector("[role=status]")!.textContent).toBe(`${preview.summary} Fix the check, not the limit.`);
   });
   it("the limits are sliders with their value in words, and moving one changes the terms", () => {
     const onChange = vi.fn();

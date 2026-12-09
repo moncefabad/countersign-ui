@@ -258,26 +258,30 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
  */
 export function UndoControl({ undo, onUndo, formatDate, formatTime, size = "md", what }: { undo: UndoView; onUndo?: () => void; formatDate: (iso: string) => string; formatTime: (iso: string) => string; size?: "md" | "sm"; /** What it undoes, for button names in a list: "Refund order 7720" makes "Undo Refund order 7720". */ what?: string }) {
   const [asking, setAsking] = React.useState(false);
-  const shown = React.useRef(0), confirmRef = React.useRef<HTMLButtonElement>(null), startRef = React.useRef<HTMLButtonElement>(null);
+  const shown = React.useRef(0), confirmRef = React.useRef<HTMLButtonElement>(null), startRef = React.useRef<HTMLButtonElement>(null), regionRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { shown.current = performance.now(); }, [undo.state, asking]);
   React.useEffect(() => { if (asking) confirmRef.current?.focus(); }, [asking]);
+
   // A double press could land on a button that just appeared: a pointer press in its first half second is ignored. Keyboard presses aren't.
-  const guard = (f: () => void) => (e: React.MouseEvent) => { if (e.detail && performance.now() - shown.current < 500) return; f(); };
+  const tooSoon = (e: React.MouseEvent) => !!e.detail && performance.now() - shown.current < 500;
+  const openAsk = (e: React.MouseEvent) => { if (!tooSoon(e)) setAsking(true); };
+  // After Confirm undo the buttons go away: land on the undo's own region, so a screen reader hears what happens next.
+  const confirm = (e: React.MouseEvent) => { if (tooSoon(e)) return; setAsking(false); onUndo?.(); requestAnimationFrame(() => regionRef.current?.focus()); };
   const cancel = () => { setAsking(false); requestAnimationFrame(() => startRef.current?.focus()); };
   const ask = (start: string, note: string) => asking ? (
     <div data-undo-confirm="" role="group" aria-label="Confirm the undo" className="flex w-full flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); cancel(); } }}>
       <p className="text-label-m text-pretty text-text-primary">{mixed(undo.state === "available" || undo.state === "failed" ? undo.does ?? "This reverses what ran." : "")}</p>
       <p className="text-caption text-pretty text-text-tertiary">It runs as its own request, and Confirm undo is your signature on it.</p>
       <div className="flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1">
-        <Button ref={confirmRef} variant="secondary" size={size} label="Confirm undo" aria-label={what ? `Confirm undo: ${what}` : undefined} onClick={guard(() => { setAsking(false); onUndo?.(); })} />
+        <Button ref={confirmRef} variant="secondary" size={size} label="Confirm undo" aria-label={what ? `Confirm undo: ${what}` : undefined} onClick={confirm} />
         <Button variant="ghost" size={size} label="Keep it" onClick={cancel} />
       </div>
     </div>
-  ) : <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button ref={startRef} variant="secondary" size={size} label={start} aria-label={what ? `${start} ${what}` : undefined} onClick={guard(() => setAsking(true))} />{note ? <span className="text-caption text-text-tertiary">{mixed(note)}</span> : null}</div>;
-  switch (undo.state) {
+  ) : <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button ref={startRef} variant="secondary" size={size} label={start} aria-label={what ? `${start} ${what}` : undefined} onClick={openAsk} />{note ? <span className="text-caption text-text-tertiary">{mixed(note)}</span> : null}</div>;
+  const body = (() => { switch (undo.state) {
     case "available": return onUndo ? <div data-undo="available" className="flex flex-col gap-cs-1">{ask("Undo", `You can undo it until ${formatDate(undo.until)}.`)}</div> : null;
     case "running": return <div data-undo="running" className="flex flex-col items-start gap-cs-1"><Button variant="secondary" size={size} label="Undoing…" loading /><p role="status" className="text-caption text-pretty text-text-tertiary">The undo is its own request, and it’s running. This stays Executed until the undo has really run.</p></div>;
-    case "done": return <div data-undo="done" role="status" className="flex flex-col gap-cs-0-5"><p className="text-label-m text-text-primary">{mixed(`Undone by ${undo.by} · ${formatTime(undo.at)}`)}</p><p className="text-caption text-pretty text-text-tertiary">It stays Executed and keeps its record. The undo has its own.</p></div>;
+    case "done": return <div data-undo="done" role="status" className="flex flex-col gap-cs-0-5"><p className="text-label-m text-text-primary">{mixed(`Undone by ${undo.by} · ${formatTime(undo.at)}`)}</p>{" "}<p className="text-caption text-pretty text-text-tertiary">It stays Executed and keeps its record. The undo has its own.</p></div>;
     case "failed": return (
       <div data-undo="failed" className="flex flex-col items-start gap-cs-2">
         <div role="alert" className="flex w-full flex-col gap-cs-0-5 rounded-sm bg-status-fault-bg p-cs-3"><p className="text-label-s text-status-fault-fg">The undo didn’t run</p><p className="text-body-s text-pretty text-text-primary">{mixed(`${undo.error}. It stays Executed.`)}</p></div>
@@ -286,7 +290,9 @@ export function UndoControl({ undo, onUndo, formatDate, formatTime, size = "md",
     );
     case "too-late": case "not-yours": return <p data-undo={undo.state} className="text-body-s text-pretty text-text-secondary">{undo.reason}</p>;
     default: return null;
-  }
+  } })();
+  // One region for every state, so focus can land here after Confirm undo instead of falling back to the page.
+  return body ? <div ref={regionRef} tabIndex={-1} data-undo-region="" className="outline-none">{body}</div> : null;
 }
 
 /** One answer to a question. A button, not a radio, so arrow keys never choose for somebody. */
