@@ -106,7 +106,7 @@ export function PermissionDraft({ terms, onChange, preview, who = "the agent", d
       {preview ? (
         <section aria-labelledby={`${id}-p`} data-permission-preview="" className="flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card max-md:p-cs-4 md:row-span-2">
           <p className="text-overline text-text-tertiary uppercase">{mixed(`Last ${Math.round((Date.parse(preview.to) - Date.parse(preview.from)) / 86_400_000)} days · a look at the past, not a promise`)}</p>
-          <h3 id={`${id}-p`} role="status" className="text-heading-3 text-pretty text-text-primary">{mixed(preview.summary)}</h3>
+          <div role="status"><h3 id={`${id}-p`} className="text-heading-3 text-pretty text-text-primary">{mixed(preview.summary)}</h3></div>
           {list.length ? (
             <ul aria-label="What it would have approved" className="flex flex-col">
               {list.map((x) => (

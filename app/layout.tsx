@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <footer className="mx-auto max-w-[1280px] px-cs-4 py-cs-10 text-caption text-pretty text-text-tertiary md:px-cs-8">
+        <footer className="mx-auto max-w-[1280px] px-cs-4 py-cs-10 print:hidden text-caption text-pretty text-text-tertiary md:px-cs-8">
           <a href={GITHUB_URL} className={cn("rounded-sm underline", focusRing)}>GitHub</a>. MIT licensed. Fictional data only. Built with Next.js, Tailwind CSS, Radix primitives, Lucide icons and Geist; see THIRD PARTY NOTICES.
         </footer>
       </body>

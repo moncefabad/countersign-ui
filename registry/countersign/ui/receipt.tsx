@@ -79,7 +79,7 @@ export function Receipt({ receipt: r, formatDate = dateTime, formatTime = time, 
       )}
 
       <header className="flex flex-wrap items-start justify-between gap-x-cs-4 gap-y-cs-1">
-        <div className="flex min-w-0 flex-col gap-cs-0-5"><H id={`${id}-t`} className="text-heading-2 text-text-primary">Receipt</H><p className="text-body-s text-text-secondary">{mixed(`${r.request.id} · ${c.title}`)}</p></div>
+        <div className="flex min-w-0 flex-col gap-cs-0-5"><H id={`${id}-t`} tabIndex={-1} className="text-heading-2 text-text-primary outline-none">Receipt</H><p className="text-body-s text-text-secondary">{mixed(`${r.request.id} · ${c.title}`)}</p></div>
         <p className="text-label-s text-text-primary">This is a record, not legal proof.</p>
       </header>
 

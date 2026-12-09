@@ -27,7 +27,8 @@ export function PermissionDemo() {
   return <Story key={run} onReset={() => setRun((n) => n + 1)} />;
 }
 
-const quick = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Reduced motion (the system setting, or Display › Motion on this site): the refunds arrive at once.
+const quick = () => typeof window !== "undefined" && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !!document.querySelector("[data-motion=reduce]"));
 const pause = (ms: number) => new Promise((r) => setTimeout(r, quick() ? 0 : ms));
 const hhmm = (iso: string) => iso.slice(11, 16);
 const ID = "late-refunds";

@@ -18,7 +18,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={cn("sticky top-0 z-30 border-b", scrolled ? "border-border-subtle bg-surface-base" : "border-transparent")}>
+    <header className={cn("sticky top-0 z-30 border-b print:hidden", scrolled ? "border-border-subtle bg-surface-base" : "border-transparent")}>
       <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-cs-8 px-cs-4 max-md:justify-between max-md:gap-cs-3 md:px-cs-8">
         <Link href="/" aria-label="Countersign" className={cn("flex min-h-6 shrink-0 items-center rounded-sm text-text-primary", focusRing)}>
           <Logo className="h-5 w-auto max-md:hidden" />
