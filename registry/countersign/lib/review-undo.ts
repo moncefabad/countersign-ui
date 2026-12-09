@@ -1,5 +1,5 @@
 import { isHuman, type AgentActor } from "@/registry/countersign/lib/decision";
-import { current, openReview, runOnce, sign, status, update, type Authorized, type PermitRef, type RequestContent, type Refusal, type Review, type ReviewEvent, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
+import { current, openReview, recordRun, reject, runOnce, sign, status, update, type Authorized, type PermitRef, type RequestContent, type Refusal, type Review, type ReviewEvent, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
 
 /*
  * Undo: reverse an action that ran, as its own request.
@@ -13,6 +13,9 @@ import { current, openReview, runOnce, sign, status, update, type Authorized, ty
  * - Who can undo: a person who signed it, or the owner of the permission that approved it. Nobody else.
  * - Two undos at once: the undo request is created once (save with 0), so only one runs. A failed undo can be tried
  *   again; each try is a new request with a new id, because the first one may have half happened.
+ * - An undo left behind by a server that stopped never blocks the next one: saved but not signed, it's closed; signed
+ *   but never claimed, it's claimed and closed, so it can't run later. Only one that was claimed (it may have run) says
+ *   "busy": find out what happened first.
  */
 
 export type UndoView =
@@ -59,13 +62,18 @@ export function undoView(review: Review, viewer: Signer, now: string, o: { runni
 /** The id of the n-th undo of a request. */
 export const undoId = (requestId: string, n: number) => `undo:${requestId}:${n}`;
 
-/** Is an undo running now, in your store? */
-export async function undoRunning(store: ReviewStore, requestId: string): Promise<boolean> {
+/**
+ * Is an undo running now, in your store? Only one that was signed less than `staleAfterMs` ago (default 2 minutes) and
+ * hasn't finished. One that was saved but never signed, or signed and then left by a server that stopped, isn't: the
+ * next undo() closes it and starts again.
+ */
+export async function undoRunning(store: ReviewStore, requestId: string, o: { now?: string; staleAfterMs?: number } = {}): Promise<boolean> {
+  const now = o.now ?? new Date().toISOString(), stale = o.staleAfterMs ?? 120_000;
   for (let n = 1; ; n++) {
     const u = await store.load(undoId(requestId, n));
     if (!u) return false;
-    const s = status(u, new Date().toISOString());
-    if (!s.closed && s.state !== "not-executed") return true;
+    const s = status(u, now);
+    if (s.state === "approved" && Date.parse(now) - Date.parse(s.signatures[0]?.at ?? now) < stale) return true;
   }
 }
 
@@ -92,8 +100,11 @@ export async function undo<O>(store: ReviewStore, requestId: string, o: {
   const original = await store.load(requestId);
   if (!original) return refuse("not-found", "There's no request with this id.");
   const tag = (e: ReviewEvent) => update(store, requestId, (r) => (undoneOf(r) ? { ok: true, review: r } : { ok: true, review: { ...r, events: [...r.events, e] } })).catch(() => undefined);
+  const first = undoView(original, o.by, now());
+  if (first.state === "none") return refuse("closed", "This can’t be undone: it hasn’t run, or its policy doesn’t say it can be undone.");
+  if (first.state === "too-late" || first.state === "not-yours") return refuse(first.state === "too-late" ? "too-late" : "not-allowed", first.reason);
   let n = 1;
-  for (; ; n++) { // the last try decides
+  for (; ; n++) { // earlier tries: finished, failed, or left behind by a server that stopped
     const u = await store.load(undoId(requestId, n));
     if (!u) break;
     const s = status(u, now());
@@ -102,7 +113,18 @@ export async function undo<O>(store: ReviewStore, requestId: string, o: {
       if (ran && who) await tag({ type: "undone", at: ran.at, by: who, undo: u.id });
       return refuse("already-ran", "It was already undone.");
     }
-    if (s.state !== "not-executed") return refuse("busy", "It’s being undone right now.");
+    if (s.closed) continue; // it failed, or it was closed because it never started
+    if (s.state === "needs-review") { // saved, never signed: it can't run, so close it and go on
+      await update(store, u.id, (r) => reject(r, { by: o.by, at: now(), revision: current(r).revision, reason: "It never started: the server stopped before it was signed." })).catch(() => undefined);
+      if (status((await store.load(u.id))!, now()).state === "needs-review") return refuse("busy", "It’s being undone right now.");
+      continue;
+    }
+    // Signed but not finished. If nobody claimed it, it never ran, and claiming it now means it never can.
+    if (s.state === "approved" && (await o.claim(u.id)) === true) {
+      await update(store, u.id, (r) => recordRun(r, { revision: current(r).revision, at: now(), error: "It never started: the server stopped before it ran." })).catch(() => undefined);
+      continue;
+    }
+    return refuse("busy", "It’s being undone right now. If a server stopped while it ran, find out whether it happened before trying again.");
   }
   const view = undoView(original, o.by, now());
   if (view.state === "none") return refuse("closed", "This can’t be undone: it hasn’t run, or its policy doesn’t say it can be undone.");

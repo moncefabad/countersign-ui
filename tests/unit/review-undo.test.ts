@@ -1,7 +1,7 @@
 import { agent } from "@/registry/countersign/lib/decision";
 import { current, memoryClaims, memoryStore, openReview, runOnce, sign, status, update, viewFor, type RequestContent, type Review, type ReviewStore, type Signer } from "@/registry/countersign/lib/review";
 import { applyPermission, draftPermission, memoryPermissions, permissionsIn, signPermission } from "@/registry/countersign/lib/review-permission";
-import { undo, undoId, undoView } from "@/registry/countersign/lib/review-undo";
+import { undo, undoId, undoRunning, undoView } from "@/registry/countersign/lib/review-undo";
 
 const SAM: Signer = { kind: "person", name: "Sam Reyes", id: "u-sam" }, DANA: Signer = { kind: "person", name: "Dana Okafor", id: "u-dana" };
 const T0 = "2026-12-09T15:30:00.000Z", at = (min: number) => new Date(Date.parse(T0) + min * 60_000).toISOString();
@@ -103,4 +103,41 @@ it("if the tag on the original was lost, the next try puts it back and runs noth
   expect(await reverse(store, claim, SAM, at(4), () => runs.push("again"))).toMatchObject({ ok: false, code: "already-ran" });
   expect(runs).toEqual([]);
   expect(undoView(await original(store), SAM, at(5)).state).toBe("done");
+});
+
+describe("an undo left behind by a server that stopped never blocks the next one", () => {
+  const leftBehind = async (store: ReviewStore, signed: boolean) => {
+    const u = await openReview({ id: undoId("refund-7712", 1), proposedBy: agent("Refund agent"), content: { ...refund(false), title: "Undo: Refund order 7712", action: { name: "refunds.reverse", input: { order: 7712 } }, policy: { name: "Undo", signatures: 1, risk: "normal" } }, at: at(3) });
+    await store.save(u, 0);
+    if (signed) await update(store, u.id, (r) => sign(r, { by: SAM, at: at(3), revision: 1, fingerprint: current(r).fingerprint }));
+  };
+  it("saved but never signed: it isn't running, and the next undo closes it and runs", async () => {
+    const { store, claim } = await ran();
+    await leftBehind(store, false);
+    expect(await undoRunning(store, "refund-7712", { now: at(4) })).toBe(false);
+    const runs: string[] = [];
+    expect(await reverse(store, claim, SAM, at(5), () => runs.push("x"))).toMatchObject({ ok: true, undo: "undo:refund-7712:2" });
+    expect(runs).toHaveLength(1);
+    expect(status((await store.load(undoId("refund-7712", 1)))!, at(6))).toMatchObject({ state: "rejected", closed: true });
+  });
+  it("signed but never run: running for a moment, then not; the next undo claims it so it can never run, and runs once", async () => {
+    const { store, claim } = await ran();
+    await leftBehind(store, true);
+    expect(await undoRunning(store, "refund-7712", { now: at(3.5) })).toBe(true); // it may really be running
+    expect(await undoRunning(store, "refund-7712", { now: at(6) })).toBe(false); // after 2 minutes, it's stale
+    const runs: string[] = [];
+    expect(await reverse(store, claim, SAM, at(6), () => runs.push("x"))).toMatchObject({ ok: true, undo: "undo:refund-7712:2" });
+    expect(runs).toHaveLength(1);
+    expect(status((await store.load(undoId("refund-7712", 1)))!, at(7)).state).toBe("not-executed");
+    expect(await runOnce(store, undoId("refund-7712", 1), { load: async () => current((await store.load(undoId("refund-7712", 1)))!).content, claim, run: () => runs.push("late"), now: () => at(8) })).toMatchObject({ ok: false });
+    expect(runs).toHaveLength(1); // the old one can't run later
+  });
+  it("claimed but never finished: it may have run, so it says busy instead of running a second undo", async () => {
+    const { store, claim } = await ran();
+    await leftBehind(store, true);
+    claim(undoId("refund-7712", 1)); // the server took the claim, then stopped
+    const out = await reverse(store, claim, SAM, at(6));
+    expect(out).toMatchObject({ ok: false, code: "busy" });
+    expect(!out.ok && out.reason).toContain("find out whether it happened");
+  });
 });
