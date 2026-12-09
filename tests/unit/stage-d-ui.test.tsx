@@ -40,19 +40,29 @@ describe("SignOffPanel, new in 0.4", () => {
     render(<SignOffPanel view={RAN} undo={{ state: "available", until: "2026-12-12T18:05:00.000Z" }} />);
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
-  it("Undo: available, with its window; a press right after it appears is ignored, a deliberate one works", async () => {
+  it("Undo asks once, showing what it will do, with a neutral Confirm; a press right after a button appears is ignored", async () => {
     vi.useFakeTimers({ toFake: ["performance"] });
     const onUndo = vi.fn();
-    render(<SignOffPanel view={RAN} undo={{ state: "available", until: "2026-12-12T18:05:00.000Z" }} onUndo={onUndo} />);
+    render(<SignOffPanel view={RAN} undo={{ state: "available", until: "2026-12-12T18:05:00.000Z", does: "Takes $18.00 back from the customer’s card." }} onUndo={onUndo} />);
     expect(screen.getByText(whole("You can undo it until 12 Dec, 18:05."))).toBeInTheDocument();
-    const press = () => act(() => { btn("Undo").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 })); });
-    press();
-    expect(onUndo).not.toHaveBeenCalled(); // a double press on Approve landing here
+    const press = (name: string, detail = 1) => act(() => { btn(name).dispatchEvent(new MouseEvent("click", { bubbles: true, detail })); });
+    press("Undo");
+    expect(screen.queryByRole("button", { name: "Confirm undo" })).toBeNull(); // a double press on Approve landing here
     vi.advanceTimersByTime(600);
-    press();
+    press("Undo");
+    expect(screen.getByRole("group", { name: "Confirm the undo" })).toHaveTextContent("Takes $18.00 back from the customer’s card.");
+    expect(btn("Confirm undo").className).not.toContain("bg-action-primary"); // neutral, not the filled primary
+    expect(btn("Confirm undo")).toHaveFocus();
+    press("Confirm undo");
+    expect(onUndo).not.toHaveBeenCalled(); // the second press of a double press on Undo
+    vi.advanceTimersByTime(600);
+    press("Keep it");
+    expect(screen.queryByRole("button", { name: "Confirm undo" })).toBeNull();
+    expect(onUndo).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(600);
+    press("Undo", 0); // the keyboard is never ignored
+    press("Confirm undo", 0);
     expect(onUndo).toHaveBeenCalledTimes(1);
-    act(() => { btn("Undo").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 })); }); // the keyboard is never ignored
-    expect(onUndo).toHaveBeenCalledTimes(2);
     vi.useRealTimers();
   });
   it("Undo: running, done, failed with a retry, too late, someone else", () => {
@@ -81,7 +91,7 @@ describe("PermissionPanel", () => {
     expect(container.querySelectorAll("[data-countersign-stroke]")).toHaveLength(1);
     expect(btn("Pause")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Revoke" })).toBeNull(); // Dana isn't the owner
-    expect(screen.getByText("Anyone can pause it. Only Sam Reyes can resume, change or revoke it.")).toBeInTheDocument();
+    expect(screen.getByText("Anyone can pause it. Only Sam Reyes can resume, change or revoke it. A use counts from the moment it starts, so one that’s later undone still counts.")).toBeInTheDocument();
   });
   it("near a limit, paused, revoked and a waiting version each say what happens next", () => {
     const { rerender } = render(<PermissionPanel view={{ ...VIEW, near: "$20.00 and 3 uses left" }} />);

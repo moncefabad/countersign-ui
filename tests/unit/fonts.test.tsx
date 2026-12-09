@@ -39,9 +39,11 @@ describe("Countersign components own their fonts", () => {
     expect(screen.getByText("12 tool calls").className).toContain("font-cs-sans");
   });
 
-  it("numbers are Mono inside Sans metadata, and a consumer class can still override the family", () => {
-    render(<><Badge size="sm" label="Seed 1234" /><Button label="Mono button" className="font-cs-mono" /></>);
-    expect(screen.getByText("1234").className).toBe("font-cs-mono");
+  it("in metadata, numbers have tabular figures and ids are Mono; a consumer class can still override the family", () => {
+    render(<><Badge size="sm" label="Seed 1234" /><Badge size="sm" label="Run run_7f2e, ended." /><Button label="Mono button" className="font-cs-mono" /></>);
+    expect(screen.getByText("1234").className).toBe("tabular-nums");
+    expect(screen.getByText("run_7f2e").className).toBe("font-cs-mono"); // the comma stays outside, in Sans
+    expect(screen.getByText("run_7f2e").nextSibling?.textContent).toBe(",");
     expect(screen.getByText("1234").closest("[data-size=sm]")!.className).toContain("font-cs-sans");
     expect(screen.getByRole("button", { name: "Mono button" }).className).not.toContain("font-cs-sans");
   });

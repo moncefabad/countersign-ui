@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ChevronRight } from "lucide-react";
 import { cn, focusRing, mixed } from "@/registry/countersign/lib/utils";
 import { dayOf, moneyOf, type PermissionState, type PermissionTerms, type PermissionView, type Preview } from "@/registry/countersign/lib/review-permission";
 import { Badge } from "@/registry/countersign/ui/badge";
@@ -55,6 +56,8 @@ export type PermissionDraftProps = Omit<React.HTMLAttributes<HTMLElement>, "onCh
   now: string;
   /** How many past requests to list before "Show N more". Default 5. */
   show?: number;
+  /** A line under the preview's numbers, announced with them: what they mean. */
+  note?: React.ReactNode;
   refusal?: string;
   pending?: boolean;
   onSign?: () => void;
@@ -67,14 +70,14 @@ function Slider({ label, value, text, range, onChange, describedBy }: { label: s
   const id = React.useId();
   return (
     <div className="flex min-w-0 flex-col gap-cs-1">
-      <div className="flex items-baseline justify-between gap-cs-2"><label htmlFor={id} className="text-label-m text-text-primary">{label}</label><span aria-hidden="true" className="font-cs-mono text-data-m text-text-primary">{text}</span></div>
+      <div className="flex items-baseline justify-between gap-cs-2"><label htmlFor={id} className="text-label-m text-text-primary">{label}</label><span aria-hidden="true" className="text-label-m tabular-nums text-text-primary">{text}</span></div>
       <input id={id} type="range" min={range.min} max={range.max} step={range.step} value={value} aria-valuetext={text} aria-describedby={describedBy} disabled={!onChange} onChange={(e) => onChange?.(Number(e.target.value))}
         className={cn("h-11 w-full cursor-pointer accent-[var(--cs-text-primary)] disabled:cursor-default", focusRing)} />
     </div>
   );
 }
 
-export function PermissionDraft({ terms, onChange, preview, who = "the agent", doing, ranges = {}, now, show = 5, refusal, pending, onSign, onCancel, timeZone, titleAs: H = "h3", className, ...props }: PermissionDraftProps) {
+export function PermissionDraft({ terms, onChange, preview, who = "the agent", doing, ranges = {}, now, show = 5, note, refusal, pending, onSign, onCancel, timeZone, titleAs: H = "h3", className, ...props }: PermissionDraftProps) {
   const id = React.useId(), l = terms.limits, cur = l.currency, money = (v: number) => (cur ? moneyOf(v, cur) : String(v));
   const noun = terms.noun ?? { one: "request", many: "requests" };
   const days = Math.max(1, Math.round((Date.parse(terms.endsAt) - Date.parse(now)) / 86_400_000));
@@ -106,7 +109,7 @@ export function PermissionDraft({ terms, onChange, preview, who = "the agent", d
       {preview ? (
         <section aria-labelledby={`${id}-p`} data-permission-preview="" className="flex min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card max-md:p-cs-4 md:row-span-2">
           <p className="text-overline text-text-tertiary uppercase">{mixed(`Last ${Math.round((Date.parse(preview.to) - Date.parse(preview.from)) / 86_400_000)} days · a look at the past, not a promise`)}</p>
-          <div role="status"><h3 id={`${id}-p`} className="text-heading-3 text-pretty text-text-primary">{mixed(preview.summary)}</h3></div>
+          <div role="status" className="flex flex-col gap-cs-2"><h3 id={`${id}-p`} className="text-heading-3 text-pretty text-text-primary">{mixed(preview.summary)}</h3>{note ? <div data-preview-note="" className="rounded-sm bg-status-attention-bg p-cs-3 text-body-s text-pretty text-text-primary">{note}</div> : null}</div>
           {list.length ? (
             <ul aria-label="What it would have approved" className="flex flex-col">
               {list.map((x) => (
@@ -203,10 +206,10 @@ export function PermissionPanel({ view: v, refusal, pending, onPause, onResume, 
           {visible.map(([label, f], i) => <Button key={label} variant={i === 0 && label === "Resume" ? "primary" : i === 0 ? "secondary" : "ghost"} label={label} loading={pending && i === 0} onClick={f} />)}
         </div>
       ) : null}
-      {v.state !== "revoked" && v.state !== "ended" ? <p className="text-caption text-pretty text-text-tertiary">{mixed(`Anyone can pause it. Only ${v.owner} can resume, change or revoke it.`)}</p> : null}
+      <p className="text-caption text-pretty text-text-tertiary">{mixed(`${v.state !== "revoked" && v.state !== "ended" ? `Anyone can pause it. Only ${v.owner} can resume, change or revoke it. ` : ""}A use counts from the moment it starts, so one that’s later undone still counts.`)}</p>
       {v.uses.length ? (
         <details className="group/uses">
-          <summary className={cn("flex min-h-7 w-fit cursor-pointer list-none items-center gap-cs-2 rounded-sm max-md:min-h-11 [&::-webkit-details-marker]:hidden", focusRing)}><span className="text-label-m text-text-primary">Uses</span><span className="font-cs-mono text-data-s text-text-tertiary">{v.uses.length}</span></summary>
+          <summary className={cn("flex min-h-7 w-fit cursor-pointer list-none items-center gap-cs-2 rounded-sm max-md:min-h-11 [&::-webkit-details-marker]:hidden", focusRing)}><ChevronRight aria-hidden="true" className="size-4 text-text-tertiary group-open/uses:rotate-90" strokeWidth={1.5} absoluteStrokeWidth /><span className="text-label-m text-accent-text">{mixed(`Show the ${v.uses.length === 1 ? "use" : `${v.uses.length} uses`}`)}</span></summary>
           <ul className="mt-cs-2 flex flex-col">
             {v.uses.slice(0, show).map((u) => (
               <li key={u.request} className="flex items-baseline gap-cs-3 py-cs-1">

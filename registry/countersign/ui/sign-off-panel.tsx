@@ -28,8 +28,9 @@ import { StrokeMark } from "@/registry/countersign/ui/countersign-stroke";
  * - Send back with no question marks the field and says, out loud too, "Write what's wrong, or what should change."
  * - New in 0.4. A request a standing permission approved says so, with the permission and its owner, and has no stroke:
  *   no person signed it. It can still be rejected until it runs. One the permission couldn't approve says why.
- * - Undo shows only when undoView() says so and you pass onUndo. Never a fake one. A pointer press in the first half
- *   second after it appears is ignored, so a double press on Approve can't undo; the keyboard and a deliberate press work.
+ * - Undo shows only when undoView() says so and you pass onUndo. Never a fake one. It asks once: what the undo will do,
+ *   then Confirm undo (neutral, never the filled primary). A pointer press in the first half second after either button
+ *   appears is ignored, so a double press can't undo; the keyboard and a deliberate press work.
  */
 
 export type SignOffPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "title"> & {
@@ -250,22 +251,37 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   );
 }
 
-/** Undo, in the state undoView() gives. The button exists only when it can work and the app passed onUndo. */
-function UndoControl({ undo, onUndo, formatDate, formatTime }: { undo: UndoView; onUndo?: () => void; formatDate: (iso: string) => string; formatTime: (iso: string) => string }) {
-  const shown = React.useRef(0);
-  React.useEffect(() => { shown.current = performance.now(); }, [undo.state]);
-  // A double press on Approve could land here: a pointer press in the first half second is ignored. Keyboard presses aren't.
-  const press = (e: React.MouseEvent) => { if (e.detail && performance.now() - shown.current < 500) return; onUndo?.(); };
+/**
+ * Undo, in the state undoView() gives. The button exists only when it can work and the app passed onUndo. Undo asks once:
+ * it shows what the undo will do (`undo.does`), then Confirm undo (a neutral button) runs it. That press is the person's
+ * signature on the undo request.
+ */
+export function UndoControl({ undo, onUndo, formatDate, formatTime, size = "md", what }: { undo: UndoView; onUndo?: () => void; formatDate: (iso: string) => string; formatTime: (iso: string) => string; size?: "md" | "sm"; /** What it undoes, for button names in a list: "Refund order 7720" makes "Undo Refund order 7720". */ what?: string }) {
+  const [asking, setAsking] = React.useState(false);
+  const shown = React.useRef(0), confirmRef = React.useRef<HTMLButtonElement>(null), startRef = React.useRef<HTMLButtonElement>(null);
+  React.useEffect(() => { shown.current = performance.now(); }, [undo.state, asking]);
+  React.useEffect(() => { if (asking) confirmRef.current?.focus(); }, [asking]);
+  // A double press could land on a button that just appeared: a pointer press in its first half second is ignored. Keyboard presses aren't.
+  const guard = (f: () => void) => (e: React.MouseEvent) => { if (e.detail && performance.now() - shown.current < 500) return; f(); };
+  const cancel = () => { setAsking(false); requestAnimationFrame(() => startRef.current?.focus()); };
+  const ask = (start: string, note: string) => asking ? (
+    <div data-undo-confirm="" role="group" aria-label="Confirm the undo" className="flex w-full flex-col gap-cs-2 rounded-sm bg-surface-inset p-cs-3" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); cancel(); } }}>
+      <p className="text-label-m text-pretty text-text-primary">{mixed(undo.state === "available" || undo.state === "failed" ? undo.does ?? "This reverses what ran." : "")}</p>
+      <p className="text-caption text-pretty text-text-tertiary">It runs as its own request, and Confirm undo is your signature on it.</p>
+      <div className="flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1">
+        <Button ref={confirmRef} variant="secondary" size={size} label="Confirm undo" aria-label={what ? `Confirm undo: ${what}` : undefined} onClick={guard(() => { setAsking(false); onUndo?.(); })} />
+        <Button variant="ghost" size={size} label="Keep it" onClick={cancel} />
+      </div>
+    </div>
+  ) : <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button ref={startRef} variant="secondary" size={size} label={start} aria-label={what ? `${start} ${what}` : undefined} onClick={guard(() => setAsking(true))} />{note ? <span className="text-caption text-text-tertiary">{mixed(note)}</span> : null}</div>;
   switch (undo.state) {
-    case "available": return onUndo ? (
-      <div data-undo="available" className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button variant="secondary" label="Undo" onClick={press} /><span className="text-caption text-text-tertiary">{mixed(`You can undo it until ${formatDate(undo.until)}.`)}</span></div>
-    ) : null;
-    case "running": return <div data-undo="running" className="flex flex-col items-start gap-cs-1"><Button variant="secondary" label="Undoing…" loading /><p role="status" className="text-caption text-pretty text-text-tertiary">The undo is its own request, and it’s running. This stays Executed until the undo has really run.</p></div>;
+    case "available": return onUndo ? <div data-undo="available" className="flex flex-col gap-cs-1">{ask("Undo", `You can undo it until ${formatDate(undo.until)}.`)}</div> : null;
+    case "running": return <div data-undo="running" className="flex flex-col items-start gap-cs-1"><Button variant="secondary" size={size} label="Undoing…" loading /><p role="status" className="text-caption text-pretty text-text-tertiary">The undo is its own request, and it’s running. This stays Executed until the undo has really run.</p></div>;
     case "done": return <div data-undo="done" role="status" className="flex flex-col gap-cs-0-5"><p className="text-label-m text-text-primary">{mixed(`Undone by ${undo.by} · ${formatTime(undo.at)}`)}</p><p className="text-caption text-pretty text-text-tertiary">It stays Executed and keeps its record. The undo has its own.</p></div>;
     case "failed": return (
       <div data-undo="failed" className="flex flex-col items-start gap-cs-2">
         <div role="alert" className="flex w-full flex-col gap-cs-0-5 rounded-sm bg-status-fault-bg p-cs-3"><p className="text-label-s text-status-fault-fg">The undo didn’t run</p><p className="text-body-s text-pretty text-text-primary">{mixed(`${undo.error}. It stays Executed.`)}</p></div>
-        {undo.retry && onUndo ? <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button variant="secondary" label="Try again" onClick={press} /><span className="text-caption text-text-tertiary">Trying again makes a new undo request.</span></div> : null}
+        {undo.retry && onUndo ? ask("Try again", "Trying again makes a new undo request.") : null}
       </div>
     );
     case "too-late": case "not-yours": return <p data-undo={undo.state} className="text-body-s text-pretty text-text-secondary">{undo.reason}</p>;

@@ -17,15 +17,24 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
- * Mixed metadata ("order 4821 · proposed 14:05:10"): numbers, times, IDs and code in Mono, words in Sans.
- * Put it inside an element set in font-cs-sans that isn't a flex or grid box (those drop the spaces). Anything that isn't a string is returned as is.
+ * Text with numbers and code in it ("Refund order 7720 · $18.00 · 18:05", "refunds.issue that passed…").
+ * Numbers, money, times and dates stay in the body font with tabular figures, so they line up and read as part of the
+ * sentence. Ids and code (refund-7720, INV-2207, refunds.issue) are set in Mono. Punctuation around a token stays outside
+ * it, so no Mono comma opens a gap. Fingerprints and table columns set Mono themselves. Anything that isn't a string is
+ * returned as is. Put it inside an element that isn't a flex or grid box (those drop the spaces).
  */
 export function mixed(content: React.ReactNode): React.ReactNode {
   if (typeof content !== "string") return content;
+  const isCode = (w: string) => (/\d/.test(w) && /[a-z]/i.test(w) && /[-_:]/.test(w)) || /^[a-z]+([._][a-z_]+)+$/i.test(w);
   const parts = content.split(/(\S+)/);
-  const isData = (w: string) => /\d/.test(w) || /^[a-z]+([._][a-z_]+)+$/i.test(w);
-  if (!parts.some(isData)) return content;
-  return parts.map((w, i) => (isData(w) ? React.createElement("span", { key: i, className: "font-cs-mono" }, w) : w));
+  if (!parts.some((w) => /\d/.test(w) || isCode(w))) return content;
+  return parts.flatMap((w, i) => {
+    const m = w.match(/^([(“‘"']*)(.*?)([.,;:!?)”’"']*)$/)!;
+    const [, open, core, close] = m;
+    if (!core) return [w];
+    const cls = isCode(core) ? "font-cs-mono" : /\d/.test(core) ? "tabular-nums" : null;
+    return cls ? [open, React.createElement("span", { key: i, className: cls }, core), close].filter(Boolean) : [w];
+  });
 }
 
 /**

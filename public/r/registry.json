@@ -571,6 +571,9 @@
       "type": "registry:ui",
       "title": "Permission panel",
       "description": "A standing permission: the draft with what it would have done in the past, then in force, near a limit, paused and ended. The owner's signature has the stroke; what it approves doesn't.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@countersign/badge",
         "@countersign/button",

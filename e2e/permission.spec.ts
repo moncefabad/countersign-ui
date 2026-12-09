@@ -40,7 +40,11 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 
     await tabTo(page, btn(page, "Undo Refund order 7720"));
     await page.keyboard.press("Enter");
-    await expect(row(page, 7720)).toContainText("Undone by Sam Reyes · 18:14. It stays Executed.");
+    await expect(row(page, 7720).getByRole("group", { name: "Confirm the undo" })).toContainText("Takes $18.00 back from the customer’s card.");
+    await expect(btn(page, "Confirm undo: Refund order 7720")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(row(page, 7720)).toContainText("Undone by Sam Reyes · 18:14");
+    await expect(row(page, 7720)).toContainText("It stays Executed");
     await expect(row(page, 7720)).toHaveAttribute("data-state", "executed");
     await tabTo(page, btn(page, "Receipt for Refund order 7720"));
     await page.keyboard.press("Enter");
@@ -94,7 +98,10 @@ for (const theme of ["dark", "light"] as const) {
   test(`no axe violations after signing, with an undo and the receipt open (${theme})`, async ({ page }) => {
     await open(page, "/demos/permission", theme, { reduceMotion: true });
     await btn(page, "Sign permission").click();
+    await page.waitForTimeout(600); // a press in a button's first half second is ignored, as a double press would be
     await btn(page, "Undo Refund order 7721").click();
+    await page.waitForTimeout(600);
+    await btn(page, "Confirm undo: Refund order 7721").click();
     await expect(row(page, 7721)).toContainText("Undone by Sam Reyes");
     await btn(page, "Receipt for Refund order 7721").click();
     await btn(page, "Check the fingerprint").click();

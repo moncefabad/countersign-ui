@@ -32,7 +32,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 ## Copy and numbers
 - [ ] Decisions read rule · limit · actual · margin, with the actor and the time ("Rejected by Risk check · max trade size. $10,469 against a $10,000 limit, over by $469.").
 - [ ] **Irreversible actions say so** before the button ("A sent email can't be recalled.", "This migration can't be rolled back automatically.").
-- [ ] Every number, ID, time and amount is `font-mono` (and the words beside it aren't), with signs (`+$469`, `−$1,210`) and units (`840 ms`).
+- [ ] IDs, fingerprints, code and table columns are `font-mono`; numbers in sentences and headings are Geist with `tabular-nums` (no Mono comma gaps); signs (`+$469`, `−$1,210`) and units (`840 ms`) everywhere.
 - [ ] Missing values say "Not logged", never 0, "—" or blank.
 
 ## Accessibility

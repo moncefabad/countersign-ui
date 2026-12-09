@@ -66,7 +66,7 @@ function Cell({ kind, value, align }: { kind: CellKind; value: ReturnType<Column
       ) : k === "muted" ? (
         <span className="text-body-s text-text-tertiary">{missing ? "Not logged" : String(value)}</span>
       ) : (
-        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s tabular-nums" : "text-body-s")}>{k === "text" ? String(value) : mixed(String(value))}</span>
+        <span className={cn("truncate text-text-primary", k === "numeric" || k === "mono" ? "text-data-s tabular-nums" : "text-body-s")}>{k === "numeric" || k === "mono" ? <span className="font-cs-mono">{String(value)}</span> : String(value)}</span>
       )}
     </div>
   );

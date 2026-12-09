@@ -23,7 +23,7 @@ Countersign is a design system for trust UIs: every decision shows its working, 
 - A surface gets a fill or a hairline, not both, and never more than two visible containers deep. Badges and tags have no outline.
 - An outage is never worded or coloured as a rejection.
 - The countersign stroke is for a person only (`signedBy` takes a `HumanActor`).
-- Numbers, IDs, times, money and code in Geist Mono (`font-mono`), with signs and units. Words beside them stay in Geist.
+- IDs, fingerprints, code and table columns in Geist Mono (`font-mono`). Numbers, money and times inside sentences stay in Geist with `tabular-nums` (`mixed()` does both). Signs and units always.
 - Irreversible actions say so before the button.
 - Permanent or large actions, or ones that need two people: `@countersign/sign-off-panel`, with `update()` for every change and `runOnce()` for the action, from `@countersign/review`, on the server. With the AI SDK, wrap the tool in `guarded()` from `@countersign/review-ai-sdk`.
 - Many small requests that passed the same rule: `@countersign/group-review-panel` with `openGroup()`, `signGroup()` and `runGroup()` from `@countersign/review-group`, on the server. The random sample is for noticing a wrong rule; never call a group safe or checked, and say "your answers fit the rule", not "they fit the rule". A queue: `@countersign/review-desk`.

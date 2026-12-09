@@ -13,7 +13,7 @@ const RULES: [string, string][] = [
   ["Calm, not cheerful.", "No exclamation marks, no “Oops”, no “Success!”. A completed run says “Completed”."],
   ["Use the state labels exactly as written.", "“Needs review”, “Held · no action”, “Unavailable · no decision”."],
   ["Label what isn’t plain fact.", "Simulated, Estimated, Stale · 14 min, Not logged. Never “N/A”, “—” or 0 for a missing value."],
-  ["Format numbers like a terminal.", "Geist Mono, signs on every change (+$469, −$1,210 with a true minus), units always (840 ms, 10.2 s), absolute times in logs (14:05:12)."],
+  ["Format numbers so they line up.", "Tabular figures in sentences, Geist Mono for IDs, code and table columns, signs on every change (+$469, −$1,210 with a true minus), units always (840 ms, 10.2 s), absolute times in logs (14:05:12)."],
 ];
 const BEFORE_AFTER: [string, string][] = [
   ["Trade rejected.", "Rejected by Risk check · max trade size. $10,469 against a $10,000 limit, over by $469 (4.7%)."],

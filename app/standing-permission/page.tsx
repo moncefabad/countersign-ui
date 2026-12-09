@@ -74,8 +74,21 @@ await updatePermission(permissions, id, (p) => changePermission(p, { terms: newT
           <p><strong>A change is a new version that the owner signs again.</strong> The version in force stays in force until then. A request it approved under the old version and runs after the new one is signed goes back to people.</p>
           <p><strong>Uses keep the version that approved them, and every use counts toward the current limits.</strong> Signing a new version doesn’t reset the total.</p>
           <p><strong>A pause or a revoke takes effect for the next request.</strong> One that had already started finishes. Pass <code>finishedAt</code> to <code>permissionView()</code> and its record says “Started before it was paused at 16:40, and finished after”.</p>
-          <p><strong>A use counts from the moment it starts,</strong> even if the action then fails, because the other side may have acted.</p>
+          <p><strong>A use counts from the moment it starts,</strong> even if the action then fails, because the other side may have acted, and even if it’s later undone: an undo doesn’t give the use back. The panel says so.</p>
+          <p><strong>If your server stops after a use is taken,</strong> a retried <code>runOnce()</code> doesn’t count it twice, but checks everything else again: paused, revoked, ended, a newly signed version, and that the request is still the version the use was for.</p>
         </Prose>
+      </section>
+
+      <section aria-labelledby="tell" className="flex flex-col gap-cs-4">
+        <SectionHeading id="tell" title="Telling the owner" sub="Countersign sends nothing itself." />
+        <Code>{`permissionsIn(permissions, {
+  onUse: async (use) => {
+    // use.permission (id, title, owner), use.title, use.amount, use.used { count, amount }, use.limits
+    await yourApp.notify(use.permission.owner.id, \`\${use.title}: used \${use.used.count} of \${use.limits.uses}\`);
+    // or keep them and send one summary a day
+  },
+});`}</Code>
+        <Prose><p><code>onUse</code> is called after each new use is saved. An error in it is caught and doesn’t stop the request. A permission signed on a Friday evening runs all weekend: decide how its owner hears about it.</p></Prose>
       </section>
 
       <section aria-labelledby="panel" className="flex flex-col gap-cs-4">
@@ -96,7 +109,7 @@ await updatePermission(permissions, id, (p) => changePermission(p, { terms: newT
         <SectionHeading id="limits" title="What it can’t do" sub="Read this before you rely on it." />
         <Prose>
           <p><strong>It can’t know that your rule is right.</strong> A permission is only as good as the check it relies on. If the tracking feed goes down again, it approves the same bad refunds until somebody pauses it. The preview shows how it would have done; it can’t show what changes next.</p>
-          <p><strong>It doesn’t tell anyone.</strong> Countersign has no notifications. If you sign one on a Friday evening, nobody watches it over the weekend unless your app does. Keep end dates short.</p>
+          <p><strong>It doesn’t tell anyone.</strong> Countersign has no notifications. If you sign one on a Friday evening, nobody watches it over the weekend unless your app does: use <code>onUse</code>, and keep end dates short.</p>
           <p><strong>It can’t limit what it can’t add up.</strong> Requests need an amount in the permission’s currency; anything else goes to people.</p>
           <p>The fingerprint of a permission detects changes to its terms. It doesn’t prove who signed: that rests on your sign-in.</p>
         </Prose>

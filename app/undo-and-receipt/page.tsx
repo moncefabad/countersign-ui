@@ -21,6 +21,7 @@ export default function UndoAndReceipt() {
         <Prose>
           <p><strong>There’s an Undo only when the policy says the action can be undone and your app gives an undo action.</strong> The window is part of the policy (<code>policy.undo.minutes</code>), so the signer saw it. Without both, there’s no button, ever.</p>
           <p><strong>The undo is its own request,</strong> with its own record, run through <code>runOnce()</code>. The original stays Executed. It’s tagged “Undone by Sam Reyes” only once the undo has really run. If the undo fails, that’s said plainly, and the original still stays Executed. Trying again makes a new undo request.</p>
+          <p><strong>An undo doesn’t give back a standing permission’s use.</strong> The refund it undoes still counts toward the permission’s limits, because a use counts from the moment it starts.</p>
           <p><strong>Who can undo:</strong> a person who signed it, or the owner of the permission that approved it. Anyone else is told who can. After the window: “Can’t undo after 24 hours.”</p>
           <p><strong>Don’t use it</strong> for an action whose undo isn’t a real action in your system. A payment that can’t be recalled has no Undo.</p>
         </Prose>
@@ -28,11 +29,12 @@ export default function UndoAndReceipt() {
 
 // In the request: policy: { name: "Refunds", signatures: 1, risk: "normal", undo: { minutes: 1440 } }
 
-const view = undoView(review, user, now()); // "available", "done", "failed", "too-late", "not-yours" or "none"
+const does = "Takes $18.00 back from the customer’s card.";
+const view = undoView(review, user, now(), { does }); // "available", "done", "failed", "too-late", "not-yours" or "none"
 
 const out = await undo(reviews, requestId, {
   by: user,
-  content: (original) => ({ action: { name: "refunds.reverse", input: { order: 7712 } } }),
+  content: (original) => ({ action: { name: "refunds.reverse", input: { order: 7712 } }, consequence: does }),
   claim, // the one you use for runOnce()
   run: (input) => payments.reverse(input),
 });
@@ -40,6 +42,7 @@ const out = await undo(reviews, requestId, {
 
 <SignOffPanel view={viewFor(review, user, now())} undo={view} onUndo={onUndo} onReceipt={showReceipt} />`}</Code>
         <Prose>
+          <p><strong>Undo asks once.</strong> Pressing Undo shows what it will do (“Takes $18.00 back from the customer’s card.”), then Confirm undo, a neutral button, runs it. That press is the person’s signature on the undo request, so pass the same words as <code>does</code> to <code>undoView()</code> and as <code>consequence</code> to <code>undo()</code>. An undo left behind by a server that stopped never blocks the next one.</p>
           <p>Two undos at once: the undo request is created once, so only one runs and the other is told it’s busy. A pointer press on Undo in the first half second after it appears is ignored, so a double press on Approve can’t undo anything; the keyboard and a deliberate press always work.</p>
         </Prose>
       </section>

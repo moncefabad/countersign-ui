@@ -19,6 +19,7 @@ import { PermissionDraft, PermissionPanel } from "@/registry/countersign/ui/perm
 import { Receipt } from "@/registry/countersign/ui/receipt";
 import { Button } from "@/registry/countersign/ui/button";
 import { Glyph } from "@/registry/countersign/ui/glyph";
+import { UndoControl } from "@/registry/countersign/ui/sign-off-panel";
 import { SAM } from "@/docs/demos/payment-data";
 import { arrive, at, contentOf, NOW, newWorld, past, RANGES, startTerms, STREAM, titleFor, type World } from "@/docs/demos/permission-data";
 
@@ -32,6 +33,8 @@ const quick = () => typeof window !== "undefined" && (window.matchMedia("(prefer
 const pause = (ms: number) => new Promise((r) => setTimeout(r, quick() ? 0 : ms));
 const hhmm = (iso: string) => iso.slice(11, 16);
 const ID = "late-refunds";
+/** What undoing a refund does, shown before Confirm undo and kept on the undo request. */
+const undoes = (r: Review) => `Takes ${r.versions[0].content.facts[1]?.value} back from the customer’s card.`;
 
 type Row = { review: Review; undo: UndoView };
 
@@ -53,7 +56,7 @@ function Story({ onReset }: { onReset: () => void }) {
     const reviews = (await Promise.all(STREAM.map(([o]) => w.reviews.load(`refund-${o}`)))).filter((r): r is Review => !!r);
     const finishedAt = (id: string) => reviews.find((r) => r.id === id)?.events.find((e) => e.type === "executed" || e.type === "not-executed")?.at;
     if (p) setView(permissionView(p, SAM, now, "UTC", { finishedAt }));
-    setRows(reviews.map((review) => ({ review, undo: undoView(review, SAM, now, { running: running === review.id }) })));
+    setRows(reviews.map((review) => ({ review, undo: undoView(review, SAM, now, { running: running === review.id, does: undoes(review) }) })));
     setClock(now);
   };
 
@@ -81,7 +84,7 @@ function Story({ onReset }: { onReset: () => void }) {
     setBusy(id); await look(at(12), id);
     await pause(900);
     const order = Number(id.split("-")[1]);
-    const out = await undo(w.reviews, id, { by: SAM, claim: w.claim, now: () => at(12), content: () => ({ action: { name: "refunds.reverse", input: { order } } }), run: () => "reversed", describe: () => "Refund reversed" });
+    const out = await undo(w.reviews, id, { by: SAM, claim: w.claim, now: () => at(12), content: (original) => ({ action: { name: "refunds.reverse", input: { order } }, consequence: undoes(original) }), run: () => "reversed", describe: () => "Refund reversed" });
     setRefusal(out.ok ? undefined : out.reason);
     setBusy(undefined); await look(at(12));
   };
@@ -92,6 +95,9 @@ function Story({ onReset }: { onReset: () => void }) {
   const change = async (f: Parameters<typeof updatePermission>[2]) => { const r = await updatePermission(w.permissions, ID, f); setRefusal(r.ok ? undefined : r.reason); await look(clock); };
 
   const under50 = terms.limits.perUse === 5000 && terms.limits.total! <= 50000;
+  const start = startTerms().limits, moved = terms.limits.perUse !== start.perUse || terms.limits.total !== start.total || terms.limits.uses !== start.uses;
+  // The most important moment: a tighter limit still lets the bad refunds through, because the rule was wrong.
+  const lesson = moved && preview.laterSentBack ? <>A lower limit doesn’t fix this. The rule trusted the carrier’s tracking while it was down. Fix the check, not the limit. <Link href="/demos/refunds" className={cn("rounded-sm text-accent-text underline", focusRing)}>See the 14 refunds</Link></> : undefined;
   const undone = rows.find((r) => r.undo.state === "done");
   const guide: [string, string] = receipt ? ["End", "The receipt names the permission and who signed it. The refund has no signature of its own. Print it, or download the JSON."]
     : undone ? ["3 of 3", "Undone: the undo is its own request, and the refund stays Executed. Now open its receipt."]
@@ -116,7 +122,7 @@ function Story({ onReset }: { onReset: () => void }) {
       </div>
 
       {!view ? (
-        <PermissionDraft titleAs="h2" className="print:hidden" terms={{ ...terms, title: titleFor(terms.limits.perUse!) }} onChange={setTerms} preview={preview} who="the support agent" doing="issue refunds" ranges={RANGES} now={NOW} timeZone="UTC" refusal={refusal} onSign={sign} />
+        <PermissionDraft titleAs="h2" className="print:hidden" terms={{ ...terms, title: titleFor(terms.limits.perUse!) }} onChange={setTerms} preview={preview} who="the support agent" doing="issue refunds" note={lesson} ranges={RANGES} now={NOW} timeZone="UTC" refusal={refusal} onSign={sign} />
       ) : (
         <div className="grid items-start gap-cs-6 print:hidden lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
           <div ref={panelRef} className="[&_h2]:outline-none" tabIndex={-1}>
@@ -130,7 +136,7 @@ function Story({ onReset }: { onReset: () => void }) {
             <h2 id="new-refunds" tabIndex={-1} className="scroll-mt-32 text-heading-4 text-text-primary outline-none">New refunds</h2>
             {rows.length ? (
               <ul aria-label="New refunds" className="flex flex-col">
-                {rows.map(({ review, undo: u }) => <RefundRow key={review.id} review={review} undo={u} now={clock} busy={busy === review.id} onUndo={() => undoIt(review.id)} onReceipt={() => showReceipt(review.id)} />)}
+                {rows.map(({ review, undo: u }) => <RefundRow key={review.id} review={review} undo={busy === review.id ? { state: "running", by: SAM.name } : u} now={clock} onUndo={() => undoIt(review.id)} onReceipt={() => showReceipt(review.id)} />)}
               </ul>
             ) : <p className="text-body-s text-text-secondary">Waiting for the next refund…</p>}
             <p className="text-caption text-pretty text-text-tertiary">The limits are checked as each refund runs, not when it arrives, so two at once can’t both fit under what’s left.</p>
@@ -147,7 +153,7 @@ function Story({ onReset }: { onReset: () => void }) {
   );
 }
 
-function RefundRow({ review, undo: u, now, busy, onUndo, onReceipt }: { review: Review; undo: UndoView; now: string; busy: boolean; onUndo: () => void; onReceipt: () => void }) {
+function RefundRow({ review, undo: u, now, onUndo, onReceipt }: { review: Review; undo: UndoView; now: string; onUndo: () => void; onReceipt: () => void }) {
   const v = viewFor(review, SAM, now), amount = v.content.facts[1]?.value;
   const note = v.permit && !v.signatures.length ? `Approved by the permission, not a person · ${hhmm(review.events.find((e) => e.type === "permitted")!.at)}` : v.notPermitted ? `Back to you: ${v.notPermitted.replace(/ A person has to review it\.$/, "")}` : DECISION[v.state].label;
   return (
@@ -158,12 +164,9 @@ function RefundRow({ review, undo: u, now, busy, onUndo, onReceipt }: { review: 
         <span className="font-cs-mono shrink-0 text-data-s text-text-primary"><span className="sr-only">, </span>{amount}</span>
       </div>
       {v.state === "executed" ? (
-        <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1 pl-cs-7">
-          {u.state === "available" ? <Button variant="secondary" size="sm" label="Undo" aria-label={`Undo ${v.content.title}`} onClick={onUndo} /> : null}
-          {busy || u.state === "running" ? <Button variant="secondary" size="sm" label="Undoing…" loading /> : null}
-          {u.state === "done" ? <span role="status" className="text-label-s text-text-primary">{mixed(`Undone by ${u.by} · ${hhmm(u.at)}. It stays Executed.`)}</span> : null}
-          {u.state === "failed" ? <span role="alert" className="text-label-s text-status-fault-fg">{mixed(`The undo didn’t run: ${u.error}`)}</span> : null}
-          <Button variant="ghost" size="sm" label="Receipt" aria-label={`Receipt for ${v.content.title}`} onClick={onReceipt} />
+        <div className="flex flex-col items-start gap-cs-2 pl-cs-7">
+          <UndoControl undo={u} onUndo={onUndo} size="sm" what={v.content.title} formatTime={hhmm} formatDate={(iso) => `${Number(iso.slice(8, 10))} Dec, ${hhmm(iso)}`} />
+          <Button variant="ghost" size="sm" label="Receipt" aria-label={`Receipt for ${v.content.title}`} className="-ml-cs-3" onClick={onReceipt} />
         </div>
       ) : null}
     </li>

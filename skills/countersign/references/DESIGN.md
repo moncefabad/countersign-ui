@@ -571,7 +571,7 @@ Each status role has `fg` (glyph and label text, 4.5:1 on every surface), `bg` (
 
 ## Typography
 
-Geist for words, Geist Mono (tabular by construction) for every number, ID, timestamp, money value and code, and for nothing else: words beside them ("Ops copilot · `14:05:10`") stay in Geist. `mixed()` from `@countersign/utils` splits a metadata string that way. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
+Geist for words, and for the numbers, money, times and dates inside sentences, with tabular figures (`tabular-nums`). Geist Mono for IDs, fingerprints, code and table columns, and for nothing else (changed in 0.4: Mono numbers inside sentences left gaps before commas and looked odd in headings). `mixed()` from `@countersign/utils` does it for a string: numbers get tabular figures, IDs and code (`refund-7720`, `refunds.issue`) get Mono, punctuation stays outside. Signs on every change (`+$469`, `−$1,210` with a true minus). Tracking tightens as size grows; uppercase styles are tracked out. 11 px is the minimum size; prose stops at 680 px.
 
 | Style | Family · weight | Size / line | Tracking | Tailwind |
 |---|---|---|---|---|
@@ -856,7 +856,7 @@ Before a run, list what will fail or be rejected, with the mechanism in plain wo
 - Write every decision as rule · limit · actual · margin, with the actor and the time.
 - Give every state its glyph and its vocabulary label, and keep qualifiers as text tags beside it.
 - Keep one filled primary per view: the action the screen exists for.
-- Put numbers, IDs, times and money in Geist Mono, with signs and units.
+- Put IDs, fingerprints, code and table columns in Geist Mono; numbers in sentences stay in Geist with tabular figures. Signs and units always.
 - Say before the button when an action can't be undone.
 - Keep the original proposal and the original rejection on the record.
 

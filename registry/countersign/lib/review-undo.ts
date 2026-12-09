@@ -20,10 +20,10 @@ import { current, openReview, recordRun, reject, runOnce, sign, status, update, 
 
 export type UndoView =
   | { state: "none" }
-  | { state: "available"; until: string }
+  | { state: "available"; until: string; /** What the undo will do, shown before the person confirms. */ does?: string }
   | { state: "running"; by: string }
   | { state: "done"; by: string; at: string; undo: string }
-  | { state: "failed"; by: string; at: string; error: string; /** Another try is allowed now. */ retry: boolean; until: string }
+  | { state: "failed"; by: string; at: string; error: string; /** Another try is allowed now. */ retry: boolean; until: string; does?: string }
   | { state: "too-late"; reason: string }
   | { state: "not-yours"; reason: string };
 
@@ -42,9 +42,10 @@ const both = (names: string[]) => names.length > 1 ? `${names.slice(0, -1).join(
 
 /**
  * What one person can do about undoing a request. `running`: pass true while an undo you started hasn't come back, or
- * use undoRunning() to look in your store.
+ * use undoRunning() to look in your store. `does`: what the undo will do, in words ("Takes $18.00 back from the
+ * customer's card."). The panel shows it before the person confirms; pass the same words as `consequence` in undo().
  */
-export function undoView(review: Review, viewer: Signer, now: string, o: { running?: boolean } = {}): UndoView {
+export function undoView(review: Review, viewer: Signer, now: string, o: { running?: boolean; does?: string } = {}): UndoView {
   const ran = ranAt(review), done = undoneOf(review);
   const v = ran && review.versions.find((x) => x.revision === ran.revision)?.content.policy.undo; // what the signer saw
   if (!ran || !v) return { state: "none" };
@@ -53,10 +54,10 @@ export function undoView(review: Review, viewer: Signer, now: string, o: { runni
   if (o.running) return { state: "running", by: viewer.name };
   const failed = failedOf(review), open = Date.parse(now) < Date.parse(until);
   const who = undoers(review);
-  if (failed) return { state: "failed", by: failed.by.name, at: failed.at, error: failed.error, retry: open && who.ids.includes(viewer.id), until };
+  if (failed) return { state: "failed", by: failed.by.name, at: failed.at, error: failed.error, retry: open && who.ids.includes(viewer.id), until, ...(o.does && { does: o.does }) };
   if (!open) return { state: "too-late", reason: `Can’t undo after ${minutes(v.minutes)}.` };
   if (!who.ids.includes(viewer.id)) return { state: "not-yours", reason: who.permit ? `Only ${who.names[0]} can undo it: they own the permission that approved it.` : `Only ${both(who.names)}, who signed it, can undo it.` };
-  return { state: "available", until };
+  return { state: "available", until, ...(o.does && { does: o.does }) };
 }
 
 /** The id of the n-th undo of a request. */
@@ -82,6 +83,8 @@ export type UndoResult = { ok: true; undo: string; output: unknown } | Refusal |
 /**
  * Undo a request that ran. Call it on your server.
  * - `content` describes the undo request from the original: its action and input ("refunds.reverse"), and what to show.
+ *   Put what it will do in `consequence` ("Takes $18.00 back from the customer's card."), the words the person confirmed:
+ *   pressing Confirm undo is their signature on this request, so it should cover what they were shown.
  *   It's also used to rebuild it just before it runs, like load() in runOnce().
  * - `claim` and `run` are as in runOnce(). The undo request gets its own record in the same store.
  */

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const LEDE: Record<string, string> = {
   colour: "Monochrome by default. A colour other than the greys means a state, and nothing else. Ion blue is for focus, selection, links and live signals.",
-  type: "Geist for words, Geist Mono for every number, ID, timestamp and money value, so columns of figures always align.",
+  type: "Geist for words and for the numbers in sentences, with tabular figures. Geist Mono for IDs, code and table columns, so columns of figures always align.",
   spacing: "A 4 px scale. Two densities: Compact (the terminal default for tables, timelines and logs) and Comfortable (review panels, docs, touch).",
   radius: "Cards 14, nested blocks and inputs 8, controls as pills. Inner corners sit inside outer ones.",
   elevation: "Cards are flat: a surface step and a hairline. Floating layers share one large soft shadow. Focus is a 2 px outline.",

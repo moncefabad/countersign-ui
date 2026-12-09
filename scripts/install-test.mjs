@@ -10,7 +10,7 @@
 //    removed, and a Geist installed on the machine hidden, so the system-font fallback is what gets tested).
 //    Each in dark (no data-theme, dark OS) and light (data-theme="light" on <html>, as the docs say).
 // 4. Checks, per case: the fonts Chromium actually used (DevTools CSS.getPlatformFontsForNode) are sans for the
-//    panel text and never a serif, mono text is mono, the theme applied, Approve works, no console errors.
+//    panel text and never a serif, code (the tool's name) is mono, the theme applied, Approve works, no console errors.
 //    Screenshots go to <work>/shots/InstallTest<Geist|NoGeist><Dark|Light>.png.
 // 5. Every registry item added to the same app, then a build.
 // Exits 1 if any check fails. Needs network access (npm and the registry) and the repo's Playwright Chromium.
@@ -133,7 +133,8 @@ async function check(host) {
       await page.evaluate(() => document.fonts.ready);
       await page.locator("h3").first().evaluate((el) => el.setAttribute("data-it", "title"));
       await page.getByText("Needs review · refund policy").first().evaluate((el) => el.setAttribute("data-it", "body"));
-      await page.getByText("#4821 · 2 items · $312.40").first().evaluate((el) => el.setAttribute("data-it", "mono"));
+      // v0.4: numbers in sentences are Geist with tabular figures; ids and code (the tool's name) are Mono.
+      await page.getByText("refunds.issue", { exact: true }).first().evaluate((el) => el.setAttribute("data-it", "mono"));
       await page.getByText("1 action needs you.").last().evaluate((el) => el.setAttribute("data-it", "banner"));
       const cdp = await page.context().newCDPSession(page);
       await cdp.send("DOM.enable");
