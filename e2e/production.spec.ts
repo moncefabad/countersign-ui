@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import components from "../content/components.json" with { type: "json" };
 
 // The parity tooling route is only part of a PARITY=1 build (see next.config.ts).
 test("production build leaves out the /parity tooling route", async ({ request }) => {
@@ -15,7 +16,8 @@ test("agents get DESIGN.md, llms.txt and a Markdown version of each component pa
   const llmsText = await llms.text();
   const base = new URL(llms.url()).origin;
   const links = [...llmsText.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
-  expect(links.length).toBe(28); // DESIGN.md and 27 components
+  expect(links.length).toBe(components.length + 1); // DESIGN.md and every component (29 in v0.4)
+  expect(components.length).toBe(29);
   for (const l of links) expect(l.startsWith(`${base}/`)).toBe(true);
   expect(llmsText).toContain(`Registry: ${base}/r/{name}.json`);
   expect(llmsText).not.toContain("Local registry");
