@@ -1,6 +1,6 @@
 # Bundle Sizes
 
-Gzipped size of each `@countersign` registry item, measured on 2026-12-08 by `node scripts/bundle-size.mjs` (rolldown 1.3.4, minified ESM, gzip level 9).
+Gzipped size of each `@countersign` registry item, measured on 2026-12-09 by `node scripts/bundle-size.mjs` (rolldown 1.3.4, minified ESM, gzip level 9).
 
 - **Source:** the files shadcn copies into your project for this item alone (TypeScript, not minified).
 - **Own (min + gz):** the item plus its registry dependencies, minified, with every npm package external. What Countersign itself adds.
@@ -36,8 +36,8 @@ The CSS (`tokens`) is the full token file; Tailwind adds the utility classes you
 | `review` | 10.2 kB | 4.7 kB | 4.7 kB |
 | `review-ai-sdk` | 2.0 kB | 3.2 kB | 3.2 kB |
 | `sign-off-panel` | 6.1 kB | 9.6 kB | 20.5 kB |
-| `review-group` | 8.7 kB | 7.0 kB | 7.0 kB |
-| `group-review-panel` | 5.9 kB | 10.5 kB | 26.7 kB |
+| `review-group` | 8.9 kB | 7.0 kB | 7.0 kB |
+| `group-review-panel` | 6.4 kB | 10.7 kB | 26.9 kB |
 | `review-desk` | 6.5 kB | 10.7 kB | 36.2 kB |
 | `app-theme` | 1.2 kB | — | — |
 | `tool-call-card` | 2.5 kB | 6.2 kB | 25.8 kB |

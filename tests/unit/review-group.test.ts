@@ -117,6 +117,14 @@ describe("the sample can't be made easier", () => {
     await openItem(s.stores, "g", { by: SAM, item: p, at, evidence: () => [{ label: "Signed for", value: null as unknown as string }] });
     expect((await s.view()).sample[0].evidence).toEqual([{ label: "Signed for", value: "Not logged" }]);
   });
+  it("a request the person opened themselves is marked as chosen, and isn't counted as picked at random", async () => {
+    const s = await setup(), [extra] = await others(s);
+    await open(s, extra);
+    const v = await s.view();
+    expect(v.sample.filter((x) => x.chosen).map((x) => x.id)).toEqual([extra]);
+    expect(v.sample.filter((x) => !x.chosen)).toHaveLength(3);
+    expect(await approve(s)).toMatchObject({ code: "sample", reason: "Open and answer 4 more first." });
+  });
   it("each person answers for themselves, on the same sample, without seeing the other's answers", async () => {
     const s = await setup();
     await doSample(s, DANA);

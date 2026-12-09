@@ -66,6 +66,42 @@ describe("group review panel", () => {
     expect(screen.getByText("You opened 1. Your answer fits the rule.")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/they fit|it fits|fit the rule, and/i);
   });
+  it("says which ones were picked at random, and which ones the person chose", () => {
+    const extra = { ...GROUP.items[10], chosen: true as const };
+    render(<GroupReviewPanel view={{ ...GROUP, sample: [...GROUP.sample, extra] }} />);
+    expect(screen.getByText(/^Open 3 picked at random, and 1 you chose/)).toBeInTheDocument();
+  });
+  it("pressing the unavailable Approve says why, below the buttons, and it's announced", async () => {
+    const user = userEvent.setup(), onSign = vi.fn();
+    const { rerender } = render(<GroupReviewPanel view={GROUP} onSign={onSign} />);
+    const approve = screen.getByRole("button", { name: "Approve 11 refunds" }), say = () => screen.getAllByRole("status").map((s) => s.textContent).join("|");
+    expect(say()).not.toContain("first");
+    await user.click(approve);
+    expect(onSign).not.toHaveBeenCalled();
+    expect(say()).toContain("Open and answer the 3 picked refunds first.");
+    expect(approve.compareDocumentPosition(screen.getByText("Open and answer the 3 picked refunds first.")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rerender(<GroupReviewPanel view={{ ...GROUP, sample: [GROUP.sample[0], GROUP.sample[1], { ...GROUP.sample[2], evidence: [{ label: "Carrier", value: "Lost" }], answer: "Lost" }] }} onSign={onSign} />);
+    expect(say()).toContain("Open and answer 2 more first.");
+    rerender(<GroupReviewPanel view={GROUP} unavailable="You’re offline, so this can’t be approved now." onSign={onSign} />);
+    await user.click(screen.getByRole("button", { name: "Approve 11 refunds" }));
+    expect(say()).toContain("You’re offline, so this can’t be approved now.");
+  });
+  it("Send back with no reason says what to write, and it's announced", async () => {
+    const user = userEvent.setup(), onSendBack = vi.fn();
+    render(<GroupReviewPanel view={GROUP} onSendBack={onSendBack} />);
+    await user.click(screen.getByRole("button", { name: "Send all back" }));
+    await user.click(screen.getByRole("button", { name: "Send 11 back" }));
+    expect(onSendBack).not.toHaveBeenCalled();
+    const field = screen.getByRole("textbox");
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveAccessibleDescription("Write what’s wrong, or what should change.");
+    expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("Write what’s wrong, or what should change.");
+    await user.type(field, "Check the tracking feed");
+    expect(field).not.toHaveAttribute("aria-invalid");
+    await user.keyboard("{Enter}");
+    expect(onSendBack).toHaveBeenCalledWith("Check the tracking feed");
+  });
   it("signs only what's still ticked, and not before the sample is answered", async () => {
     const user = userEvent.setup(), onSign = vi.fn(), done = GROUP.sample.map((s) => ({ ...s, evidence: [{ label: "Carrier", value: "Lost" }], answer: "Lost" }));
     const { rerender } = render(<GroupReviewPanel view={GROUP} onSign={onSign} />);

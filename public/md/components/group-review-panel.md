@@ -36,7 +36,7 @@ before, during, stopped (an answer didn't fit, so they can't be approved togethe
 - role: region labelled by the title; each opened request and its question are groups
 - keyboard: the answers are buttons, so moving through them doesn't pick one
 - focus: opening moves to the evidence, saving an answer to the next request, and finishing the sample to its result, never to Approve
-- screen reader: Open, Change and Save answer name their request; Approve says why it's unavailable
+- screen reader: Open, Change and Save answer name their request; pressing the unavailable Approve says why, and an empty Send back says what to write, both announced
 
 ## Do
 
@@ -57,6 +57,8 @@ before, during, stopped (an answer didn't fit, so they can't be approved togethe
 - "Sam Reyes signed 11 refunds, $412.50 in total, and opened 3".
 - "You opened 3. Your answers fit the rule." Never "they fit the rule": the answers may be wrong.
 - "Nobody has looked at the other 8."
+- "Open 3 picked at random, and 1 you chose": only the server's picks are random.
+- "Open and answer the 3 picked refunds first." when the unavailable Approve is pressed.
 - "This is to notice a wrong rule, not to find one bad refund."
 
 Figma: Group review panel (129:6265, 5 variants).

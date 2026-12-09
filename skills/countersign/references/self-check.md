@@ -23,7 +23,7 @@ Go through every item. Fix failures, then check again. Don't finish with a faili
 - [ ] Reviews offer Approve, Edit before running, Reject in that order; the consequence and expiry come before the buttons.
 - [ ] **Approve runs exactly what's on screen.** If that would break a policy or run an item with no check result, Approve isn't the primary: pass `approveUnavailable` with the reason (Edit before running becomes the primary), or narrow the approval to the checked items and name them. No invented "approve anyway" path.
 - [ ] Two-person sign-off: the second signer is someone else and doesn't see who signed first; the key fact isn't in the title or the queue; on the server every change goes through `update()` and the action through `runOnce()`, and the store's `save` checks and writes in one step.
-- [ ] Group review: only ordinary requests with a passed check; the server picks and stores the sample; evidence is looked up when it's opened; Approve comes after the sample; failures aren't hidden in a total; nothing says "safe" or "checked".
+- [ ] Group review: only ordinary requests with a passed check; the server picks and stores the sample; evidence is looked up when it's opened; only the server's picks are called random; Approve comes after the sample and says why it's unavailable when pressed; failures aren't hidden in a total; nothing says "safe" or "checked".
 - [ ] Overrides require a written reason (confirm unavailable until the trimmed reason has text) and keep the original rejection visible.
 
 ## Copy and numbers

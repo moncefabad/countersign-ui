@@ -69,6 +69,7 @@ if (ran.ok) for (const r of ran.results) if (!r.ok) report(r.id, r.reason);`}</C
         <Prose>
           <p><strong>Look the evidence up when it’s opened, at the source.</strong> If you show the data the rule used, and that data was wrong, the person sees the same mistake.</p>
           <p><strong>Ask what the evidence says.</strong> More than one answer should fit, so the right one isn’t always the same button. “I can’t tell” is always there, and it stops the group like a wrong answer does.</p>
+          <p>People can open more than the sample. The panel counts those apart: “Open 3 picked at random, and 1 you chose”. Everything someone opens needs an answer before they can approve.</p>
           <p><strong>Everybody gets the same sample, and answers it themselves.</strong> One answer that doesn’t fit stops the group for everyone. So does rejecting a sampled request on its own.</p>
           <p><strong>Nobody can get an easier sample.</strong> It’s stored, and the same request content is never in two groups. If a sampled request leaves, its replacement is picked at random and stored too.</p>
           <p>If a request changes, expires or is decided by someone else, it leaves the group and the panel says why. If your server stops halfway, call <code>finishGroup()</code> or <code>runGroup()</code>: they finish what was decided, and nothing is signed or run twice.</p>

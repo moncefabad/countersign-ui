@@ -25,6 +25,8 @@ import { AnswerOption } from "@/registry/countersign/ui/sign-off-panel";
  * - Approve comes after the sample in the page, on phones too. It isn't pinned.
  * - Saving an answer moves nothing: the request stays open until the next one is. If it folded away at once, Approve
  *   would slide under the pointer, and a double click on "Save answer" would approve the group.
+ * - The unavailable Approve says why when it's pressed, and Send back says so when the reason is empty. Both are
+ *   announced, and both appear below what was pressed, so nothing moves under the pointer.
  * - After approval every failure has its own line. Only the ones that ran are added up.
  */
 
@@ -49,6 +51,7 @@ export type GroupReviewPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "chi
 };
 
 // Unavailable, but still focusable: `disabled` would drop the keyboard focus of somebody who is on the button.
+const EMPTY = "Write what’s wrong, or what should change.";
 const OFF = { "aria-disabled": true, "data-unavailable": "", className: "cursor-not-allowed bg-surface-hover text-text-disabled enabled:hover:bg-surface-hover enabled:active:bg-surface-hover", onClick: () => undefined } as const;
 const well = "rounded-sm bg-surface-inset";
 const phoneButtons = "flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1 max-md:[&>button:first-child]:basis-full";
@@ -61,6 +64,8 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
   const [picks, setPicks] = React.useState<Record<string, string>>({});
   const [kept, setKept] = React.useState<string | null>(null); // answered, and still open
   const [reason, setReason] = React.useState<string | null>(null);
+  const [empty, setEmpty] = React.useState(false); // Send back was pressed with no reason
+  const [asked, setAsked] = React.useState(false); // the unavailable Approve was pressed
   const [drawn, setDrawn] = React.useState(false);
   const root = React.useRef<HTMLElement>(null), next = React.useRef<Focus>(null), field = React.useRef<HTMLInputElement>(null);
 
@@ -74,7 +79,9 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
   const saved = (s: Sampled) => !!s.answer && (!isOpen(s) || view.answers.find((a) => a.value === pickOf(s))?.label === s.answer);
   const done = sample.filter(saved).length, ready = done === sample.length;
   const covers = `${countOf(ticked.length, noun)}${total ? `, ${total} in total` : ""}`;
-
+  const chosen = sample.filter((s) => s.chosen).length, random = sample.length - chosen, toDo = sample.filter((s) => !saved(s));
+  // Why Approve is unavailable, in words. Said when somebody presses it anyway.
+  const why = unavailable ?? (!ticked.length ? `Tick at least one ${noun.one}.` : ready ? null : toDo.length === 1 && toDo[0].evidence ? `Save an answer for ${toDo[0].title} first.` : toDo.length === sample.length && !chosen ? `Open and answer the ${random} picked ${random === 1 ? noun.one : noun.many} first.` : `Open and answer ${toDo.length} more first.`);
   // Focus follows this person's own action, once its result is on screen. If the server refuses, it stays where it is.
   React.useEffect(() => {
     const f = next.current, at = document.activeElement;
@@ -110,7 +117,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
       {live ? (
         <div role="group" aria-labelledby={`${id}-sample`} className="flex flex-col gap-cs-1-5">
           <p id={`${id}-sample`} role="status" tabIndex={-1} data-next={state === "open" && ready ? "" : undefined} className="text-label-m text-text-primary outline-none">
-            {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}. Your ${sample.length === 1 ? "answer fits" : "answers fit"} the rule.` : `Open ${sample.length} picked at random${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
+            {(state === "stopped" ? `You opened ${sample.filter((s) => s.evidence).length}` : ready ? `You opened ${sample.length}. Your ${sample.length === 1 ? "answer fits" : "answers fit"} the rule.` : `Open ${random} picked at random${chosen ? `, and ${chosen} you chose` : ""}${done ? ` · ${done} of ${sample.length} answered` : ""}`)}
           </p>
           {sample.filter((s) => state === "open" || s.answer).map((s) => {
             const open = isOpen(s), value = pickOf(s), same = saved(s);
@@ -123,7 +130,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
                       <span className="text-label-s text-text-primary"><span className="sr-only">Your answer: </span>{s.answer}</span>
                       {state === "open" && !s.left ? <Button variant="ghost" size="sm" label="Change" aria-label={`Change the answer for ${s.title}`} className="-mr-cs-2 max-md:h-11" onClick={() => { next.current = { after: "open", id: s.id }; setKept(s.id); }} /> : null}
                     </>
-                  ) : <Button variant="secondary" size="sm" label="Open" aria-label={`Open ${s.title}`} data-next={firstOpen === s ? "" : undefined} className="max-md:h-11 max-md:px-cs-5" onClick={() => { next.current = { after: "open", id: s.id }; onOpen?.(s.id); }} />}
+                  ) : <Button variant="secondary" size="sm" label="Open" aria-label={`Open ${s.title}`} data-next={firstOpen === s ? "" : undefined} className="max-md:h-11 max-md:px-cs-5" onClick={() => { setAsked(false); next.current = { after: "open", id: s.id }; onOpen?.(s.id); }} />}
                 </div>
                 {open ? (
                   <div role="group" aria-label={`Evidence for ${s.title}`} tabIndex={-1} data-evidence={s.id} className="flex flex-col gap-cs-2 pb-cs-1-5 outline-none">
@@ -141,7 +148,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
                         {view.answers.map((a) => <AnswerOption key={a.value} label={a.label} on={value === a.value} disabled={state !== "open"} onClick={() => setPicks((p) => ({ ...p, [s.id]: a.value }))} />)}
                       </div>
                     </div>
-                    <Button size="sm" variant={value && !same && !unavailable ? "primary" : "secondary"} label={same ? "Saved" : "Save answer"} aria-label={`${same ? "Saved" : "Save"} answer for ${s.title}`} loading={pending} {...(value && !same && !unavailable ? { className: "self-start max-md:h-11 max-md:px-cs-5", onClick: () => { next.current = { after: "answer", id: s.id }; setKept(s.id); onAnswer?.(s.id, value); } } : { ...OFF, className: cn(OFF.className, "self-start max-md:h-11 max-md:px-cs-5") })} />
+                    <Button size="sm" variant={value && !same && !unavailable ? "primary" : "secondary"} label={same ? "Saved" : "Save answer"} aria-label={`${same ? "Saved" : "Save"} answer for ${s.title}`} loading={pending} {...(value && !same && !unavailable ? { className: "self-start max-md:h-11 max-md:px-cs-5", onClick: () => { setAsked(false); next.current = { after: "answer", id: s.id }; setKept(s.id); onAnswer?.(s.id, value); } } : { ...OFF, className: cn(OFF.className, "self-start max-md:h-11 max-md:px-cs-5") })} />
                   </div>
                 ) : null}
               </div>
@@ -174,7 +181,7 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
               <li key={i.id} className="flex min-h-9 items-center gap-cs-3 max-md:min-h-11">
                 {state === "open" ? <Checkbox className="min-w-0 flex-1" label={mixed(i.title)} checked={!out.includes(i.id)} onCheckedChange={(c) => setOut((o) => (c ? o.filter((x) => x !== i.id) : [...o, i.id]))} /> : <span className="min-w-0 flex-1 text-body-m text-text-primary">{mixed(i.title)}</span>}
                 {i.amountText ? <span className="font-cs-mono text-data-s text-text-primary">{i.amountText}</span> : null}
-                {state === "open" ? <Button variant="ghost" size="sm" label="Open" aria-label={`Open ${i.title} too`} className={cn("max-md:h-11", sample.some((s) => s.id === i.id) && "invisible")} onClick={() => { next.current = { after: "open", id: i.id }; onOpen?.(i.id); }} /> : null}
+                {state === "open" ? <Button variant="ghost" size="sm" label="Open" aria-label={`Open ${i.title} too`} className={cn("max-md:h-11", sample.some((s) => s.id === i.id) && "invisible")} onClick={() => { setAsked(false); next.current = { after: "open", id: i.id }; onOpen?.(i.id); }} /> : null}
               </li>
             ))}
           </ul>
@@ -195,21 +202,23 @@ export function GroupReviewPanel({ view, refusal, unavailable, pending = false, 
       {live && unavailable ? <p id={`${id}-off`} className="text-body-s text-pretty text-text-secondary">{unavailable}</p> : null}
 
       {live && reason !== null ? (
-        <form className="flex flex-col gap-cs-2" onSubmit={(e) => { e.preventDefault(); if (!reason.trim()) { field.current?.focus(); return; } next.current = { after: "decide" }; onSendBack?.(reason.trim()); }} onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setReason(null); } }}>
-          <Input ref={field} mono={false} autoFocus label={`Why are you sending back ${countOf(view.items.length, noun)}?`} hint="The agent gets this for each one. Not a rejection." value={reason} onChange={(e) => setReason(e.target.value)} />
+        <form className="flex flex-col gap-cs-2" onSubmit={(e) => { e.preventDefault(); if (!reason.trim()) { setEmpty(true); field.current?.focus(); return; } next.current = { after: "decide" }; onSendBack?.(reason.trim()); }} onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setEmpty(false); setReason(null); } }}>
+          <Input ref={field} mono={false} autoFocus label={`Why are you sending back ${countOf(view.items.length, noun)}?`} hint="The agent gets this for each one. Not a rejection." error={empty && !reason.trim() ? EMPTY : undefined} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <p role="status" className="sr-only">{empty && !reason.trim() ? EMPTY : ""}</p>
           <div className={phoneButtons}>
             <Button type="submit" variant="primary" label={`Send ${view.items.length} back`} loading={pending} />
-            <Button variant="ghost" label="Back" onClick={() => setReason(null)} />
+            <Button variant="ghost" label="Back" onClick={() => { setEmpty(false); setReason(null); }} />
           </div>
         </form>
       ) : live ? (
         <div className="flex flex-col gap-cs-2">
           {state === "open" ? <p id={`${id}-covers`} className="text-body-s text-text-secondary">{mixed(ticked.length ? `Your signature will cover ${covers}.` : "Nothing is ticked.")}</p> : null}
           <div className={phoneButtons}>
-            {state === "open" ? (ready && ticked.length && !unavailable ? <Button variant="primary" label={`Approve ${countOf(ticked.length, noun)}`} aria-describedby={`${id}-covers`} loading={pending} onClick={() => { setDrawn(true); next.current = { after: "decide" }; onSign?.(ticked.map((i) => i.id)); }} /> : <Button variant="secondary" label={`Approve ${countOf(ticked.length, noun)}`} aria-describedby={unavailable ? `${id}-off` : ready ? `${id}-covers` : `${id}-sample`} {...OFF} />) : null}
-            <Button variant={state === "stopped" ? "primary" : "secondary"} label="Send all back" {...(pending ? OFF : { onClick: () => setReason(view.stopped ? `${view.stopped} Please check the others too.` : "") })} />
+            {state === "open" ? (ready && ticked.length && !unavailable ? <Button variant="primary" label={`Approve ${countOf(ticked.length, noun)}`} aria-describedby={`${id}-covers`} loading={pending} onClick={() => { setDrawn(true); next.current = { after: "decide" }; onSign?.(ticked.map((i) => i.id)); }} /> : <Button variant="secondary" label={`Approve ${countOf(ticked.length, noun)}`} aria-describedby={unavailable ? `${id}-off` : ready ? `${id}-covers` : `${id}-sample`} {...OFF} onClick={() => setAsked(true)} />) : null}
+            <Button variant={state === "stopped" ? "primary" : "secondary"} label="Send all back" {...(pending ? OFF : { onClick: () => { setEmpty(false); setReason(view.stopped ? `${view.stopped} Please check the others too.` : ""); } })} />
             {state === "stopped" || sample.length >= view.items.length ? <Button variant="secondary" label="Review one by one" {...(pending ? OFF : { onClick: () => { next.current = { after: "decide" }; onSplit?.(); } })} /> : null}
           </div>
+          {state === "open" ? <p role="status" className="text-body-s text-pretty text-text-primary empty:absolute">{asked && why ? why : ""}</p> : null}
         </div>
       ) : view.unsaved ? (
         <div className={cn(well, "flex flex-wrap items-center justify-between gap-cs-3 p-cs-3")}>

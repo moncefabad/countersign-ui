@@ -90,6 +90,22 @@ test("“I can’t tell” for a parcel that had arrived says so", async ({ page
   await expect(page.locator("[data-guide]")).toContainText("That parcel had arrived, and so had 4 of the others");
 });
 
+test("the unavailable Approve says why, an extra refund isn't called random, and an empty Send back says what to write", async ({ page }) => {
+  await open(page, "/demos/refunds");
+  const y = (await btn(page, "Approve 11 refunds").boundingBox())!.y;
+  await btn(page, "Approve 11 refunds").click();
+  expect((await btn(page, "Approve 11 refunds").boundingBox())!.y).toBe(y); // the message goes below
+  await expect(panel(page).getByRole("status").filter({ hasText: "Open and answer the 3 picked refunds first." })).toBeVisible();
+  await panel(page).getByText(/^All 11/).click();
+  await btn(page, /^Open Refund order \d+ too$/).first().click();
+  await expect(panel(page)).toContainText("Open 3 picked at random, and 1 you chose");
+  await btn(page, "Send all back").click();
+  await btn(page, "Send 11 back").click();
+  await expect(page.getByRole("textbox")).toBeFocused();
+  await expect(panel(page).getByText("Write what’s wrong, or what should change.").first()).toBeVisible();
+  await expectNoViolations(page, "empty reason");
+});
+
 test("the chance control works its numbers out", async ({ page }) => {
   await picks(page, 1); // the first pick is a delivered one
   await open(page, "/demos/refunds");

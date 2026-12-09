@@ -276,8 +276,8 @@ export async function signGroup(stores: Stores, id: string, a: { by: Signer; ite
     if (stranger) return no("not-in-group", `“${stranger}” isn’t in this group, so nothing was signed.`);
     const stop = closed(group) ? null : stopOf(seen);
     if (d || stop) return closed(group) ?? no("stopped", `${stop} These can’t be approved together any more.`);
-    const mine = answersBy(group, a.by.id), sample = sampleFor(seen, a.by.id), open = sample.filter((x) => !mine.has(x)).length;
-    if (open) return no("sample", `Open and answer ${open === sample.length ? `the ${countOf(open, group.noun)} picked at random` : `${open} more`} first.`);
+    const mine = answersBy(group, a.by.id), sample = sampleFor(seen, a.by.id), open = sample.filter((x) => !mine.has(x)).length, chose = sample.some((x) => !picksOf(group).includes(x));
+    if (open) return no("sample", `Open and answer ${open === sample.length && !chose ? `the ${countOf(open, group.noun)} picked at random` : `${open} more`} first.`);
     const ids = [...new Set(a.items)].filter((x) => !left.has(x) && reviews.get(x)?.requestedBy?.id !== a.by.id);
     if (!ids.length) return no("empty", "There’s nothing left to sign here.");
     return { type: "approved", at: a.at, by: who(a.by), ids, opened: sample };
@@ -359,7 +359,7 @@ export type GroupView = {
   question: string;
   answers: { value: string; label: string }[];
   /** What this person opens. Only their own answers: a colleague's aren't in the data until the group is stopped. */
-  sample: (GroupViewItem & { evidence?: Fact[]; answer?: string; left?: string })[];
+  sample: (GroupViewItem & { evidence?: Fact[]; answer?: string; left?: string; /** Opened by this person, not picked at random. */ chosen?: true })[];
   /** What a signature would cover now, if nothing is unticked. After the decision: what was really signed. */
   items: (GroupViewItem & { state: AnyDecisionState; note?: string })[];
   /** Set apart when the group was made. They're reviewed on their own, so each has its own state. */
@@ -393,7 +393,7 @@ export async function groupView(stores: Stores, id: string, viewer: Signer, now:
     proposedBy: [...reviews.values()].find(Boolean)?.proposedBy.name ?? "",
     state: d ? (d.type !== "split" && waiting.length ? "saving" : d.type === "approved" ? "signed" : d.type) : stop ? "stopped" : shown.length ? "open" : "empty",
     answers: [...group.answers.map(({ value, label }) => ({ value, label })), CANT_TELL],
-    sample: sampleFor(seen, viewer.id).map((x) => { const i = group.items.find((y) => y.id === x)!, a = mine.get(x); return { ...line(i), evidence: opened.get(x), answer: a && labelOf(group, a), left: left.get(x) }; }),
+    sample: sampleFor(seen, viewer.id).map((x) => { const i = group.items.find((y) => y.id === x)!, a = mine.get(x); return { ...line(i), evidence: opened.get(x), answer: a && labelOf(group, a), left: left.get(x), ...(!picksOf(group).includes(x) && { chosen: true as const }) }; }),
     items: shown.map((i) => {
       const r = reviews.get(i.id), s = r && status(r, now), end = r?.events.findLast((e) => e.type === "executed" || e.type === "not-executed");
       const voided = d?.type === "approved" && r && !end && !s!.signatures.some((x) => x.group?.id === group.id);
