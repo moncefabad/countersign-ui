@@ -939,7 +939,7 @@ One person's view of a request that needs one or two signatures. A signature say
 npx shadcn@latest add @countersign/sign-off-panel
 ```
 
-Brings: button, countersign-stroke, decision-badge, glyph, input, review, tokens, utils; npm: lucide-react.
+Brings: button, countersign-stroke, decision-badge, glyph, input, review, review-undo, tokens, utils; npm: lucide-react.
 
 ```tsx
 import { SignOffPanel, SignOffHistory } from "@/components/ui/sign-off-panel";
@@ -958,18 +958,20 @@ import { SignOffPanel, SignOffHistory } from "@/components/ui/sign-off-panel";
 | `defaultAnswer` | `Answer` | — | same, different, not-confirmed |
 | `formatTime` | `(iso) => string` | UTC hh:mm | — |
 | `onSign, onWithdraw, onReject, onSendBack` | `functions` | — | — |
+| `undo, onUndo, onReceipt, formatDate` | `UndoView, () => void` | — | state=permitted | undone | undo-failed |
 | `titleAs` | `h2 \| h3` | h3 | — |
 
 ### States
 
-asked, same, different, signed (one of two), new-version (the request changed while open), voided (the same, with your signature on it: grey stroke, "no longer counts", 0 of 2), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code
+asked, same, different, signed (one of two), new-version (the request changed while open), voided (the same, with your signature on it: grey stroke, "no longer counts", 0 of 2), confirm (the key fact is new), not-confirmed, sent-back, executed; new in 0.4: permitted (approved by a standing permission, no stroke, Reject until it runs), not-permitted (the reason on top, then a normal review), undone and undo-failed (it stays Executed); plus approved, rejected, expired, not-executed, undo running, too late and not yours in code
 
 ### Accessibility
 
 - role: region labelled by the title; the question is a group
 - keyboard: the answers are buttons, so moving through them doesn't pick one; Enter or Space picks
 - focus: never moves when the request changes; Show version 2 moves it to the title
-- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable; Send back with no question marks the field and announces "Write what's wrong, or what should change."
+- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable; Send back with no question marks the field and announces "Write what's wrong, or what should change."; Undone and a failed undo are announced
+- pointer: a press on Undo in the first half second after it appears is ignored, so a double press on Approve can't undo; the keyboard always works
 
 ### Do
 
@@ -990,6 +992,9 @@ asked, same, different, signed (one of two), new-version (the request changed wh
 - "1 of 2 signed", never "half approved".
 - "Sam Reyes signed version 1 · no longer counts".
 - Say "signed", not "checked": we know who signed, not who looked.
+- "Approved by the permission Late refunds under $50, owned by Sam Reyes", with no stroke.
+- "Undone by Sam Reyes" only once the undo has run; "The undo didn't run: {reason}. It stays Executed."
+- "Can't undo after 24 hours." There's no Undo button unless the policy and your app give a real one.
 
 Figma: Sign-off panel (125:1798, 10 variants).
 
@@ -1118,6 +1123,127 @@ ready, new requests waiting, decided (Next appears), empty, loading, outage, off
 - "You're offline. You can read, but not approve. Nothing is saved up to send later."
 
 Figma: Review desk (129:6490, 3 variants).
+
+## Permission panel
+
+A standing permission, from the draft and what it would have done in the past, to in force, near a limit, paused and ended. Signed once by its owner.
+
+A standing permission: one action that passed one rule, with limits and an end date, signed once by its owner. The requests it approves get no signature. The risk is a rubber stamp, so the draft shows what it would have done in the past.
+
+### Install
+
+```sh
+npx shadcn@latest add @countersign/permission-panel
+```
+
+Brings: badge, button, countersign-stroke, glyph, review-permission, tokens, utils.
+
+```tsx
+import { PermissionPanel, PermissionDraft } from "@/components/ui/permission-panel";
+```
+
+### Props
+
+| Prop | Type | Default | Figma property |
+|---|---|---|---|
+| `view` | `PermissionView` | required | state |
+| `refusal` | `string` | — | — (the server's reason) |
+| `onPause, onResume, onRevoke, onChange, onReviewDraft` | `functions` | — | buttons (shown as view.can allows) |
+| `PermissionDraft: terms, onChange, preview, who, doing, ranges, now, onSign` | `PermissionTerms, Preview…` | required: terms, now | state=draft |
+| `timeZone` | `string` | the runtime's | — |
+| `titleAs` | `h2 \| h3` | h3 | — |
+
+### States
+
+draft (with the past 30 days), in-force, near-limit, paused, used-up, ended, revoked; plus a changed version waiting for the owner's signature
+
+### Accessibility
+
+- role: region labelled by the title; the preview's summary is a polite status, so moving a limit announces the new numbers
+- keyboard: the limits are native sliders with their value in words (aria-valuetext)
+- focus: never moves when the preview changes
+- on a phone the past comes before Sign
+
+### Do
+
+- Replay the draft on real past requests with previewPermission(), and pass the ones later sent back.
+- Keep end dates short by default. 30 days is the most.
+- Pass permissions: permissionsIn(store) to runOnce(), so the limits are checked as each request runs.
+- Let anyone pause it.
+
+### Don't
+
+- Don't offer "always allow": every permission has limits and an end date.
+- Don't use it for permanent, two-person or key-fact requests; the core refuses them.
+- Don't draw a stroke on a request a permission approved.
+- Don't call the preview a promise.
+
+### Copy
+
+- "Last 30 days, this would have approved 23 refunds, $611.00. 2 of them were later sent back."
+- "A look at the past, not a promise."
+- "The permission has $5.00 left of $50.00, and this is $15.00. A person has to review it."
+- "Anyone can pause it. Only Sam Reyes can resume, change or revoke it."
+
+Figma: Permission panel (144:1625, 7 variants).
+
+## Receipt
+
+A record of one request, to print or export as JSON, with a check of its fingerprints. A record, not legal proof.
+
+A record of one request, to print or export as JSON: who signed, what they were shown, what the signature covers, and the whole timeline. A record, not legal proof.
+
+### Install
+
+```sh
+npx shadcn@latest add @countersign/receipt
+```
+
+Brings: button, countersign-stroke, glyph, review-permission, review-receipt, tokens, utils.
+
+```tsx
+import { Receipt } from "@/components/ui/receipt";
+```
+
+### Props
+
+| Prop | Type | Default | Figma property |
+|---|---|---|---|
+| `receipt` | `Receipt (from receiptOf())` | required | content |
+| `verify` | `(receipt) => Promise<ReceiptCheck>` | verifyReceipt | — |
+| `formatDate, formatTime` | `(iso) => string` | UTC | — |
+| `fileName` | `string` | receipt-<id>.json | — |
+| `hideActions` | `boolean` | false | layout=print hides them |
+| `titleAs` | `h1 \| h2` | h2 | — |
+
+### States
+
+screen, print (one A4 page, black on white)
+
+### Accessibility
+
+- role: article labelled by its title
+- print: black on white, the glyphs keep their meaning by shape
+- the check result is announced politely
+
+### Do
+
+- Make it with receiptOf(review, { now, permission }).
+- Check it on your server with verifyReceipt(json, { review }) to compare names and times too.
+- Treat the JSON like the request itself: it contains its input.
+
+### Don't
+
+- Don't call it proof, or say it shows who signed.
+- Don't add a receipt page: it's a view, a print style and an export.
+
+### Copy
+
+- "This is a record, not legal proof."
+- "Matches the version that was signed" or "Doesn't match", with what doesn't.
+- "It detects changes, not who signed."
+
+Figma: Receipt (144:1786, 2 variants).
 
 ## Tool-call card
 

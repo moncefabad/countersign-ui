@@ -33,12 +33,18 @@ The CSS (`tokens`) is the full token file; Tailwind adds the utility classes you
 | `decision-timeline` | 6.3 kB | 8.3 kB | 19.3 kB |
 | `explanation-card` | 2.2 kB | 5.4 kB | 14.5 kB |
 | `review-panel` | 5.9 kB | 9.1 kB | 25.9 kB |
-| `review` | 10.2 kB | 4.7 kB | 4.7 kB |
-| `review-ai-sdk` | 2.0 kB | 3.2 kB | 3.2 kB |
-| `sign-off-panel` | 6.2 kB | 9.6 kB | 20.5 kB |
-| `review-group` | 8.9 kB | 7.0 kB | 7.0 kB |
+| `review` | 11.9 kB | 5.4 kB | 5.4 kB |
+| `review-ai-sdk` | 2.0 kB | 3.6 kB | 3.6 kB |
+| `sign-off-panel` | 7.6 kB | 10.5 kB | 21.4 kB |
+| `review-group` | 8.9 kB | 7.5 kB | 7.5 kB |
 | `group-review-panel` | 6.4 kB | 10.7 kB | 26.9 kB |
-| `review-desk` | 6.5 kB | 10.7 kB | 36.2 kB |
+| `review-permission` | 9.0 kB | 6.3 kB | 6.3 kB |
+| `review-undo` | 3.3 kB | 5.0 kB | 5.0 kB |
+| `review-receipt` | 3.5 kB | 4.4 kB | 4.4 kB |
+| `review-langgraph` | 1.9 kB | 2.0 kB | 192.4 kB |
+| `permission-panel` | 5.5 kB | 8.0 kB | 18.7 kB |
+| `receipt` | 3.9 kB | 10.9 kB | 21.7 kB |
+| `review-desk` | 6.8 kB | 10.8 kB | 36.3 kB |
 | `app-theme` | 1.2 kB | — | — |
 | `tool-call-card` | 2.5 kB | 6.2 kB | 25.8 kB |
 | `confidence-indicator` | 1.0 kB | 0.8 kB | 9.8 kB |

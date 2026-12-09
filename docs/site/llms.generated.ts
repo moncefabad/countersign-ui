@@ -101,6 +101,16 @@ export const LLMS_ENTRIES: { title: string; path: string; summary: string }[] = 
     "summary": "The queue, the review and its history in one block, for desktop and phones. Nothing moves by itself."
   },
   {
+    "title": "Permission panel",
+    "path": "/components/permission-panel.md",
+    "summary": "A standing permission, from the draft and what it would have done in the past, to in force, near a limit, paused and ended. Signed once by its owner."
+  },
+  {
+    "title": "Receipt",
+    "path": "/components/receipt.md",
+    "summary": "A record of one request, to print or export as JSON, with a check of its fingerprints. A record, not legal proof."
+  },
+  {
     "title": "Tool-call card",
     "path": "/components/tool-call-card.md",
     "summary": "One tool call: input, output, timing, status and the raw JSON one click away."
