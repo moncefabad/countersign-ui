@@ -17,6 +17,8 @@ import explanationCard from "./explanation-card";
 import reviewPanel from "./review-panel";
 import groupReviewPanel from "./group-review-panel";
 import reviewDesk from "./review-desk";
+import permissionPanel from "./permission-panel";
+import receipt from "./receipt";
 import signOffPanel from "./sign-off-panel";
 import toolCallCard from "./tool-call-card";
 import confidenceIndicator from "./confidence-indicator";
@@ -29,7 +31,7 @@ import metricTile from "./metric-tile";
 
 export const EXAMPLES: Record<string, ComponentType> = {
   button, input, select, checkbox, tabs, "data-table": dataTable, dialog, "side-drawer": sideDrawer, tooltip, toast, badge, card,
-  "decision-badge": decisionBadge, "decision-timeline": decisionTimeline, "explanation-card": explanationCard, "review-panel": reviewPanel, "sign-off-panel": signOffPanel, "group-review-panel": groupReviewPanel, "review-desk": reviewDesk,
+  "decision-badge": decisionBadge, "decision-timeline": decisionTimeline, "explanation-card": explanationCard, "review-panel": reviewPanel, "sign-off-panel": signOffPanel, "group-review-panel": groupReviewPanel, "review-desk": reviewDesk, "permission-panel": permissionPanel, "receipt": receipt,
   "tool-call-card": toolCallCard, "confidence-indicator": confidenceIndicator, "data-freshness": dataFreshness, "run-status-banner": runStatusBanner,
   "outage-state": outageState, "diff-view": diffView, "preflight-check": preflightCheck, "metric-tile": metricTile,
 };

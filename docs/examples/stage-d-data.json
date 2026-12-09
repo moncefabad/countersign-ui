@@ -1,0 +1,1186 @@
+{
+ "payment": {
+  "format": "countersign-receipt",
+  "version": 1,
+  "note": "This is a record, not legal proof. The fingerprint detects changes; it doesn’t prove who signed.",
+  "exportedAt": "2026-12-10T15:05:00.000Z",
+  "request": {
+   "id": "pay-INV-2207",
+   "proposedBy": "Payables agent",
+   "requestedBy": "Priya Nair"
+  },
+  "versions": [
+   {
+    "revision": 1,
+    "fingerprint": "96fe7986879816c8712bcf47c816d970c744ea79ecde4f618ebf98ef6c995a8e",
+    "content": {
+     "title": "Pay $48,000.00 to Ostrel Packaging",
+     "action": {
+      "name": "payments.send",
+      "input": {
+       "supplier": "sup_118",
+       "invoice": "INV-2207",
+       "amount": 48000,
+       "account": "4410"
+      }
+     },
+     "facts": [
+      {
+       "label": "Amount",
+       "value": "$48,000.00"
+      },
+      {
+       "label": "Pay to",
+       "value": "Ostrel Packaging"
+      },
+      {
+       "label": "Account",
+       "value": "Ending 4410",
+       "key": true
+      },
+      {
+       "label": "Invoice",
+       "value": "INV-2207 · matches the order"
+      },
+      {
+       "label": "Asked for by",
+       "value": "Priya Nair"
+      }
+     ],
+     "consequence": "A payment can’t be recalled once the bank accepts it.",
+     "policy": {
+      "name": "Payments over $25,000",
+      "signatures": 2,
+      "risk": "high"
+     },
+     "keyFact": {
+      "question": "Which account should this pay?",
+      "value": "4410",
+      "choices": [
+       {
+        "value": "2096",
+        "label": "Ending 2096",
+        "note": "Last used Aug 2025"
+       },
+       {
+        "value": "4410",
+        "label": "Ending 4410",
+        "note": "Last 18 payments"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "revision": 2,
+    "fingerprint": "928bf6d197a3e3bd34516fd5d91d5db0ba264b0c24832c6f94ffe50b10ed4eec",
+    "content": {
+     "title": "Pay $48,000.00 to Ostrel Packaging",
+     "action": {
+      "name": "payments.send",
+      "input": {
+       "supplier": "sup_118",
+       "invoice": "INV-2207",
+       "amount": 48000,
+       "account": "7731"
+      }
+     },
+     "facts": [
+      {
+       "label": "Amount",
+       "value": "$48,000.00"
+      },
+      {
+       "label": "Pay to",
+       "value": "Ostrel Packaging"
+      },
+      {
+       "label": "Account",
+       "value": "Ending 7731",
+       "key": true
+      },
+      {
+       "label": "Invoice",
+       "value": "INV-2207 · matches the order"
+      },
+      {
+       "label": "Asked for by",
+       "value": "Priya Nair"
+      }
+     ],
+     "consequence": "A payment can’t be recalled once the bank accepts it.",
+     "policy": {
+      "name": "Payments over $25,000",
+      "signatures": 2,
+      "risk": "high"
+     },
+     "keyFact": {
+      "question": "Which account should this pay?",
+      "value": "7731",
+      "choices": [
+       {
+        "value": "2096",
+        "label": "Ending 2096",
+        "note": "Last used Aug 2025"
+       },
+       {
+        "value": "4410",
+        "label": "Ending 4410",
+        "note": "Last 18 payments"
+       }
+      ],
+      "changed": {
+       "title": "The bank account changed",
+       "from": "ending 4410",
+       "to": "ending 7731",
+       "source": "From an email. Never paid before.",
+       "question": "This account is new. How was it confirmed?",
+       "confirmations": [
+        {
+         "value": "no",
+         "label": "Not confirmed",
+         "confirms": false
+        },
+        {
+         "value": "phone",
+         "label": "Called the number on file",
+         "confirms": true
+        },
+        {
+         "value": "portal",
+         "label": "Supplier portal",
+         "confirms": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "decision": {
+   "state": "executed",
+   "revision": 2,
+   "fingerprint": "928bf6d197a3e3bd34516fd5d91d5db0ba264b0c24832c6f94ffe50b10ed4eec"
+  },
+  "signatures": [
+   {
+    "name": "Lee Park",
+    "id": "u-lee",
+    "at": "2026-12-10T14:44:00.000Z",
+    "revision": 1,
+    "fingerprint": "96fe7986879816c8712bcf47c816d970c744ea79ecde4f618ebf98ef6c995a8e",
+    "status": "older version",
+    "keyFact": {
+     "question": "Which account should this pay?",
+     "picked": "Ending 4410"
+    }
+   },
+   {
+    "name": "Sam Reyes",
+    "id": "u-sam",
+    "at": "2026-12-10T14:50:00.000Z",
+    "revision": 1,
+    "fingerprint": "96fe7986879816c8712bcf47c816d970c744ea79ecde4f618ebf98ef6c995a8e",
+    "status": "older version",
+    "keyFact": {
+     "question": "Which account should this pay?",
+     "picked": "Ending 4410"
+    }
+   },
+   {
+    "name": "Sam Reyes",
+    "id": "u-sam",
+    "at": "2026-12-10T14:56:00.000Z",
+    "revision": 2,
+    "fingerprint": "928bf6d197a3e3bd34516fd5d91d5db0ba264b0c24832c6f94ffe50b10ed4eec",
+    "status": "counts",
+    "keyFact": {
+     "question": "This account is new. How was it confirmed?",
+     "confirmation": "Called the number on file"
+    }
+   },
+   {
+    "name": "Dana Okafor",
+    "id": "u-dana",
+    "at": "2026-12-10T14:59:00.000Z",
+    "revision": 2,
+    "fingerprint": "928bf6d197a3e3bd34516fd5d91d5db0ba264b0c24832c6f94ffe50b10ed4eec",
+    "status": "counts",
+    "keyFact": {
+     "question": "This account is new. How was it confirmed?",
+     "confirmation": "Supplier portal"
+    }
+   }
+  ],
+  "outcome": {
+   "state": "executed",
+   "at": "2026-12-10T15:02:00.000Z",
+   "revision": 2,
+   "text": "Paid to the account ending 7731"
+  },
+  "timeline": [
+   {
+    "at": "2026-12-10T14:41:00.000Z",
+    "text": "Proposed by Payables agent",
+    "meta": "version 1 · asked for by Priya Nair",
+    "state": "proposed"
+   },
+   {
+    "at": "2026-12-10T14:44:00.000Z",
+    "text": "Lee Park signed version 1",
+    "meta": "no longer counts"
+   },
+   {
+    "at": "2026-12-10T14:47:00.000Z",
+    "text": "Lee Park withdrew the signature",
+    "meta": "version 1"
+   },
+   {
+    "at": "2026-12-10T14:50:00.000Z",
+    "text": "Sam Reyes signed version 1",
+    "meta": "no longer counts"
+   },
+   {
+    "at": "2026-12-10T14:53:00.000Z",
+    "text": "Bank account changed",
+    "meta": "version 2 · Supplier record"
+   },
+   {
+    "at": "2026-12-10T14:56:00.000Z",
+    "text": "Sam Reyes signed",
+    "meta": "version 2 · 1 of 2 · called the number on file"
+   },
+   {
+    "at": "2026-12-10T14:59:00.000Z",
+    "text": "Dana Okafor signed",
+    "meta": "version 2 · 2 of 2 · supplier portal",
+    "state": "approved"
+   },
+   {
+    "at": "2026-12-10T15:02:00.000Z",
+    "text": "Executed",
+    "meta": "Paid to the account ending 7731",
+    "state": "executed"
+   }
+  ]
+ },
+ "refund": {
+  "format": "countersign-receipt",
+  "version": 1,
+  "note": "This is a record, not legal proof. The fingerprint detects changes; it doesn’t prove who signed.",
+  "exportedAt": "2026-12-11T18:15:00.000Z",
+  "request": {
+   "id": "refund-7720",
+   "proposedBy": "Support agent"
+  },
+  "versions": [
+   {
+    "revision": 1,
+    "fingerprint": "d14b6cc8d58c3db21618a69320e5953fb91ca4dc32e52d80135c4abc5104f9c7",
+    "content": {
+     "title": "Refund order 7720",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7720,
+       "cents": 1800
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7720"
+      },
+      {
+       "label": "Amount",
+       "value": "$18.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 1800,
+      "currency": "USD"
+     }
+    }
+   }
+  ],
+  "decision": {
+   "state": "executed",
+   "revision": 1,
+   "fingerprint": "d14b6cc8d58c3db21618a69320e5953fb91ca4dc32e52d80135c4abc5104f9c7"
+  },
+  "signatures": [],
+  "permission": {
+   "id": "late-refunds",
+   "version": 1,
+   "fingerprint": "a7b941bda832d78058d061425445b88ea184bfffd24d7f86e49b22c61b4355ee",
+   "title": "Late refunds under $50",
+   "owner": {
+    "name": "Sam Reyes",
+    "id": "u-sam"
+   },
+   "terms": {
+    "title": "Late refunds under $50",
+    "action": "refunds.issue",
+    "rule": "parcel not delivered",
+    "noun": {
+     "one": "refund",
+     "many": "refunds"
+    },
+    "limits": {
+     "uses": 50,
+     "currency": "USD",
+     "perUse": 5000,
+     "total": 50000
+    },
+    "endsAt": "2027-01-10T18:02:00.000Z",
+    "owner": {
+     "kind": "person",
+     "name": "Sam Reyes",
+     "id": "u-sam"
+    }
+   },
+   "signed": {
+    "name": "Sam Reyes",
+    "id": "u-sam",
+    "at": "2026-12-11T18:02:00.000Z"
+   },
+   "use": 1
+  },
+  "outcome": {
+   "state": "executed",
+   "at": "2026-12-11T18:05:30.000Z",
+   "revision": 1,
+   "text": "Refunded $18.00 to the card"
+  },
+  "undo": {
+   "state": "done",
+   "at": "2026-12-11T18:14:00.000Z",
+   "by": "Sam Reyes",
+   "id": "undo:refund-7720:1"
+  },
+  "timeline": [
+   {
+    "at": "2026-12-11T18:05:00.000Z",
+    "text": "Proposed by Support agent",
+    "meta": "version 1",
+    "state": "proposed"
+   },
+   {
+    "at": "2026-12-11T18:05:00.000Z",
+    "text": "Approved by the permission Late refunds under $50, owned by Sam Reyes",
+    "meta": "version 1 · not by a person · permission version 1",
+    "state": "approved"
+   },
+   {
+    "at": "2026-12-11T18:05:30.000Z",
+    "text": "Executed",
+    "meta": "Refunded $18.00 to the card",
+    "state": "executed"
+   },
+   {
+    "at": "2026-12-11T18:14:00.000Z",
+    "text": "Undone by Sam Reyes",
+    "meta": "It stays Executed. The undo has its own record: undo:refund-7720:1"
+   }
+  ]
+ },
+ "preview": {
+  "covered": [
+   {
+    "id": "refund-7713",
+    "at": "2026-12-10T10:14:00.000Z",
+    "content": {
+     "title": "Refund order 7713",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7713,
+       "cents": 3850
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7713"
+      },
+      {
+       "label": "Amount",
+       "value": "$38.50"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 3850,
+      "currency": "USD"
+     }
+    },
+    "laterSentBack": "the carrier says delivered 2 Dec",
+    "amountText": "$38.50"
+   },
+   {
+    "id": "refund-7707",
+    "at": "2026-12-10T12:14:00.000Z",
+    "content": {
+     "title": "Refund order 7707",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7707,
+       "cents": 3150
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7707"
+      },
+      {
+       "label": "Amount",
+       "value": "$31.50"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 3150,
+      "currency": "USD"
+     }
+    },
+    "laterSentBack": "the carrier says delivered 2 Dec",
+    "amountText": "$31.50"
+   },
+   {
+    "id": "refund-7716",
+    "at": "2026-12-10T13:14:00.000Z",
+    "content": {
+     "title": "Refund order 7716",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7716,
+       "cents": 3400
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7716"
+      },
+      {
+       "label": "Amount",
+       "value": "$34.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 3400,
+      "currency": "USD"
+     }
+    },
+    "laterSentBack": "the carrier says delivered 30 Nov",
+    "amountText": "$34.00"
+   },
+   {
+    "id": "refund-7710",
+    "at": "2026-12-10T15:14:00.000Z",
+    "content": {
+     "title": "Refund order 7710",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7710,
+       "cents": 4400
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7710"
+      },
+      {
+       "label": "Amount",
+       "value": "$44.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 4400,
+      "currency": "USD"
+     }
+    },
+    "laterSentBack": "the carrier says delivered 1 Dec",
+    "amountText": "$44.00"
+   },
+   {
+    "id": "refund-7601",
+    "at": "2026-11-12T10:14:00.000Z",
+    "content": {
+     "title": "Refund order 7601",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7601,
+       "cents": 2200
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7601"
+      },
+      {
+       "label": "Amount",
+       "value": "$22.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 2200,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$22.00"
+   },
+   {
+    "id": "refund-7617",
+    "at": "2026-11-18T10:14:00.000Z",
+    "content": {
+     "title": "Refund order 7617",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7617,
+       "cents": 1850
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7617"
+      },
+      {
+       "label": "Amount",
+       "value": "$18.50"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 1850,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$18.50"
+   },
+   {
+    "id": "refund-7640",
+    "at": "2026-11-29T09:14:00.000Z",
+    "content": {
+     "title": "Refund order 7640",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7640,
+       "cents": 1500
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7640"
+      },
+      {
+       "label": "Amount",
+       "value": "$15.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 1500,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$15.00"
+   },
+   {
+    "id": "refund-7658",
+    "at": "2026-12-06T11:14:00.000Z",
+    "content": {
+     "title": "Refund order 7658",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7658,
+       "cents": 2100
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7658"
+      },
+      {
+       "label": "Amount",
+       "value": "$21.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 2100,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$21.00"
+   },
+   {
+    "id": "refund-7666",
+    "at": "2026-12-08T11:14:00.000Z",
+    "content": {
+     "title": "Refund order 7666",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7666,
+       "cents": 1700
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7666"
+      },
+      {
+       "label": "Amount",
+       "value": "$17.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 1700,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$17.00"
+   },
+   {
+    "id": "refund-7704",
+    "at": "2026-12-10T09:14:00.000Z",
+    "content": {
+     "title": "Refund order 7704",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7704,
+       "cents": 4900
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7704"
+      },
+      {
+       "label": "Amount",
+       "value": "$49.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 4900,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$49.00"
+   },
+   {
+    "id": "refund-7706",
+    "at": "2026-12-10T11:14:00.000Z",
+    "content": {
+     "title": "Refund order 7706",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7706,
+       "cents": 4200
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7706"
+      },
+      {
+       "label": "Amount",
+       "value": "$42.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 4200,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$42.00"
+   },
+   {
+    "id": "refund-7714",
+    "at": "2026-12-10T11:14:00.000Z",
+    "content": {
+     "title": "Refund order 7714",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7714,
+       "cents": 4600
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7714"
+      },
+      {
+       "label": "Amount",
+       "value": "$46.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 4600,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$46.00"
+   },
+   {
+    "id": "refund-7708",
+    "at": "2026-12-10T13:14:00.000Z",
+    "content": {
+     "title": "Refund order 7708",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7708,
+       "cents": 2900
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7708"
+      },
+      {
+       "label": "Amount",
+       "value": "$29.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 2900,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$29.00"
+   },
+   {
+    "id": "refund-7701",
+    "at": "2026-12-10T14:14:00.000Z",
+    "content": {
+     "title": "Refund order 7701",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7701,
+       "cents": 1800
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7701"
+      },
+      {
+       "label": "Amount",
+       "value": "$18.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 1800,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$18.00"
+   },
+   {
+    "id": "refund-7709",
+    "at": "2026-12-10T14:14:00.000Z",
+    "content": {
+     "title": "Refund order 7709",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7709,
+       "cents": 3800
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7709"
+      },
+      {
+       "label": "Amount",
+       "value": "$38.00"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 3800,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$38.00"
+   },
+   {
+    "id": "refund-7711",
+    "at": "2026-12-10T16:14:00.000Z",
+    "content": {
+     "title": "Refund order 7711",
+     "action": {
+      "name": "refunds.issue",
+      "input": {
+       "order": 7711,
+       "cents": 2750
+      }
+     },
+     "facts": [
+      {
+       "label": "Order",
+       "value": "7711"
+      },
+      {
+       "label": "Amount",
+       "value": "$27.50"
+      },
+      {
+       "label": "Reason",
+       "value": "“It never arrived”"
+      }
+     ],
+     "consequence": "The money goes back to the customer’s card. It can be undone for 24 hours.",
+     "policy": {
+      "name": "Refunds under $60",
+      "signatures": 1,
+      "risk": "normal",
+      "undo": {
+       "minutes": 1440
+      }
+     },
+     "check": {
+      "rule": "parcel not delivered",
+      "passed": true
+     },
+     "amount": {
+      "value": 2750,
+      "currency": "USD"
+     }
+    },
+    "amountText": "$27.50"
+   }
+  ],
+  "count": 16,
+  "total": "$491.00",
+  "laterSentBack": 4,
+  "from": "2026-11-11T18:02:00.000Z",
+  "to": "2026-12-11T18:02:00.000Z",
+  "outside": [
+   {
+    "reason": "Over the $50.00 limit for one refund.",
+    "count": 4
+   },
+   {
+    "reason": "It has no check result, so the permission can’t be used.",
+    "count": 3
+   }
+  ],
+  "summary": "Last 30 days, this would have approved 16 refunds, $491.00. 4 of them were later sent back.",
+  "caveat": "This replays the limits on past requests. It’s a look at the past, not a promise: new requests may not look like these."
+ },
+ "terms": {
+  "title": "Late refunds under $50",
+  "action": "refunds.issue",
+  "rule": "parcel not delivered",
+  "noun": {
+   "one": "refund",
+   "many": "refunds"
+  },
+  "limits": {
+   "uses": 50,
+   "currency": "USD",
+   "perUse": 5000,
+   "total": 50000
+  },
+  "endsAt": "2027-01-10T18:02:00.000Z",
+  "owner": {
+   "kind": "person",
+   "name": "Sam Reyes",
+   "id": "u-sam"
+  }
+ }
+}

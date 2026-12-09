@@ -1129,6 +1129,12 @@
         "figma": "—"
       },
       {
+        "name": "undo, onUndo, onReceipt, formatDate",
+        "type": "UndoView, () => void",
+        "default": "—",
+        "figma": "state=permitted | undone | undo-failed"
+      },
+      {
         "name": "titleAs",
         "type": "h2 | h3",
         "default": "h3",
@@ -1246,6 +1252,117 @@
         "type": "() => void",
         "default": "—",
         "figma": "—"
+      },
+      {
+        "name": "titleAs",
+        "type": "h1 | h2",
+        "default": "h2",
+        "figma": "—"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "permission-panel",
+    "name": "Permission panel",
+    "docs": "Permission panel",
+    "exports": [
+      "PermissionPanel",
+      "PermissionDraft"
+    ],
+    "figma": [
+      {
+        "set": "Permission panel",
+        "node": "144:1625",
+        "variants": 7
+      }
+    ],
+    "summary": "A standing permission, from the draft and what it would have done in the past, to in force, near a limit, paused and ended. Signed once by its owner.",
+    "props": [
+      {
+        "name": "view",
+        "type": "PermissionView",
+        "default": "required",
+        "figma": "state"
+      },
+      {
+        "name": "refusal",
+        "type": "string",
+        "default": "—",
+        "figma": "— (the server's reason)"
+      },
+      {
+        "name": "onPause, onResume, onRevoke, onChange, onReviewDraft",
+        "type": "functions",
+        "default": "—",
+        "figma": "buttons (shown as view.can allows)"
+      },
+      {
+        "name": "PermissionDraft: terms, onChange, preview, who, doing, ranges, now, onSign",
+        "type": "PermissionTerms, Preview…",
+        "default": "required: terms, now",
+        "figma": "state=draft"
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "the runtime's",
+        "figma": "—"
+      },
+      {
+        "name": "titleAs",
+        "type": "h2 | h3",
+        "default": "h3",
+        "figma": "—"
+      }
+    ],
+    "group": "trust"
+  },
+  {
+    "slug": "receipt",
+    "name": "Receipt",
+    "docs": "Receipt",
+    "exports": [
+      "Receipt"
+    ],
+    "figma": [
+      {
+        "set": "Receipt",
+        "node": "144:1786",
+        "variants": 2
+      }
+    ],
+    "summary": "A record of one request, to print or export as JSON, with a check of its fingerprints. A record, not legal proof.",
+    "props": [
+      {
+        "name": "receipt",
+        "type": "Receipt (from receiptOf())",
+        "default": "required",
+        "figma": "content"
+      },
+      {
+        "name": "verify",
+        "type": "(receipt) => Promise<ReceiptCheck>",
+        "default": "verifyReceipt",
+        "figma": "—"
+      },
+      {
+        "name": "formatDate, formatTime",
+        "type": "(iso) => string",
+        "default": "UTC",
+        "figma": "—"
+      },
+      {
+        "name": "fileName",
+        "type": "string",
+        "default": "receipt-<id>.json",
+        "figma": "—"
+      },
+      {
+        "name": "hideActions",
+        "type": "boolean",
+        "default": "false",
+        "figma": "layout=print hides them"
       },
       {
         "name": "titleAs",

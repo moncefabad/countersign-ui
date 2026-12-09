@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn, focusRing, mixed, stateTransition } from "@/registry/countersign/lib/utils";
 import type { Answer, ReviewView } from "@/registry/countersign/lib/review";
+import type { UndoView } from "@/registry/countersign/lib/review-undo";
 import { Button } from "@/registry/countersign/ui/button";
 import { Input } from "@/registry/countersign/ui/input";
 import { DecisionBadge } from "@/registry/countersign/ui/decision-badge";
@@ -25,6 +26,10 @@ import { StrokeMark } from "@/registry/countersign/ui/countersign-stroke";
  * - Who signed first stays hidden until this person has decided (the name isn't in the view).
  * - On phones the actions stick to the bottom of the screen.
  * - Send back with no question marks the field and says, out loud too, "Write what's wrong, or what should change."
+ * - New in 0.4. A request a standing permission approved says so, with the permission and its owner, and has no stroke:
+ *   no person signed it. It can still be rejected until it runs. One the permission couldn't approve says why.
+ * - Undo shows only when undoView() says so and you pass onUndo. Never a fake one. A pointer press in the first half
+ *   second after it appears is ignored, so a double press on Approve can't undo; the keyboard and a deliberate press work.
  */
 
 export type SignOffPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "title"> & {
@@ -46,15 +51,24 @@ export type SignOffPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "childre
   onSendBack?: (revision: number, question: string) => void;
   /** ISO time → "14:58". Default: the UTC hours and minutes. */
   formatTime?: (iso: string) => string;
+  /** New in 0.4. ISO time → "10 Dec, 15:31", for the undo window. Default: UTC. */
+  formatDate?: (iso: string) => string;
+  /** New in 0.4. From undoView() in lib/review-undo. */
+  undo?: UndoView;
+  /** New in 0.4. Run the undo on your server with undo(). There's no Undo button without it. */
+  onUndo?: () => void;
+  /** New in 0.4. Show the receipt (print it or export the JSON). */
+  onReceipt?: () => void;
   titleAs?: "h2" | "h3";
 };
 
 const hhmm = (iso: string) => iso.slice(11, 16);
+const dayTime = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date(iso));
 const EMPTY = "Write what’s wrong, or what should change.";
 // Unavailable, but still focusable: `disabled` would drop the keyboard focus of somebody who is on the button.
 const OFF = { "aria-disabled": true, "data-unavailable": "", className: "cursor-not-allowed bg-surface-hover text-text-disabled enabled:hover:bg-surface-hover enabled:active:bg-surface-hover", onClick: () => undefined } as const;
 
-export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, refusal, unavailable, pending = false, defaultAnswer, onSign, onWithdraw, onReject, onSendBack, formatTime = hhmm, titleAs: H = "h3", className, ...props }: SignOffPanelProps) {
+export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, refusal, unavailable, pending = false, defaultAnswer, onSign, onWithdraw, onReject, onSendBack, formatTime = hhmm, formatDate = dayTime, undo, onUndo, onReceipt, titleAs: H = "h3", className, ...props }: SignOffPanelProps) {
   const id = React.useId();
   // Hold the version the person is reading. Same version: take updates (counts, outcome). New version: wait for them.
   const [held, setHeld] = React.useState(latest);
@@ -92,6 +106,8 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   const key = content.keyFact;
   const change = key?.changed;
   const open = state === "needs-review" && !view.mine;
+  const permitted = !!view.permit && !view.signatures.length;
+  const canStop = permitted && state === "approved" && !stale && !!onReject; // automation approved it: a person can still stop it before it runs
   const deciding = open && !view.blocked;
   const revealed = !open || !key || !!change || answer.picked !== undefined;
   const target = key?.choices.find((c) => c.value === key.value);
@@ -114,7 +130,7 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   const ranOther = stale && latest.revision < view.revision;
   const news = state === "sent-back" ? `${view.proposedBy} answered` : ranOther ? `Version ${latest.revision} already ran` : "This request changed";
   const lost = ranOther || !view.signed ? "" : view.mine && view.signed === 1 ? "Your signature no longer counts." : view.signed === 1 ? "The signature on it no longer counts." : "The signatures on it no longer count.";
-  const after = state === "approved" ? (stale ? "It has to be signed again." : "Signed. It hasn’t run yet.") : state === "executed" ? view.outcome : state === "not-executed" ? `It was approved, but it didn’t run: ${view.outcome}` : state === "rejected" ? `Nothing ran.${view.outcome ? ` Reason: ${view.outcome}` : ""}` : state === "expired" ? "Nobody finished signing in time. Nothing ran." : state === "sent-back" ? `You’ll see the answer as a new version. Nothing can run until then. The question: “${view.question}”` : view.mine ? (stale ? "Nothing has run." : "Nothing has run. A second person has to sign it too.") : null;
+  const after = state === "approved" ? (stale ? "It has to be signed again." : permitted ? "It hasn’t run yet. You can still reject it." : "Signed. It hasn’t run yet.") : state === "executed" ? view.outcome : state === "not-executed" ? `It was approved, but it didn’t run: ${view.outcome}` : state === "rejected" ? `Nothing ran.${view.outcome ? ` Reason: ${view.outcome}` : ""}` : state === "expired" ? "Nobody finished signing in time. Nothing ran." : state === "sent-back" ? `You’ll see the answer as a new version. Nothing can run until then. The question: “${view.question}”` : view.mine ? (stale ? "Nothing has run." : "Nothing has run. A second person has to sign it too.") : null;
 
   return (
     <section ref={panelRef} aria-labelledby={`${id}-title`} data-sign-off-panel="" data-state={state} data-stale={stale || undefined} className={cn("font-cs-sans flex w-full max-w-[var(--cs-content-prose)] min-w-0 flex-col gap-cs-3 rounded-md bg-surface-raised p-cs-6 inset-ring inset-ring-border-card max-md:p-cs-4", className)} {...props}>
@@ -127,6 +143,13 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
         <H id={`${id}-title`} ref={titleRef} tabIndex={-1} className="text-heading-3 text-balance text-text-primary outline-none">{content.title}</H>
         {open && view.reply ? <p className="text-body-s text-pretty text-text-secondary">{view.proposedBy} answered: “{view.reply}”</p> : content.consequence && open ? <p className="text-body-s text-pretty text-text-secondary">{content.consequence}</p> : null}
       </div>
+
+      {open && view.notPermitted ? (
+        <div data-not-permitted="" className="flex flex-col gap-cs-0-5 rounded-sm bg-status-neutral-bg p-cs-3">
+          <p className="text-label-s text-text-primary">The permission didn’t approve this</p>
+          <p className="text-body-s text-pretty text-text-primary">{mixed(view.notPermitted)}</p>
+        </div>
+      ) : null}
 
       {change ? (
         <div className="flex flex-col gap-cs-1 rounded-sm bg-surface-inset p-cs-3">
@@ -158,6 +181,13 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
         </div>
       ) : null}
 
+      {permitted ? (
+        <div data-permit="" className="flex flex-col gap-cs-0-5 rounded-sm bg-surface-inset p-cs-3">
+          <p className="text-label-m text-pretty text-text-primary">{mixed(`Approved by the permission ${view.permit!.title}, owned by ${view.permit!.owner}`)}</p>
+          <p className="text-caption text-pretty text-text-tertiary">{mixed(`Permission version ${view.permit!.version} · ${formatTime(view.permit!.at)} · no person signed this request, so it has no signature of its own.`)}</p>
+        </div>
+      ) : null}
+
       {view.signatures.length || view.voided.length ? (
         <ul aria-label="Signatures" className="flex flex-col gap-cs-2">
           {view.signatures.map((s, i) => (
@@ -172,13 +202,15 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
       ) : null}
 
       {after ? <p ref={afterRef} tabIndex={-1} className="text-body-s text-pretty text-text-secondary outline-none">{after}</p> : null}
+      {state === "executed" && undo && undo.state !== "none" ? <UndoControl undo={undo} onUndo={onUndo} formatDate={formatDate} formatTime={formatTime} /> : null}
+      {onReceipt && (state === "executed" || state === "not-executed" || state === "rejected") ? <div><Button variant="ghost" label="Receipt" onClick={onReceipt} /></div> : null}
       {open && view.blocked ? <p className="text-body-s text-text-secondary">{view.blocked}</p> : null}
       {refusal ? <p role="alert" className="text-body-s text-pretty text-text-primary">{refusal}</p> : null}
       {deciding && unavailable ? <p id={`${id}-off`} className="text-body-s text-pretty text-text-secondary">{unavailable}</p> : null}
 
-      {(deciding || (view.mine && state === "needs-review") || stale) ? (
+      {(deciding || canStop || (view.mine && state === "needs-review") || stale) ? (
         <div className="flex flex-col gap-cs-3 max-md:sticky max-md:bottom-0 max-md:z-10 max-md:-mx-cs-4 max-md:-mb-cs-4 max-md:rounded-b-md max-md:bg-surface-overlay max-md:p-cs-4 max-md:inset-ring max-md:inset-ring-border-card">
-          {deciding && form && !stale ? (
+          {(deciding || canStop) && form && !stale ? (
             <form className="flex flex-col gap-cs-2" onSubmit={(e) => { e.preventDefault(); submit(); }} onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); closeForm(); } }}>
               <Input ref={fieldRef} mono={false} label={form === "reject" ? "Reason (optional)" : "What do you need to know, or what should change?"} hint={form === "reject" ? "Saved in the history." : "It comes back as a new version. Not a rejection."} error={empty ? EMPTY : undefined} value={text} onChange={(e) => setText(e.target.value)} />
               <p role="status" className="sr-only">{empty ? EMPTY : ""}</p>
@@ -187,6 +219,8 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
                 <Button variant="ghost" label="Back" onClick={closeForm} />
               </div>
             </form>
+          ) : canStop ? (
+            <div className="flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1"><Button ref={approveRef} variant="secondary" label="Reject before it runs" {...(pending ? OFF : { onClick: () => { focusNext.current = fieldRef; setText(""); setBlank(false); setForm("reject"); } })} /></div>
           ) : deciding ? (
             <div className="flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1 max-md:[&>button:first-child]:basis-full">
               {cannot ? (
@@ -214,6 +248,29 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
       <p role="status" className="sr-only">{stale ? `${news}.${lost ? ` ${lost}` : ""} Version ${latest.revision} is ready to show.` : ""}</p>
     </section>
   );
+}
+
+/** Undo, in the state undoView() gives. The button exists only when it can work and the app passed onUndo. */
+function UndoControl({ undo, onUndo, formatDate, formatTime }: { undo: UndoView; onUndo?: () => void; formatDate: (iso: string) => string; formatTime: (iso: string) => string }) {
+  const shown = React.useRef(0);
+  React.useEffect(() => { shown.current = performance.now(); }, [undo.state]);
+  // A double press on Approve could land here: a pointer press in the first half second is ignored. Keyboard presses aren't.
+  const press = (e: React.MouseEvent) => { if (e.detail && performance.now() - shown.current < 500) return; onUndo?.(); };
+  switch (undo.state) {
+    case "available": return onUndo ? (
+      <div data-undo="available" className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button variant="secondary" label="Undo" onClick={press} /><span className="text-caption text-text-tertiary">{mixed(`You can undo it until ${formatDate(undo.until)}.`)}</span></div>
+    ) : null;
+    case "running": return <div data-undo="running" className="flex flex-col items-start gap-cs-1"><Button variant="secondary" label="Undoing…" loading /><p role="status" className="text-caption text-pretty text-text-tertiary">The undo is its own request, and it’s running. This stays Executed until the undo has really run.</p></div>;
+    case "done": return <div data-undo="done" role="status" className="flex flex-col gap-cs-0-5"><p className="text-label-m text-text-primary">{mixed(`Undone by ${undo.by} · ${formatTime(undo.at)}`)}</p><p className="text-caption text-pretty text-text-tertiary">It stays Executed and keeps its record. The undo has its own.</p></div>;
+    case "failed": return (
+      <div data-undo="failed" className="flex flex-col items-start gap-cs-2">
+        <div role="alert" className="flex w-full flex-col gap-cs-0-5 rounded-sm bg-status-fault-bg p-cs-3"><p className="text-label-s text-status-fault-fg">The undo didn’t run</p><p className="text-body-s text-pretty text-text-primary">{mixed(`${undo.error}. It stays Executed.`)}</p></div>
+        {undo.retry && onUndo ? <div className="flex flex-wrap items-center gap-x-cs-3 gap-y-cs-1"><Button variant="secondary" label="Try again" onClick={press} /><span className="text-caption text-text-tertiary">Trying again makes a new undo request.</span></div> : null}
+      </div>
+    );
+    case "too-late": case "not-yours": return <p data-undo={undo.state} className="text-body-s text-pretty text-text-secondary">{undo.reason}</p>;
+    default: return null;
+  }
 }
 
 /** One answer to a question. A button, not a radio, so arrow keys never choose for somebody. */

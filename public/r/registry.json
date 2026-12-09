@@ -444,6 +444,7 @@
         "@countersign/glyph",
         "@countersign/input",
         "@countersign/review",
+        "@countersign/review-undo",
         "@countersign/tokens",
         "@countersign/utils"
       ],
@@ -494,6 +495,115 @@
       "files": [
         {
           "path": "registry/countersign/ui/group-review-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "review-permission",
+      "type": "registry:lib",
+      "title": "Standing permission core",
+      "description": "One action that passed one rule, with limits and an end date at most 30 days away, signed once by its owner. authorize() checks the limits as each request runs. Never covers permanent, two-person, key-fact or unchecked requests.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/review"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-permission.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "review-undo",
+      "type": "registry:lib",
+      "title": "Undo core",
+      "description": "Undo as its own request, run through runOnce(), only when the policy says the action can be undone. The signer or the permission's owner can undo, within the app's window.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/review"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-undo.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "review-receipt",
+      "type": "registry:lib",
+      "title": "Receipt core",
+      "description": "receiptOf() makes a plain JSON record of one request; verifyReceipt() works its fingerprints out again. It detects changes, not who signed.",
+      "registryDependencies": [
+        "@countersign/decision",
+        "@countersign/review",
+        "@countersign/review-permission"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-receipt.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "review-langgraph",
+      "type": "registry:lib",
+      "title": "Review core for LangGraph",
+      "description": "waitForPeople() pauses a graph with interrupt() and reads your store on every wake-up, never the resume value. Tested with @langchain/langgraph 1.7.5.",
+      "dependencies": [
+        "@langchain/langgraph"
+      ],
+      "registryDependencies": [
+        "@countersign/review"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/lib/review-langgraph.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "permission-panel",
+      "type": "registry:ui",
+      "title": "Permission panel",
+      "description": "A standing permission: the draft with what it would have done in the past, then in force, near a limit, paused and ended. The owner's signature has the stroke; what it approves doesn't.",
+      "registryDependencies": [
+        "@countersign/badge",
+        "@countersign/button",
+        "@countersign/countersign-stroke",
+        "@countersign/glyph",
+        "@countersign/review-permission",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/permission-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "receipt",
+      "type": "registry:ui",
+      "title": "Receipt",
+      "description": "A record of one request to print on one A4 page or export as JSON, with a check of its fingerprints. A record, not legal proof.",
+      "registryDependencies": [
+        "@countersign/button",
+        "@countersign/countersign-stroke",
+        "@countersign/glyph",
+        "@countersign/review-permission",
+        "@countersign/review-receipt",
+        "@countersign/tokens",
+        "@countersign/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/countersign/ui/receipt.tsx",
           "type": "registry:ui"
         }
       ]

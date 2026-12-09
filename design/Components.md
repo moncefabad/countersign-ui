@@ -1,6 +1,6 @@
 # Components
 
-Countersign v0.2 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 41 component sets or components, 298 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
+Countersign v0.2 components in Figma (file "Countersign", pages Core and Trust; docs on page Component Docs). 25 components, 43 component sets or components, 311 variants. Page-level rhythm is generous; every panel, table, timeline and card keeps Compact density.
 
 v0.2 has 25 components. Streaming progress is part of Decision timeline (`streaming`), and Outage state covers the full-panel case. Build rules: every fill, stroke, padding, gap and radius is bound to a variable (Dark/Light and Compact/Comfortable switch by mode); interface icons are Lucide instances, never framed; state glyphs come only from the glyph sets; status is never colour alone; numbers, IDs and times are Geist Mono; targets ≥ 24 × 24 and primary actions 34 px tall in Compact; fictional data only.
 
@@ -24,17 +24,19 @@ v0.2 has 25 components. Streaming progress is part of Decision timeline (`stream
 | 14 | Decision timeline / audit trail | Trust | Timeline row (20); Timeline row · special (4); Decision timeline (2) | Timeline row · Special · Decision timeline · showRunControls |
 | 15 | Explanation card | Trust | Explanation card (3); Rule cell (3); Rule check row (6) | outcome · Rule cell tone · Rule check row result |
 | 16 | Review panel | Trust | Review panel (13) | state · width |
-| 17 | Sign-off panel | Trust | Sign-off panel (10) | state · width |
+| 17 | Sign-off panel | Trust | Sign-off panel (14) | state · width |
 | 18 | Group review panel | Trust | Group review panel (5) | state |
 | 19 | Review desk | Trust | Review desk (3) | layout |
-| 20 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
-| 21 | Confidence indicator | Trust | Confidence indicator (3) | band |
-| 22 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
-| 23 | Run status banner | Trust | Run status banner (9) | state · showAction |
-| 24 | Outage state | Trust | Outage state (1) | scope |
-| 25 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
-| 26 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
-| 27 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
+| 20 | Permission panel | Trust | Permission panel (7) | state |
+| 21 | Receipt | Trust | Receipt (2) | layout |
+| 22 | Tool-call card | Trust | Tool-call card (6); Code block (1) | state · Code block |
+| 23 | Confidence indicator | Trust | Confidence indicator (3) | band |
+| 24 | Data freshness indicator | Trust | Data freshness indicator (4) | status |
+| 25 | Run status banner | Trust | Run status banner (9) | state · showAction |
+| 26 | Outage state | Trust | Outage state (1) | scope |
+| 27 | Before/after diff view | Trust | Diff view (1); Diff row (4) | Diff row change |
+| 28 | Pre-flight check | Trust | Pre-flight check (4); Pre-flight check item (4) | result · Item |
+| 29 | Labelled metric tile | Trust | Metric tile (9) | size · state · label · showQualifier, qualifier swap |
 
 Composition helper (not counted): `Page header` (Core; size lg | sm) for page titles in specimens and demo screens.
 
@@ -743,10 +745,10 @@ One person's view of a request that needs one or two signatures. A signature say
 
 **Properties and variants**
 
-- state: asked | same | different | signed | new-version | voided | confirm | not-confirmed | sent-back | executed
+- state: asked | same | different | signed | new-version | voided | confirm | not-confirmed | sent-back | executed | permitted | not-permitted | undone | undo-failed
 - width: content/prose (680) at most
 
-**States:** asked, same, different, signed (one of two), new-version (the request changed while open), voided (the same, with your signature on it: grey stroke, "no longer counts", 0 of 2), confirm (the key fact is new), not-confirmed, sent-back, executed; plus approved, rejected, expired and not-executed in code
+**States:** asked, same, different, signed (one of two), new-version (the request changed while open), voided (the same, with your signature on it: grey stroke, "no longer counts", 0 of 2), confirm (the key fact is new), not-confirmed, sent-back, executed; new in 0.4: permitted (approved by a standing permission, no stroke, Reject until it runs), not-permitted (the reason on top, then a normal review), undone and undo-failed (it stays Executed); plus approved, rejected, expired, not-executed, undo running, too late and not yours in code
 
 **Do**
 
@@ -767,13 +769,17 @@ One person's view of a request that needs one or two signatures. A signature say
 - "1 of 2 signed", never "half approved".
 - "Sam Reyes signed version 1 · no longer counts".
 - Say "signed", not "checked": we know who signed, not who looked.
+- "Approved by the permission Late refunds under $50, owned by Sam Reyes", with no stroke.
+- "Undone by Sam Reyes" only once the undo has run; "The undo didn't run: {reason}. It stays Executed."
+- "Can't undo after 24 hours." There's no Undo button unless the policy and your app give a real one.
 
 **Accessibility**
 
 - role: region labelled by the title; the question is a group
 - keyboard: the answers are buttons, so moving through them doesn't pick one; Enter or Space picks
 - focus: never moves when the request changes; Show version 2 moves it to the title
-- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable; Send back with no question marks the field and announces "Write what's wrong, or what should change."
+- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable; Send back with no question marks the field and announces "Write what's wrong, or what should change."; Undone and a failed undo are announced
+- pointer: a press on Undo in the first half second after it appears is ignored, so a double press on Approve can't undo; the keyboard always works
 
 **Tokens:** surface/raised, inset, selected; border/card, strong; status/attention/fg; action/primary, secondary; content/prose; Countersign stroke, first and second
 
@@ -875,7 +881,106 @@ The queue, the review and its history in one block, for desktop and phones.
 
 **Tokens:** surface/raised, selected; border/card; accent/default (the open row's marker); text/*
 
-## 20. Tool-call card
+## 20. Permission panel
+
+A standing permission: one action that passed one rule, with limits and an end date, signed once by its owner. The requests it approves get no signature. The risk is a rubber stamp, so the draft shows what it would have done in the past.
+
+**Anatomy**
+
+- badge (state) and version
+- title
+- usage line: "Used 12 of 50 · $380.00 of $500.00 · ends 8 January", and a meter for the fullest limit
+- a note when near a limit, paused, used up, ended or revoked
+- covers, each, owner
+- the owner's signature, with the stroke
+- actions (as view.can allows)
+- uses (closed)
+- draft: sliders for the limits and the end date, never covered, the past 30 days, the summary above Sign
+
+**Properties and variants**
+
+- state: draft | in-force | near-limit | paused | used-up | ended | revoked
+
+**States:** draft (with the past 30 days), in-force, near-limit, paused, used-up, ended, revoked; plus a changed version waiting for the owner's signature
+
+**Do**
+
+- Replay the draft on real past requests with previewPermission(), and pass the ones later sent back.
+- Keep end dates short by default. 30 days is the most.
+- Pass permissions: permissionsIn(store) to runOnce(), so the limits are checked as each request runs.
+- Let anyone pause it.
+
+**Don't**
+
+- Don't offer "always allow": every permission has limits and an end date.
+- Don't use it for permanent, two-person or key-fact requests; the core refuses them.
+- Don't draw a stroke on a request a permission approved.
+- Don't call the preview a promise.
+
+**Copy**
+
+- "Last 30 days, this would have approved 23 refunds, $611.00. 2 of them were later sent back."
+- "A look at the past, not a promise."
+- "The permission has $5.00 left of $50.00, and this is $15.00. A person has to review it."
+- "Anyone can pause it. Only Sam Reyes can resume, change or revoke it."
+
+**Accessibility**
+
+- role: region labelled by the title; the preview's summary is a polite status, so moving a limit announces the new numbers
+- keyboard: the limits are native sliders with their value in words (aria-valuetext)
+- focus: never moves when the preview changes
+- on a phone the past comes before Sign
+
+**Tokens:** surface/raised, inset, track; border/card; status/attention/bg, fg (near a limit); status/neutral/bg; Countersign stroke
+
+## 21. Receipt
+
+A record of one request, to print or export as JSON: who signed, what they were shown, what the signature covers, and the whole timeline. A record, not legal proof.
+
+**Anatomy**
+
+- Print, Download JSON, Check the fingerprint (not printed)
+- title, request and "This is a record, not legal proof."
+- what was asked
+- what was shown, with the fingerprint
+- who approved it and what that covers: signatures with the stroke, or the permission and who signed it
+- what ran, and the undo
+- timeline, with withdrawn signatures and ones that no longer count
+- what the check means
+- footer: exported, format, the note again
+
+**Properties and variants**
+
+- layout: screen | print
+
+**States:** screen, print (one A4 page, black on white)
+
+**Do**
+
+- Make it with receiptOf(review, { now, permission }).
+- Check it on your server with verifyReceipt(json, { review }) to compare names and times too.
+- Treat the JSON like the request itself: it contains its input.
+
+**Don't**
+
+- Don't call it proof, or say it shows who signed.
+- Don't add a receipt page: it's a view, a print style and an export.
+
+**Copy**
+
+- "This is a record, not legal proof."
+- "Matches the version that was signed" or "Doesn't match", with what doesn't.
+- "It detects changes, not who signed."
+
+**Accessibility**
+
+- role: article labelled by its title
+- print: black on white, the glyphs keep their meaning by shape
+- the check result is announced politely
+
+**Tokens:** surface/raised, inset; border/card; text/*; Countersign stroke
+
+## 22. Tool-call card
 
 One tool call: input, output, timing, status and the raw JSON.
 
@@ -916,7 +1021,7 @@ One tool call: input, output, timing, status and the raw JSON.
 
 **Tokens:** surface/raised, inset, track; border/card; status/positive/fg, fault/fg; text/*; radius/md, sm
 
-## 21. Confidence indicator
+## 23. Confidence indicator
 
 Model confidence as a number, a 3-step meter and a band word.
 
@@ -954,7 +1059,7 @@ Model confidence as a number, a 3-step meter and a band word.
 
 **Tokens:** text/primary, secondary; border/strong; radius/xs, space/2
 
-## 22. Data freshness indicator
+## 24. Data freshness indicator
 
 How old the data behind a view is.
 
@@ -991,7 +1096,7 @@ How old the data behind a view is.
 
 **Tokens:** accent/live; text/*; Qualifier tag
 
-## 23. Run status banner
+## 25. Run status banner
 
 The one place that says what the run is doing.
 
@@ -1031,7 +1136,7 @@ The one place that says what the run is doing.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; accent/live (pulse); text/secondary; radius/md, space/3, space/4
 
-## 24. Outage state
+## 26. Outage state
 
 A whole view has no decisions because a system failed. Full-panel case only: one decision's outage uses Explanation card (unavailable); an approved action that failed uses Tool-call card (error).
 
@@ -1069,7 +1174,7 @@ A whole view has no decisions because a system failed. Full-panel case only: one
 
 **Tokens:** status/unavailable/fg, border; radius/md; space/3 to space/8
 
-## 25. Before/after diff view
+## 27. Before/after diff view
 
 What a person changed before approving (Edited before running).
 
@@ -1107,7 +1212,7 @@ What a person changed before approving (Edited before running).
 
 **Tokens:** surface/raised; text/*; border/card, subtle; radius/md, sm
 
-## 26. Pre-flight check
+## 28. Pre-flight check
 
 Catches settings that will make a run fail or reject, with one-click fixes.
 
@@ -1148,7 +1253,7 @@ Catches settings that will make a run fail or reject, with one-click fixes.
 
 **Tokens:** surface/raised; status/attention/fg, fault/fg; border/card; radius/md
 
-## 27. Labelled metric tile
+## 29. Labelled metric tile
 
 One number with its label, delta and qualifier.
 
@@ -1214,6 +1319,8 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | Sign-off panel | Sign-off panel (125:1798, 10) | `SignOffPanel`, `SignOffHistory` | `@countersign/sign-off-panel` | `registry/countersign/ui/sign-off-panel.tsx` |
 | Group review panel | Group review panel (129:6265, 5) | `GroupReviewPanel` | `@countersign/group-review-panel` | `registry/countersign/ui/group-review-panel.tsx` |
 | Review desk | Review desk (129:6490, 3) | `ReviewDesk`, `deskRequest`, `deskGroup`, `inGroups` | `@countersign/review-desk` | `registry/countersign/ui/review-desk.tsx` |
+| Permission panel | Permission panel (144:1625, 7) | `PermissionPanel`, `PermissionDraft` | `@countersign/permission-panel` | `registry/countersign/ui/permission-panel.tsx` |
+| Receipt | Receipt (144:1786, 2) | `Receipt` | `@countersign/receipt` | `registry/countersign/ui/receipt.tsx` |
 | Tool-call card | Tool-call card (33:390, 6)<br>Code block (33:261, 1) | `ToolCallCard`, `CodeBlock` | `@countersign/tool-call-card` | `registry/countersign/ui/tool-call-card.tsx` |
 | Confidence indicator | Confidence indicator (30:202, 3) | `ConfidenceIndicator`, `confidenceBand` | `@countersign/confidence-indicator` | `registry/countersign/ui/confidence-indicator.tsx` |
 | Data freshness indicator | Data freshness indicator (30:223, 4) | `DataFreshness` | `@countersign/data-freshness` | `registry/countersign/ui/data-freshness.tsx` |
@@ -1430,6 +1537,7 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `defaultAnswer` | `Answer` | — | same, different, not-confirmed |
 | `formatTime` | `(iso) => string` | UTC hh:mm | — |
 | `onSign, onWithdraw, onReject, onSendBack` | `functions` | — | — |
+| `undo, onUndo, onReceipt, formatDate` | `UndoView, () => void` | — | state=permitted | undone | undo-failed |
 | `titleAs` | `h2 &#124; h3` | h3 | — |
 
 ### Group review panel
@@ -1453,6 +1561,28 @@ Code props use the Figma property names. Figma `state` variants for hover, focus
 | `status` | `ready &#124; loading &#124; outage` | ready | — |
 | `asOf` | `string` | — | updated line |
 | `onRetry` | `() => void` | — | — |
+| `titleAs` | `h1 &#124; h2` | h2 | — |
+
+### Permission panel
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `view` | `PermissionView` | required | state |
+| `refusal` | `string` | — | — (the server's reason) |
+| `onPause, onResume, onRevoke, onChange, onReviewDraft` | `functions` | — | buttons (shown as view.can allows) |
+| `PermissionDraft: terms, onChange, preview, who, doing, ranges, now, onSign` | `PermissionTerms, Preview…` | required: terms, now | state=draft |
+| `timeZone` | `string` | the runtime's | — |
+| `titleAs` | `h2 &#124; h3` | h3 | — |
+
+### Receipt
+
+| Code prop | Type | Default | Figma property |
+|---|---|---|---|
+| `receipt` | `Receipt (from receiptOf())` | required | content |
+| `verify` | `(receipt) => Promise<ReceiptCheck>` | verifyReceipt | — |
+| `formatDate, formatTime` | `(iso) => string` | UTC | — |
+| `fileName` | `string` | receipt-<id>.json | — |
+| `hideActions` | `boolean` | false | layout=print hides them |
 | `titleAs` | `h1 &#124; h2` | h2 | — |
 
 ### Tool-call card
