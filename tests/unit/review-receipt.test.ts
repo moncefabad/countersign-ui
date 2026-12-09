@@ -94,6 +94,15 @@ describe("checking a receipt, and editing one by hand", () => {
     expect(await verifyReceipt(r, { fingerprint: real.decision.fingerprint })).toMatchObject({ ok: false, problems: ["Its fingerprint isn’t the one in your store."] });
   });
 
+  it("names, times and the timeline aren't in the fingerprints; your store's copy catches a change to them", async () => {
+    const stored = await payment(), r: Receipt = JSON.parse(JSON.stringify(receiptOf(stored, { now: at(8) })));
+    expect(await verifyReceipt(r, { review: stored })).toMatchObject({ ok: true }); // untouched: matches your record too
+    r.signatures[2].name = "Someone Else";
+    r.timeline = r.timeline.filter((t) => !t.text.startsWith("Lee Park"));
+    expect(await verifyReceipt(r)).toMatchObject({ ok: true }); // found while trying to break it: the limit, said in the docs
+    expect(await verifyReceipt(r, { review: stored })).toMatchObject({ ok: false, problems: ["Different from your store: the signatures.", "Different from your store: the timeline."] });
+  });
+
   it("anything that isn't a receipt doesn't match", async () => {
     expect(await verifyReceipt("{not json")).toMatchObject({ ok: false, problems: ["It isn’t valid JSON."] });
     expect(await verifyReceipt({ format: "something-else" })).toMatchObject({ ok: false, problems: ["It isn’t a Countersign receipt, format 1."] });

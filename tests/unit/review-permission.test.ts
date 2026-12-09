@@ -183,6 +183,19 @@ describe("the limits are checked as it runs, not when it arrives", () => {
   });
 });
 
+it("once a request is with people, a raised limit doesn't approve it from under them", async () => {
+  const s = await setup({ terms: { limits: { uses: 10, currency: "USD", perUse: 5000, total: 5000 } }, requests: [[1, 4000], [2, 2000]] });
+  await s.apply("refund-1"); await s.apply("refund-2");
+  await s.run("refund-1");
+  expect(await s.run("refund-2")).toMatchObject({ ok: false, code: "permission" }); // $10.00 left: it goes to people
+  await updatePermission(s.stores.permissions, "late", (p) => changePermission(p, { terms: { ...TERMS, limits: { uses: 10, currency: "USD", perUse: 5000, total: 9000 } }, by: "Sam Reyes", at: at(25) }));
+  const v2 = (await s.perm()).versions[1];
+  await updatePermission(s.stores.permissions, "late", (p) => signPermission(p, { by: SAM, version: 2, fingerprint: v2.fingerprint, at: at(26) }));
+  // found while trying to break it: applying again used to approve it while Dana was reading it
+  expect(await s.apply("refund-2", at(27))).toMatchObject({ permitted: false, reason: "The permission has $10.00 left of $50.00, and this is $20.00. A person has to review it." });
+  expect(status(await s.review("refund-2"), at(27)).state).toBe("needs-review");
+});
+
 describe("paused, revoked, ended, changed", () => {
   it("anyone can pause it; the next request goes to people; one already running finishes and says so", async () => {
     const s = await setup({ requests: [[1, 1000], [2, 1000]], slow: true });
@@ -195,8 +208,10 @@ describe("paused, revoked, ended, changed", () => {
     expect(await running).toMatchObject({ ok: true }); // it had started: it finishes
     const next = await s.run("refund-2", at(22));
     expect(!next.ok && next.reason).toBe("Dana Okafor paused the permission at 09:33. A person has to review it.");
-    const v = permissionView(await s.perm(), SAM, at(23), "UTC");
-    expect(v.uses[0]).toMatchObject({ request: "refund-1", note: "Started before it was paused" });
+    const finishedAt = (id: string) => (id === "refund-1" ? at(21.5) : undefined);
+    const v = permissionView(await s.perm(), SAM, at(23), "UTC", { finishedAt });
+    expect(v.uses[0]).toMatchObject({ request: "refund-1", note: "Started before it was paused at 09:33, and finished after" });
+    expect(permissionView(await s.perm(), SAM, at(23), "UTC").uses[0].note).toBeUndefined(); // without the finish time it doesn't guess
     expect(v).toMatchObject({ state: "paused", can: { resume: true, pause: false } });
     expect(permissionView(await s.perm(), DANA, at(23), "UTC").can.resume).toBe(false);
   });

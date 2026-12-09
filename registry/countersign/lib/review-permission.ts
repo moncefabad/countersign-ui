@@ -265,7 +265,8 @@ const refOf = (p: Permission, v: PermissionVersion): PermitRef => ({ id: p.id, v
 /**
  * When a request arrives: does the permission cover it? If yes, it's marked approved by the permission (no stroke). If
  * not, it stays with people and the reason is kept. Either way nothing is taken yet: authorize() checks the limits again
- * as it runs, and takes the use then. Safe to call again.
+ * as it runs, and takes the use then. Safe to call again. Once a version is with people it stays with them, even if the
+ * limits are raised later.
  */
 export async function applyPermission(stores: { reviews: ReviewStore; permissions: PermissionStore }, requestId: string, permissionId: string, now: string, timeZone?: string): Promise<Outcome & { permitted?: boolean; reason?: string }> {
   const p = await stores.permissions.load(permissionId);
@@ -275,11 +276,12 @@ export async function applyPermission(stores: { reviews: ReviewStore; permission
     const s = status(r, now), v = current(r), ps = permissionStatus(p, now, timeZone);
     if (s.closed || s.permit) { said = { permitted: !!s.permit }; return { ok: true, review: r }; }
     if (s.state !== "needs-review" || s.signatures.length) { said = { permitted: false, reason: "People are already reviewing it." }; return { ok: true, review: r }; }
+    // Once it's with people, it stays with them for this version: a raised limit mustn't approve it from under someone reading it.
+    if (s.notPermitted) { said = { permitted: false, reason: s.notPermitted.reason }; return { ok: true, review: r }; }
     const why = ps.version ? refuseBecause(ps, v.content) : ps.reason!;
     const permission = ps.version ? refOf(p, ps.version) : { id: p.id, version: 0, fingerprint: "", title: p.versions[0].terms.title, owner: { name: p.versions[0].terms.owner.name, id: p.versions[0].terms.owner.id } };
     if (why) {
       said = { permitted: false, reason: later(why) };
-      if (s.notPermitted?.reason === later(why)) return { ok: true, review: r };
       const e: ReviewEvent = { type: "not-permitted", at: now, revision: v.revision, permission: { id: permission.id, version: permission.version, title: permission.title }, reason: later(why) };
       return { ok: true, review: { ...r, events: [...r.events, e] } };
     }
@@ -390,10 +392,14 @@ export type PermissionView = {
   draft?: { version: number; fingerprint: string; terms: PermissionTerms };
   /** What this person may do. */
   can: { sign: boolean; pause: boolean; resume: boolean; revoke: boolean; change: boolean };
-  uses: { request: string; title: string; at: string; version: number; amountText?: string; /** "started before the pause" */ note?: string }[];
+  uses: { request: string; title: string; at: string; version: number; amountText?: string; /** "Started before it was paused, finished after" */ note?: string }[];
 };
 
-export function permissionView(p: Permission, viewer: Signer, now: string, timeZone?: string): PermissionView {
+/**
+ * What one person may see and do. `finishedAt` tells it when each request finished (from your review store), so a request
+ * that started before a pause or a revoke and finished after it says so.
+ */
+export function permissionView(p: Permission, viewer: Signer, now: string, timeZone?: string, o: { finishedAt?: (requestId: string) => string | undefined } = {}): PermissionView {
   const s = permissionStatus(p, now, timeZone), t = s.terms ?? p.versions[p.versions.length - 1].terms, l = t.limits;
   const owner = viewer.id === t.owner.id;
   const money = (v: number) => moneyOf(v, l.currency!);
@@ -416,8 +422,8 @@ export function permissionView(p: Permission, viewer: Signer, now: string, timeZ
     can: { sign: owner && !!s.draft && s.state !== "revoked", pause: live && s.state !== "paused", resume: owner && s.state === "paused", revoke: owner && s.state !== "revoked", change: owner && s.state !== "revoked" },
     uses: p.events.flatMap((e) => {
       if (e.type !== "used") return [];
-      const stop = stops.find((x) => x.at > e.at);
-      return [{ request: e.request, title: e.title, at: e.at, version: e.version, ...(e.amount !== undefined && l.currency && { amountText: money(e.amount) }), ...(stop && { note: `Started before it was ${stop.type === "paused" ? "paused" : "revoked"}` }) }];
+      const end = o.finishedAt?.(e.request), stop = end && stops.find((x) => x.at > e.at && x.at < end);
+      return [{ request: e.request, title: e.title, at: e.at, version: e.version, ...(e.amount !== undefined && l.currency && { amountText: money(e.amount) }), ...(stop && { note: `Started before it was ${stop.type === "paused" ? "paused" : "revoked"} at ${timeOf(stop.at, timeZone)}, and finished after` }) }];
     }).reverse(),
   };
 }

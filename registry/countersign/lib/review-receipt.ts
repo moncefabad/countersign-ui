@@ -1,5 +1,5 @@
 import type { AnyDecisionState } from "@/registry/countersign/lib/decision";
-import { fingerprint, status, viewFor, type RequestContent, type Review, type ReviewEvent, type Signer } from "@/registry/countersign/lib/review";
+import { canonical, fingerprint, status, viewFor, type RequestContent, type Review, type ReviewEvent, type Signer } from "@/registry/countersign/lib/review";
 import { permissionFingerprint, type Permission, type PermissionTerms } from "@/registry/countersign/lib/review-permission";
 
 /*
@@ -9,9 +9,10 @@ import { permissionFingerprint, type Permission, type PermissionTerms } from "@/
  * covers, the key fact they picked, and the whole timeline, with withdrawn signatures and signatures that no longer count.
  * For a request a permission approved, it names the permission, its terms at that moment, and who signed the permission.
  *
- * verifyReceipt() works the fingerprints out again from the JSON. It detects changes, not who signed: anyone who edits
- * the content and the fingerprint together gets a receipt that matches itself. Pass the fingerprint from your own store
- * to catch that. Your sign-in decides what a name is worth.
+ * verifyReceipt() works the fingerprints out again from the JSON. It detects changes, not who signed. The fingerprints
+ * cover what was shown and what each signature covers; names, times and the timeline aren't in them, and anyone who
+ * edits the content and the fingerprint together gets a receipt that matches itself. Pass your store's copy of the
+ * request (`review`) to compare everything, or at least its fingerprint. Your sign-in decides what a name is worth.
  *
  * Format: `format: "countersign-receipt"`, `version: 1`. New fields may be added; existing ones won't change meaning.
  */
@@ -39,7 +40,7 @@ export type Receipt = {
   decision: { state: AnyDecisionState; revision: number; fingerprint: string };
   signatures: ReceiptSignature[];
   /** The permission that approved it, as it was. No person signed the request itself. */
-  permission?: { id: string; version: number; fingerprint: string; title: string; owner: { name: string; id: string }; terms?: PermissionTerms; signed?: { name: string; id: string; at: string }; use?: number };
+  permission?: { id: string; version: number; fingerprint: string; title: string; owner: { name: string; id: string }; terms?: PermissionTerms; signed?: { name: string; id: string; at: string }; use?: number; /** It started before the permission was paused or revoked, and finished after. */ note?: string };
   outcome?: { state: "executed" | "not-executed"; at: string; revision: number; text: string };
   undo?: { state: "done" | "failed"; at: string; by: string; id: string; error?: string };
   timeline: { at: string; text: string; meta: string; state?: AnyDecisionState }[];
@@ -74,7 +75,9 @@ export function receiptOf(review: Review, o: { now: string; permission?: Permiss
     const signedBy = p?.events.find((e): e is Extract<Permission["events"][number], { type: "signed" }> => e.type === "signed" && e.version === ref.version);
     const uses = p?.events.filter((e) => e.type === "used") ?? [];
     const use = uses.findIndex((e) => e.type === "used" && e.request === review.id);
-    permission = { id: ref.id, version: ref.version, fingerprint: ref.fingerprint, title: ref.title, owner: ref.owner, ...(v && { terms: v.terms }), ...(signedBy && { signed: { name: signedBy.by.name, id: signedBy.by.id, at: signedBy.at } }), ...(use > -1 && { use: use + 1 }) };
+    const started = use > -1 ? uses[use].at : undefined;
+    const stop = started && run && p?.events.find((e): e is Extract<Permission["events"][number], { type: "paused" | "revoked" }> => (e.type === "paused" || e.type === "revoked") && e.at > started && e.at < run.at);
+    permission = { id: ref.id, version: ref.version, fingerprint: ref.fingerprint, title: ref.title, owner: ref.owner, ...(v && { terms: v.terms }), ...(signedBy && { signed: { name: signedBy.by.name, id: signedBy.by.id, at: signedBy.at } }), ...(use > -1 && { use: use + 1 }), ...(stop && { note: `It started before ${stop.by.name} ${stop.type === "paused" ? "paused" : "revoked"} the permission, and finished after.` }) };
   }
   const done = review.events.find((e): e is Extract<ReviewEvent, { type: "undone" }> => e.type === "undone");
   const failed = review.events.findLast((e): e is Extract<ReviewEvent, { type: "undo-failed" }> => e.type === "undo-failed");
@@ -104,7 +107,7 @@ export type ReceiptCheck = {
  * Work the fingerprints out again from the receipt's own content. `fingerprint`: the decided version's fingerprint from
  * your own store, which catches someone who changed the content and the fingerprint together.
  */
-export async function verifyReceipt(input: unknown, o: { fingerprint?: string } = {}): Promise<ReceiptCheck> {
+export async function verifyReceipt(input: unknown, o: { fingerprint?: string; review?: Review; permission?: Permission } = {}): Promise<ReceiptCheck> {
   const problems: string[] = [];
   const fail = (p: string): ReceiptCheck => ({ ok: false, text: "Doesn’t match", problems: [p], note: RECEIPT_NOTE });
   let r: Receipt;
@@ -125,6 +128,11 @@ export async function verifyReceipt(input: unknown, o: { fingerprint?: string } 
     if (fp !== r.permission.fingerprint) problems.push("The permission’s terms were changed after it was signed.");
   }
   if (o.fingerprint !== undefined && o.fingerprint !== r.decision.fingerprint) problems.push("Its fingerprint isn’t the one in your store.");
+  if (o.review) { // everything, names and times included, against your own record as it was when the receipt was made
+    const fresh = receiptOf(o.review, { now: r.exportedAt, permission: o.permission }) as Record<string, unknown>, got = r as unknown as Record<string, unknown>;
+    const words: Record<string, string> = { request: "who asked", versions: "what was shown", decision: "the decision", signatures: "the signatures", permission: "the permission", outcome: "what ran", undo: "the undo", timeline: "the timeline" };
+    for (const k of Object.keys(words)) { let same = false; try { same = canonical(fresh[k] ?? null) === canonical(got[k] ?? null); } catch { /* not plain JSON */ } if (!same) problems.push(`Different from your store: ${words[k]}.`); }
+  }
   const signed = (r.signatures ?? []).some((s) => s.status === "counts") || !!r.permission;
   return { ok: !problems.length, text: problems.length ? "Doesn’t match" : signed ? "Matches the version that was signed" : "Matches, but nothing was signed", problems, note: RECEIPT_NOTE };
 }
