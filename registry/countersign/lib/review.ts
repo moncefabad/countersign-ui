@@ -60,8 +60,12 @@ export type RequestContent = {
   facts: Fact[];
   /** "A payment can't be recalled once the bank accepts it." */
   consequence?: string;
-  /** Set by your app's policy, never by the model. High risk (permanent or large) needs a key fact. */
-  policy: { name: string; signatures: 1 | 2; risk: "normal" | "high" };
+  /**
+   * Set by your app's policy, never by the model. High risk (permanent or large) needs a key fact.
+   * `undo` (new in 0.4): the action can be undone for this many minutes after it runs, and your app has an undo action.
+   * It's part of what the person signs, so leave it out unless the undo really exists. See lib/review-undo.
+   */
+  policy: { name: string; signatures: 1 | 2; risk: "normal" | "high"; undo?: { minutes: number } };
   keyFact?: KeyFact;
   /** New in 0.3, both optional. What your app's rule said about this request. Only requests that passed one can be reviewed as a group. */
   check?: { rule: string; passed: boolean };
@@ -83,6 +87,9 @@ export type Signature = {
   group?: { id: string; opened: boolean };
 };
 
+/** The standing permission that approved a request, as it was at that moment. See lib/review-permission. */
+export type PermitRef = { id: string; version: number; fingerprint: string; title: string; owner: { name: string; id: string } };
+
 export type ReviewEvent =
   | { type: "proposed"; at: string; by: string }
   | { type: "changed"; at: string; by: string; revision: number; what: string; reply?: string }
@@ -91,7 +98,14 @@ export type ReviewEvent =
   | { type: "rejected"; at: string; by: Signer; revision: number; reason?: string }
   | { type: "sent-back"; at: string; by: Signer; revision: number; question: string }
   | { type: "executed"; at: string; revision: number; result: string }
-  | { type: "not-executed"; at: string; revision: number; error: string };
+  | { type: "not-executed"; at: string; revision: number; error: string }
+  // New in 0.4. A permission approved this version: no person signed it, so no stroke.
+  | { type: "permitted"; at: string; revision: number; fingerprint: string; permission: PermitRef }
+  // The permission couldn't approve it, or stopped covering it before it ran. It's back with people, and says why.
+  | { type: "not-permitted"; at: string; revision: number; permission: { id: string; version: number; title: string }; reason: string }
+  // New in 0.4. An undo ran (or failed) as its own request. The request itself stays Executed. See lib/review-undo.
+  | { type: "undone"; at: string; by: Signer; undo: string }
+  | { type: "undo-failed"; at: string; by: Signer; undo: string; error: string };
 
 export type Review = {
   id: string;
@@ -104,7 +118,7 @@ export type Review = {
   events: ReviewEvent[];
 };
 
-export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty" | "busy" | "not-found";
+export type RefusalCode = "not-a-person" | "no-id" | "requester" | "already-signed" | "old-version" | "changed" | "key-fact" | "not-confirmed" | "expired" | "closed" | "waiting" | "nothing-to-withdraw" | "too-late" | "already-ran" | "empty" | "busy" | "not-found" | "permission";
 export type Refusal = { ok: false; code: RefusalCode; reason: string };
 export type Outcome = { ok: true; review: Review } | Refusal;
 
@@ -197,7 +211,13 @@ const shown = (review: Review): Version => { const run = runOf(review); return (
 
 // ---------- state ----------
 
-export type ReviewStatus = { state: AnyDecisionState; closed: boolean; word: string; needed: 1 | 2; signatures: Signature[]; voided: Signature[] };
+export type ReviewStatus = {
+  state: AnyDecisionState; closed: boolean; word: string; needed: 1 | 2; signatures: Signature[]; voided: Signature[];
+  /** New in 0.4. The permission that approved this version (or the version that ran). No person signed it. */
+  permit?: PermitRef & { at: string };
+  /** New in 0.4. Why a permission didn't approve it, or stopped covering it. It's with people now. */
+  notPermitted?: { reason: string; at: string; permission: { id: string; version: number; title: string } };
+};
 
 /**
  * Why this request can't be reviewed as part of a group, or null. A group is for small, ordinary requests that passed the
@@ -239,8 +259,19 @@ export function status(review: Review, now: string): ReviewStatus {
   const v = current(review);
   const live: Signature[] = [], voided: Signature[] = [];
   let state: AnyDecisionState = "needs-review", at = 1;
+  let permit: ReviewStatus["permit"], notPermitted: ReviewStatus["notPermitted"], ranPermit: ReviewStatus["permit"];
+  const run0 = runOf(review);
   for (const e of review.events) {
-    if (e.type === "changed") { voided.push(...live.splice(0)); state = "needs-review"; at = e.revision; }
+    if (e.type === "undone" || e.type === "undo-failed") continue; // the request stays as it was
+    if (e.type === "permitted") {
+      // Counts only for the version it names, with that version's fingerprint, before anybody signed. authorize() asks the permission again.
+      const fits = e.revision === at && e.revision === v.revision && e.fingerprint === v.fingerprint && state === "needs-review" && !live.length;
+      if (run0 && e.revision === run0.revision) ranPermit = { ...e.permission, at: e.at };
+      if (fits) { permit = { ...e.permission, at: e.at }; notPermitted = undefined; state = "approved"; }
+      continue;
+    }
+    if (e.type === "not-permitted") { if (e.revision === at && permit) { permit = undefined; state = "needs-review"; } if (e.revision === at) notPermitted = { reason: e.reason, at: e.at, permission: e.permission }; continue; }
+    if (e.type === "changed") { voided.push(...live.splice(0)); state = "needs-review"; at = e.revision; permit = undefined; notPermitted = undefined; }
     // Earlier versions are history. For the current one every signature is checked again, so an event added by hand counts for nothing.
     else if (e.type === "signed") { if (at < v.revision || !flaw(review, e.signature, live)) live.push(e.signature); }
     else if (e.type === "withdrawn") { const i = live.findIndex((s) => s.by.id === e.by.id); if (i > -1) live.splice(i, 1); }
@@ -249,14 +280,14 @@ export function status(review: Review, now: string): ReviewStatus {
   const run = runOf(review);
   if (run) { // it ran: what counts is what was signed for that version, whatever happened to the request meanwhile
     const all = [...voided, ...live], ran = all.filter((x) => x.covers.revision === run.revision);
-    return { state: run.type, closed: true, word: run.type === "executed" ? "done" : "finished with an error", needed: shown(review).content.policy.signatures, signatures: ran, voided: all.filter((x) => !ran.includes(x)) };
+    return { state: run.type, closed: true, word: run.type === "executed" ? "done" : "finished with an error", needed: shown(review).content.policy.signatures, signatures: ran, voided: all.filter((x) => !ran.includes(x)), ...(ranPermit && !ran.length && { permit: ranPermit }) };
   }
   const needed = v.content.policy.signatures;
   if (state === "needs-review" && live.length >= needed) state = "approved";
   const ended = state === "rejected";
   if (!ended && review.expiresAt && !(Date.parse(now) < Date.parse(review.expiresAt))) state = "expired"; // an unreadable date counts as expired
   const word = state === "rejected" || state === "expired" ? state : "open";
-  return { state, closed: ended || state === "expired", word, needed, signatures: live, voided };
+  return { state, closed: ended || state === "expired", word, needed, signatures: live, voided, ...(permit && { permit }), ...(notPermitted && { notPermitted }) };
 }
 
 // ---------- what a person can do ----------
@@ -269,7 +300,7 @@ function guard(review: Review, a: Act, open: AnyDecisionState[]): Refusal | null
   const s = status(review, a.at);
   if (s.state === "expired") return no("expired", "This request has expired. Nothing ran.");
   if (a.revision !== current(review).revision) return no("old-version", `You were looking at version ${a.revision}. The request is now at version ${current(review).revision}.`);
-  if (!open.includes(s.state)) return no(s.closed ? "closed" : s.state === "sent-back" ? "waiting" : "too-late", s.closed ? `This request is already ${s.word}.` : s.state === "sent-back" ? "It was sent back, and it's waiting for the agent." : "It has every signature it needs.");
+  if (!open.includes(s.state)) return no(s.closed ? "closed" : s.state === "sent-back" ? "waiting" : "too-late", s.closed ? `This request is already ${s.word}.` : s.state === "sent-back" ? "It was sent back, and it's waiting for the agent." : s.permit ? `The permission ${s.permit.title} approved it. It hasn't run yet, so it can still be rejected.` : "It has every signature it needs.");
   return null;
 }
 const add = (review: Review, e: ReviewEvent): Outcome => ({ ok: true, review: { ...review, events: [...review.events, e] } });
@@ -290,8 +321,9 @@ export function withdraw(review: Review, a: Act): Outcome {
   return add(review, { type: "withdrawn", at: a.at, by: a.by, revision: a.revision });
 }
 
+/** Say no. Also works on a request a permission approved, until it runs: a person can always stop automation. */
 export function reject(review: Review, a: Act & { reason?: string }): Outcome {
-  return guard(review, a, ["needs-review"]) ?? add(review, { type: "rejected", at: a.at, by: a.by, revision: a.revision, reason: a.reason?.trim() || undefined });
+  return guard(review, a, status(review, a.at).permit ? ["needs-review", "approved"] : ["needs-review"]) ?? add(review, { type: "rejected", at: a.at, by: a.by, revision: a.revision, reason: a.reason?.trim() || undefined });
 }
 
 /** Ask a question or for a change. Not a rejection: the agent's answer comes back through revise() as a new version. */
@@ -302,7 +334,13 @@ export function sendBack(review: Review, a: Act & { question: string }): Outcome
 
 // ---------- the last check ----------
 
-export type Authorized = { ok: true; /** Frozen. Run exactly this; don't look anything up again. */ input: unknown; /** The request id. Pass it on as the idempotency key if the other side takes one. */ key: string; /** The version that runs. recordRun() needs it. */ revision: number; signatures: Signature[] };
+export type Authorized = { ok: true; /** Frozen. Run exactly this; don't look anything up again. */ input: unknown; /** The request id. Pass it on as the idempotency key if the other side takes one. */ key: string; /** The version that runs. recordRun() needs it. */ revision: number; signatures: Signature[]; /** New in 0.4. The permission it runs under, instead of signatures. */ permit?: PermitRef };
+
+/**
+ * New in 0.4. Asks the permission, at the moment of running, whether it still covers this request, and takes one use if
+ * it does, in one save. lib/review-permission makes one: permissionsIn(store). Return a reason when it doesn't.
+ */
+export type PermissionCheck = (use: { permission: PermitRef; requestId: string; revision: number; fingerprint: string; content: RequestContent; now: string }) => Promise<{ ok: true } | { ok: false; reason: string }>;
 
 /**
  * Call this on your server, in the same place that runs the action, just before it runs.
@@ -310,9 +348,12 @@ export type Authorized = { ok: true; /** Frozen. Run exactly this; don't look an
  * - `load` rebuilds the request from its source: look the supplier, the account and the amounts up again.
  * - `claim` reserves the request id once, for good (a unique row in your database). Return false if it's already taken.
  *   It's the id, not the version, so a change that lands during a run can't start a second one.
+ * - `permissions` (new in 0.4) is needed when a standing permission approved it: its limits, end date and pause are
+ *   checked now, at the moment of running, and one use is taken in the same save. Two requests can't both fit under the
+ *   last $20. Without it, a request a permission approved doesn't run.
  * Then save the outcome with recordRun(). runOnce() does all of it.
  */
-export async function authorize(review: Review, o: { now: string; load: () => RequestContent | Promise<RequestContent>; claim: (key: string) => boolean | Promise<boolean>; revision?: number }): Promise<Authorized | Refusal> {
+export async function authorize(review: Review, o: { now: string; load: () => RequestContent | Promise<RequestContent>; claim: (key: string) => boolean | Promise<boolean>; revision?: number; permissions?: PermissionCheck }): Promise<Authorized | Refusal> {
   const v = current(review), s = status(review, o.now);
   if (o.revision !== undefined && o.revision !== v.revision) return no("old-version", `Version ${o.revision} was replaced by version ${v.revision}. Signatures for the old one don't count.`);
   if (s.state === "executed" || s.state === "not-executed") return no("already-ran", "This already ran. It won't run twice.");
@@ -320,9 +361,15 @@ export async function authorize(review: Review, o: { now: string; load: () => Re
   if (s.state === "rejected") return no("closed", "This request was rejected. Nothing ran.");
   if (s.state !== "approved") return no("waiting", s.state === "sent-back" ? "It was sent back, and it's waiting for the agent." : `It has ${s.signatures.length} of ${s.needed} signatures. Nothing ran.`);
   const now = copy(await o.load());
-  if ((await fingerprint(review.id, now)) !== v.fingerprint || (await fingerprint(review.id, v.content)) !== v.fingerprint) return no("changed", "Something changed after it was signed, so it didn't run. It needs to be signed again.");
+  if ((await fingerprint(review.id, now)) !== v.fingerprint || (await fingerprint(review.id, v.content)) !== v.fingerprint) return no("changed", s.permit ? "Something changed after the permission approved it, so it didn't run." : "Something changed after it was signed, so it didn't run. It needs to be signed again.");
+  if (s.permit && !s.signatures.length) {
+    if (!o.permissions) return no("permission", `The permission ${s.permit.title} approved this, and its limits have to be checked as it runs. Pass permissions to authorize() or runOnce(). It didn't run.`);
+    // Before the claim: if the permission says no, people can still review it and run it.
+    const use = await o.permissions({ permission: s.permit, requestId: review.id, revision: v.revision, fingerprint: v.fingerprint, content: now, now: o.now });
+    if (!use.ok) return no("permission", use.reason);
+  }
   if ((await o.claim(review.id)) !== true) return no("already-ran", "This already ran, or it's running now. It won't run twice.");
-  return { ok: true, input: freeze(now.action.input), key: review.id, revision: v.revision, signatures: s.signatures };
+  return { ok: true, input: freeze(now.action.input), key: review.id, revision: v.revision, signatures: s.signatures, ...(s.permit && !s.signatures.length && { permit: s.permit }) };
 }
 
 function freeze<T>(v: T): T {
@@ -381,12 +428,18 @@ export async function runOnce<R, O>(store: ReviewStore, id: string, o: {
   now?: () => string;
   /** It ran, but the outcome couldn't be saved. The output is still returned. Default: console.error. */
   onUnsaved?: (info: { id: string; revision: number; outcome: string; error: unknown }) => void;
+  /** New in 0.4. Needed for requests a standing permission approved: permissionsIn(store) from lib/review-permission. */
+  permissions?: PermissionCheck;
 }): Promise<{ ok: true; output: O } | Refusal> {
   const now = o.now ?? (() => new Date().toISOString());
   const review = await store.load(id);
   if (!review) return no("not-found", "Nobody has reviewed this, so it didn't run.");
-  const yes = await authorize(review, { now: now(), load: o.load, claim: o.claim });
-  if (!yes.ok) return yes;
+  const yes = await authorize(review, { now: now(), load: o.load, claim: o.claim, permissions: o.permissions });
+  if (!yes.ok) {
+    // The permission doesn't cover it any more: it goes to people, with the reason. It never waits for the permission to come back.
+    if (yes.code === "permission" && o.permissions) await update(store, id, (r) => backToPeople(r, yes.reason, now())).catch(() => undefined);
+    return yes;
+  }
   // From here it may have run, so a problem while saving must never look like "it didn't run", or hide the real error.
   const record = async (r: { result: string } | { error: string }) => {
     let error: unknown;
@@ -409,6 +462,14 @@ export async function runOnce<R, O>(store: ReviewStore, id: string, o: {
   try { result = o.describe?.(output) ?? result; } catch { /* the wording failed, not the action */ }
   await record({ result });
   return { ok: true, output };
+}
+
+/** A permission can't approve this version, or stopped covering it: people review it, and the reason is kept. */
+export function backToPeople(review: Review, reason: string, at: string): Outcome {
+  const s = status(review, at), v = current(review);
+  const p = s.permit ?? review.events.findLast((e): e is Extract<ReviewEvent, { type: "permitted" }> => e.type === "permitted" && e.revision === v.revision)?.permission;
+  if (s.closed || !p || s.notPermitted?.reason === reason && !s.permit) return { ok: true, review };
+  return add(review, { type: "not-permitted", at, revision: v.revision, permission: { id: p.id, version: p.version, title: p.title }, reason });
 }
 
 /** For tests and demos: saves like a database would, in one step. */
@@ -450,6 +511,10 @@ export type ReviewView = {
   question?: string;
   reply?: string;
   outcome?: string;
+  /** New in 0.4. The permission that approved it. No person signed it, so there's no stroke. */
+  permit?: { title: string; owner: string; version: number; at: string };
+  /** New in 0.4. Why a permission didn't approve it. A person decides now. */
+  notPermitted?: string;
   history: HistoryItem[];
 };
 
@@ -486,6 +551,10 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
       case "sent-back": return item(`Sent back by ${e.by.name}`, `version ${e.revision} · “${e.question}”`, "sent-back");
       case "executed": return item("Executed", e.result, "executed");
       case "not-executed": return item("Approved, not executed", e.error, "not-executed");
+      case "permitted": return item(`Approved by the permission ${e.permission.title}, owned by ${e.permission.owner.name}`, `version ${e.revision} · not by a person · permission version ${e.permission.version}`, "approved");
+      case "not-permitted": return item(`The permission ${e.permission.title} didn’t approve it`, `version ${e.revision} · ${e.reason}`);
+      case "undone": return item(`Undone by ${e.by.name}`, `It stays Executed. The undo has its own record: ${e.undo}`);
+      case "undo-failed": return item(`The undo didn’t run`, `${e.by.name} tried · ${e.error} · it stays Executed`);
     }
   });
   return {
@@ -495,6 +564,8 @@ export function viewFor(review: Review, viewer: Signer, now: string): ReviewView
     voided: s.voided.map((x) => ({ name: x.by.name, at: x.at, revision: x.covers.revision })),
     question: back?.type === "sent-back" ? back.question : undefined, reply: last?.type === "changed" ? last.reply : undefined,
     outcome: end?.type === "executed" ? end.result : end?.type === "not-executed" ? end.error : end?.type === "rejected" ? end.reason : undefined,
+    ...(s.permit && { permit: { title: s.permit.title, owner: s.permit.owner.name, version: s.permit.version, at: s.permit.at } }),
+    ...(s.notPermitted && s.state === "needs-review" && { notPermitted: s.notPermitted.reason }),
     history: history.reverse(),
   };
 }
