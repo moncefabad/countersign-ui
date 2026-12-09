@@ -24,6 +24,7 @@ import { StrokeMark } from "@/registry/countersign/ui/countersign-stroke";
  *   fades to grey, "no longer counts" replaces the time, and the count drops to 0.
  * - Who signed first stays hidden until this person has decided (the name isn't in the view).
  * - On phones the actions stick to the bottom of the screen.
+ * - Send back with no question marks the field and says, out loud too, "Write what's wrong, or what should change."
  */
 
 export type SignOffPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "title"> & {
@@ -49,6 +50,7 @@ export type SignOffPanelProps = Omit<React.HTMLAttributes<HTMLElement>, "childre
 };
 
 const hhmm = (iso: string) => iso.slice(11, 16);
+const EMPTY = "Write what’s wrong, or what should change.";
 // Unavailable, but still focusable: `disabled` would drop the keyboard focus of somebody who is on the button.
 const OFF = { "aria-disabled": true, "data-unavailable": "", className: "cursor-not-allowed bg-surface-hover text-text-disabled enabled:hover:bg-surface-hover enabled:active:bg-surface-hover", onClick: () => undefined } as const;
 
@@ -63,6 +65,7 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   const [answer, setAnswer] = React.useState<Answer>(defaultAnswer ?? {});
   const [form, setForm] = React.useState<"reject" | "send-back" | null>(null);
   const [text, setText] = React.useState("");
+  const [blank, setBlank] = React.useState(false); // Send back was pressed with no question
   const [drawn, setDrawn] = React.useState<number | null>(null);
   const version = `${view.id}:${view.revision}`;
   const [seen, setSeen] = React.useState(version);
@@ -103,8 +106,9 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
   const cannot = stale || !!unavailable || !ready;
 
   const pick = (value: string) => setAnswer((a) => ({ picked: value, firstPick: a.firstPick ?? (a.picked !== undefined && a.picked !== value ? a.picked : undefined) }));
-  const closeForm = () => { focusNext.current = approveRef; setForm(null); };
-  const submit = () => { if (form === "reject") onReject?.(view.revision, text.trim()); else if (text.trim()) onSendBack?.(view.revision, text.trim()); else { fieldRef.current?.focus(); return; } focusNext.current = afterRef; };
+  const closeForm = () => { focusNext.current = approveRef; setBlank(false); setForm(null); };
+  const submit = () => { if (form === "reject") onReject?.(view.revision, text.trim()); else if (text.trim()) onSendBack?.(view.revision, text.trim()); else { setBlank(true); fieldRef.current?.focus(); return; } focusNext.current = afterRef; };
+  const empty = form === "send-back" && blank && !text.trim();
 
   // A version can run while somebody is reading a newer one that arrived during the run.
   const ranOther = stale && latest.revision < view.revision;
@@ -176,7 +180,8 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
         <div className="flex flex-col gap-cs-3 max-md:sticky max-md:bottom-0 max-md:z-10 max-md:-mx-cs-4 max-md:-mb-cs-4 max-md:rounded-b-md max-md:bg-surface-overlay max-md:p-cs-4 max-md:inset-ring max-md:inset-ring-border-card">
           {deciding && form && !stale ? (
             <form className="flex flex-col gap-cs-2" onSubmit={(e) => { e.preventDefault(); submit(); }} onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); closeForm(); } }}>
-              <Input ref={fieldRef} mono={false} label={form === "reject" ? "Reason (optional)" : "What do you need to know, or what should change?"} hint={form === "reject" ? "Saved in the history." : "It comes back as a new version. Not a rejection."} value={text} onChange={(e) => setText(e.target.value)} />
+              <Input ref={fieldRef} mono={false} label={form === "reject" ? "Reason (optional)" : "What do you need to know, or what should change?"} hint={form === "reject" ? "Saved in the history." : "It comes back as a new version. Not a rejection."} error={empty ? EMPTY : undefined} value={text} onChange={(e) => setText(e.target.value)} />
+              <p role="status" className="sr-only">{empty ? EMPTY : ""}</p>
               <div className="flex flex-wrap gap-cs-2 max-md:[&>button]:h-11 max-md:[&>button]:flex-1">
                 <Button type="submit" variant={form === "send-back" ? "primary" : "secondary"} label={form === "reject" ? "Reject" : "Send back"} loading={pending} />
                 <Button variant="ghost" label="Back" onClick={closeForm} />
@@ -189,8 +194,8 @@ export function SignOffPanel({ view: latest, approveLabel = "Approve", expiry, r
               ) : (
                 <Button ref={approveRef} variant="primary" label={approveLabel} loading={pending} onClick={() => { setDrawn(view.signed); focusNext.current = afterRef; onSign?.({ revision: view.revision, fingerprint: view.fingerprint, answer }); }} />
               )}
-              <Button variant="secondary" label="Reject" {...(stale || pending ? OFF : { onClick: () => { focusNext.current = fieldRef; setText(""); setForm("reject"); } })} />
-              <Button variant={stuck && !stale ? "primary" : "secondary"} label="Send back" {...(stale || pending ? OFF : { onClick: () => { focusNext.current = fieldRef; setText(""); setForm("send-back"); } })} />
+              <Button variant="secondary" label="Reject" {...(stale || pending ? OFF : { onClick: () => { focusNext.current = fieldRef; setText(""); setBlank(false); setForm("reject"); } })} />
+              <Button variant={stuck && !stale ? "primary" : "secondary"} label="Send back" {...(stale || pending ? OFF : { onClick: () => { focusNext.current = fieldRef; setText(""); setBlank(false); setForm("send-back"); } })} />
             </div>
           ) : view.mine && state === "needs-review" && !stale ? (
             <div className="flex max-md:[&>button]:h-11 max-md:[&>button]:flex-1"><Button variant="secondary" label="Withdraw my signature" loading={pending} onClick={() => { focusNext.current = titleRef; onWithdraw?.(view.revision); }} /></div>

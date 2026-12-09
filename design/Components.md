@@ -773,7 +773,7 @@ One person's view of a request that needs one or two signatures. A signature say
 - role: region labelled by the title; the question is a group
 - keyboard: the answers are buttons, so moving through them doesn't pick one; Enter or Space picks
 - focus: never moves when the request changes; Show version 2 moves it to the title
-- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable
+- screen reader: the result of a pick and a new version are announced politely; Approve says why it's unavailable; Send back with no question marks the field and announces "Write what's wrong, or what should change."
 
 **Tokens:** surface/raised, inset, selected; border/card, strong; status/attention/fg; action/primary, secondary; content/prose; Countersign stroke, first and second
 

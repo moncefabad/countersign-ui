@@ -35,7 +35,7 @@ The CSS (`tokens`) is the full token file; Tailwind adds the utility classes you
 | `review-panel` | 5.9 kB | 9.1 kB | 25.9 kB |
 | `review` | 10.2 kB | 4.7 kB | 4.7 kB |
 | `review-ai-sdk` | 2.0 kB | 3.2 kB | 3.2 kB |
-| `sign-off-panel` | 6.1 kB | 9.6 kB | 20.5 kB |
+| `sign-off-panel` | 6.2 kB | 9.6 kB | 20.5 kB |
 | `review-group` | 8.9 kB | 7.0 kB | 7.0 kB |
 | `group-review-panel` | 6.4 kB | 10.7 kB | 26.9 kB |
 | `review-desk` | 6.5 kB | 10.7 kB | 36.2 kB |

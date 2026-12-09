@@ -46,6 +46,19 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   });
 }
 
+test("Send back with no question says what to write, out loud too", async ({ page }) => {
+  await open(page, "/demos/payment");
+  await btn(page, "Send back").click();
+  await panel(page).getByRole("button", { name: "Send back" }).click();
+  const field = page.getByRole("textbox");
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute("aria-invalid", "true");
+  await expect(panel(page).getByRole("status").filter({ hasText: "Write what’s wrong, or what should change." })).toHaveCount(1);
+  await expectNoViolations(page, "empty question");
+  await field.fill("Who asked for this?");
+  await expect(field).not.toHaveAttribute("aria-invalid");
+});
+
 test("every way to cheat is refused, with the reason", async ({ page }) => {
   await open(page, "/demos/payment");
   for (const [name, reason] of [["Sign twice as Sam", "Sam Reyes has already signed."], ["Sign as the agent", "Only a person can do this."], ["Run the old version", "Version 1 was replaced by version 2."], ["Run it twice", "This already ran. It won't run twice."]]) {

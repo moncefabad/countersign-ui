@@ -121,16 +121,26 @@ describe("SignOffPanel: the rest", () => {
     expect(field).toHaveFocus();
     await u.click(btn("Send back"));
     expect(onSendBack).not.toHaveBeenCalled();
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveAccessibleDescription("Write what’s wrong, or what should change.");
+    expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("Write what’s wrong, or what should change.");
+    await u.type(field, "W");
+    expect(field).not.toHaveAttribute("aria-invalid");
+    expect(field).toHaveAccessibleDescription("It comes back as a new version. Not a rejection.");
+    await u.clear(field);
     await u.keyboard("{Escape}");
     expect(btn("Approve payment")).toHaveFocus();
     await u.click(btn("Send back"));
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-invalid"); // a fresh form starts clean
     await u.type(screen.getByRole("textbox"), " Who confirmed it? {Enter}");
     expect(onSendBack).toHaveBeenCalledWith(1, "Who confirmed it?");
   });
   it("rejects with an optional reason, and withdraws", async () => {
     const { u, onReject, onWithdraw, show } = setup();
     await u.click(btn("Reject")); await u.click(btn("Reject"));
-    expect(onReject).toHaveBeenCalledWith(1, "");
+    expect(onReject).toHaveBeenCalledWith(1, ""); // a reason is optional, so no message
+    expect(document.body.textContent).not.toContain("Write what’s wrong");
     show({ ...VIEW, mine: true, signatures: [{ name: "Dana Okafor", at: "2026-12-10T14:50:00Z" }] });
     await u.click(btn("Withdraw my signature"));
     expect(onWithdraw).toHaveBeenCalledWith(1);
