@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "example:ai-sdk": "EXAMPLE=1 vitest run examples/ai-sdk --disable-console-intercept",
+    "example:langgraph": "EXAMPLE=1 vitest run examples/langgraph --disable-console-intercept",
     "lighthouse": "node scripts/lighthouse.mjs",
     "check": "npm run tokens:parity && npm run tokens:contrast && npm run design-md:check && npm run typecheck && npm run lint && npm run test && npm run build && E2E_FRESH_SERVER=1 npm run test:e2e",
     "parity:build": "PARITY=1 next build",
@@ -41,6 +42,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@langchain/core": "1.5.0",
+    "@langchain/langgraph": "1.7.5",
     "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
