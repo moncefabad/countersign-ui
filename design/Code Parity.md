@@ -130,3 +130,18 @@ All 52 sheets were regenerated from a fresh Figma export after the library was s
 | G2 | No saving, sent-back, split or empty variant | All four | They reuse the same title, one line of text and the result rows |
 | G3 | The desk shows the group panel | The docs page shows a placeholder panel | `renderItem` takes any panel; the desk demo uses the real ones |
 | G4 | "Change" isn't drawn beside an answer | A ghost button | People can correct an answer until the group is decided |
+
+## Permission panel, receipt and the sign-off panel's new states (v0.4)
+
+Sheets: `PermissionPanelParity{Dark,Light}.png`, `ReceiptParity{Dark,Light}.png`.
+
+| # | Figma | Code | Why |
+|---|---|---|---|
+| P1 | The draft is one card; the past 30 days are a separate frame (D1) | `PermissionDraft` lays out the draft, the past and Sign as one grid | On a phone the past has to come before Sign |
+| P2 | Ended, revoked and used up show only the note and the signature | The covers, each and owner rows stay | The rows say what it was, after it ended |
+| P3 | Revoked has no "Draft a new one" button | No button either; the app decides | A new permission is drafted outside the panel |
+| P4 | Wording says "refunds" | The component says "requests" unless `noun` is set | Generic component; the demo passes its noun |
+| R1 | The receipt variant has no Print, Download and Check row | They're above the receipt on screen, hidden in print | `layout=print` is what's printed |
+| R2 | "Key fact: None asked for this request" | No row when there's no key fact | Nothing to say; a signature with a key fact shows the question and the answer |
+| R3 | "No person looked at this refund" | "No person signed this request" | We know who signed, not who looked |
+| U1 | Undo states drawn as small cards (D8) | Inside the sign-off panel's result | The sign-off panel set has the permitted, not-permitted, undone and undo-failed variants |
