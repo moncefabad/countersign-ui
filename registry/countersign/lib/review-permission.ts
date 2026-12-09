@@ -291,23 +291,41 @@ export async function applyPermission(stores: { reviews: ReviewStore; permission
   return done.ok ? { ...done, ...said } : done;
 }
 
+/** What onUse is told, after a use is taken and saved. */
+export type PermissionUse = { permission: { id: string; title: string; version: number; owner: { name: string; id: string } }; request: string; title: string; amount?: number; at: string; used: { count: number; amount: number }; limits: PermissionTerms["limits"] };
+
 /**
  * The check authorize() calls at the moment of running: pass `permissions: permissionsIn(store)` to runOnce(). It
- * takes one use in the same save as the check, so two requests can't both fit under what's left. Asking again for the
- * same request returns the use it already took.
+ * takes one use in the same save as the check, so two requests can't both fit under what's left.
+ *
+ * Asked again for a request that already has a use (the server stopped after taking it, and runOnce() is retried), the
+ * use isn't counted twice, but everything else is checked again: paused, revoked, ended, a newly signed version, and
+ * that it's the same revision and content the use was taken for. A use for an older revision doesn't cover a newer one.
+ *
+ * `onUse` (optional) is called after each new use is saved: tell the owner, or collect them for a daily summary.
+ * Countersign sends nothing itself. An error in it is caught and doesn't stop the request.
  */
-export function permissionsIn(store: PermissionStore, timeZone?: string): PermissionCheck {
+export function permissionsIn(store: PermissionStore, options?: string | { timeZone?: string; onUse?: (use: PermissionUse) => void | Promise<void> }): PermissionCheck {
+  const o = typeof options === "string" ? { timeZone: options } : options ?? {}, timeZone = o.timeZone;
   return async ({ permission: ref, requestId, revision, fingerprint, content, now }) => {
     for (let i = 0; i < 50; i++) {
       const p = await store.load(ref.id);
       if (!p) return { ok: false, reason: later("The permission no longer exists.") };
-      if (p.events.some((e) => e.type === "used" && e.request === requestId)) return { ok: true };
+      const taken = p.events.find((e): e is Extract<PermissionEvent, { type: "used" }> => e.type === "used" && e.request === requestId);
       const s = permissionStatus(p, now, timeZone);
       if (s.version && (s.version.version !== ref.version || s.version.fingerprint !== ref.fingerprint) && s.state !== "revoked") return { ok: false, reason: later(`The permission changed to version ${s.version.version} after it approved this.`) };
-      const why = s.version ? refuseBecause(s, content) : s.reason!;
+      // An earlier use only means it isn't counted again. Paused, revoked, ended and what the request is are always checked.
+      const why = !s.version ? s.reason! : (s.state === "in-force" || s.state === "used-up" ? null : s.reason!) ?? outsideBecause(content, s.terms!) ?? (taken ? null : overBecause(s, content.amount?.value));
       if (why) return { ok: false, reason: later(why) };
+      if (taken) return taken.revision === revision && taken.fingerprint === fingerprint ? { ok: true } : { ok: false, reason: later(`It changed after the permission took a use for version ${taken.revision}, and one use covers one version.`) };
       const use: PermissionEvent = { type: "used", at: now, version: s.version!.version, request: requestId, revision, fingerprint, title: content.title, ...(content.amount && { amount: content.amount.value }) };
-      if ((await store.save({ ...p, events: [...p.events, use] }, size(p))) === true) return { ok: true };
+      if ((await store.save({ ...p, events: [...p.events, use] }, size(p))) === true) {
+        if (o.onUse) {
+          const t = s.terms!;
+          try { await o.onUse({ permission: { id: p.id, title: t.title, version: s.version!.version, owner: { name: t.owner.name, id: t.owner.id } }, request: requestId, title: content.title, ...(content.amount && { amount: content.amount.value }), at: now, used: { count: s.used.count + 1, amount: s.used.amount + (content.amount?.value ?? 0) }, limits: t.limits }); } catch { /* the request isn't stopped by a failed message */ }
+        }
+        return { ok: true };
+      }
     }
     return { ok: false, reason: later("The permission is too busy to check right now.") };
   };

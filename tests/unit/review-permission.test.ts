@@ -256,6 +256,74 @@ describe("paused, revoked, ended, changed", () => {
   });
 });
 
+describe("the server stops after taking a use, before the claim, and runOnce() is retried", () => {
+  // Found in review: an existing use returned ok without checking anything else, so a refund could run after a revoke.
+  async function crashed() {
+    const s = await setup();
+    await s.apply("refund-7712");
+    const r = await s.review("refund-7712");
+    await expect(authorize(r, { now: at(20), load: () => current(r).content, claim: () => { throw new Error("the server stopped"); }, permissions: permissionsIn(s.stores.permissions) })).rejects.toThrow("the server stopped");
+    expect(await used(s)).toEqual({ count: 1, amount: 3850 }); // the use was taken, nothing ran
+    return s;
+  }
+  const P = (s: Awaited<ReturnType<typeof setup>>, f: Parameters<typeof updatePermission>[2]) => updatePermission(s.stores.permissions, "late", f);
+  it("revoked: it doesn't run", async () => {
+    const s = await crashed();
+    await P(s, (p) => revokePermission(p, { by: SAM, at: at(21) }));
+    const out = await s.run("refund-7712", at(22));
+    expect(!out.ok && out.reason).toBe("Sam Reyes revoked the permission at 09:33, 9 December. A person has to review it.");
+    expect(s.ran).toEqual([]);
+  });
+  it("paused: it doesn't run", async () => {
+    const s = await crashed();
+    await P(s, (p) => pausePermission(p, { by: DANA, at: at(21) }));
+    expect(await s.run("refund-7712", at(22))).toMatchObject({ ok: false, code: "permission" });
+    expect(s.ran).toEqual([]);
+  });
+  it("past its end date: it doesn't run", async () => {
+    const s = await crashed();
+    const out = await s.run("refund-7712", "2027-01-08T10:00:00.000Z");
+    expect(!out.ok && out.reason).toContain("The permission ended on 8 January.");
+    expect(s.ran).toEqual([]);
+  });
+  it("a new version signed meanwhile: it doesn't run", async () => {
+    const s = await crashed();
+    await P(s, (p) => changePermission(p, { terms: { ...TERMS, limits: { ...TERMS.limits, uses: 10 } }, by: "Sam Reyes", at: at(21) }));
+    const v2 = (await s.perm()).versions[1];
+    await P(s, (p) => signPermission(p, { by: SAM, version: 2, fingerprint: v2.fingerprint, at: at(21) }));
+    const out = await s.run("refund-7712", at(22));
+    expect(!out.ok && out.reason).toContain("changed to version 2");
+    expect(s.ran).toEqual([]);
+  });
+  it("the request revised and approved again: the old use doesn't cover the new version", async () => {
+    const s = await crashed();
+    await update(s.stores.reviews, "refund-7712", (r) => revise(r, { content: refund(7712, 4900), by: "Refund agent", what: "Amount changed", at: at(21) }));
+    expect(await s.apply("refund-7712", at(21))).toMatchObject({ permitted: true }); // version 2 fits the permission
+    const out = await runOnce(s.stores.reviews, "refund-7712", { load: async () => current(await s.review("refund-7712")).content, claim: s.claim, now: () => at(22), permissions: permissionsIn(s.stores.permissions, "UTC"), run: () => { s.ran.push("v2"); return "ok"; } });
+    expect(!out.ok && out.reason).toBe("It changed after the permission took a use for version 1, and one use covers one version. A person has to review it.");
+    expect(s.ran).toEqual([]);
+    expect(status(await s.review("refund-7712"), at(22)).state).toBe("needs-review");
+  });
+  it("nothing changed: the retry runs, and the use isn't counted twice", async () => {
+    const s = await crashed();
+    expect(await s.run("refund-7712", at(22))).toMatchObject({ ok: true });
+    expect(await used(s)).toEqual({ count: 1, amount: 3850 });
+  });
+});
+
+describe("onUse", () => {
+  it("is told about each new use after it's saved, and a failing one doesn't stop the request", async () => {
+    const s = await setup({ requests: [[1, 1000], [2, 2000]] });
+    const told: string[] = [];
+    for (const [id, fail] of [["refund-1", false], ["refund-2", true]] as const) {
+      await s.apply(id);
+      const out = await runOnce(s.stores.reviews, id, { load: async () => current(await s.review(id)).content, claim: s.claim, now: () => at(20), run: () => "ok", permissions: permissionsIn(s.stores.permissions, { timeZone: "UTC", onUse: (u) => { told.push(`${u.permission.owner.name}: ${u.title}, used ${u.used.count} of ${u.limits.uses}, ${u.used.amount}`); if (fail) throw new Error("mail is down"); } }) });
+      expect(out.ok).toBe(true);
+    }
+    expect(told).toEqual(["Sam Reyes: Refund order 1, used 1 of 50, 1000", "Sam Reyes: Refund order 2, used 2 of 50, 3000"]);
+  });
+});
+
 describe("before signing: what it would have done", () => {
   const past = (n: number, day: number, cents: number, more: Partial<RequestContent> = {}, bad?: string) => ({ id: `p${n}`, at: new Date(Date.parse(T0) - day * 86_400_000).toISOString(), content: refund(n, cents, more), laterSentBack: bad });
   it("replays the limits in time order, lists the ones later sent back first, and says it's the past", () => {
