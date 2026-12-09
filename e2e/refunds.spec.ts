@@ -130,10 +130,10 @@ test("both ways to cheat are refused", async ({ page }) => {
 test.describe("review desk", () => {
   const row = (page: Page, text: string) => page.locator("[data-row]").filter({ hasText: text });
 
-  test("1440 × 900: 4 to review, no key fact in the queue, and the group's decision needs no scrolling", async ({ page }) => {
+  test("1440 × 900: 17 to review in 4 rows, no key fact in the queue, and the group's decision needs no scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/demos/desk");
-    await expect(page.getByRole("heading", { name: "4 to review" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "17 to review" })).toBeVisible();
     await expect(page.locator("[data-row]")).toHaveCount(4);
     for (const secret of ["customers-production", "4410"]) await expect(page.getByRole("list", { name: "To review" })).not.toContainText(secret);
     await row(page, "14 refunds").click();
@@ -174,7 +174,7 @@ test.describe("review desk", () => {
     await open(page, "/demos/desk");
     await row(page, "Deploy").click();
     for (const k of "abcdefghijklmnopqrstuvwxyz") await page.keyboard.press(k);
-    await expect(btn(page, "To review 4")).toBeVisible();
+    await expect(btn(page, "To review 17")).toBeVisible();
     await page.keyboard.press("?");
     await page.getByRole("switch", { name: /shortcuts/ }).click();
     await page.keyboard.press("Escape");
@@ -197,6 +197,9 @@ test.describe("review desk", () => {
     await page.waitForTimeout(600);
     await btn(page, "Approve").click(); // a tap of its own still works
     await expect(btn(page, /^Next:/)).toBeVisible();
+    const panel = (await page.locator("[data-sign-off-panel]").boundingBox())!, next = (await btn(page, /^Next:/).boundingBox())!;
+    expect(next.y).toBeGreaterThanOrEqual(panel.y + panel.height); // below the result, within thumb reach
+    expect(next.width).toBeGreaterThan(300);
     await context.close();
   });
 

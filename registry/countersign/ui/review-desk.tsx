@@ -18,6 +18,8 @@ const slot = { asChild: true } as const; // spread, not a prop: see ui/dialog
  * Review desk. Figma: Trust › Review desk. The queue, the review and its history, in one block. It works with any panel:
  * `renderItem` draws the review.
  *
+ * - The counts are requests, not rows. A group's row counts every request in it, including the ones set apart, so
+ *   deciding a group never makes the number go up when those get rows of their own.
  * - Nothing moves by itself. Rows keep their place until the person asks: new requests wait behind "Show 2 new", and a
  *   decided request stays on screen until they press Next. Next sits in the header, where no Approve button ever is.
  * - The queue never gives away a key fact: deskRequest() and deskGroup() only use the title, the agent and the amount.
@@ -29,7 +31,11 @@ const slot = { asChild: true } as const; // spread, not a prop: see ui/dialog
  */
 
 export type DeskFilter = "review" | "waiting" | "done";
-export type DeskItem = { id: string; title: string; note?: string; amount?: string; state: AnyDecisionState; filter: DeskFilter; /** Part of an open group: no row of its own, but it can be opened from the group. */ hidden?: boolean };
+export type DeskItem = {
+  id: string; title: string; note?: string; amount?: string; state: AnyDecisionState; filter: DeskFilter;
+  /** Part of an open group: no row of its own, but it can be opened from the group. */ hidden?: boolean;
+  /** New in 0.4. How many requests this row stands for (a group: all of them). The counts add these up. Default 1. */ count?: number;
+};
 
 /** A row for one request. The amount is left out when it's the answer to the key fact. */
 export function deskRequest(v: ReviewView): DeskItem {
@@ -44,7 +50,7 @@ export function deskGroup(v: GroupView): DeskItem {
   const open = v.state === "open" || v.state === "stopped", apart = v.apart.filter((a) => a.state === "needs-review"), all = open ? [...v.items, ...apart] : v.items;
   const failed = v.items.filter((i) => i.state === "not-executed" || i.note?.startsWith("It changed")).length;
   return {
-    id: v.id, title: `${all.length} ${all.length === 1 ? v.noun.one : v.noun.many}`, amount: totalOf(all),
+    id: v.id, title: `${all.length} ${all.length === 1 ? v.noun.one : v.noun.many}`, amount: totalOf(all), count: all.length,
     note: v.state === "stopped" ? "Can’t be approved together" : open ? `${v.items.length} alike${apart.length ? `, ${apart.length} set apart` : ""}` : v.unsaved ? `${v.unsaved} not saved yet` : v.state === "split" ? "Reviewed one by one" : v.state === "sent-back" ? DECISION["sent-back"].label : failed ? `${failed} didn’t run` : v.items.every((i) => i.state === "executed") ? DECISION.executed.label : DECISION.approved.label,
     state: open ? "needs-review" : v.state === "sent-back" ? "sent-back" : failed ? "not-executed" : v.record ? (v.items.every((i) => i.state === "executed") ? "executed" : "approved") : "held",
     filter: open || (v.unsaved && v.decidedBy?.me) ? "review" : v.state === "sent-back" || v.unsaved ? "waiting" : "done",
@@ -80,6 +86,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
   const online = React.useSyncExternalStore(watchOnline, () => navigator.onLine, () => true);
   const [filter, setFilter] = React.useState<DeskFilter>("review");
   const inFilter = (f: DeskFilter) => items.filter((i) => i.filter === f && !i.hidden);
+  const requests = (f: DeskFilter) => inFilter(f).reduce((n, i) => n + (i.count ?? 1), 0);
   // The rows on screen. They only change when the person asks for it.
   const [rows, setRows] = React.useState<string[]>(() => inFilter("review").map((i) => i.id));
   if (!rows.length && inFilter(filter).length) setRows(inFilter(filter).map((i) => i.id));
@@ -91,10 +98,11 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
 
   const list = rows.flatMap((r) => byId.get(r) ?? []);
   const fresh = inFilter(filter).filter((i) => !rows.includes(i.id)).length;
-  const toReview = inFilter("review"), count = `${toReview.length} to review`;
+  const toReview = inFilter("review"), count = `${requests("review")} to review`;
   const after = current ? rows.slice(rows.indexOf(current) + 1) : [];
   const next = item && item.filter === "review" ? undefined : toReview.find((i) => after.includes(i.id)) ?? toReview[0];
   const decided = !!item && item.filter !== "review";
+  const goNext = (to: DeskItem) => { refresh("review"); if (isPhone()) window.history.replaceState({ ...window.history.state, csDesk: to.id }, ""); go("review"); setChosen(to.id); };
 
   const off = !online ? `You’re offline. ${asOf ? `This is the list from ${asOf}. ` : ""}You can read, but not approve. Nothing is saved up to send later.` : status === "outage" ? "Can’t check for changes. You can read requests, but not approve them: they may have changed." : status === "loading" && items.length ? "Getting the latest versions…" : undefined;
 
@@ -130,7 +138,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
     else if (m === "list" && isPhone()) { window.scrollTo(0, scroll.current); row(current)?.focus({ preventScroll: true }); }
   });
 
-  const press = React.useRef({ at: -Infinity, x: 0, y: 0, screen: "" }), screen = `${current} ${onPhone}`;
+  const press = React.useRef({ at: -Infinity, x: 0, y: 0, screen: "" }), screen = `${current} ${onPhone} ${decided}`;
   const ignoreSecondPress = (e: React.MouseEvent) => {
     const p = press.current, now = { at: e.timeStamp, x: e.clientX, y: e.clientY, screen };
     press.current = now;
@@ -163,7 +171,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
         <H id={`${id}-title`} className={cn("text-heading-2 text-text-primary", onPhone && "max-md:sr-only")}>{mixed(count)}</H>
         {onPhone ? <Button variant="ghost" icon={ChevronLeft} showIcon label={count} aria-label={`Back to the list, ${count}`} className="-ml-cs-3 h-11 md:hidden" onClick={back} /> : null}
         <div className="ml-auto flex items-center gap-cs-3">
-          {decided ? (next ? <><span className="max-w-[320px] truncate text-body-s text-text-secondary max-md:hidden">{mixed(next.title)}</span><Button variant="primary" label="Next" aria-label={`Next: ${next.title}`} className="max-md:h-11 max-md:px-cs-5" onClick={() => { refresh("review"); if (isPhone()) window.history.replaceState({ ...window.history.state, csDesk: next.id }, ""); go("review"); setChosen(next.id); }} /></> : <span className="text-body-s text-text-secondary">Nothing left to review</span>) : null}
+          {decided ? <div className={cn("flex items-center gap-cs-3", onPhone && "max-md:hidden")}>{next ? <><span className="max-w-[320px] truncate text-body-s text-text-secondary max-md:hidden">{mixed(next.title)}</span><Button variant="primary" label="Next" aria-label={`Next: ${next.title}`} className="max-md:h-11 max-md:px-cs-5" onClick={() => goNext(next)} /></> : <span className="text-body-s text-text-secondary">Nothing left to review</span>}</div> : null}
           <Dialog open={help} onOpenChange={setHelp} trigger={<Button variant="secondary" label="?" aria-label="Keyboard shortcuts" className="max-md:hidden" />} title="Keyboard shortcuts" actions={<DialogClose {...slot}><Button variant="primary" label="Close" /></DialogClose>} body={
             <div className="flex flex-col gap-cs-4">
               <div className="grid grid-cols-[auto_1fr] gap-x-cs-4 gap-y-cs-2">{[["J", "Next row"], ["K", "Previous row"], ["Enter", "Open the row"], ["?", "Show this"]].map(([k, what]) => <React.Fragment key={k}><kbd className="font-cs-mono text-data-m text-text-primary">{k}</kbd><span>{what}</span></React.Fragment>)}</div>
@@ -182,7 +190,7 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
       <div className="grid items-start gap-cs-6 md:grid-cols-[minmax(240px,360px)_minmax(0,1fr)]">
         <div className={cn("flex min-w-0 flex-col gap-cs-1 rounded-md md:bg-surface-raised md:p-cs-2 md:inset-ring md:inset-ring-border-card", onPhone && "max-md:hidden")}>
           <div role="group" aria-label="Filter" className="flex gap-cs-1">
-            {FILTERS.map(([f, label]) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => { setChosen(current); refresh(f); }} className={cn("min-h-8 rounded-pill px-cs-3 text-label-s max-md:min-h-11", filter === f ? "bg-action-secondary text-text-primary" : "text-text-secondary hover:bg-surface-hover", stateTransition, focusRing)}>{mixed(`${label} ${inFilter(f).length}`)}</button>)}
+            {FILTERS.map(([f, label]) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => { setChosen(current); refresh(f); }} className={cn("min-h-8 rounded-pill px-cs-3 text-label-s max-md:min-h-11", filter === f ? "bg-action-secondary text-text-primary" : "text-text-secondary hover:bg-surface-hover", stateTransition, focusRing)}>{mixed(`${label} ${requests(f)}`)}</button>)}
           </div>
           <div role="status" className="flex min-h-8 items-center px-cs-2">{fresh ? <button type="button" onClick={() => { setChosen(current); refresh(); }} className={cn("min-h-6 rounded-sm px-cs-1 text-label-s text-accent-text underline-offset-2 hover:underline max-md:min-h-8", focusRing)}>{mixed(`Show ${fresh} new`)}</button> : null}</div>
           {list.length ? (
@@ -206,7 +214,10 @@ export function ReviewDesk({ items, renderItem, history, status = "ready", asOf,
         </div>
 
         <div ref={region} role="group" aria-label="Review" tabIndex={-1} className={cn("flex min-w-0 scroll-mt-[calc(var(--cs-desk-top,0px)+48px)] flex-col gap-cs-3 outline-none", !onPhone && "max-md:hidden")}>
-          {item ? <React.Fragment key={item.id}><Item id={item.id} render={renderItem} unavailable={off && (!online ? "You’re offline, so this can’t be approved now." : status === "outage" ? "It may have changed, so it can’t be approved now." : "Getting the latest version…")} open={show} /><History items={history?.(item.id)} /></React.Fragment> : current ? <p className="text-body-m text-text-secondary">This request isn’t in the queue any more.</p> : null}
+          {item ? <React.Fragment key={item.id}><Item id={item.id} render={renderItem} unavailable={off && (!online ? "You’re offline, so this can’t be approved now." : status === "outage" ? "It may have changed, so it can’t be approved now." : "Getting the latest version…")} open={show} />
+            {/* Phones: Next goes below the result, within thumb reach. On a wide screen it stays in the header. */}
+            {decided && onPhone ? <div data-desk-next="" className="flex flex-col gap-cs-2 md:hidden">{next ? <><Button variant="primary" label="Next" aria-label={`Next: ${next.title}`} className="h-12 w-full" onClick={() => goNext(next)} /><span className="text-body-s text-text-secondary">{mixed(`Next: ${next.title}`)}</span></> : <p className="text-body-s text-text-secondary">Nothing left to review</p>}</div> : null}
+            <History items={history?.(item.id)} /></React.Fragment> : current ? <p className="text-body-m text-text-secondary">This request isn’t in the queue any more.</p> : null}
         </div>
       </div>
     </section>

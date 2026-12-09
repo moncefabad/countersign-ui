@@ -39,6 +39,36 @@ it("rows stay put when requests arrive or are decided, until the person asks", a
   expect(ids()).toEqual(["new", "b"]);
 });
 
+it("counts requests, not rows, so deciding a group never makes the number go up", async () => {
+  // v0.3 counted rows: 4 before the group was decided (its 3 set-apart refunds hidden in its row), 6 after (their own rows).
+  const desk = (g: typeof GROUP) => {
+    const hidden = inGroups([g]), apart = g.apart.map((a) => ({ ...row(a.id), title: a.title, hidden: hidden.has(a.id) }));
+    return <ReviewDesk items={[deskGroup(g), ...apart, row("deploy")]} renderItem={(id) => <p>Panel {id}</p>} />;
+  };
+  const { rerender } = render(desk(GROUP));
+  expect(screen.getByRole("heading")).toHaveTextContent("15 to review");
+  expect(screen.getByRole("button", { name: /^To review/ })).toHaveTextContent("To review 15");
+  const items = GROUP.items.map((i) => ({ ...i, state: "executed" as const }));
+  rerender(desk({ ...GROUP, state: "signed", record: "Sam Reyes signed 11 refunds", items }));
+  expect(screen.getByRole("heading")).toHaveTextContent("4 to review"); // the 3 set apart and the deploy
+  expect(screen.getByRole("button", { name: /^Done/ })).toHaveTextContent("Done 11");
+});
+
+it("on a phone, Next comes below the result, within thumb reach, not in the header", async () => {
+  const phone = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+  const user = userEvent.setup(), desk = (items: DeskItem[]) => <ReviewDesk items={items} renderItem={(id) => <p>Panel {id}</p>} />;
+  const { rerender } = render(desk([row("a"), row("b")]));
+  await user.click(screen.getAllByRole("button").find((b) => b.dataset.row === "a")!);
+  rerender(desk([row("a", "done"), row("b")]));
+  // Both are in the page so a resize can't strand anyone; CSS shows one. jsdom has no CSS, so check the classes.
+  const [header, below] = screen.getAllByRole("button", { name: "Next: Request b" });
+  expect(header.closest("[data-desk-next]")).toBeNull();
+  expect(header.parentElement!.className).toContain("max-md:hidden");
+  expect(below.closest("[data-desk-next]")!.className).toContain("md:hidden");
+  expect(screen.getByText("Panel a").compareDocumentPosition(below) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  phone.mockRestore();
+});
+
 it("offline, the panel is told why nothing can be approved", () => {
   render(<ReviewDesk items={[row("a")]} renderItem={(_, { unavailable }) => <p>{unavailable ?? "ready"}</p>} />);
   expect(screen.getByText("ready")).toBeInTheDocument();
