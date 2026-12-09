@@ -57,10 +57,13 @@ const receipt = receiptOf(review, { now: now(), permission }); // plain JSON: { 
 
 <Receipt receipt={receipt} /> // Print, Download JSON and Check the fingerprint
 
-const check = await verifyReceipt(json, { review: fromYourStore });
-// { ok: true, text: "Matches the version that was signed" } or { ok: false, text: "Doesn’t match", problems: [...] }`}</Code>
+await verifyReceipt(json);
+// { ok: true, text: "Consistent with itself. Not checked against your records." }: whoever edits the file can recompute it
+
+await verifyReceipt(json, { review: fromYourStore });
+// { ok: true, text: "Matches the version that was signed" }, or { ok: false, text: "Doesn’t match", problems: [...] }`}</Code>
         <Prose>
-          <p><strong>verifyReceipt() detects changes, not who signed.</strong> It works the fingerprints out again from the receipt: if a fact was changed, or an old signature made to count, it says “Doesn’t match”. The fingerprints cover what was shown and what each signature covers, not names, times or the timeline. Someone who changes the content and its fingerprint together gets a receipt that matches itself. Pass your store’s copy (<code>review</code>) to compare everything, or at least its fingerprint.</p>
+          <p><strong>verifyReceipt() detects changes, not who signed.</strong> It works the fingerprints out again from the receipt: if a fact was changed, or an old signature made to count, it says “Doesn’t match”. <strong>On its own, it only shows the file agrees with itself</strong>, because whoever edits the file can work the fingerprints out again: it says “Consistent with itself. Not checked against your records.” Pass your store’s copy (<code>review</code>), or at least its fingerprint, and only then does it say “Matches the version that was signed”. The fingerprints cover what was shown and what each signature covers; with <code>review</code>, names, times and the timeline are compared too.</p>
           <p>The format: <code>format</code>, <code>version</code>, <code>note</code>, <code>exportedAt</code>, <code>request</code>, <code>versions</code> (each with its content and fingerprint), <code>decision</code>, <code>signatures</code> (each “counts”, “withdrawn” or “older version”), <code>permission</code>, <code>outcome</code>, <code>undo</code> and <code>timeline</code>. New fields may be added; existing ones won’t change meaning. The JSON contains the request’s input: treat it like the request itself.</p>
         </Prose>
       </section>

@@ -51,7 +51,7 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
     await expect(receipt).toContainText("Undone");
     await tabTo(page, btn(page, "Check the fingerprint"));
     await page.keyboard.press("Enter");
-    await expect(receipt.getByRole("status")).toContainText("Matches the version that was signed.");
+    await expect(receipt.getByRole("status")).toContainText("Consistent with itself. Not checked against your records.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   });
 }
@@ -98,7 +98,7 @@ for (const theme of ["dark", "light"] as const) {
     await expect(row(page, 7721)).toContainText("Undone by Sam Reyes");
     await btn(page, "Receipt for Refund order 7721").click();
     await btn(page, "Check the fingerprint").click();
-    await expect(page.locator("[data-receipt] [role=status]")).toContainText("Matches");
+    await expect(page.locator("[data-receipt] [role=status]")).toContainText("Consistent with itself");
     await expectNoViolations(page, `${theme} /demos/permission, end`);
   });
 }

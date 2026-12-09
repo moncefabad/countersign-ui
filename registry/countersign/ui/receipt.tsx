@@ -13,8 +13,9 @@ import { StrokeMark } from "@/registry/countersign/ui/countersign-stroke";
  * JSON export. It's a record, not legal proof, and it says so on screen and on paper.
  *
  * - One A4 page for a normal request, black on white when printed. Status glyphs keep their meaning by shape alone.
- * - "Check the fingerprint" works the fingerprints out again from the receipt itself, with verifyReceipt(). It
- *   detects changes, not who signed. Pass `verify` to compare with your store's copy instead.
+ * - "Check the fingerprint" works the fingerprints out again from the receipt itself, with verifyReceipt(). That only
+ *   shows the file agrees with itself, and it says so. Pass `verify` to check it against your store's copy; only then
+ *   does it say "Matches the version that was signed". Either way it detects changes, not who signed.
  * - When printing, the buttons are hidden. Hide the rest of your page with print:hidden (or print only this element).
  */
 
@@ -74,7 +75,7 @@ export function Receipt({ receipt: r, formatDate = dateTime, formatTime = time, 
           <Button variant="secondary" size="sm" label="Print" onClick={() => window.print()} />
           <Button variant="secondary" size="sm" label="Download JSON" onClick={download} />
           <Button variant="ghost" size="sm" label="Check the fingerprint" onClick={async () => setCheck(await (verify ?? verifyReceipt)(r))} />
-          <p role="status" className="basis-full text-body-s text-pretty text-text-primary empty:hidden">{check ? `${check.text}.${check.problems.length ? ` ${check.problems.join(" ")}` : ""} ${check.ok ? "This shows the record wasn’t changed; it doesn’t show who signed." : ""}` : ""}</p>
+          <p role="status" className="basis-full text-body-s text-pretty text-text-primary empty:hidden">{check ? [check.text.replace(/\.?$/, "."), ...check.problems, check.why, check.ok && check.against === "store" ? "It doesn’t show who signed." : null].filter(Boolean).join(" ") : ""}</p>
         </div>
       )}
 

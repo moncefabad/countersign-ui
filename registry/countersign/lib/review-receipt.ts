@@ -94,22 +94,34 @@ export function receiptOf(review: Review, o: { now: string; permission?: Permiss
   };
 }
 
+/** Said whenever a receipt was only checked against itself. */
+export const SELF_ONLY = "Anyone who edits the file can work its fingerprints out again, so this only shows the file agrees with itself.";
+
 export type ReceiptCheck = {
   ok: boolean;
-  /** "Matches the version that was signed", "Matches, but nothing was signed", or "Doesn’t match". */
+  /** "store": compared with your own record (its copy, or its fingerprint). "self": only the file against itself. */
+  against: "store" | "self";
+  /**
+   * Against your store: "Matches the version that was signed" (or "Matches your records, but nothing was signed").
+   * Only the file: "Consistent with itself. Not checked against your records." Either way, "Doesn’t match" with problems.
+   */
   text: string;
+  /** Why a self-check proves so little, when that's all it was. */
+  why?: string;
   /** What doesn't match, in plain words. */
   problems: string[];
   note: string;
 };
 
 /**
- * Work the fingerprints out again from the receipt's own content. `fingerprint`: the decided version's fingerprint from
- * your own store, which catches someone who changed the content and the fingerprint together.
+ * Work the fingerprints out again from the receipt's own content. On its own that only shows the file agrees with itself:
+ * whoever edits it can recompute the fingerprints. Pass your store's copy (`review`), or at least the decided version's
+ * `fingerprint`, to check it against your records; only then does it say "Matches the version that was signed".
  */
 export async function verifyReceipt(input: unknown, o: { fingerprint?: string; review?: Review; permission?: Permission } = {}): Promise<ReceiptCheck> {
   const problems: string[] = [];
-  const fail = (p: string): ReceiptCheck => ({ ok: false, text: "Doesn’t match", problems: [p], note: RECEIPT_NOTE });
+  const against = o.review || o.fingerprint !== undefined ? "store" : "self";
+  const fail = (p: string): ReceiptCheck => ({ ok: false, against, text: "Doesn’t match", problems: [p], note: RECEIPT_NOTE });
   let r: Receipt;
   try { r = (typeof input === "string" ? JSON.parse(input) : input) as Receipt; } catch { return fail("It isn’t valid JSON."); }
   if (!r || r.format !== "countersign-receipt" || r.version !== 1 || !Array.isArray(r.versions) || !r.decision || !r.request?.id) return fail("It isn’t a Countersign receipt, format 1.");
@@ -134,5 +146,7 @@ export async function verifyReceipt(input: unknown, o: { fingerprint?: string; r
     for (const k of Object.keys(words)) { let same = false; try { same = canonical(fresh[k] ?? null) === canonical(got[k] ?? null); } catch { /* not plain JSON */ } if (!same) problems.push(`Different from your store: ${words[k]}.`); }
   }
   const signed = (r.signatures ?? []).some((s) => s.status === "counts") || !!r.permission;
-  return { ok: !problems.length, text: problems.length ? "Doesn’t match" : signed ? "Matches the version that was signed" : "Matches, but nothing was signed", problems, note: RECEIPT_NOTE };
+  if (problems.length) return { ok: false, against, text: "Doesn’t match", problems, note: RECEIPT_NOTE };
+  if (against === "self") return { ok: true, against, text: "Consistent with itself. Not checked against your records.", why: SELF_ONLY, problems, note: RECEIPT_NOTE };
+  return { ok: true, against, text: signed ? "Matches the version that was signed" : "Matches your records, but nothing was signed", problems, note: RECEIPT_NOTE };
 }

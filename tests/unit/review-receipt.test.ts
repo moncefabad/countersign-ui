@@ -57,18 +57,22 @@ describe("what's in a receipt", () => {
     expect(r.permission).toMatchObject({ title: "Late refunds under $50", version: 1, owner: { name: "Sam Reyes" }, signed: { name: "Sam Reyes", at: SIGNED }, use: 1, terms: { limits: { perUse: 5000 } } });
     expect(r.undo).toMatchObject({ state: "done", by: "Sam Reyes", id: "undo:refund-7712:1" });
     expect(r.timeline.map((t) => t.text)).toEqual(["Proposed by Refund agent", "Approved by the permission Late refunds under $50, owned by Sam Reyes", "Executed", "Undone by Sam Reyes"]);
-    expect(await verifyReceipt(r)).toMatchObject({ ok: true, text: "Matches the version that was signed" });
+    expect(await verifyReceipt(r)).toMatchObject({ ok: true, against: "self", text: "Consistent with itself. Not checked against your records." });
+    expect(await verifyReceipt(r, { review: (await stores.reviews.load("refund-7712"))!, permission: (await stores.permissions.load("late"))! })).toMatchObject({ ok: true, against: "store", text: "Matches the version that was signed" });
     const edited: Receipt = JSON.parse(JSON.stringify(r)); edited.permission!.terms!.limits.perUse = 500000;
     expect(await verifyReceipt(edited)).toMatchObject({ ok: false, problems: ["The permission’s terms were changed after it was signed."] });
   });
 });
 
 describe("checking a receipt, and editing one by hand", () => {
-  it("an untouched receipt matches, and says what the check is worth", async () => {
-    const r = receiptOf(await payment(), { now: at(8) });
-    const check = await verifyReceipt(JSON.stringify(r));
-    expect(check).toMatchObject({ ok: true, text: "Matches the version that was signed", problems: [] });
-    expect(check.note).toContain("doesn’t prove who signed");
+  it("on its own, an untouched receipt is only consistent with itself, and says why; against your store it matches", async () => {
+    const stored = await payment(), r = receiptOf(stored, { now: at(8) });
+    const self = await verifyReceipt(JSON.stringify(r));
+    expect(self).toMatchObject({ ok: true, against: "self", text: "Consistent with itself. Not checked against your records.", problems: [] });
+    expect(self.why).toBe("Anyone who edits the file can work its fingerprints out again, so this only shows the file agrees with itself.");
+    expect(self.note).toContain("doesn’t prove who signed");
+    expect(await verifyReceipt(r, { review: stored })).toMatchObject({ ok: true, against: "store", text: "Matches the version that was signed" });
+    expect(await verifyReceipt(r, { fingerprint: r.decision.fingerprint })).toMatchObject({ ok: true, against: "store", text: "Matches the version that was signed" });
   });
 
   it("changing what was shown doesn't match", async () => {
@@ -112,7 +116,8 @@ describe("checking a receipt, and editing one by hand", () => {
   });
 
   it("a request nobody signed matches, and says nothing was signed", async () => {
-    expect(await verifyReceipt(receiptOf(await newPayment(), { now: at(1) }))).toMatchObject({ ok: true, text: "Matches, but nothing was signed" });
+    const r = await newPayment();
+    expect(await verifyReceipt(receiptOf(r, { now: at(1) }), { review: r })).toMatchObject({ ok: true, against: "store", text: "Matches your records, but nothing was signed" });
   });
 });
 

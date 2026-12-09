@@ -969,7 +969,7 @@ A record of one request, to print or export as JSON: who signed, what they were 
 **Copy**
 
 - "This is a record, not legal proof."
-- "Matches the version that was signed" or "Doesn't match", with what doesn't.
+- "Consistent with itself. Not checked against your records." when only the file was checked; "Matches the version that was signed" only when checked against your store; "Doesn't match", with what doesn't.
 - "It detects changes, not who signed."
 
 **Accessibility**

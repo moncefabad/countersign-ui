@@ -51,7 +51,7 @@ screen, print (one A4 page, black on white)
 ## Copy
 
 - "This is a record, not legal proof."
-- "Matches the version that was signed" or "Doesn't match", with what doesn't.
+- "Consistent with itself. Not checked against your records." when only the file was checked; "Matches the version that was signed" only when checked against your store; "Doesn't match", with what doesn't.
 - "It detects changes, not who signed."
 
 Figma: Receipt (144:1786, 2 variants).

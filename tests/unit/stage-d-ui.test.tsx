@@ -134,7 +134,7 @@ describe("Receipt", () => {
     expect(container.textContent).toContain("Lee Park signed version 1 · no longer counts: the request changed after it");
     expect(container.querySelectorAll("[data-countersign-stroke]")).toHaveLength(2);
     await u.click(btn("Check the fingerprint"));
-    expect(await screen.findByText(/^Matches the version that was signed\./)).toBeInTheDocument();
+    expect(await screen.findByText(/^Consistent with itself\. Not checked against your records\. Anyone who edits the file can work its fingerprints out again/)).toBeInTheDocument();
   });
   it("an edited receipt says it doesn't match", async () => {
     const u = userEvent.setup(), edited = JSON.parse(JSON.stringify(data.payment)) as ReceiptData;
