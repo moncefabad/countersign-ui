@@ -96,6 +96,6 @@ One model built the same briefs three ways: alone, with DESIGN.md, and with the 
 
 ## Status
 
-v0.4.1, not on npm. All example data is fictional. To work on it, see [CONTRIBUTING.md](CONTRIBUTING.md).
+v0.4.2, not on npm. All example data is fictional. To work on it, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licence: [MIT](LICENSE), with [third-party notices](THIRD%20PARTY%20NOTICES.md).

@@ -37,9 +37,10 @@ export function CopilotPreview() {
   );
 }
 
-// Feature previews (the review panel is cropped after two whole buttons): the least that still shows the idea. The card fades the rest out.
+// Feature previews: the least that still shows the idea. The card fades the rest out. The review panel shows two whole
+// buttons: the third (Reject) is hidden, not clipped, so they stay whole at any density and text size.
 const PREVIEWS: Record<string, React.ReactNode> = {
-  "review-panel": <ReviewPanel className={`${FLAT} p-0 max-md:p-0 [&>div:last-of-type]:max-h-[34px] [&>div:last-of-type]:overflow-hidden`} state="needs-review" actor="Ops copilot" time="14:05" title="Send refund of $240" explanation="$240.00 against a $100.00 limit." details={[{ key: "Order", value: "#4821 · 2 items" }]} consequence="A sent refund can’t be recalled." />,
+  "review-panel": <ReviewPanel className={`${FLAT} p-0 max-md:p-0 [&>div:last-of-type>button:nth-of-type(3)]:hidden`} state="needs-review" actor="Ops copilot" time="14:05" title="Send refund of $240" explanation="$240.00 against a $100.00 limit." details={[{ key: "Order", value: "#4821 · 2 items" }]} consequence="A sent refund can’t be recalled." />,
   "decision-timeline": (
     <DecisionTimeline className={`${FLAT} -mx-cs-4 -mt-cs-4`} title="Order 4815" entries={[
       { id: "1", state: "executed", summary: "Refund sent", meta: "14:05:06" },
